@@ -17,8 +17,8 @@
  "monthly": "£820.36",
  "monthly_gbp": 820.36,
  "apr": 4.9,
- "lead_time_weeks_min": 10,
- "lead_time_weeks_max": 12,
+ "lead_time_weeks_min": 9,
+ "lead_time_weeks_max": 11,
  "on_hold": false,
  "options": [
   "Parking Assistant Professional",
@@ -66,7 +66,7 @@
  "retailer_id": "16215",
  "retailer_name": "Hedin Automotive Woolwich",
  "first_seen": "2026-11-24",
- "removed_at": "2026-11-29",
- "status": "removed",
- "available_until": "2026-12-29"
+ "status": "in_stock",
+ "removed_at": null,
+ "available_until": null
 }
