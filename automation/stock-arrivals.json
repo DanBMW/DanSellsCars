@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-28T16:21:51.000Z",
- "today": "2026-11-28",
+ "generated_at": "2026-11-29T07:44:46.000Z",
+ "today": "2026-11-29",
  "note": "first_seen is the first morning this repo saw the car in a stock snapshot. A car whose first_seen equals its list's history_from was already there when the history began and has NOT just arrived.",
  "lists": {
   "forecourt": {
@@ -200,7 +200,7 @@
   },
   "group": {
    "history_from": "2026-09-28",
-   "days_of_history": 56,
+   "days_of_history": 57,
    "cars": {
     "215052": "2026-09-28",
     "215070": "2026-09-28",
