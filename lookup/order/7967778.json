@@ -17,8 +17,8 @@
  "monthly": "£640.15",
  "monthly_gbp": 640.15,
  "apr": 4.9,
- "lead_time_weeks_min": 2,
- "lead_time_weeks_max": 4,
+ "lead_time_weeks_min": 1,
+ "lead_time_weeks_max": 3,
  "on_hold": false,
  "options": [
   "20\" M light alloy wheels Double-spoke style 1036 M Bicolour",
@@ -69,7 +69,7 @@
  "retailer_name": "Hedin Automotive Enfield",
  "first_seen": "2026-10-29",
  "first_seen_seed": true,
- "removed_at": "2026-11-25",
- "status": "removed",
- "available_until": "2026-12-25"
+ "status": "in_stock",
+ "removed_at": null,
+ "available_until": null
 }
