@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-11-30T16:24:13.000Z",
- "today": "2026-11-30",
+ "generated_at": "2026-12-01T07:20:43.000Z",
+ "today": "2026-12-01",
  "note": "first_seen is the first morning this repo saw the car in a stock snapshot. A car whose first_seen equals its list's history_from was already there when the history began and has NOT just arrived.",
  "lists": {
   "forecourt": {
    "history_from": "2026-08-13",
-   "days_of_history": 83,
+   "days_of_history": 84,
    "cars": {
     "219929": "2026-08-13",
     "226535": "2026-08-13",
@@ -198,12 +198,15 @@
     "263278": "2026-11-27",
     "263491": "2026-11-30",
     "263492": "2026-11-30",
-    "263493": "2026-11-30"
+    "263493": "2026-11-30",
+    "263549": "2026-12-01",
+    "263550": "2026-12-01",
+    "263551": "2026-12-01"
    }
   },
   "group": {
    "history_from": "2026-09-28",
-   "days_of_history": 58,
+   "days_of_history": 59,
    "cars": {
     "215052": "2026-09-28",
     "215070": "2026-09-28",
@@ -945,7 +948,8 @@
     "263281": "2026-11-27",
     "263284": "2026-11-27",
     "263443": "2026-11-28",
-    "263448": "2026-11-28"
+    "263448": "2026-11-28",
+    "263548": "2026-12-01"
    }
   }
  }
