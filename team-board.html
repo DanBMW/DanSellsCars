@@ -1073,54 +1073,40 @@ body.haslock.hasticker .radio-fab{bottom:100px}
 
 /* ---------- Welcome to the team, Patryk (Dan, 1 December 2026) ----------
    A view in the rotation until 09:00 London on Tuesday 8 December 2026, then
-   gone by itself. No video and no extra image buffers: it reuses team/ps.jpg.
-   Motion is transform and opacity only, and it is paused unless the view is up. */
+   gone by itself. Typography only: no photo on this slide, no video, no extra
+   buffers. Motion is transform and opacity only, paused unless the view is up. */
 .welcomeview{
   position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow:hidden;
   background:
-    radial-gradient(60% 55% at 28% 48%,rgba(224,179,82,.22),rgba(224,179,82,0) 70%),
-    radial-gradient(50% 50% at 82% 20%,rgba(47,123,240,.18),rgba(47,123,240,0) 70%),
+    radial-gradient(55% 50% at 50% 42%,rgba(224,179,82,.22),rgba(224,179,82,0) 70%),
+    radial-gradient(40% 40% at 80% 16%,rgba(47,123,240,.16),rgba(47,123,240,0) 70%),
     linear-gradient(180deg,#10182a 0%,#0b0f16 55%,#0a1018 100%);
   opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;
   pointer-events:none;padding:clamp(16px,3vh,40px) clamp(16px,4vw,48px);
 }
 .welcomeview.show{opacity:1;visibility:visible}
-.welcome-inner{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(22px,4vw,64px);
-  max-width:min(1180px,94vw);width:100%}
-@media(min-width:1200px){ .welcome-inner{max-width:min(1180px,calc(100vw - 2*(var(--qrbox) + 46px)))} }
-.welcome-shot{flex:0 0 auto;width:min(46vw,58vh);aspect-ratio:3/2;border-radius:22px;overflow:hidden;
-  border:3px solid rgba(224,179,82,.55);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 6px rgba(224,179,82,.12);
-  background:#141b26}
-.welcome-shot img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;
-  transform:scale(1.06);animation:welcomeKen 16s ease-in-out infinite alternate;animation-play-state:paused}
-.welcomeview.show .welcome-shot img{animation-play-state:running}
-@keyframes welcomeKen{from{transform:scale(1.06) translate3d(0,0,0)}to{transform:scale(1) translate3d(-1.2%,1%,0)}}
-.welcome-copy{flex:1 1 280px;min-width:0;text-align:left}
-.welcome-kick{font-family:var(--display);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
-  font-size:clamp(.72rem,1.7vw,1.15rem);opacity:0;transform:translate3d(0,12px,0);
+.welcome-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+  max-width:min(980px,92vw);width:100%}
+@media(min-width:1200px){ .welcome-inner{max-width:min(980px,calc(100vw - 2*(var(--qrbox) + 46px)))} }
+.welcome-kick{font-family:var(--display);font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);
+  font-size:clamp(.85rem,2.1vw,1.35rem);opacity:0;transform:translate3d(0,14px,0);
   animation:welcomeIn .7s ease forwards;animation-play-state:paused}
-.welcome-title{font-family:var(--display);font-weight:800;color:#fff;line-height:1;margin:8px 0 14px;
-  font-size:clamp(3rem,9vw,7.2rem);text-shadow:0 0 28px rgba(224,179,82,.35),0 4px 0 rgba(0,0,0,.35);
-  opacity:0;transform:translate3d(0,16px,0);
+.welcome-title{font-family:var(--display);font-weight:800;color:#fff;line-height:1;margin:12px 0 20px;
+  font-size:clamp(4.2rem,14vw,9.4rem);text-shadow:0 0 36px rgba(224,179,82,.4),0 4px 0 rgba(0,0,0,.35);
+  opacity:0;transform:translate3d(0,18px,0);
   animation:welcomeIn .7s ease .15s forwards;animation-play-state:paused}
-.welcome-line{width:0;height:3px;border-radius:2px;background:var(--gold);box-shadow:0 0 16px rgba(224,179,82,.45);
+.welcome-line{width:0;height:3px;border-radius:2px;margin:0 auto;background:var(--gold);box-shadow:0 0 16px rgba(224,179,82,.45);
   animation:welcomeLine .8s ease .28s forwards;animation-play-state:paused}
-.welcome-sub{margin-top:16px;color:var(--text);font-weight:700;font-size:clamp(1.05rem,2.4vw,1.85rem);
-  opacity:0;transform:translate3d(0,12px,0);
+.welcome-sub{margin-top:22px;color:var(--text);font-weight:700;font-size:clamp(1.25rem,3vw,2.2rem);
+  opacity:0;transform:translate3d(0,14px,0);
   animation:welcomeIn .7s ease .4s forwards;animation-play-state:paused}
 .welcomeview.show .welcome-kick,.welcomeview.show .welcome-title,.welcomeview.show .welcome-line,.welcomeview.show .welcome-sub{animation-play-state:running}
 @keyframes welcomeIn{to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes welcomeLine{to{width:min(220px,40%)}}
-@media(max-width:800px){
-  .welcome-inner{flex-direction:column;text-align:center}
-  .welcome-copy{text-align:center}
-  .welcome-shot{width:min(86vw,52vh)}
-  .welcome-line{margin:0 auto}
-}
+@keyframes welcomeLine{to{width:min(280px,42%)}}
 @media(prefers-reduced-motion:reduce){
   .welcomeview{transition:none}
-  .welcome-shot img,.welcome-kick,.welcome-title,.welcome-sub{animation:none;opacity:1;transform:none}
-  .welcome-line{animation:none;width:min(220px,40%)}
+  .welcome-kick,.welcome-title,.welcome-sub{animation:none;opacity:1;transform:none}
+  .welcome-line{animation:none;width:min(280px,42%)}
 }
 
 /* ---------- birthday ---------- */
@@ -2118,13 +2104,10 @@ body.premiere .rcrota{display:none!important}
 
 <div class="welcomeview" id="welcomeview" aria-hidden="true">
   <div class="welcome-inner">
-    <div class="welcome-shot"><img src="team/ps.jpg" alt="Patryk Sygiet"></div>
-    <div class="welcome-copy">
-      <div class="welcome-kick">Welcome to the team</div>
-      <div class="welcome-title">Patryk</div>
-      <div class="welcome-line"></div>
-      <div class="welcome-sub">Glad you&rsquo;re here</div>
-    </div>
+    <div class="welcome-kick">Welcome to the team</div>
+    <div class="welcome-title">Patryk</div>
+    <div class="welcome-line"></div>
+    <div class="welcome-sub">Glad you&rsquo;re here</div>
   </div>
 </div>
 
