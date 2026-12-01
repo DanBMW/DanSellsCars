@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-01T14:01:50.094Z",
+  "captured": "2026-12-01T16:02:02.147Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "AO03AKO",
+      "appraisedAt": "2026-12-01T15:26:10.654Z",
+      "make": "BMW",
+      "model": "X5 M",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--GtnzUe_0--/c_fill,h_300,w_300/v1796138771/Live/Appraisals/9679484/a5d4d356-eb82-4219-a39c-50ce1e296e12.png"
+    },
+    {
+      "registration": "LY73AEP",
+      "appraisedAt": "2026-12-01T14:18:02.458Z",
+      "make": "BMW",
+      "model": "1 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "NJ18RXC",
       "appraisedAt": "2026-12-01T12:41:09.437Z",
@@ -4643,16 +4663,6 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "LY73AEP",
-      "appraisedAt": "2026-09-09T08:39:35.753Z",
-      "make": "BMW",
-      "model": "1 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Good",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
