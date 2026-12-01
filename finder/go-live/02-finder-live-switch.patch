@@ -1,0 +1,33 @@
+diff --git a/finder/config.js b/finder/config.js
+index be5eee59..9824ea33 100644
+--- a/finder/config.js
++++ b/finder/config.js
+@@ -2,7 +2,7 @@
+    PREVIEW true: nothing leaves the browser. The enquiry form does not post, saved searches stay on this device,
+    and no profile, alert or lead is written anywhere. Set false only at go live, once Dan has said yes. */
+ window.DS_FINDER = {
+-  PREVIEW: true,
++  PREVIEW: false,
+   NAME: 'Dan Sells Finder',
+   DAN_WA: '447827138197',
+   /* Cal.com: the existing Cal.com events have the dealership site in their address, which public pages must not show.
+@@ -16,6 +16,6 @@ window.DS_FINDER = {
+   /* the same Supabase project SwipeToDrive uses (public values, see swipe-drive/config.js) */
+   SUPABASE_URL: 'https://dexqyqrbelmdjdhxaboq.supabase.co',
+   /* true once funnel-lead accepts source 'dan-sells-finder' with the finder consent wording (TRACKER-BACKEND.md step 1) */
+-  FINDER_SOURCE_READY: false,
++  FINDER_SOURCE_READY: true,
+   HOME: { name: 'Sidcup', lat: 51.4263, lon: 0.1037 }
+ };
+diff --git a/finder/index.html b/finder/index.html
+index 9bcec4aa..5fc77387 100644
+--- a/finder/index.html
++++ b/finder/index.html
+@@ -3,7 +3,6 @@
+ <head>
+ <meta charset="UTF-8"/>
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+-<meta name="robots" content="noindex,nofollow"/>
+ <title>Dan Sells Finder | BMW stock matched to you</title>
+ <meta name="description" content="Tell us what you need and see Dan's live BMW stock ranked by how well each car matches. Save your search and hear first when a new match lands."/>
+ <meta name="theme-color" content="#0a0c0f"/>
