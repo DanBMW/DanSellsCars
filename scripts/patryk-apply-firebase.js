@@ -31,12 +31,13 @@ const PERSON = {
 };
 
 /* Next nights after today (Tue 1 Dec) that he can do, one a week, never
- * Thursday, never back to back. Clive had the most upcoming nights, so he
- * comes off Wednesday 2 December and Friday 11 December. Tonight (Dan and
- * Karis) is left alone. */
+ * Thursday, never back to back. Carl is on annual leave until Monday 7
+ * December, so Wednesday 2 December keeps Clive and puts Patryk on in
+ * Carl's place (or in place of whoever the lockup job may have put on
+ * for Carl). Friday 11 December is with Dan; Clive comes off that night. */
 const WEEK_SWAPS = [
-  { path: '/lockup/weeks/2026-W49/days/wed', date: '2026-12-02', dow: 'wed', before: ['clive', 'carl'], after: ['patryk', 'carl'], out: 'clive', note: 'Wednesday 2 December: Patryk in, Clive off' },
-  { path: '/lockup/weeks/2026-W50/days/fri', date: '2026-12-11', dow: 'fri', before: ['clive', 'dan'], after: ['patryk', 'dan'], out: 'clive', note: 'Friday 11 December: Patryk in, Clive off' }
+  { path: '/lockup/weeks/2026-W49/days/wed', date: '2026-12-02', dow: 'wed', beforeAny: [['clive', 'carl'], ['clive', 'tomi']], after: ['patryk', 'clive'], note: 'Wednesday 2 December: Patryk in with Clive (Carl is on leave)' },
+  { path: '/lockup/weeks/2026-W50/days/fri', date: '2026-12-11', dow: 'fri', beforeAny: [['clive', 'dan']], after: ['patryk', 'dan'], note: 'Friday 11 December: Patryk in with Dan, Clive off' }
 ];
 
 function rtdbGet(p, dest) {
@@ -90,7 +91,8 @@ function main() {
   console.log(JSON.stringify(PERSON, null, 2));
   WEEK_SWAPS.forEach(s => {
     console.log(s.note);
-    console.log('  ' + s.path + ': ' + s.before.join(', ') + ' -> ' + s.after.join(', '));
+    const befores = (s.beforeAny || [s.before]).map(p => p.join(', ')).join(' or ');
+    console.log('  ' + s.path + ': ' + befores + ' -> ' + s.after.join(', '));
   });
   if (!doApply) {
     console.log('Dry run only. Nothing written to Firebase.');
@@ -111,8 +113,9 @@ function main() {
       console.log('Already updated: ' + s.path);
       continue;
     }
-    if (!samePair(curIds, s.before)) {
-      console.error('Refusing ' + s.path + ': live pair is ' + JSON.stringify(curIds) + ', expected ' + JSON.stringify(s.before) + '. Someone may have changed the rota.');
+    const allowed = s.beforeAny || [s.before];
+    if (!allowed.some(p => samePair(curIds, p))) {
+      console.error('Refusing ' + s.path + ': live pair is ' + JSON.stringify(curIds) + ', expected one of ' + JSON.stringify(allowed) + '. Someone may have changed the rota.');
       process.exit(4);
     }
     rtdbSet(s.path, s.after);
