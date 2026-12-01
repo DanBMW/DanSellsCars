@@ -24,4 +24,10 @@ t('rank and score give the same match % on the same criteria', () => { const r =
 t('adding a spec changes the score, so Revvy and the results must share the criteria', () => { const a = { body: ['suv'], fuel: ['hybrid'], models: ['X3'] }, b = Object.assign({}, a, { specs: ['feat:pano'] });
   const ra = FS.rank(cars, a), rb = FS.rank(cars, b); assert.ok(ra.list.some((x) => { const y = rb.list.find((z) => z.car === x.car); return y && y.s.pct !== x.s.pct; })); assert.notStrictEqual(FS.searchKey(a), FS.searchKey(b)); });
 t('spec names carry no hyphens', () => { assert.strictEqual(FS.specLabel('feat:hud'), 'Head up display'); globalThis.ctMatch.specOptions().forEach((o) => assert.ok(!/-/.test(FS.specLabel(o.key)), o.key)); });
+t('matched lists every criterion met, each spec named, in breakdown order', () => { const r = { budget_type: 'monthly', monthly_gbp: 550, body: ['suv'], fuel: ['hybrid'], models: ['X3'], specs: ['feat:heated', 'sp:carplay', 'feat:hud'] };
+  const top = FS.rank(cars, r).list[0], m = FS.matched(top.s);
+  top.s.specHits.forEach((h) => assert.ok(m.includes(h), h));
+  top.s.parts.filter((p) => p.hit && p.label !== 'Spec').forEach((p) => assert.ok(m.includes(p.text), p.label));
+  const sp = top.s.parts.find((p) => p.label === 'Spec'); assert.ok(sp.text.startsWith(top.s.specHits.join(', ')), sp.text);
+  assert.ok(m.length >= 4, m.join(', ')); });
 console.log(n + ' passed');

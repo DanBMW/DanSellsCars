@@ -39,7 +39,7 @@
     r = r || {}; var Mx = M(), got = 0, avail = 0, why = [], miss = [], notes = [], ok = true, unconf = false, maybe = false, out = '';
     var parts = [], a0 = 0, g0 = 0, w0 = 0, m0 = 0, o0 = 0;
     function snap() { a0 = avail; g0 = got; w0 = why.length; m0 = miss.length; o0 = out; }
-    function done(label) { if (avail > a0) parts.push({ label: label, max: avail - a0, got: Math.round((got - g0) * 10) / 10, text: why.slice(w0)[0] || miss.slice(m0)[0] || (out !== o0 ? out : '') || (got - g0 < avail - a0 ? 'Not confirmed' : '') }); }
+    function done(label) { if (avail > a0) parts.push({ label: label, max: avail - a0, got: Math.round((got - g0) * 10) / 10, hit: got - g0 > 0 && (why.length > w0 || label === 'Spec'), text: why.slice(w0)[0] || miss.slice(m0)[0] || (out !== o0 ? out : '') || (got - g0 < avail - a0 ? 'Not confirmed' : '') }); }
     function no(reason) { ok = false; if (!out) out = reason; }
     var ns = isNewCar(car);
     if (car.removed_at || (car.status && car.status !== 'in_stock') || car.on_hold) no('No longer available');
@@ -95,11 +95,11 @@
     done('Fuel');
     snap();
     /* specs: each ticked spec is an equal share; confirmed = full share, unknown = half (a must stays in, with a note) */
-    var specs = r.specs || [], must = r.specs_must || [];
+    var specs = r.specs || [], must = r.specs_must || [], specHits = [], specUnknown = [];
     if (specs.length) { avail += W.specs; var share = W.specs / specs.length, yes = 0;
       specs.forEach(function (k) { var h = Mx.hasSpec(car, k), isMust = must.indexOf(k) !== -1;
-        if (h === true) { got += share; yes++; }
-        else if (h === null) { got += share * 0.5; if (isMust) { unconf = true; notes.push('Not confirmed: ' + specLabel(k)); } }
+        if (h === true) { got += share; yes++; specHits.push(specLabel(k)); }
+        else if (h === null) { got += share * 0.5; specUnknown.push(specLabel(k)); if (isMust) { unconf = true; notes.push('Not confirmed: ' + specLabel(k)); } }
         else if (isMust) no('No ' + specLabel(k)); });
       if (yes) why.push(yes === specs.length ? (yes === 1 ? specLabel(specs[0]) : 'All ' + yes + ' specs') : yes + ' of ' + specs.length + ' specs');
       else miss.push('Specs not confirmed'); }
@@ -121,10 +121,12 @@
       else { got += W.age * Math.min(1, 0.7 + 0.1 * (y - r.year_from)); if (!ns) why.push(String(y)); } }
 
     done('Age');
+    /* the Spec row names the specs it found, so the breakdown, the chips and Revvy say the same thing */
+    parts.forEach(function (p) { if (p.label === 'Spec' && specs.length) p.text = specHits.length ? specHits.join(', ') + ' (' + specHits.length + ' of ' + specs.length + ')' : 'Not confirmed'; });
     var pct = avail ? Math.round(100 * got / avail) : null;
     if (car.source === 'forecourt') why.push('On Dan\u2019s forecourt');
     if (Mx.justArrived && Mx.justArrived(car)) why.push('Just arrived');
-    return { ok: ok, out: out, pct: pct, parts: parts, points: Math.round(got * 10) / 10, available: avail, why: why, miss: miss, notes: notes, unconfirmed: unconf, maybe: maybe };
+    return { ok: ok, out: out, pct: pct, parts: parts, specHits: specHits, specUnknown: specUnknown, points: Math.round(got * 10) / 10, available: avail, why: why, miss: miss, notes: notes, unconfirmed: unconf, maybe: maybe };
   }
   function hasPhoto(c) { return !!(c.image || (c.images && c.images.length)); }
   function rank(cars, r) {
@@ -155,6 +157,8 @@
     if (t.length > 40) t = t.slice(0, 40).replace(/\s+\S*$/, '');
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
-  var api = { specLabel: specLabel, searchLabel: searchLabel, W: W, score: score, rank: rank, setCount: setCount, hasBudget: hasBudget, searchKey: searchKey, FUEL_LABEL: FUEL_LABEL, BODY_LABEL: BODY_LABEL, LEEWAY: LEEWAY };
+  /* every criterion a car meets, in breakdown order, with each confirmed spec named on its own */
+  function matched(s) { var o = []; (s.parts || []).forEach(function (p) { if (!p.hit) return; if (p.label === 'Spec') o = o.concat(s.specHits || []); else if (p.text) o.push(p.text); }); return o; }
+  var api = { matched: matched, specLabel: specLabel, searchLabel: searchLabel, W: W, score: score, rank: rank, setCount: setCount, hasBudget: hasBudget, searchKey: searchKey, FUEL_LABEL: FUEL_LABEL, BODY_LABEL: BODY_LABEL, LEEWAY: LEEWAY };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.dsFinderScore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

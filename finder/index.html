@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://cdne-cdn-prod-polaris-prod.azureedge.net" crossorigin/>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@400,500&f[]=satoshi@400,500,700&display=swap"/>
 <link rel="stylesheet" href="../swipe-drive/revvy-character.css?v=2"/>
-<link rel="stylesheet" href="finder.css?v=2"/>
+<link rel="stylesheet" href="finder.css?v=3"/>
 </head>
 <body>
 <div class="pv-ribbon" id="pvRibbon" hidden>Preview only. Nothing you enter here leaves this device.</div>
@@ -31,10 +31,10 @@
   <section id="viewReq" class="view">
     <div class="hero">
       <p class="eyebrow">BMW stock, matched to you</p>
-      <h1>Tell us what matters.<br/><em>We rank every car for you.</em></h1>
+      <h1>Tell us what matters.<br/><em>We rank every car for&nbsp;you.</em></h1>
       <p class="lede">Set your budget and must haves. Every car in Dan's live stock gets a match score, with the reasons shown. No sign up needed to look.</p>
       <div class="hero-meta"><span id="stockCount" class="meta-n">Loading stock</span><span class="dot"></span><span>Updated daily</span><span class="dot"></span><span>Dan of Dan Sells, Sidcup</span></div>
-      <button class="ask-revvy" id="heroRevvy" type="button"><span class="g-revvy" aria-hidden="true"></span>Rather chat? Ask Revvy to set it up for you</button>
+      <button class="ask-revvy" id="heroRevvy" type="button"><span class="g-revvy" aria-hidden="true"></span>Rather chat? Ask Revvy to set it up for&nbsp;you</button>
     </div>
 
     <form id="reqForm" class="req" autocomplete="off" onsubmit="return false">
@@ -69,14 +69,15 @@
 
       <fieldset class="card">
         <legend><span class="n">4</span>Model or series <span class="opt">optional</span></legend>
-        <div class="chips scroll" id="modelChips"></div>
+        <div class="chips" id="modelChips"></div>
+        <button type="button" class="lnk sm" id="moreModels" aria-controls="modelChips" hidden>Show all models</button>
         <label class="tick sm"><input type="checkbox" id="modelMust"/> Only show these models</label>
       </fieldset>
 
       <fieldset class="card">
         <legend><span class="n">5</span>Must have spec <span class="opt">tap once to prefer, twice to insist</span></legend>
         <div class="chips" id="specChips"></div>
-        <button type="button" class="lnk sm" id="moreSpecs">Show more spec</button>
+        <button type="button" class="lnk sm" id="moreSpecs" aria-controls="specChips" hidden>Show all specs</button>
       </fieldset>
 
       <fieldset class="card two">
@@ -114,7 +115,7 @@
       <div class="res-sum"><h2 id="resTitle">Your matches</h2><p id="resSub"></p></div>
     </div>
     <div class="res-tools">
-      <div class="summary-chips" id="sumChips"></div>
+      <div class="sum-wrap" id="sumWrap"><div class="summary-chips" id="sumChips"></div><button type="button" class="sum-more" id="sumMore" hidden>More</button></div>
       <div class="tools-row">
         <select id="sortBy" aria-label="Sort"><option value="match">Best match</option><option value="price">Lowest price</option><option value="monthly">Lowest monthly</option><option value="miles">Lowest mileage</option><option value="year">Newest</option></select>
         <button class="save-btn" id="saveSearch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6Zm0 19a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22Z"/></svg>Track this search</button>
@@ -174,7 +175,7 @@
     <button class="x" data-close aria-label="Close">&times;</button>
     <div class="d-body">
       <p class="eyebrow">Tracker</p>
-      <h2 id="tTitle">Hear first when a new match lands</h2>
+      <h2 id="tTitle">Hear first when a new match&nbsp;lands</h2>
       <p class="sub">We check Dan's stock every morning. When a car comes in that matches this search at <b id="tMin">80%</b> or more, Dan lets you know.</p>
       <div class="t-sum" id="tSum"></div>
       <form id="trackForm">
@@ -201,10 +202,10 @@
 <!-- Revvy -->
 <button class="revvy-fab" id="revvyFab" type="button" aria-label="Chat to Revvy"><span class="g-revvy" aria-hidden="true"></span><span class="fab-t">Ask Revvy</span></button>
 <div class="chat" id="chat" hidden role="dialog" aria-modal="false" aria-labelledby="chatTitle">
-  <div class="chat-top g-chat-top"><div><b id="chatTitle">Revvy</b><small>Dan's finder assistant. A bot, and Dan reads every lead.</small></div><button class="x" id="chatClose" aria-label="Close chat">&times;</button></div>
+  <div class="chat-top g-chat-top"><div><b id="chatTitle">Revvy</b><small>Dan's finder assistant. A bot, and Dan reads every&nbsp;lead.</small></div><button class="x" id="chatClose" aria-label="Close chat">&times;</button></div>
   <div class="chat-log" id="chatLog" aria-live="polite"></div>
   <div class="chat-quick" id="chatQuick"></div>
-  <form class="chat-in" id="chatForm"><input id="chatText" placeholder="Type, e.g. electric SUV under £500 a month" aria-label="Message Revvy" autocomplete="off"/><button type="submit" aria-label="Send">&rarr;</button></form>
+  <form class="chat-in" id="chatForm"><input id="chatText" placeholder="Ask Revvy anything" aria-label="Message Revvy" autocomplete="off"/><button type="submit" aria-label="Send">&rarr;</button></form>
 </div>
 
 <footer class="foot">
@@ -216,15 +217,15 @@
   </div>
 </footer>
 
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script src="../stock-core.js?v=41"></script>
 <script src="../dsfinance.js?v=41"></script>
 <script src="../swipe-drive/match-core.js?v=48"></script>
 <script src="../swipe-drive/std-brand.js?v=2"></script>
 <script src="../swipe-drive/chat/persona.js?v=1"></script>
-<script src="finder-score.js?v=2"></script>
-<script src="finder.js?v=2"></script>
-<script src="finder-revvy.js?v=2"></script>
+<script src="finder-score.js?v=3"></script>
+<script src="finder.js?v=3"></script>
+<script src="finder-revvy.js?v=3"></script>
 <script src="../swipe-drive/revvy-character.js?v=2"></script>
 </body>
 </html>

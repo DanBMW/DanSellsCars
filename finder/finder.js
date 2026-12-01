@@ -47,7 +47,22 @@
   function chip(label, k, v, state, extra) { return '<button type="button" class="chip" data-k="' + k + '" data-v="' + esc(v) + '" data-s="' + state + '" aria-pressed="' + (state > 0) + '">' + esc(label) + (extra ? ' <small>' + extra + '</small>' : '') + '</button>'; }
   function seriesCounts() { var n = {}; S.cars.forEach(function (c) { var s = M.seriesOf(c); if (s) n[s] = (n[s] || 0) + 1; }); return n; }
   function seriesSort(a, b) { var o = function (s) { var m = /^(\d) Series$/.exec(s); if (m) return 'a' + m[1]; m = /^i(\d)$/.exec(s); if (m) return 'b' + m[1]; m = /^X(\d)$/.exec(s); if (m) return 'c' + m[1]; return 'd' + s; }; return o(a) < o(b) ? -1 : 1; }
-  var showAllSpecs = false;
+  /* Mobile friendly caps: the model and spec lists show about two rows, plus anything picked, until Show all is tapped */
+  var showAll = { models: false, specs: false };
+  function capChips(box, btn, key, label) {
+    var chips = $$('.chip', box); chips.forEach(function (c) { c.hidden = false; });
+    if (!chips.length || box.offsetParent === null) { btn.hidden = true; return; }
+    var tops = []; chips.forEach(function (c) { if (tops.indexOf(c.offsetTop) === -1) tops.push(c.offsetTop); });
+    tops.sort(function (a, b) { return a - b; });
+    if (tops.length <= 2) { btn.hidden = true; return; }
+    btn.hidden = false;
+    var limit = tops[1], extra = 0;
+    if (!showAll[key]) chips.forEach(function (c) { if (c.offsetTop > limit && c.dataset.s === '0') { c.hidden = true; extra++; } });
+    else extra = 0;
+    btn.textContent = showAll[key] ? 'Show fewer ' + label : 'Show all ' + label + ' (' + chips.length + ')';
+    btn.setAttribute('aria-expanded', String(!!showAll[key]));
+  }
+  function caps() { capChips($('#modelChips'), $('#moreModels'), 'models', 'models'); capChips($('#specChips'), $('#moreSpecs'), 'specs', 'specs'); }
   function drawReq() {
     $$('.seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(R[b.dataset.k] === b.dataset.v)); });
     $('#budgetMonthly').hidden = R.budget_type !== 'monthly'; $('#budgetCash').hidden = R.budget_type !== 'cash';
@@ -58,10 +73,10 @@
     var sc = seriesCounts(), ser = Object.keys(sc).sort(seriesSort);
     R.models.forEach(function (m) { if (ser.indexOf(m) === -1) ser.push(m); });
     $('#modelChips').innerHTML = ser.length ? ser.map(function (s) { return chip(s, 'models', s, R.models.indexOf(s) !== -1 ? 1 : 0, sc[s] || ''); }).join('') : '<span class="hint">Loading models</span>';
-    var specs = showAllSpecs ? M.specOptions().map(function (o) { return o.key; }) : TOP_SPECS.slice();
+    var specs = TOP_SPECS.concat(M.specOptions().map(function (o) { return o.key; }).filter(function (k) { return TOP_SPECS.indexOf(k) === -1; }));
     R.specs.forEach(function (k) { if (specs.indexOf(k) === -1) specs.push(k); });
     $('#specChips').innerHTML = specs.map(function (k) { return chip(FS.specLabel(k), 'specs', k, R.specs_must.indexOf(k) !== -1 ? 2 : R.specs.indexOf(k) !== -1 ? 1 : 0); }).join('');
-    $('#moreSpecs').textContent = showAllSpecs ? 'Show fewer' : 'Show more spec';
+    caps();
     $('#bodyMust').checked = !!R.body_must; $('#fuelMust').checked = !!R.fuel_must; $('#modelMust').checked = !!R.models_must;
     var ys = $('#yearFrom'); if (ys.options.length < 3) { var y0 = new Date().getFullYear(); for (var y = y0; y >= y0 - 9; y--) ys.insertAdjacentHTML('beforeend', '<option value="' + y + '">' + y + ' or newer</option>'); }
     ys.value = R.year_from || ''; $('#maxMiles').value = R.max_miles || ''; $('#postcode').value = R.postcode || ''; $('#radius').value = R.radius || 25;
@@ -69,6 +84,7 @@
   }
   function liveCount() {
     if (!S.ready) { $('#goText').innerHTML = 'Show my matches'; return; }
+    setTimeout(barSpace, 0);
     var r = rankNow(), n = r.list.length, strong = r.list.filter(function (x) { return x.s.pct == null || x.s.pct >= 80; }).length;
     $('#goText').innerHTML = n ? 'Show my <b>' + n + '</b> match' + (n === 1 ? '' : 'es') + (FS.setCount(req()) ? '<span class="sub2">' + strong + ' at 80% or more</span>' : '') : 'No exact matches yet, see what is close';
     window.dispatchEvent(new CustomEvent('dsf:req', { detail: { count: n } }));
@@ -91,10 +107,14 @@
     $('#maxMiles').addEventListener('change', function () { R.max_miles = +this.value || 0; saveR(); liveCount(); });
     $('#radius').addEventListener('change', function () { R.radius = +this.value; saveR(); distance(); });
     $('#postcode').addEventListener('change', function () { R.postcode = this.value.trim().toUpperCase(); saveR(); distance(); });
-    $('#moreSpecs').addEventListener('click', function () { showAllSpecs = !showAllSpecs; drawReq(); });
+    $('#moreSpecs').addEventListener('click', function () { showAll.specs = !showAll.specs; caps(); });
+    $('#moreModels').addEventListener('click', function () { showAll.models = !showAll.models; caps(); });
+    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { caps(); barSpace(); }, 120); });
     $('#goBtn').addEventListener('click', function () { showResults(); });
     $('#heroRevvy').addEventListener('click', function () { window.dsfRevvy && window.dsfRevvy.open('setup'); });
   }
+  /* the sticky bar's real height, so the Revvy button sits above it and the form ends clear of both */
+  function barSpace() { var b = $('.sticky-go'); if (b) document.documentElement.style.setProperty('--bar-h', b.offsetHeight + 'px'); }
   /* distance to Sidcup from a postcode (postcodes.io, public, no key). It never filters cars: Dan hands every car over in Sidcup. */
   var DIST = null;
   function distance() {
@@ -114,6 +134,8 @@
   function carTitle(c) { return c.kind === 'new_stock' ? (c.description ? 'BMW ' + String(c.description).replace(/^BMW\s+/i, '') : c.model) : c.model; }
   function carMeta(c) { if (c.kind === 'new_stock') return ['Brand new', c.colour, c.fuel, c.lead_min != null ? 'Ready in ' + (c.lead_min === c.lead_max ? c.lead_min : c.lead_min + ' to ' + c.lead_max) + ' weeks' : ''].filter(Boolean).join(' \u00b7 ');
     return [c.year, c.mileage_miles != null ? Number(c.mileage_miles).toLocaleString('en-GB') + ' miles' : c.mileage, c.fuel, c.gearbox].filter(Boolean).join(' \u00b7 '); }
+  /* keep the last two words together so a heading never ends on one word alone */
+  function nb(t) { return esc(t).replace(/ (\S+)$/, '\u00a0$1'); }
   function img(c) { return c.image || (c.images && c.images[0]) || ''; }
   function ringHTML(p, cls) { if (p == null) return ''; var col = p >= 85 ? 'var(--good)' : p >= 65 ? 'var(--gold)' : 'var(--warn)';
     return '<div class="ring ' + (cls || '') + '" style="--p:' + p + ';--rc:' + col + '"><span>' + p + '%<small>MATCH</small></span></div>'; }
@@ -143,6 +165,7 @@
     $('#resTitle').textContent = !n ? 'Nothing matches every must have' : scored && strong ? strong + ' strong match' + (strong === 1 ? '' : 'es') : n + ' car' + (n === 1 ? '' : 's') + ' for you';
     $('#resSub').textContent = n ? (top != null ? 'Best match ' + top + '%. ' : '') + n + ' cars fit your must haves, ranked from ' + res.total + ' in Dan\u2019s live stock.' : 'Here is what is holding it back.';
     $('#sumChips').innerHTML = summary().map(function (x) { return '<span' + (x[1] ? ' class="m"' : '') + '>' + esc(x[0]) + '</span>'; }).join('');
+    $('#sumChips').scrollLeft = 0; sumCue();
     drawCards(); drawNone(res); trackState(); newBanner();
     if (history.replaceState) history.replaceState(null, '', '#matches');
     window.dispatchEvent(new CustomEvent('dsf:results', { detail: res }));
@@ -151,7 +174,7 @@
     var chips = s.why.slice(0, 4).map(function (w) { return '<span>' + esc(w) + '</span>'; }).concat(s.miss.slice(0, 2).map(function (w) { return '<span class="x">' + esc(w) + '</span>'; }), s.notes.slice(0, 1).map(function (w) { return '<span class="u">' + esc(w) + '</span>'; })).join('');
     var badge = c.kind === 'new_stock' ? '<span class="badge new">Brand new</span>' : (M.justArrived && M.justArrived(c) ? '<span class="badge">Just arrived</span>' : '');
     return '<li class="car" data-id="' + esc(c.id || c.reg) + '" tabindex="0"><div class="ph' + (ph ? '' : ' noimg') + '"' + (ph ? ' style="background-image:url(\'' + esc(ph) + '\')"' : '') + '>' + (ph ? '' : 'Photos coming soon') + badge + ringHTML(s.pct) + '<span class="rank">#' + (i + 1) + '</span></div>' +
-      '<div class="cb"><h3>' + esc(carTitle(c)) + '</h3><p class="meta">' + esc(carMeta(c)) + '</p>' + priceHTML(c, s) + '<div class="why">' + chips + '</div></div></li>'; }
+      '<div class="cb"><h3>' + nb(carTitle(c)) + '</h3><p class="meta">' + esc(carMeta(c)) + '</p>' + priceHTML(c, s) + '<div class="why">' + chips + '</div></div></li>'; }
   function drawCards() { var l = sorted(S.list); $('#cards').innerHTML = l.slice(0, S.shown).map(cardHTML).join(''); $('#moreCars').hidden = l.length <= S.shown; }
   function drawNone(res) { var box = $('#none'); if (res.list.length) { box.hidden = true; return; }
     var outs = Object.keys(res.out).sort(function (a, b) { return res.out[b] - res.out[a]; }).slice(0, 4);
@@ -159,7 +182,12 @@
       '<p>Loosen one, or track this search and Dan will tell you when the right car lands. Dan can also source one for you.</p>' +
       '<a class="wa-sm" target="_blank" rel="noopener" href="' + waHref(null) + '">WhatsApp Dan</a> <button class="back" type="button" id="noneTrack">Track this search</button> <button class="back" type="button" id="noneEdit">Change requirements</button>';
     $('#noneTrack').onclick = openTrack; $('#noneEdit').onclick = backToReq; }
-  function backToReq() { $('#viewRes').hidden = true; $('#viewReq').hidden = false; document.body.classList.remove('res'); drawReq(); if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); }
+  /* summary chips scroll sideways: a right edge fade and a More cue while there is more to see */
+  function sumCue() { var el = $('#sumChips'), w = $('#sumWrap'), more = el.scrollWidth - el.clientWidth - el.scrollLeft > 4;
+    w.classList.toggle('more', more); $('#sumMore').hidden = !more;
+    var hidden = $$('span', el).filter(function (s) { return s.offsetLeft + s.offsetWidth > el.scrollLeft + el.clientWidth + 2; }).length;
+    $('#sumMore').textContent = hidden ? '+' + hidden + ' more' : 'More'; }
+  function backToReq() { $('#viewRes').hidden = true; $('#viewReq').hidden = false; document.body.classList.remove('res'); drawReq(); barSpace(); if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); }
 
   /* ---------- lead hand off: WhatsApp first, then a call request on WhatsApp, then the enquiry form ---------- */
   function waText(c, s) {
@@ -184,7 +212,7 @@
     var pics = (c.images && c.images.length ? c.images : [img(c)]).filter(Boolean);
     $('#dGal').innerHTML = pics.length ? pics.slice(0, 12).map(function (u, i) { return '<img src="' + esc(u) + '" alt="' + esc(carTitle(c)) + ' photo ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + '/>'; }).join('') : '';
     $('#dGal').hidden = !pics.length;
-    $('#dTitle').textContent = carTitle(c); $('#dMeta').textContent = carMeta(c); $('#dRing').outerHTML = '<div id="dRing">' + ringHTML(s.pct, 'big') + '</div>';
+    $('#dTitle').innerHTML = nb(carTitle(c)); $('#dMeta').textContent = carMeta(c); $('#dRing').outerHTML = '<div id="dRing">' + ringHTML(s.pct, 'big') + '</div>';
     var m = monthlyOf(c);
     $('#dPrice').innerHTML = '<b>' + (c.price_gbp ? gbp(c.price_gbp) : 'Price on request') + '</b>' + (m ? '<span class="mo"><b>' + gbp2(m) + '</b> a month, ' + esc(c.finance.product || 'representative example') + '. See the example below.</span>' : '<span class="mo">' + (s.maybe ? 'May fit your monthly budget. ' : '') + 'Ask for a quote</span>');
     $('#dCta').innerHTML = ctaHTML(c, s);
@@ -295,11 +323,13 @@
     if (CFG.PREVIEW) $('#pvRibbon').hidden = false;
     $('#topWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Dan, I am using Dan Sells Finder and would like some help.');
     $('#brokerLine').textContent = M.STD_BROKER;
-    bindReq(); drawReq(); if (R.postcode) distance();
+    bindReq(); drawReq(); barSpace(); if (R.postcode) distance();
     $('#cards').addEventListener('click', function (e) { var li = e.target.closest('.car'); if (li) openCar(li.dataset.id); });
     $('#cards').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var li = e.target.closest('.car'); if (li) openCar(li.dataset.id); } });
     $('#moreCars').addEventListener('click', function () { S.shown += 12; drawCards(); });
     $('#sortBy').addEventListener('change', drawCards);
+    $('#sumChips').addEventListener('scroll', sumCue, { passive: true });
+    $('#sumMore').addEventListener('click', function () { var el = $('#sumChips'); el.scrollBy({ left: el.clientWidth * 0.7, behavior: 'smooth' }); });
     $('#editReq').addEventListener('click', backToReq);
     $('#saveSearch').addEventListener('click', openTrack);
     $('#tMinSel').addEventListener('change', function () { $('#tMin').textContent = this.value + '%'; });

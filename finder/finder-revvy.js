@@ -47,13 +47,14 @@
 
   /* ---------- results, explanations and the hand off ---------- */
   function top() { var st = F().state; if (!st.ready) return null; return F().rank(); }   /* the page's own ranking: same numbers as the results */
-  function mini(x) { var c = x.car, m = F().monthlyOf(c);
-    return '<span class="mini" data-car="' + esc(c.id || c.reg) + '"><b>' + esc(F().carTitle(c)) + (x.s.pct != null ? ' \u00b7 ' + x.s.pct + '%' : '') + '</b><small>' + (c.price_gbp ? F().gbp(c.price_gbp) : '') + (m ? ' or ' + F().gbp2(m) + ' a month (representative example)' : ' \u00b7 Ask for a quote') + '</small></span>'; }
+  function mini(x) { var c = x.car, m = F().monthlyOf(c), FS = window.dsFinderScore, got = FS.matched(x.s), unk = (x.s.specUnknown || []);
+    return '<span class="mini" data-car="' + esc(c.id || c.reg) + '"><b>' + esc(F().carTitle(c)) + (x.s.pct != null ? '\u00a0\u00b7 ' + x.s.pct + '%' : '') + '</b><small>' + (c.price_gbp ? F().gbp(c.price_gbp) : '') + (m ? ' or ' + F().gbp2(m) + ' a month, representative example' : ' \u00b7 Ask for a quote') + '</small>' +
+      (got.length || unk.length ? '<span class="mini-why" aria-label="What it matches">' + got.map(function (w) { return '<i>' + esc(w) + '</i>'; }).join('') + unk.map(function (w) { return '<i class="u">' + esc(w) + '?</i>'; }).join('') + '</span>' : '') + '</span>'; }
   function finish() { step = null; F().ready().then(function () { var r = top(), n = r.list.length;
     if (!n) { say('Nothing ticks every must have right now. The usual culprit is: <b>' + esc(Object.keys(r.out).sort(function (a, b) { return r.out[b] - r.out[a]; })[0] || 'budget') + '</b>. You can loosen that, or track this search and Dan will tell you when the right car lands.', handoff); return; }
     var best = r.list[0];
     var strong = r.list.filter(function (x) { return x.s.pct == null || x.s.pct >= 80; }).length;
-    say((strong ? 'I found <b>' + strong + '</b> strong match' + (strong === 1 ? '' : 'es') + ' (80% or more) out of ' + n + ' cars that fit your must haves.' : 'I found <b>' + n + '</b> car' + (n === 1 ? '' : 's') + ' that fit your must haves.') + ' Your best match:' + mini(best) + (best.s.why.length ? 'Why it matches: ' + esc(best.s.why.slice(0, 3).join(', ')) + '.' : ''), function () {
+    say((strong ? 'I found <b>' + strong + '</b> strong match' + (strong === 1 ? '' : 'es') + ' (80% or more) out of ' + n + ' cars that fit your must haves.' : 'I found <b>' + n + '</b> car' + (n === 1 ? '' : 's') + ' that fit your must haves.') + ' Your best match:' + mini(best) + (best.s.specUnknown && best.s.specUnknown.length ? 'Ticks with a question mark are not confirmed yet, Dan will check them.' : ''), function () {
       buttons([{ t: 'Show my matches', cls: 'pri', go: function () { F().results(); close(); } }, { t: 'Why is it a match?', go: function () { explain(best); } }, { t: 'Speak to Dan', go: handoff }, { t: 'Track this search', go: function () { F().openTrack(); } }]); }); }); }
   function explain(x) { x = x || (F().state.open) || (top() && top().list[0]); if (!x) return say('Open a car and ask me again, and I will break its score down for you.');
     var parts = x.s.parts.map(function (p) { return esc(p.label) + ' ' + (Math.round(p.got * 10) / 10) + ' of ' + p.max + (p.text ? ' (' + esc(p.text.toLowerCase()) + ')' : ''); });
