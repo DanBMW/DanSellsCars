@@ -5,10 +5,7 @@ window.DS_FINDER = {
   PREVIEW: true,
   NAME: 'Dan Sells Finder',
   DAN_WA: '447827138197',
-  /* Cal.com: the existing Cal.com events have the dealership site in their address, which public pages must not show.
-     Empty = the Book a call button asks for a call on WhatsApp instead. Put a neutral event here (for example
-     https://cal.com/dansells/call) once one exists. */
-  CAL_URL: '',
+  /* Book a call opens WhatsApp with a call request (Dan, 1 Dec 2026). No booking page link on the finder. */
   FORMSPREE: 'https://formspree.io/f/xqewleog',
   /* Where the stock files come from. '..' = this site (same origin). A preview served anywhere else can point at
      https://dan-sells.co.uk to read the live files (they are public and allow cross origin reads). */

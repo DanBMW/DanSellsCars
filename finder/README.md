@@ -10,7 +10,7 @@ The SwipeToDrive matching engine and Revvy, rebuilt as a premium stock finder an
    filters cars because Dan hands every car over in Sidcup and can deliver).
 2. Ranked matches with a match % ring and "why it matches" chips, sort options, and a per car breakdown table.
 3. Car detail: gallery, price, monthly only with the lender's full representative example (else "Ask for a quote"),
-   WhatsApp Dan first, then Book a call, then Send an enquiry. FCA broker line from `ctMatch.STD_BROKER`.
+   WhatsApp Dan first, then Book a call (WhatsApp with a prefilled call request ending "Best time: "), then Send an enquiry. FCA broker line from `ctMatch.STD_BROKER`.
 4. Revvy: guided set up, free text ("hybrid SUV under £500 a month with heated seats"), explains any match's score,
    hands off to Dan. Reuses `swipe-drive/chat/persona.js` small talk and `swipe-drive/revvy-character.js`.
 5. Tracker: "Track this search" stores the search with the cars already seen; return visits mark new matches. With a
@@ -30,7 +30,8 @@ spec its own data says it lacks, over the mileage cap, older than the year set. 
 Soft score: weights only for what the customer set. Budget 25, model 20, shape 15, fuel 15, spec 20 (shared equally
 between ticked specs; confirmed full share, unknown half), mileage 10 (0.6 to 1.0 of the weight, lower is better),
 age 10. Match % = points earned / points available. Order: match %, confirmed specs first, cars with photos, Dan's
-forecourt, then price. Tests: `node finder/tests/score.test.js`.
+forecourt, then price. One ranking (`dsFinder.rank()`, cached per search) feeds the results, the car sheet and Revvy, so a car shows the same match % everywhere; when Revvy changes the search the results re-rank. Saved searches are named most specific first (`searchLabel`: 'Hybrid X3 under £550/m').
+Tests: `node finder/tests/score.test.js`, `node finder/tests/label.test.js`, `python3 finder/tests/e2e_consistency.py`.
 
 ## Files
 index.html, finder.css, config.js, finder-score.js, finder.js, finder-revvy.js, privacy.html, terms.html,

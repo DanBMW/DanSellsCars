@@ -1,5 +1,5 @@
 diff --git a/finder/config.js b/finder/config.js
-index be5eee59..9824ea33 100644
+index 6616178a..2ea487e4 100644
 --- a/finder/config.js
 +++ b/finder/config.js
 @@ -2,7 +2,7 @@
@@ -10,8 +10,8 @@ index be5eee59..9824ea33 100644
 +  PREVIEW: false,
    NAME: 'Dan Sells Finder',
    DAN_WA: '447827138197',
-   /* Cal.com: the existing Cal.com events have the dealership site in their address, which public pages must not show.
-@@ -16,6 +16,6 @@ window.DS_FINDER = {
+   /* Book a call opens WhatsApp with a call request (Dan, 1 Dec 2026). No booking page link on the finder. */
+@@ -13,6 +13,6 @@ window.DS_FINDER = {
    /* the same Supabase project SwipeToDrive uses (public values, see swipe-drive/config.js) */
    SUPABASE_URL: 'https://dexqyqrbelmdjdhxaboq.supabase.co',
    /* true once funnel-lead accepts source 'dan-sells-finder' with the finder consent wording (TRACKER-BACKEND.md step 1) */

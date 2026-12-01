@@ -29,6 +29,8 @@
   function isNewCar(c) { return c.kind === 'new_stock'; }
   /* a requirement set: { budget_type:'cash'|'monthly', cash_gbp, monthly_gbp, body:[], body_must, fuel:[], fuel_must,
      models:[], models_must, specs:[], specs_must:[], max_miles, year_from, new_used:'new'|'used'|'either', postcode, radius } */
+  /* spec names as the finder shows them: the shared catalogue's words with no hyphens ('Head-up display' reads 'Head up display') */
+  function specLabel(k) { return M().specLabel(k).replace(/(\w)-(\w)/g, '$1 $2'); }
   function hasBudget(r) { return (r.budget_type === 'cash' && r.cash_gbp > 0) || (r.budget_type === 'monthly' && r.monthly_gbp > 0); }
   function setCount(r) { var n = 0; if (hasBudget(r)) n++; ['models', 'body', 'fuel', 'specs'].forEach(function (k) { if ((r[k] || []).length) n++; });
     if (r.max_miles > 0) n++; if (r.year_from > 0) n++; return n; }
@@ -97,9 +99,9 @@
     if (specs.length) { avail += W.specs; var share = W.specs / specs.length, yes = 0;
       specs.forEach(function (k) { var h = Mx.hasSpec(car, k), isMust = must.indexOf(k) !== -1;
         if (h === true) { got += share; yes++; }
-        else if (h === null) { got += share * 0.5; if (isMust) { unconf = true; notes.push('Not confirmed: ' + Mx.specLabel(k)); } }
-        else if (isMust) no('No ' + Mx.specLabel(k)); });
-      if (yes) why.push(yes === specs.length ? (yes === 1 ? Mx.specLabel(specs[0]) : 'All ' + yes + ' specs') : yes + ' of ' + specs.length + ' specs');
+        else if (h === null) { got += share * 0.5; if (isMust) { unconf = true; notes.push('Not confirmed: ' + specLabel(k)); } }
+        else if (isMust) no('No ' + specLabel(k)); });
+      if (yes) why.push(yes === specs.length ? (yes === 1 ? specLabel(specs[0]) : 'All ' + yes + ' specs') : yes + ' of ' + specs.length + ' specs');
       else miss.push('Specs not confirmed'); }
 
     done('Spec');
@@ -137,6 +139,22 @@
   }
   /* a stable key for a saved search, so the alerts job can tell which cars it has already sent */
   function searchKey(r) { var o = {}; Object.keys(r || {}).sort().forEach(function (k) { var v = r[k]; if (v == null || v === '' || (Array.isArray(v) && !v.length)) return; o[k] = Array.isArray(v) ? v.slice().sort() : v; }); return JSON.stringify(o); }
-  var api = { W: W, score: score, rank: rank, setCount: setCount, hasBudget: hasBudget, searchKey: searchKey, FUEL_LABEL: FUEL_LABEL, BODY_LABEL: BODY_LABEL, LEEWAY: LEEWAY };
+  /* A short name for a saved search, most specific first: fuel, then model (else shape), then budget.
+     'Hybrid X3 under \u00a3550/m', 'Electric SUV under \u00a330k', 'X5 or X7'. No dashes, at most 40 characters. */
+  function searchLabel(r) {
+    r = r || {}; var parts = [], fuel = r.fuel || [], models = r.models || [], body = r.body || [];
+    if (fuel.length === 1) parts.push(FUEL_LABEL[fuel[0]]);
+    if (models.length) parts.push(models.slice(0, 2).join(' or '));
+    else if (body.length === 1) parts.push(BODY_LABEL[body[0]] === 'Coup\u00e9 or convertible' ? 'Coup\u00e9' : BODY_LABEL[body[0]]);
+    else if (body.length > 1 || !parts.length) parts.push('BMW');
+    if (fuel.length > 1 && !models.length && body.length !== 1) parts.unshift(fuel.map(function (f) { return FUEL_LABEL[f]; }).slice(0, 2).join(' or '));
+    if (r.new_used === 'new') parts.unshift('New');
+    var t = parts.join(' ');
+    if (!r.flexible && r.budget_type === 'monthly' && r.monthly_gbp > 0) t += ' under ' + gbp(r.monthly_gbp) + '/m';
+    else if (!r.flexible && r.budget_type === 'cash' && r.cash_gbp > 0) t += ' under ' + (r.cash_gbp % 1000 === 0 ? gbp(r.cash_gbp / 1000) + 'k' : gbp(r.cash_gbp));
+    if (t.length > 40) t = t.slice(0, 40).replace(/\s+\S*$/, '');
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  var api = { specLabel: specLabel, searchLabel: searchLabel, W: W, score: score, rank: rank, setCount: setCount, hasBudget: hasBudget, searchKey: searchKey, FUEL_LABEL: FUEL_LABEL, BODY_LABEL: BODY_LABEL, LEEWAY: LEEWAY };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.dsFinderScore = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -31,7 +31,7 @@
     used: function () { say('Brand new, used, or happy with either?', function () { buttons([
       { t: 'Either', go: function () { set({ new_used: 'either' }); ask('specs'); } }, { t: 'Used', go: function () { set({ new_used: 'used' }); ask('specs'); } }, { t: 'Brand new', go: function () { set({ new_used: 'new' }); ask('specs'); } }]); }); },
     specs: function () { multi = (F().R.specs_must || []).slice(); say('Is there anything you really must have? I will only show cars that have it, or that might and need checking.', function () {
-      multiButtons(F().TOP_SPECS.slice(0, 8).map(function (k) { return [k, M.specLabel(k)]; }), 'specs', 'done', 'Nothing essential'); }); },
+      multiButtons(F().TOP_SPECS.slice(0, 8).map(function (k) { return [k, window.dsFinderScore.specLabel(k)]; }), 'specs', 'done', 'Nothing essential'); }); },
     done: function () { finish(); }
   };
   function ask(k) { step = k; STEPS[k](); }
@@ -46,14 +46,14 @@
   function unique(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 
   /* ---------- results, explanations and the hand off ---------- */
-  function top() { var st = F().state; if (!st.ready) return null; var r = window.dsFinderScore.rank(st.cars, F().req()); return r; }
+  function top() { var st = F().state; if (!st.ready) return null; return F().rank(); }   /* the page's own ranking: same numbers as the results */
   function mini(x) { var c = x.car, m = F().monthlyOf(c);
     return '<span class="mini" data-car="' + esc(c.id || c.reg) + '"><b>' + esc(F().carTitle(c)) + (x.s.pct != null ? ' \u00b7 ' + x.s.pct + '%' : '') + '</b><small>' + (c.price_gbp ? F().gbp(c.price_gbp) : '') + (m ? ' or ' + F().gbp2(m) + ' a month (representative example)' : ' \u00b7 Ask for a quote') + '</small></span>'; }
   function finish() { step = null; F().ready().then(function () { var r = top(), n = r.list.length;
     if (!n) { say('Nothing ticks every must have right now. The usual culprit is: <b>' + esc(Object.keys(r.out).sort(function (a, b) { return r.out[b] - r.out[a]; })[0] || 'budget') + '</b>. You can loosen that, or track this search and Dan will tell you when the right car lands.', handoff); return; }
     var best = r.list[0];
     var strong = r.list.filter(function (x) { return x.s.pct == null || x.s.pct >= 80; }).length;
-    say((strong ? 'I found <b>' + strong + '</b> strong match' + (strong === 1 ? '' : 'es') + ' (80% or more) out of ' + n + ' cars that fit your must haves.' : 'I found <b>' + n + '</b> car' + (n === 1 ? '' : 's') + ' that fit your must haves.') + ' Your best match:' + mini(best) + (best.s.why.length ? 'It scores well on ' + esc(best.s.why.slice(0, 3).join(', ').toLowerCase()) + '.' : ''), function () {
+    say((strong ? 'I found <b>' + strong + '</b> strong match' + (strong === 1 ? '' : 'es') + ' (80% or more) out of ' + n + ' cars that fit your must haves.' : 'I found <b>' + n + '</b> car' + (n === 1 ? '' : 's') + ' that fit your must haves.') + ' Your best match:' + mini(best) + (best.s.why.length ? 'Why it matches: ' + esc(best.s.why.slice(0, 3).join(', ')) + '.' : ''), function () {
       buttons([{ t: 'Show my matches', cls: 'pri', go: function () { F().results(); close(); } }, { t: 'Why is it a match?', go: function () { explain(best); } }, { t: 'Speak to Dan', go: handoff }, { t: 'Track this search', go: function () { F().openTrack(); } }]); }); }); }
   function explain(x) { x = x || (F().state.open) || (top() && top().list[0]); if (!x) return say('Open a car and ask me again, and I will break its score down for you.');
     var parts = x.s.parts.map(function (p) { return esc(p.label) + ' ' + (Math.round(p.got * 10) / 10) + ' of ' + p.max + (p.text ? ' (' + esc(p.text.toLowerCase()) + ')' : ''); });
@@ -61,7 +61,7 @@
       buttons([{ t: 'WhatsApp Dan about it', cls: 'wa', href: F().waHref(x.car, x.s) }, { t: 'Open the car', go: function () { F().openCar(x.car.id || x.car.reg); close(); } }, { t: 'Speak to Dan', go: handoff }]); }); }
   function handoff() { var o = F().state.open, c = o && o.car, s = o && o.s;
     say('Dan of Dan Sells, Sidcup is the real person behind this. He is quickest on WhatsApp, or you can book a call or send an enquiry.' + (c ? ' I will mention the ' + esc(F().carTitle(c)) + ' so he knows what you are looking at.' : ' I will pass on what you are after.'), function () {
-      buttons([{ t: 'WhatsApp Dan', cls: 'wa', href: F().waHref(c, s) }, { t: 'Book a call', href: F().calHref(c) }, { t: 'Send an enquiry', go: function () { F().openEnq(c ? (c.id || c.reg) : ''); } }]); }); }
+      buttons([{ t: 'WhatsApp Dan', cls: 'wa', href: F().waHref(c, s) }, { t: 'Book a call', href: F().callHref(c) }, { t: 'Send an enquiry', go: function () { F().openEnq(c ? (c.id || c.reg) : ''); } }]); }); }
 
   /* ---------- typed messages ---------- */
   function parse(t) { var p = {}, s = t.toLowerCase(), m;
@@ -76,6 +76,16 @@
     if ((m = s.match(/(?:under|less than|below|max(?:imum)?)\s*(\d+)\s*(k)?\s*miles/))) p.max_miles = +m[1] * (m[2] ? 1000 : 1);
     if ((m = s.match(/\b(20[12]\d)\b(?: or newer| onwards|\+)?/))) p.year_from = +m[1];
     return p; }
+  /* what a typed message added, in words, so Revvy can say so */
+  function addedText(a, b) { var out = [], M2 = window.ctMatch, FS = window.dsFinderScore;
+    (b.models || []).forEach(function (m) { if ((a.models || []).indexOf(m) === -1) out.push(m); });
+    (b.fuel || []).forEach(function (f) { if ((a.fuel || []).indexOf(f) === -1) out.push(FS.FUEL_LABEL[f].toLowerCase()); });
+    (b.body || []).forEach(function (x) { if ((a.body || []).indexOf(x) === -1) out.push(FS.BODY_LABEL[x]); });
+    (b.specs || []).forEach(function (k) { if ((a.specs || []).indexOf(k) === -1) out.push(FS.specLabel(k).toLowerCase()); });
+    if (b.monthly_gbp !== a.monthly_gbp && b.budget_type === 'monthly') out.push('a budget of ' + F().gbp(b.monthly_gbp) + ' a month');
+    if (b.cash_gbp !== a.cash_gbp && b.budget_type === 'cash') out.push('a budget of ' + F().gbp(b.cash_gbp));
+    if (!out.length) return '';
+    return out.length === 1 ? out[0] : out.slice(0, -1).join(', ') + ' and ' + out[out.length - 1]; }
   function onText(t) {
     var s = t.toLowerCase();
     if (/\b(why|explain|how.*score|match %|percent)\b/.test(s)) return explain();
@@ -84,8 +94,9 @@
     if (/\b(track|alert|notify|let me know|tell me when|save)\b/.test(s)) { say('Good idea. Track this search and you will hear first when a new match lands.'); return F().openTrack(); }
     if (/\b(show|results|matches|see them|go)\b/.test(s) && !Object.keys(parse(t)).length) { F().results(); return close(); }
     var p = parse(t);
-    if (Object.keys(p).length) { set(p); var got = F().summary().map(function (x) { return x[0]; }).join(', ');
-      return say('Got it: ' + esc(got) + '.', function () { var next = !F().req().budget_type || (!F().R.flexible && !F().R.monthly_gbp && !F().R.cash_gbp) ? 'pay' : null; if (step && STEPS[step]) ask(step); else if (next) ask(next); else finish(); }); }
+    if (Object.keys(p).length) { var before = JSON.parse(JSON.stringify(F().R)); set(p); var got = F().summary().map(function (x) { return x[0]; }).join(', ');
+      var added = addedText(before, F().R);
+      return say((added ? 'I have added ' + esc(added) + ' to your search' + (F().state.ready && !document.querySelector('#viewRes').hidden ? ' and re-ranked your matches' : '') + '. ' : '') + 'Your search is now: ' + esc(got) + '.', function () { var next = !F().req().budget_type || (!F().R.flexible && !F().R.monthly_gbp && !F().R.cash_gbp) ? 'pay' : null; if (step && STEPS[step]) ask(step); else if (next) ask(next); else finish(); }); }
     var st = window.Revvy && window.Revvy.smalltalk && window.Revvy.smalltalk(t);
     if (st) return say(esc(rebrand(st.say)), function () { if (step) ask(step); });
     say('I am only a simple bot, so I will pass that one to Dan. Meanwhile, tell me what you are after, for example \u201chybrid SUV under \u00a3500 a month with heated seats\u201d.', function () {
