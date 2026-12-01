@@ -53,6 +53,7 @@ console.log('ok: only the absent person\u2019s slots change');
 
 /* fixed nights: Chloe and Molly paired on Mondays, a fair share of the rest */
 const tf = JSON.parse(JSON.stringify(team));
+delete tf.patryk; /* these weeks were stored before he joined, so the catch-up check is the original team */
 tf.chloe = { name: 'Chloe', active: true, off: 'tue', never: ['wed'], fixed: ['mon'] };
 tf.molly = { name: 'Molly', active: true, off: 'thu', fixed: ['mon'] };
 {
@@ -87,6 +88,7 @@ console.log('ok: fixed nights');
 /* every week: at least one night each, never two nights running, 52 weeks */
 {
   const tf = JSON.parse(JSON.stringify(team));
+  delete tf.patryk; /* same stored-weeks fixture as the catch-up check above */
   tf.chloe = { name: 'Chloe', active: true, off: 'tue', never: ['wed'], fixed: ['mon'] };
   tf.molly = { name: 'Molly', active: true, off: 'thu', fixed: ['mon'] };
   const ws = base(); let k = '2026-W43'; const dist = {}; const tot = {};

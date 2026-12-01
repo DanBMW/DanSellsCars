@@ -24,7 +24,7 @@ const PIC = {
 };
 const CLOSED = ['2026-12-25', '2026-12-26', '2026-12-27', '2027-01-01'];
 
-/* the live team (14 November) plus Patryk, whose usual day off is not known yet */
+/* the live team (14 November) plus Patryk, whose usual day off is Thursday (Dan, 1 December 2026) */
 const team = {
   tomi: { name: 'Tomi', off: 'fri', active: true, order: 0 }, carl: { name: 'Carl', off: 'tue', active: true, order: 1 },
   danny: { name: 'Danny', off: 'wed', active: true, order: 2 }, karis: { name: 'Karis', off: 'wed', active: true, order: 3 },
@@ -32,7 +32,7 @@ const team = {
   clive: { name: 'Clive', off: 'tue', active: true, order: 6 },
   chloe: { name: 'Chloe', off: 'tue', never: ['mon', 'tue', 'wed', 'thu', 'fri'], active: true, order: 7 },
   molly: { name: 'Molly', off: 'thu', fixed: ['mon'], active: true, order: 8 },
-  patryk: { name: 'Patryk', off: 'sat', active: true, order: 9 }
+  patryk: { name: 'Patryk', off: 'thu', active: true, order: 9 }
 };
 const managers = { nathan: { name: 'Nathan' }, will: { name: 'Will' }, sergio: { name: 'Sergio' } };
 const holidays = { '2026-12-25': { label: 'Christmas Day' }, '2026-12-28': { label: 'Boxing Day' }, '2027-01-01': { label: 'New Year’s Day' } };
@@ -84,6 +84,13 @@ ok(!S.impact(ctx(), [{ personId: 'dan', from: '2026-12-24', to: '2026-12-24', ki
 eq(S.personDay(c, 'patryk', '2026-11-27'), { on: false, why: 'notstarted' });
 eq(S.personDay(c, 'patryk', '2026-11-30').on, true, 'Patryk in from Monday 30 November');
 eq(R.absentOn({}, '2026-11-25').patryk, 'notstarted', 'lockup will not put him on a night before he starts');
+eq(S.personDay(c, 'patryk', '2026-12-03'), { on: false, why: 'off' }, 'usual day off is Thursday');
+eq(S.personDay(c, 'patryk', '2026-12-17'), { on: false, why: 'off' }, 'Thursday off after Christmas week too');
+eq(S.personDay(c, 'patryk', '2026-12-31'), { on: true, why: 'rota-in' }, 'Christmas rota still has him in on New Year\u2019s Eve (a Thursday)');
+eq(R.coverReady('patryk', '2026-12-04'), false, 'showroom cover starts Monday 7 December');
+eq(R.coverReady('patryk', '2026-12-07'), true, 'on the showroom rota from Monday 7 December');
+eq(R.coverReady('patryk', '2026-12-02', { patryk: { coverFrom: '2026-12-02' } }), true, 'coverFrom on the person record wins');
+eq(R.coverReady('tomi', '2026-12-04'), true, 'everyone else is already on showroom cover');
 
 /* 5. lockup: nobody off on the rota is left on a night, closed days have none */
 const weeks = {}, today = '2026-12-14';

@@ -23,7 +23,8 @@
     ['karis', 'Karis', 'Karis Johnson', 'karis.johnson@hedinautomotive.co.uk', 'wed'],
     ['dan', 'Dan', 'Daniel Cane', 'daniel.cane@hedinautomotive.co.uk', 'mon'],
     ['mon', 'Mon', 'Mon Singh', 'mon.singh@hedinautomotive.co.uk', 'thu'],
-    ['clive', 'Clive', 'Clive Ankomah', 'clive.ankomah@hedinautomotive.co.uk', 'tue']
+    ['clive', 'Clive', 'Clive Ankomah', 'clive.ankomah@hedinautomotive.co.uk', 'tue'],
+    ['patryk', 'Patryk', 'Patryk Sygiet', 'patryk.sygiet1@hedinautomotive.co.uk', 'thu']
   ];
   var DEFAULT_MANAGERS = [
     ['nathan', 'Nathan', 'Nathan Jobson', 'nathan.jobson@hedinautomotive.co.uk', 'New Car Sales Manager'],
@@ -286,8 +287,18 @@
   }
   /* people who join the team on a date: before it they are away everywhere
      (kind 'notstarted'), so adding them to the team early is safe. Patryk
-     joins the sales team on Monday 30 November 2026 (Dan, 14 November). */
+     joins the sales team on Monday 30 November 2026 (Dan, 14 November).
+     Usual day off is Thursday (Dan, 1 December 2026). */
   var STARTS = { patryk: '2026-11-30' };
+  /* showroom cover only, not lockup or the calendar: they can start lockup
+     at once, and join the showroom rota from this date (Dan, 1 December 2026).
+     A coverFrom field on the person record, if set, wins. */
+  var COVER_STARTS = { patryk: '2026-12-07' };
+  function coverReady(id, date, team) {
+    var from = (team && team[id] && team[id].coverFrom) || COVER_STARTS[id];
+    if (!from || !date) return true;
+    return date >= from;
+  }
 
   /* 'nolockup': in that day, but can't do lockup (a reason is required). Frees
      the lockup night like an absence; the calendar (awayOn) still shows them in. */
@@ -479,7 +490,7 @@
   }
 
   var api = { DAYS: DAYS, DAY_NAMES: DAY_NAMES, defaults: defaults, london: london, isoWeek: isoWeek, weekStart: weekStart,
-    addDays: addDays, awayOn: awayOn, cantLabel: cantLabel, shiftWeek: shiftWeek, dateFor: dateFor, counts: counts, pairCounts: pairCounts, ids: ids, isPaired: isPaired, needsWeek: needsWeek, applyFixed: applyFixed, canDo: canDo, normalOn: normalOn, isFixedOn: isFixedOn, fixedFor: fixedFor, arr: arr, shortLabel: shortLabel, generate: generate, onFor: onFor, satIds: satIds, SEED_ABSENCES: SEED_ABSENCES, FIXED_ROTAS: FIXED_ROTAS, rotaDay: rotaDay, rotaClosed: rotaClosed, STARTS: STARTS, absentOn: absentOn, worksOn: worksOn, pairOn: pairOn, replacement: replacement, applyAbsences: applyAbsences,
+    addDays: addDays, awayOn: awayOn, cantLabel: cantLabel, shiftWeek: shiftWeek, dateFor: dateFor, counts: counts, pairCounts: pairCounts, ids: ids, isPaired: isPaired, needsWeek: needsWeek, applyFixed: applyFixed, canDo: canDo, normalOn: normalOn, isFixedOn: isFixedOn, fixedFor: fixedFor, arr: arr, shortLabel: shortLabel, generate: generate, onFor: onFor, satIds: satIds, SEED_ABSENCES: SEED_ABSENCES, FIXED_ROTAS: FIXED_ROTAS, rotaDay: rotaDay, rotaClosed: rotaClosed, STARTS: STARTS, COVER_STARTS: COVER_STARTS, coverReady: coverReady, absentOn: absentOn, worksOn: worksOn, pairOn: pairOn, replacement: replacement, applyAbsences: applyAbsences,
     REMIND_MINS: 17 * 60, NUDGE_MINS: 18 * 60 + 5, NUDGE_SAT_MINS: 17 * 60 + 5, ESCALATE_SAT_MINS: 17 * 60 + 30,
     /* Saturday closes at 5pm: reminder 4pm, nudge 5:05pm, managers 5:30pm */
     remindAt: function (dow) { return dow === 'sat' ? 16 * 60 : 17 * 60; },

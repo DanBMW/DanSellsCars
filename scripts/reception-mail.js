@@ -574,7 +574,7 @@ async function run(o) {
   if (!dayMark && planAt > 0 && n.mins < planAt) return { skipped: 'before the plan time', saidOut };
   if (!dayMark || Object.keys(existing).length < shifts.length) {
     const available = Array.from(new Set(SR.staffOn(ctx, date).concat((RR.ONE_OFF_IN || {})[date] || [])))
-      .filter(id => !absences[notInId(date, id)]);
+      .filter(id => !absences[notInId(date, id)] && LR.coverReady(id, date, team));
     /* a seat that has already ended today is left alone: never filled, never reported short. This is what
        stops the day the second seats arrived (17 November, mid afternoon) emailing somebody for the morning. */
     const ended = date === n.date ? shifts.filter(s => endMins(s) <= n.mins && !existing[s.id]).map(s => s.id) : [];
@@ -584,7 +584,7 @@ async function run(o) {
        already finished: Mon was emailed to cover 9 to 12 and the managers were told 9 to 12 was not covered. */
     const held = date === n.date ? shifts.filter(s => existing[s.id] && minsOf(s.from) <= n.mins).map(s => s.id) : [];
     const plan = RR.planDay({
-      shifts, available, team, busy, exclude: ((cfg && cfg.receptionExclude) || []).concat(Object.keys(team).filter(id => !(team[id] || {}).email)), history: historyOf(all, date), doubledBefore: RR.doubledBefore(all, date),
+      date, shifts, available, team, busy, exclude: ((cfg && cfg.receptionExclude) || []).concat(Object.keys(team).filter(id => !(team[id] || {}).email)), history: historyOf(all, date), doubledBefore: RR.doubledBefore(all, date),
       declined: declined, existing: existing, skip: ended.concat(held)
     });
     for (const s of shifts) {
@@ -618,7 +618,7 @@ async function run(o) {
         await db.ref(root + '/reception/' + date + '/' + id).update({ personId: null, status: 'short', ts: cur.ts });
       } else if (dry) today[id] = Object.assign({}, today[id] || {}, { status: 'short' });
       const taken = Object.keys(plan.assignments).map(k => plan.assignments[k]).filter(Boolean);
-      const pool2 = RR.poolFor(available, team, []);
+      const pool2 = RR.poolFor(available, team, [], date);
       const booked = pool2.filter(pid => RR.clashes(busy, pid, s2) && declined[id].indexOf(pid) < 0);
       const free = pool2.filter(pid => !RR.clashes(busy, pid, s2) && declined[id].indexOf(pid) < 0 && taken.indexOf(pid) < 0);
       const onOther = pool2.filter(pid => !RR.clashes(busy, pid, s2) && declined[id].indexOf(pid) < 0 && taken.indexOf(pid) >= 0);

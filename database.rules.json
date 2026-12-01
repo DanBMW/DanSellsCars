@@ -68,7 +68,7 @@
               ".write": "auth != null && (root.child('staff').child(auth.uid).val() === true || (auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('shifts/managers').child(root.child('shifts/links').child(auth.uid).val()).val() === true || root.child('lockup/config/managers').child(root.child('shifts/links').child(auth.uid).val()).val() !== null)",
               ".validate": "newData.hasChildren(['exec','profit'])",
               "exec": {
-                ".validate": "newData.isString() && newData.val().matches(/^(dw|ca|ms|kj|ch|ta|dc)$/)"
+                ".validate": "newData.isString() && newData.val().matches(/^(dw|ca|ms|kj|ch|ta|dc|ps)$/)"
               },
               "profit": {
                 ".validate": "newData.isNumber() && newData.val() >= -100000 && newData.val() <= 100000"

@@ -89,7 +89,7 @@
   /* appointments: the booking feed gives a start time only, so each one is taken as this long */
   var APPT_MINS = 120;
   /* the feed's first names to team ids */
-  var APPT_NAMES = { Carl: 'carl', Clive: 'clive', Daniel: 'dan', Danny: 'danny', Mon: 'mon', Tomiwa: 'tomi', Karis: 'karis' };
+  var APPT_NAMES = { Carl: 'carl', Clive: 'clive', Daniel: 'dan', Danny: 'danny', Mon: 'mon', Tomiwa: 'tomi', Karis: 'karis', Patryk: 'patryk' };
 
   function shiftsFor(dow) {
     /* dow: 1 Monday .. 6 Saturday, 0 Sunday (closed, no shifts), or the three letter name the lockup
@@ -102,9 +102,14 @@
 
   /* the pool for a day: available sales people, minus the handover team and
      anyone the config excludes, in team order */
-  function poolFor(available, team, exclude) {
+  function poolFor(available, team, exclude, date) {
     var skip = (exclude || []).concat(NEVER);
-    return (available || []).filter(function (id) { return skip.indexOf(id) < 0; })
+    var LR = (typeof LockupRota !== 'undefined' ? LockupRota : (typeof require === 'function' ? require('./lockup-rota.js') : null));
+    return (available || []).filter(function (id) {
+      if (skip.indexOf(id) >= 0) return false;
+      if (LR && LR.coverReady && !LR.coverReady(id, date, team)) return false;
+      return true;
+    })
       .sort(function (a, b) {
         var ta = (team && team[a]) || {}, tb = (team && team[b]) || {};
         return ((ta.order || 0) - (tb.order || 0)) || (a < b ? -1 : 1);
@@ -136,7 +141,7 @@
   }
 
   function planDay(opts) {
-    var shifts = opts.shifts || [], pool = poolFor(opts.available, opts.team, opts.exclude);
+    var shifts = opts.shifts || [], pool = poolFor(opts.available, opts.team, opts.exclude, opts.date);
     var hist = opts.history || {}, declined = opts.declined || {}, existing = opts.existing || {}, busy = opts.busy || {};
     /* who did two shifts on the last working day (Dan, 25 November 2026: "try and avoid giving people double
        shifts 2 days in a row"). Only ever a preference: they go behind anyone else for a SECOND shift today,

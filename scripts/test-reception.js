@@ -392,3 +392,15 @@ console.log('all reception tests passed');
   assert.strictEqual(R.publicRota({}, '2026-11-15', 0, team).length, 0);
   console.log('ok: public rota shows initials, the time a shift was stepped off, and nothing private');
 }
+
+// staggered showroom start: Patryk is in the calendar but not the cover pool until 7 December
+{
+  const LR = require('../lockup-rota.js');
+  const teamP = Object.assign({}, team, { patryk: { name: 'Patryk', off: 'thu', coverFrom: '2026-12-07', active: true, order: 9 } });
+  const ids = ['tomi', 'carl', 'dan', 'patryk'];
+  assert.deepStrictEqual(R.poolFor(ids, teamP, [], '2026-12-04'), ['tomi', 'carl', 'dan']);
+  assert.deepStrictEqual(R.poolFor(ids, teamP, [], '2026-12-07'), ['tomi', 'carl', 'dan', 'patryk']);
+  assert.ok(LR.coverReady('patryk', '2026-12-07', teamP));
+  assert.ok(!LR.coverReady('patryk', '2026-12-04', teamP));
+  console.log('ok: Patryk stays off the showroom cover pool until Monday 7 December');
+}

@@ -171,7 +171,7 @@ const count = (c, date) => S.countDay(c, date);
   });
   const vals = Object.keys(counts).map(k => counts[k]);
   assert.ok(Math.max(...vals) - Math.min(...vals) <= 1, 'bank holidays are shared out evenly: ' + JSON.stringify(counts));
-  assert.strictEqual(Object.keys(counts).length, 7, 'all seven of the rest get a bank holiday over six');
+  assert.strictEqual(Object.keys(counts).length, 8, 'all eight sales executives get a bank holiday over six');
   console.log('ok: six bank holidays, four each, shared out within one: ' + JSON.stringify(counts));
 }
 {
