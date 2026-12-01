@@ -1820,7 +1820,7 @@ body.premiere .rcrota{display:none!important}
       <div id="ev-screens" style="display:none"></div>
 
       <h2 style="margin-top:22px;font-size:1rem">Radio</h2>
-      <p class="hint" style="margin-bottom:10px">Kisstory R&amp;B all day. Full volume over mug shots, leader dance, fire and Will swimming; quieter under video sketches / premiere / walk-in speech. Phones use the corner ♪ button. It keeps playing over mug shots
+      <p class="hint" style="margin-bottom:10px">Kisstory all day. Full volume over mug shots, leader dance, fire and Will swimming; quieter under video sketches / premiere / walk-in speech. Phones use the corner ♪ button. It keeps playing over mug shots
         and picture boards, softens under cut scenes / sketches / walk-in speech, and comes back up after.
         Pausing here pauses every screen.</p>
       <div class="tog on" id="radio-toggle">
@@ -1829,9 +1829,9 @@ body.premiere .rcrota{display:none!important}
       </div>
       <div class="clips" id="radio-stations" style="margin-top:10px">
         <button type="button" class="clipbtn stationbtn" data-station="1"><span class="ply">&#9835;</span><span>Kisstory R&amp;B<small>Soul and R&amp;B</small></span></button>
-        <button type="button" class="clipbtn stationbtn" data-station="2"><span class="ply">&#9835;</span><span>Kisstory<small>Old skool</small></span></button>
+        <button type="button" class="clipbtn stationbtn" data-station="2"><span class="ply">&#9835;</span><span>Kisstory<small>Default, Old skool</small></span></button>
         <button type="button" class="clipbtn stationbtn" data-station="3"><span class="ply">&#9835;</span><span>Jazz FM<small>Jazz, soul and blues</small></span></button>
-        <button type="button" class="clipbtn stationbtn" data-station="4"><span class="ply">&#9835;</span><span>Country<small>Default, Smooth Country</small></span></button>
+        <button type="button" class="clipbtn stationbtn" data-station="4"><span class="ply">&#9835;</span><span>Country<small>Smooth Country</small></span></button>
       </div>
       <div class="clips" style="margin-top:10px">
         <button type="button" class="clipbtn" id="radio-refresh">
@@ -4852,8 +4852,8 @@ var RADIO_SOURCES = [
 ];
 var RADIO_NAME='Kisstory R&B';
 /* Station choice (managers panel -> boardsettings/station, a number because
-   boardsettings only takes numbers/booleans). 1 = Kisstory R&B (default, the
-   list above), 2 = Kisstory, 3 = Jazz FM. Each keeps the original soul list
+   boardsettings only takes numbers/booleans). 1 = Kisstory R&B, 2 = Kisstory
+   (default, Dan, 1 December 2026), 3 = Jazz FM. Each keeps the original soul list
    behind it as a fallback so the wall is never silent. Bauer's own edges,
    same public web player key as above; no proxy. */
 var RADIO_DEFAULT_SOURCES = RADIO_SOURCES.slice();
@@ -4861,6 +4861,8 @@ var RADIO_STATIONS = {
   1: { name:'Kisstory R&B', short:'Kisstory R&B', sources: RADIO_DEFAULT_SOURCES },
   2: { name:'Kisstory', short:'Kisstory', sources: [
        'https://live-bauerkiss.sharp-stream.com/kisstory.mp3'+RADIO_KEY,
+       'https://live-kiss.sharp-stream.com/kisstory.mp3'+RADIO_KEY,
+       'https://stream-kiss.hellorayo.co.uk/kisstory.mp3'+RADIO_KEY,
        'https://live-bauerkiss.sharp-stream.com/kisstory.aac'+RADIO_KEY
      ].concat(RADIO_DEFAULT_SOURCES) },
   3: { name:'Jazz FM', short:'Jazz FM', sources: [
@@ -4880,18 +4882,26 @@ var RADIO_STATIONS = {
        'https://stream-ar.hellorayo.co.uk/absolutecountryhigh.aac'+RADIO_KEY
      ].concat(RADIO_DEFAULT_SOURCES) }
 };
-/* Country is the default (Dan, 27 October). This is only what a screen plays
-   before the settings arrive and when nobody has chosen: a stored
-   boardsettings/station still wins, because a manager's tap has to stick.
+/* Kisstory (old skool) is the default (Dan, 1 December 2026). This is what
+   a screen plays before the settings arrive, when nobody has chosen, and
+   once after this default changes. A stored boardsettings/station still
+   wins after a manager taps, because that tap has to stick, but only when
+   boardsettings/stationGen matches RADIO_STATION_GEN. Bump the gen when the
+   built-in default should apply once more, including on walls that already
+   held an older station. Both values are numbers, which is all
+   boardsettings accepts.
    RADIO_DEFAULT_SOURCES above stays the soul list every station falls back
    to, so a station whose edge is down never leaves the wall silent. */
-var RADIO_DEFAULT_STATION = 1;
+var RADIO_DEFAULT_STATION = 2;
+var RADIO_STATION_GEN = 1;
 var radioStationId = RADIO_DEFAULT_STATION;
 RADIO_SOURCES = RADIO_STATIONS[RADIO_DEFAULT_STATION].sources;
 RADIO_NAME    = RADIO_STATIONS[RADIO_DEFAULT_STATION].name;
 function radioWantedStation(){
   var v = (typeof SET==='object' && SET) ? SET.station : null;
-  return RADIO_STATIONS[v] ? v : RADIO_DEFAULT_STATION;
+  var gen = (typeof SET==='object' && SET) ? SET.stationGen : null;
+  if(gen===RADIO_STATION_GEN && RADIO_STATIONS[v]) return v;
+  return RADIO_DEFAULT_STATION;
 }
 /* called from applySettings: switch every screen live, no reload */
 function radioApplyStation(){
@@ -4917,10 +4927,13 @@ function paintStationButtons(){
 function setStation(id){
   id=+id; if(!RADIO_STATIONS[id]) return;
   if(!backend||!backend.setSetting){
-    SET.station=id; radioApplyStation();
+    SET.station=id; SET.stationGen=RADIO_STATION_GEN; radioApplyStation();
     toast(RADIO_STATIONS[id].name+', this screen only','ok'); return;
   }
-  backend.setSetting('station',id).then(function(){
+  Promise.all([
+    backend.setSetting('station',id),
+    backend.setSetting('stationGen',RADIO_STATION_GEN)
+  ]).then(function(){
     toast(RADIO_STATIONS[id].name+' on every screen','ok');
   })['catch'](function(e){console.error(e);toast('Could not reach the other screens','err')});
 }

@@ -2587,27 +2587,31 @@ said so.
   Dan has confirmed the dealership holds a music licence covering this.
   **Four stations, chosen by a number.** `RADIO_STATIONS` is keyed 1 to 4:
   1 Kisstory R&B, 2 Kisstory, 3 Jazz FM, 4 Country (Dan, 23 October), and
-  **Country is the default** (`RADIO_DEFAULT_STATION`, Dan, 27 October).
+  **Kisstory is the default** (`RADIO_DEFAULT_STATION = 2`, Dan, 1 December
+  2026). It was Country from 27 October and Kisstory R&B from 11 November.
   `boardsettings/station` holds the id, and it is a **number
   rather than a station name because the rules take nothing else**:
   `database.rules.json` validates every `boardsettings` value as
   `isBoolean()` or a number, so a string would be refused by Firebase
   silently and the wall would carry on playing whatever it already had.
-  `radioWantedStation()` treats an unknown or absent value as
+  `radioWantedStation()` treats an unknown, absent, or stale value as
   `RADIO_DEFAULT_STATION`, so there is
   no second default to keep in step, and changing station is the one settings
   change that deliberately restarts a healthy stream, because the ladder it
   is part way down belongs to the old station.
-  **A stored station still wins, and that is not a bug to work around.**
-  The default is only what a screen plays before the settings arrive and
-  when nobody has ever chosen; a manager's tap has to stick, or the console
-  would be lying about what it does. So changing the default in code does
-  **not** change a wall that already holds a `station` value: on
-  27 October the database read 3 (Jazz FM) and went on playing Jazz FM until
-  somebody tapped Country. Nothing in this repo can write that value either
-  (`boardsettings` needs a staff Google sign in, and an agent has none), so
-  "make it play X" is always a tap in the manager panel or the admin
-  console, never a commit.
+  **A stored station still wins, but only for the current generation.**
+  A manager's tap has to stick, or the console would be lying about what it
+  does. That tap writes both `boardsettings/station` and
+  `boardsettings/stationGen` (a number, `RADIO_STATION_GEN` in
+  `team-board.html` and `admin.html`, which must stay in step).
+  `radioWantedStation()` honours the stored station only when `stationGen`
+  matches. Bump `RADIO_STATION_GEN` when a new built-in default should apply
+  once, including on walls that already held an older station; later taps
+  then stick again. There is no `localStorage` station key (only
+  `dsRadioMuted` for a pause on this screen). The board itself does not
+  auto-write the new default; walls just ignore a stale gen until somebody
+  taps. On 27 October, before this gen existed, the database read 3 (Jazz FM)
+  and went on playing Jazz FM until somebody tapped Country.
   **Every station ends with the default list.** Each one's own sources are
   concatenated in front of `RADIO_DEFAULT_SOURCES`, so a station whose edge
   is down drops back to Kisstory rather than leaving the wall silent. It does

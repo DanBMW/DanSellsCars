@@ -164,8 +164,8 @@ input:focus{outline:2px solid var(--blue);outline-offset:1px}
 
       <h2 style="margin-top:20px">Which station</h2>
       <p class="hint">The background music on the wall. A tap switches every screen live, with no
-        reload. Kisstory R&amp;B is the default and is what plays if this has never been set, so a
-        station chosen here stays chosen until somebody changes it back.</p>
+        reload. Kisstory is the default. A station chosen here after this update stays chosen
+        until somebody changes it.</p>
       <div class="clips" id="station-list"></div>
 
       <label for="n-viewsecs">Seconds on each screen</label>
@@ -483,16 +483,25 @@ $('walkin-test').onclick=function(){
    necessity, the same way clipKey() is: the board is deliberately self
    contained and loads nothing from here. Change both together, and keep the
    ids, because the id is what is stored in boardsettings/station.
-   The board treats an unknown or absent value as 1, so there is no second
-   default to keep in step. */
+   The board treats an unknown, absent, or stale (old stationGen) value as
+   RADIO_DEFAULT_STATION. Keep RADIO_DEFAULT_STATION and RADIO_STATION_GEN
+   identical to team-board.html. */
+var RADIO_DEFAULT_STATION = 2;   /* Kisstory, Dan, 1 December 2026 */
+var RADIO_STATION_GEN = 1;
 var STATIONS=[
   {id:1, name:'Kisstory R&B', sub:'Soul and R&B'},
-  {id:2, name:'Kisstory',     sub:'Old skool'},
+  {id:2, name:'Kisstory',     sub:'The default, Old skool'},
   {id:3, name:'Jazz FM',      sub:'Jazz, soul and blues'},
-  {id:4, name:'Country',      sub:'The default, Smooth Country'}
+  {id:4, name:'Country',      sub:'Smooth Country'}
 ];
+function stationWanted(){
+  var v = (typeof SET==='object' && SET) ? SET.station : null;
+  var gen = (typeof SET==='object' && SET) ? SET.stationGen : null;
+  if(gen===RADIO_STATION_GEN && STATIONS.some(function(st){ return st.id===v })) return v;
+  return RADIO_DEFAULT_STATION;
+}
 function paintStations(){
-  var list=$('station-list'), now=sNum('station',1);   /* Kisstory R&B is the default (Dan, 11 Nov) */
+  var list=$('station-list'), now=stationWanted();
   if(!list.childNodes.length){
     list.innerHTML=STATIONS.map(function(st){
       return '<button type="button" class="clipbtn" data-station="'+st.id+'">'+
@@ -503,7 +512,10 @@ function paintStations(){
       b.onclick=function(){
         if(!backend){toast('Not connected to the board','err');return}
         var id=Number(b.getAttribute('data-station'));
-        backend.setSetting('station',id).then(function(){
+        Promise.all([
+          backend.setSetting('station',id),
+          backend.setSetting('stationGen',RADIO_STATION_GEN)
+        ]).then(function(){
           var st=STATIONS.filter(function(x){return x.id===id})[0];
           toast((st?st.name:'Station')+' on every screen','ok');
         })['catch'](fail);
