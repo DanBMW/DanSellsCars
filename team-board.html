@@ -1091,22 +1091,15 @@ body.haslock.hasticker .radio-fab{bottom:100px}
 .welcome-kick{font-family:var(--display);font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);
   font-size:clamp(.85rem,2.1vw,1.35rem);opacity:0;transform:translate3d(0,14px,0);
   animation:welcomeIn .7s ease forwards;animation-play-state:paused}
-.welcome-title{font-family:var(--display);font-weight:800;color:#fff;line-height:1;margin:12px 0 20px;
+.welcome-title{font-family:var(--display);font-weight:800;color:#fff;line-height:1;margin:14px 0 0;
   font-size:clamp(4.2rem,14vw,9.4rem);text-shadow:0 0 36px rgba(224,179,82,.4),0 4px 0 rgba(0,0,0,.35);
   opacity:0;transform:translate3d(0,18px,0);
   animation:welcomeIn .7s ease .15s forwards;animation-play-state:paused}
-.welcome-line{width:0;height:3px;border-radius:2px;margin:0 auto;background:var(--gold);box-shadow:0 0 16px rgba(224,179,82,.45);
-  animation:welcomeLine .8s ease .28s forwards;animation-play-state:paused}
-.welcome-sub{margin-top:22px;color:var(--text);font-weight:700;font-size:clamp(1.25rem,3vw,2.2rem);
-  opacity:0;transform:translate3d(0,14px,0);
-  animation:welcomeIn .7s ease .4s forwards;animation-play-state:paused}
-.welcomeview.show .welcome-kick,.welcomeview.show .welcome-title,.welcomeview.show .welcome-line,.welcomeview.show .welcome-sub{animation-play-state:running}
+.welcomeview.show .welcome-kick,.welcomeview.show .welcome-title{animation-play-state:running}
 @keyframes welcomeIn{to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes welcomeLine{to{width:min(280px,42%)}}
 @media(prefers-reduced-motion:reduce){
   .welcomeview{transition:none}
-  .welcome-kick,.welcome-title,.welcome-sub{animation:none;opacity:1;transform:none}
-  .welcome-line{animation:none;width:min(280px,42%)}
+  .welcome-kick,.welcome-title{animation:none;opacity:1;transform:none}
 }
 
 /* ---------- birthday ---------- */
@@ -2106,8 +2099,6 @@ body.premiere .rcrota{display:none!important}
   <div class="welcome-inner">
     <div class="welcome-kick">Welcome to the team</div>
     <div class="welcome-title">Patryk</div>
-    <div class="welcome-line"></div>
-    <div class="welcome-sub">Glad you&rsquo;re here</div>
   </div>
 </div>
 
