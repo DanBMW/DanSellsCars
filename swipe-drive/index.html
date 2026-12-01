@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<script>/* SwipeToDrive is archived (Dan Sells Finder replaced it). Public visitors go to /finder/. Everything the follow up
+   system relies on stays here: staff screens (#team #invites #buys #followups #quote #present #pick), signed in customers, sign in and claim
+   links, alert and auth callbacks, and push notification taps (#matches #me). ?reg= car links from emails open that car in the finder. */
+(function () { var h = location.hash, q = location.search, signed = false;
+  try { signed = !!localStorage.getItem('sb-dexqyqrbelmdjdhxaboq-auth-token'); } catch (e) {}
+  var keep = signed || /^#(team|invites|buys|followups|quote|present|pick|bought|profile|me|matches|signin|chat|access_token|error)/.test(h) || /access_token=|error_description=/.test(h) ||
+    /[?&](claim|alert|code|token_hash|error_description|t)=/.test(q);
+  if (keep) return;
+  var m = /[?&]reg=([A-Za-z0-9]+)/.exec(q);
+  location.replace('/finder/' + (m ? '?car=' + encodeURIComponent(m[1].toUpperCase()) : ''));
+})();</script>
 <title>SwipeToDrive BETA | Find your perfect BMW</title>
 <meta name="description" content="Swipe through 600+ BMWs in and around London. Match, then book a test drive.">
 <link rel="canonical" href="https://dan-sells.co.uk/swipe-drive/">
