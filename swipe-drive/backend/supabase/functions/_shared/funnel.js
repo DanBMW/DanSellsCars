@@ -14,6 +14,11 @@ export const CONSENT = "I agree that Dan of Dan Sells, Sidcup can contact me by 
 /* SwipeToDrive guest (browse first, no account): the wording the guest ticked in the app, word for word (app.js CONSENT_GUEST) */
 export const CONSENT_GUEST = 'I agree that SwipeToDrive can contact me by WhatsApp, phone call, email or app notification about the cars I like, and when a car that matches my answers comes into stock. I can stop at any time by replying STOP on WhatsApp, or in SwipeToDrive under Me.';
 export const GUEST_SRC = 'swipetodrive-guest';
+/* Dan Sells Finder (finder/): the same guest lead, with the finder's own wording, word for word (finder/finder.js CONSENT and ENQ_CONSENT) */
+export const FINDER_SRC = 'dan-sells-finder';
+export const CONSENT_FINDER_ALERT = 'I agree that Dan of Dan Sells, Sidcup can contact me by WhatsApp or phone when a car that matches this search comes into stock. I can stop at any time by replying STOP on WhatsApp.';
+export const CONSENT_FINDER_ENQ = 'Dan of Dan Sells, Sidcup can reply to me about this car by WhatsApp, phone or text.';
+export function isGuestSrc(s) { return s === GUEST_SRC || s === FINDER_SRC; }
 const G_BODY = ['small', 'hatchback', 'saloon', 'estate', 'suv', 'family', 'coupe'];
 const G_FUEL = ['petrol', 'diesel', 'hybrid', 'phev', 'electric'];
 const REG_OK = /^[A-Z0-9]{2,12}$/;
@@ -28,7 +33,7 @@ export function validate(b) {
   if (b._gotcha) return 'spam';
   const name = String(b.name || '').trim();
   if (!name || name.length > 40 || /[<>@]/.test(name)) return 'name';
-  if (b.source === GUEST_SRC) {   // a guest gives a mobile OR an email, and must have ticked the agreement
+  if (isGuestSrc(b.source)) {   // a guest (SwipeToDrive or the finder) gives a mobile OR an email, and must have ticked the agreement
     const em = String(b.email || '').trim().toLowerCase(), ph = String(b.phone || '').trim();
     if (ph && !phone07(ph)) return 'phone';
     if (em && (!/^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/.test(em) || em.length > 120)) return 'email';
@@ -49,14 +54,29 @@ export function guestCustomer(b, now) {
   const em = String(b.email || '').trim().toLowerCase();
   const row = { name: String(b.name).trim().slice(0, 40), phone: phone07(b.phone), email: em || null,
     fuel: fuel.length ? fuel.join(',') : 'open', body, new_used: a.interest === 'new' ? 'new' : a.interest === 'used' ? 'used' : 'both',
-    comms_consent_at: at, comms_consent_text: CONSENT_GUEST };
+    comms_consent_at: at, comms_consent_text: b.source === FINDER_SRC ? (b.finder ? CONSENT_FINDER_ALERT : CONSENT_FINDER_ENQ) : CONSENT_GUEST };
+  if (b.source === FINDER_SRC) {   /* the finder also sends model, spec, age and mileage picks, in the profile's own columns */
+    const models = uniq(arr(a.models).filter((m) => Object.values(SERIES).includes(m) || /^M\d$|^M Performance$/.test(m)));
+    if (models.length) { row.models = models; row.models_must = uniq(arr(a.models_must)).filter((m) => models.includes(m)); }
+    const specs = uniq(arr(a.specs).filter((k) => /^(feat|sp|trim|gearbox):[A-Za-z0-9 ]{1,30}$/.test(k)));
+    if (specs.length) { row.specs = specs; row.specs_must = uniq(arr(a.specs_must)).filter((k) => specs.includes(k)); }
+    const fm = uniq(arr(a.fuel_must).map((v) => v.toLowerCase()).filter((v) => G_FUEL.includes(v))); if (fm.length) row.fuel_must = fm;
+    const yf = num(a.year_from, 2000, 2100); if (yf) row.year_from = yf;
+  }
   if (a.pay === 'cash') { row.budget_type = 'cash'; const c = num(a.cash, 1000, 500000); if (c) row.cash_gbp = c; }
   else { row.budget_type = 'monthly'; const mo = num(a.mo, 50, 5000); if (mo) row.monthly_gbp = mo; }
   const likes = (Array.isArray(b.likes) ? b.likes : []).slice(0, 60).map((l) => ({ reg: String((l && l.reg) || '').toUpperCase().replace(/\s/g, ''), shortlisted: !!(l && l.shortlisted) }))
     .filter((l) => REG_OK.test(l.reg));
-  row.desk = { lead_source: GUEST_SRC, body_must: (body !== 'any' && a.body_must === true) || undefined,
-    enquiry: { source: GUEST_SRC, at, first_name: row.name.split(' ')[0], actioned_at: null, likes: likes.map((l) => l.reg) } };
-  return { row, likes };
+  const src = b.source === FINDER_SRC ? FINDER_SRC : GUEST_SRC;
+  row.desk = { lead_source: src, body_must: (body !== 'any' && a.body_must === true) || undefined,
+    enquiry: { source: src, at, first_name: row.name.split(' ')[0], actioned_at: null, likes: likes.map((l) => l.reg) } };
+  /* a tracked finder search: becomes an alert_requests row (checked by match-alerts against every new arrival) */
+  let alert = null;
+  if (b.source === FINDER_SRC && b.finder && typeof b.finder === 'object') {
+    const f = b.finder, min = [70, 80, 90].includes(Number(f.min)) ? Number(f.min) : 80;
+    alert = { label: String(f.label || 'Finder search').slice(0, 40), criteria: { finder: { req: f.req || {}, min, key: String(f.key || '').slice(0, 2000) } } };
+  }
+  return { row, likes, alert };
 }
 export function toCustomer(b, now) {
   const a = (b && b.answers) || {}, at = now || new Date().toISOString();

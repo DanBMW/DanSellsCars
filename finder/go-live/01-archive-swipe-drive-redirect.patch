@@ -1,0 +1,69 @@
+diff --git a/car-tinder/index.html b/car-tinder/index.html
+index af20f194..0e15be4b 100644
+--- a/car-tinder/index.html
++++ b/car-tinder/index.html
+@@ -1,8 +1,8 @@
+ <!doctype html>
+ <html lang="en-GB"><head><meta charset="utf-8">
+ <meta name="robots" content="noindex,nofollow">
+-<meta http-equiv="refresh" content="0; url=../swipe-drive/">
+-<link rel="canonical" href="https://dan-sells.co.uk/swipe-drive/">
+-<title>SwipeToDrive | Dan Sells</title>
+-<script>location.replace('../swipe-drive/' + location.search + location.hash);</script>
+-</head><body><p>SwipeToDrive has moved. <a href="../swipe-drive/">Open SwipeToDrive</a>.</p></body></html>
++<meta http-equiv="refresh" content="0; url=../finder/">
++<link rel="canonical" href="https://dan-sells.co.uk/finder/">
++<title>Dan Sells Finder</title>
++<script>location.replace('../finder/' + location.search);</script>
++</head><body><p>This page has moved. <a href="../finder/">Open Dan Sells Finder</a>.</p></body></html>
+diff --git a/sitemap.xml b/sitemap.xml
+index c767d37f..3d3e8f24 100644
+--- a/sitemap.xml
++++ b/sitemap.xml
+@@ -24,6 +24,12 @@
+     <changefreq>weekly</changefreq>
+     <priority>0.9</priority>
+   </url>
++  <url>
++    <loc>https://dan-sells.co.uk/finder/</loc>
++    <lastmod>2026-12-01</lastmod>
++    <changefreq>daily</changefreq>
++    <priority>0.9</priority>
++  </url>
+   <url>
+     <loc>https://dan-sells.co.uk/ev.html</loc>
+     <lastmod>2026-09-28</lastmod>
+diff --git a/swipe-drive/index.html b/swipe-drive/index.html
+index f796adb8..603f4f9f 100644
+--- a/swipe-drive/index.html
++++ b/swipe-drive/index.html
+@@ -4,6 +4,17 @@
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="robots" content="noindex,nofollow">
++<script>/* SwipeToDrive is archived (Dan Sells Finder replaced it). Public visitors go to /finder/. Everything the follow up
++   system relies on stays here: staff screens (#team #buys #followups #quote), signed in customers, sign in and claim
++   links, alert and auth callbacks, and push notification taps (#matches #me). ?reg= car links from emails open that car in the finder. */
++(function () { var h = location.hash, q = location.search, signed = false;
++  try { signed = !!localStorage.getItem('sb-dexqyqrbelmdjdhxaboq-auth-token'); } catch (e) {}
++  var keep = signed || /^#(team|buys|followups|quote|me|matches|signin|chat|access_token|error)/.test(h) || /access_token=|error_description=/.test(h) ||
++    /[?&](claim|alert|code|token_hash|error_description|t)=/.test(q);
++  if (keep) return;
++  var m = /[?&]reg=([A-Za-z0-9]+)/.exec(q);
++  location.replace('/finder/' + (m ? '?car=' + encodeURIComponent(m[1].toUpperCase()) : ''));
++})();</script>
+ <title>SwipeToDrive BETA | Find your perfect BMW</title>
+ <meta name="description" content="Swipe through 600+ BMWs in and around London. Match, then book a test drive.">
+ <link rel="canonical" href="https://dan-sells.co.uk/swipe-drive/">
+diff --git a/swipe-drive/sw.js b/swipe-drive/sw.js
+index 1e92aea1..87e67f8c 100644
+--- a/swipe-drive/sw.js
++++ b/swipe-drive/sw.js
+@@ -1,6 +1,6 @@
+ /* SwipeToDrive service worker: caches the app shell, serves offline.html when
+    there is no connection, network first for stock data, and handles push. */
+-const V = 'sd-v83';
++const V = 'sd-v84';
+ const SHELL = ['./', './index.html', './app.css', './app.css?v=41', './app.js', './app.js?v=41', './config.js', './config.js?v=41', './auth-ui.js', './auth-ui.js?v=41', './chat/profile-save.js', './chat/profile-save.js?v=41', './match-core.js', './match-core.js?v=41', './offline.html', './premium.css', './premium.css?v=3', './guest-free.js?v=1', './guest-free.css?v=1', './card-premium.css?v=1', './card-premium.js?v=1', './app.js?v=62', './fonts/inter-var.woff2', './fonts/jbmono-500.woff2', './img/empty.svg', './img/hero-i7-800.webp',
+   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/logo.svg', '../motion.css?v=1', '../motion.js?v=1', '../stock-core.js', '../dsfinance.js', '../dsfinance.js?v=41', '../stock-core.js?v=41', './alert-save.js', './alert-save.js?v=41', './crd.js', './crd.js?v=1', './crd.css', './crd.css?v=1', './nostock-ui.js', './nostock-ui.js?v=41', './revvy-flow.js', './revvy-flow.js?v=41', './revvy.js', './revvy.js?v=41', './revvy-character.js?v=1', './revvy-character.css?v=1', './revvy-character.js?v=2', './revvy-character.css?v=2', './premium-actions.css', './px-capture.css?v=3', './px-capture.js?v=3', './px-overlays/front-34.png', './px-overlays/rear-34.png', './px-overlays/interior.png', './premium-actions.css?v=1', './revvy-character.svg', './crm/hub.css', './crm/hub.css?v=41', './crm/hub.js', './crm/hub.js?v=41', '../email-signature.js', '../email-signature.js?v=1', '../email-signature.js?v=2', './crm/followups-core.js', './crm/followups-core.js?v=41', './crm/followups-core.js?v=49', './crm/followups-core.js?v=50', './crm/followups-core.js?v=51', './crm/followups-ui.js', './crm/followups-ui.js?v=41', './crm/followups-ui.js?v=49', '../product-email.js', '../product-email.js?v=41', '../quote-email.js', '../quote-email.js?v=41'];
+ self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

@@ -30,6 +30,8 @@ async function init() {
   if (M) return;
   await loadScript(SITE + '/stock-core.js');
   await loadScript(SITE + '/swipe-drive/match-core.js');
+  // Dan Sells Finder tracked searches (alert_requests.criteria.finder). Optional: if it cannot load, finder rows fall back to ctMatch
+  await loadScript(SITE + '/finder/finder-score.js').catch((e) => console.error('finder-score.js not loaded', String(e)));
   M = (globalThis as any).ctMatch;
   if (!M || !M.rank) throw new Error('match-core.js loaded but ctMatch is missing');
   (globalThis as any).ctDetails = await fetch(SITE + '/automation/car-details.json').then(r => r.json()).catch(() => null);  // equipment for spec picks
@@ -184,7 +186,10 @@ async function run(db: any, out: any) {
     for (const r of reqs || []) {
       const { data: cu } = await db.from('customers').select('*').eq('id', r.customer_id).maybeSingle();
       if (!cu || cu.dealt_at) continue;
-      const hits: any[] = M.rank(fresh, r.criteria || {}).map((x: any) => x.car);
+      const FS = (globalThis as any).dsFinderScore, fc = r.criteria && r.criteria.finder;
+      // a finder search alerts only on cars at or above the match % the customer chose, scored exactly as the finder shows it
+      const hits: any[] = fc && FS ? FS.rank(fresh, fc.req || {}).list.filter((x: any) => x.s.pct == null || x.s.pct >= (fc.min || 80)).map((x: any) => x.car)
+        : M.rank(fresh, r.criteria || {}).map((x: any) => x.car);
       const owner = cu.owner_staff_id ? byId.get(cu.owner_staff_id) : admin;
       const recips: { p: any, staff: boolean }[] = [];
       if (owner) recips.push({ p: owner, staff: true });

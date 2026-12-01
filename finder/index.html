@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Dan Sells Finder | BMW stock matched to you</title>
+<meta name="description" content="Tell us what you need and see Dan's live BMW stock ranked by how well each car matches. Save your search and hear first when a new match lands."/>
+<meta name="theme-color" content="#0a0c0f"/>
+<link rel="canonical" href="https://dan-sells.co.uk/finder/"/>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg"/><link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin/>
+<link rel="preconnect" href="https://cdne-cdn-prod-polaris-prod.azureedge.net" crossorigin/>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@400,500&f[]=satoshi@400,500,700&display=swap"/>
+<link rel="stylesheet" href="../swipe-drive/revvy-character.css?v=2"/>
+<link rel="stylesheet" href="finder.css?v=4"/>
+</head>
+<body>
+<div class="pv-ribbon" id="pvRibbon" hidden>Preview only. Nothing you enter here leaves this device.</div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Dan Sells Finder home"><span class="mark">DS</span><span><b>Dan Sells</b><small>Finder</small></span></a>
+  <nav class="top-act">
+    <button class="lnk" id="openSaved" type="button" hidden>Saved <span class="pill" id="savedCount">0</span></button>
+    <a class="wa-sm" id="topWa" target="_blank" rel="noopener">WhatsApp Dan</a>
+  </nav>
+</header>
+
+<main>
+  <!-- STEP 1: requirements -->
+  <section id="viewReq" class="view">
+    <div class="hero">
+      <p class="eyebrow">BMW stock, matched to you</p>
+      <h1>Tell us what matters.<br/><em>We rank every car for&nbsp;you.</em></h1>
+      <p class="lede">Set your budget and must haves. Every car in Dan's live stock gets a match score, with the reasons shown. No sign up needed to look.</p>
+      <div class="hero-meta"><span id="stockCount" class="meta-n">Loading stock</span><span class="dot"></span><span>Updated daily</span><span class="dot"></span><span>Dan of Dan Sells, Sidcup</span></div>
+      <button class="ask-revvy" id="heroRevvy" type="button"><span class="g-revvy" aria-hidden="true"></span>Rather chat? Ask Revvy to set it up for&nbsp;you</button>
+    </div>
+
+    <form id="reqForm" class="req" autocomplete="off" onsubmit="return false">
+      <fieldset class="card">
+        <legend><span class="n">1</span>Budget</legend>
+        <div class="seg" role="radiogroup" aria-label="Budget type">
+          <button type="button" data-k="budget_type" data-v="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" data-k="budget_type" data-v="cash" aria-pressed="false">Cash price</button>
+        </div>
+        <div class="range-row" id="budgetMonthly">
+          <label for="monthly">Up to <output id="monthlyOut">£450</output> a month</label>
+          <input type="range" id="monthly" min="150" max="2000" step="25" value="450"/>
+        </div>
+        <div class="range-row" id="budgetCash" hidden>
+          <label for="cash">Up to <output id="cashOut">£30,000</output></label>
+          <input type="range" id="cash" min="8000" max="150000" step="500" value="30000"/>
+        </div>
+        <label class="tick"><input type="checkbox" id="noBudget"/> I am flexible on budget, show me everything</label>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="n">2</span>Shape</legend>
+        <div class="chips" id="bodyChips"></div>
+        <label class="tick sm"><input type="checkbox" id="bodyMust"/> Only show these shapes</label>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="n">3</span>Fuel</legend>
+        <div class="chips" id="fuelChips"></div>
+        <label class="tick sm"><input type="checkbox" id="fuelMust"/> Only show these fuels</label>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="n">4</span>Model or series <span class="opt">optional</span></legend>
+        <div class="chips" id="modelChips"></div>
+        <button type="button" class="lnk sm" id="moreModels" aria-controls="modelChips" hidden>Show all models</button>
+        <label class="tick sm"><input type="checkbox" id="modelMust"/> Only show these models</label>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="n">5</span>Must have spec <span class="opt">tap once to prefer, twice to insist</span></legend>
+        <div class="chips" id="specChips"></div>
+        <button type="button" class="lnk sm" id="moreSpecs" aria-controls="specChips" hidden>Show all specs</button>
+      </fieldset>
+
+      <fieldset class="card two">
+        <legend><span class="n">6</span>Age and mileage</legend>
+        <label>Newest year from<select id="yearFrom"><option value="">Any age</option></select></label>
+        <label>Maximum mileage<select id="maxMiles"><option value="">Any mileage</option><option value="5000">Under 5,000</option><option value="10000">Under 10,000</option><option value="20000">Under 20,000</option><option value="30000">Under 30,000</option><option value="50000">Under 50,000</option></select></label>
+      </fieldset>
+
+      <fieldset class="card">
+        <legend><span class="n">7</span>New or used</legend>
+        <div class="seg">
+          <button type="button" data-k="new_used" data-v="either" aria-pressed="true">Either</button>
+          <button type="button" data-k="new_used" data-v="used" aria-pressed="false">Used</button>
+          <button type="button" data-k="new_used" data-v="new" aria-pressed="false">Brand new</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="card two">
+        <legend><span class="n">8</span>Where are you? <span class="opt">optional</span></legend>
+        <label>Postcode<input id="postcode" inputmode="text" autocapitalize="characters" placeholder="e.g. DA14 6"/></label>
+        <label>Happy to travel<select id="radius"><option value="10">Up to 10 miles</option><option value="25" selected>Up to 25 miles</option><option value="50">Up to 50 miles</option><option value="100">Up to 100 miles</option><option value="999">Any distance</option></select></label>
+        <p class="hint" id="distHint">Every car is handed over by Dan in Sidcup, and delivery can be arranged.</p>
+      </fieldset>
+    </form>
+
+    <div class="sticky-go">
+      <button class="go" id="goBtn" type="button"><span id="goText">Show my matches</span></button>
+    </div>
+  </section>
+
+  <!-- STEP 2: results -->
+  <section id="viewRes" class="view" hidden>
+    <div class="res-head">
+      <button class="back" id="editReq" type="button" aria-label="Change requirements">&larr; Change</button>
+      <div class="res-sum"><h2 id="resTitle">Your matches</h2><p id="resSub"></p></div>
+    </div>
+    <div class="res-tools">
+      <div class="sum-wrap" id="sumWrap"><div class="summary-chips" id="sumChips"></div><button type="button" class="sum-more" id="sumMore" hidden>More</button></div>
+      <div class="tools-row">
+        <select id="sortBy" aria-label="Sort"><option value="match">Best match</option><option value="price">Lowest price</option><option value="monthly">Lowest monthly</option><option value="miles">Lowest mileage</option><option value="year">Newest</option></select>
+        <button class="save-btn" id="saveSearch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6Zm0 19a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22Z"/></svg>Track this search</button>
+      </div>
+    </div>
+    <div id="newBanner" class="new-banner" hidden></div>
+    <ol class="cards" id="cards"></ol>
+    <div id="none" class="none" hidden></div>
+    <button class="more" id="moreCars" type="button" hidden>Show more cars</button>
+  </section>
+</main>
+
+<!-- car detail -->
+<div class="sheet" id="detail" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="sheet-in">
+    <button class="x" data-close aria-label="Close">&times;</button>
+    <div class="gal" id="dGal"></div>
+    <div class="d-body">
+      <div class="d-top"><div><h2 id="dTitle"></h2><p id="dMeta" class="d-meta"></p></div><div class="ring big" id="dRing"></div></div>
+      <div class="d-price" id="dPrice"></div>
+      <div class="cta" id="dCta"></div>
+      <h3>Why it matches</h3>
+      <table class="brk" id="dBreak"></table>
+      <p class="brk-note">Match % is the share of points this car earns on the things you set. Must haves it cannot meet take it out of your list altogether.</p>
+      <div id="dNotes"></div>
+      <h3>Key facts</h3>
+      <dl class="facts" id="dFacts"></dl>
+      <div id="dKit"></div>
+      <div id="dAbout"></div>
+      <div id="dFin" class="fin"></div>
+    </div>
+  </div>
+</div>
+
+<!-- enquiry form -->
+<div class="sheet" id="enq" hidden role="dialog" aria-modal="true" aria-labelledby="eTitle">
+  <div class="sheet-in narrow">
+    <button class="x" data-close aria-label="Close">&times;</button>
+    <div class="d-body">
+      <h2 id="eTitle">Send Dan an enquiry</h2>
+      <p class="sub" id="eCar"></p>
+      <form id="enqForm">
+        <label>First name<input name="name" required maxlength="40" autocomplete="given-name"/></label>
+        <label>Mobile<input name="phone" type="tel" inputmode="tel" required pattern="(\+44|0)7[0-9 ]{9,12}" autocomplete="tel"/></label>
+        <label>Anything else? <span class="opt">optional</span><textarea name="message" rows="3" maxlength="600"></textarea></label>
+        <label class="tick sm"><input type="checkbox" name="consent" required/> Dan of Dan Sells, Sidcup can reply to me about this car by WhatsApp, phone or text.</label>
+        <button class="go" type="submit">Send enquiry</button>
+        <p class="form-msg" id="enqMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- tracker -->
+<div class="sheet" id="track" hidden role="dialog" aria-modal="true" aria-labelledby="tTitle">
+  <div class="sheet-in narrow">
+    <button class="x" data-close aria-label="Close">&times;</button>
+    <div class="d-body">
+      <p class="eyebrow">Tracker</p>
+      <h2 id="tTitle">Hear first when a new match&nbsp;lands</h2>
+      <p class="sub">We check Dan's stock every morning. When a car comes in that matches this search at <b id="tMin">80%</b> or more, Dan lets you know.</p>
+      <div class="t-sum" id="tSum"></div>
+      <form id="trackForm">
+        <label>Name this search<input name="label" maxlength="40" id="tLabel"/></label>
+        <label>Alert me when a car scores at least
+          <select name="min" id="tMinSel"><option value="70">70% match</option><option value="80" selected>80% match</option><option value="90">90% match</option></select></label>
+        <label>First name<input name="name" maxlength="40" autocomplete="given-name"/></label>
+        <label>Mobile for WhatsApp alerts<input name="phone" type="tel" inputmode="tel" pattern="(\+44|0)7[0-9 ]{9,12}" autocomplete="tel" placeholder="07..."/></label>
+        <label class="tick sm"><input type="checkbox" name="consent" id="tConsent"/> <span id="tConsentText"></span></label>
+        <button class="go" type="submit">Track this search</button>
+        <p class="hint">No number? Leave it blank and we will just show new matches here on this device next time you visit.</p>
+        <p class="form-msg" id="trackMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- saved searches -->
+<div class="sheet" id="saved" hidden role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="sheet-in narrow"><button class="x" data-close aria-label="Close">&times;</button>
+    <div class="d-body"><p class="eyebrow">Tracker</p><h2 id="sTitle">Your tracked searches</h2><ul class="saved-list" id="savedList"></ul></div></div>
+</div>
+
+<!-- Revvy -->
+<button class="revvy-fab" id="revvyFab" type="button" aria-label="Ask Revvy"><span class="g-revvy" aria-hidden="true"></span><span class="fab-t">Ask Revvy</span></button>
+<div class="chat" id="chat" hidden role="dialog" aria-modal="false" aria-labelledby="chatTitle">
+  <div class="chat-top g-chat-top"><div><b id="chatTitle">Revvy</b><small>Dan's finder assistant. A bot, and Dan reads every&nbsp;lead.</small></div><button class="x" id="chatClose" aria-label="Close chat">&times;</button></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chat-quick" id="chatQuick"></div>
+  <form class="chat-in" id="chatForm"><input id="chatText" placeholder="Ask Revvy anything" aria-label="Message Revvy" autocomplete="off"/><button type="submit" aria-label="Send">&rarr;</button></form>
+</div>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p><b>Dan Sells Finder</b> is run by Dan of Dan Sells, Sidcup, a BMW sales executive. Stock, prices and availability change daily and are confirmed by Dan before you buy.</p>
+    <p class="legal" id="brokerLine"></p>
+    <p class="legal">Monthly figures are shown only with the lender's full representative example. Where there is no full example we say Ask for a quote. Finance subject to status, 18+, UK residents.</p>
+    <p class="legal"><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></p>
+  </div>
+</footer>
+
+<script src="config.js?v=4"></script>
+<script src="../stock-core.js?v=41"></script>
+<script src="../dsfinance.js?v=41"></script>
+<script src="../swipe-drive/match-core.js?v=48"></script>
+<script src="../swipe-drive/std-brand.js?v=2"></script>
+<script src="../swipe-drive/chat/persona.js?v=1"></script>
+<script src="finder-score.js?v=3"></script>
+<script src="finder.js?v=4"></script>
+<script src="finder-revvy.js?v=3"></script>
+<script src="../swipe-drive/revvy-character.js?v=2"></script>
+</body>
+</html>

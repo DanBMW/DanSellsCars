@@ -1,0 +1,24 @@
+/* node finder/tests/score.test.js : the finder's scoring rules on the real stock files */
+globalThis.window = globalThis;
+const fs = require('fs'), path = require('path'), assert = require('assert');
+const root = path.join(__dirname, '..', '..');
+eval(fs.readFileSync(path.join(root, 'stock-core.js'), 'utf8'));
+eval(fs.readFileSync(path.join(root, 'swipe-drive', 'match-core.js'), 'utf8'));
+const FS = require('../finder-score.js'), M = globalThis.ctMatch;
+globalThis.ctDetails = JSON.parse(fs.readFileSync(path.join(root, 'automation', 'car-details.json'), 'utf8'));
+const d = JSON.parse(fs.readFileSync(path.join(root, 'lookup', 'std-stock.json'), 'utf8'));
+const cars = Object.values(d.cars).map((c) => Object.assign(c, { kind: 'used', id: c.reg }));
+let n = 0; const t = (name, fn) => { fn(); n++; console.log('ok', name); };
+t('no requirements: every car kept, no percentage', () => { const r = FS.rank(cars, {}); assert.ok(r.list.length > 0); assert.strictEqual(r.list[0].s.pct, null); });
+t('cash budget is a hard limit at 10% over', () => { const r = FS.rank(cars, { budget_type: 'cash', cash_gbp: 20000 }); assert.ok(r.list.every((x) => x.car.price_gbp <= 22000)); });
+t('in budget scores 100 when it is the only thing set', () => { const r = FS.rank(cars, { budget_type: 'cash', cash_gbp: 30000 }); const x = r.list.find((x) => x.car.price_gbp <= 30000); assert.strictEqual(x.s.pct, 100); });
+t('fuel only as a must removes other fuels', () => { const r = FS.rank(cars, { fuel: ['electric'], fuel_must: true }); assert.ok(r.list.length && r.list.every((x) => /electric/i.test(x.car.fuel))); });
+t('fuel as a preference keeps others, ranked lower', () => { const r = FS.rank(cars, { fuel: ['electric'] }); assert.ok(r.list.some((x) => !/electric/i.test(x.car.fuel))); assert.ok(/electric/i.test(r.list[0].car.fuel)); });
+t('mileage cap is hard', () => { const r = FS.rank(cars, { max_miles: 10000 }); assert.ok(r.list.every((x) => x.car.mileage_miles <= 10000)); });
+t('year from is hard', () => { const r = FS.rank(cars, { year_from: 2024 }); assert.ok(r.list.every((x) => M.carYear(x.car) >= 2024)); });
+t('a must have spec the car definitely lacks removes it, unknown keeps it with a note', () => { const r = FS.rank(cars, { specs: ['feat:towbar'], specs_must: ['feat:towbar'] }); assert.ok(r.list.every((x) => M.hasSpec(x.car, 'feat:towbar') !== false)); });
+t('breakdown adds up to the percentage', () => { const r = FS.rank(cars, { budget_type: 'monthly', monthly_gbp: 500, body: ['suv'], fuel: ['hybrid'], specs: ['feat:heated', 'sp:carplay'], max_miles: 30000 });
+  r.list.slice(0, 30).forEach((x) => { const got = x.s.parts.reduce((a, p) => a + p.got, 0), max = x.s.parts.reduce((a, p) => a + p.max, 0); assert.ok(Math.abs(Math.round(100 * got / max) - x.s.pct) <= 1, x.car.reg); }); });
+t('monthly figure only with a full representative example', () => { cars.forEach((c) => { const f = M.finance(c); if (f) assert.ok(f.example && /APR/i.test(f.example)); }); });
+t('search key is order independent', () => { assert.strictEqual(FS.searchKey({ body: ['suv', 'estate'], fuel: [] }), FS.searchKey({ fuel: [], body: ['estate', 'suv'] })); });
+console.log(n + ' passed');
