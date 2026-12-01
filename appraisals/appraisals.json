@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-01T12:01:56.084Z",
+  "captured": "2026-12-01T14:01:50.094Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "NJ18RXC",
+      "appraisedAt": "2026-12-01T12:41:09.437Z",
+      "make": "BMW",
+      "model": "X1",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--BAlCQHNh--/c_fill,h_300,w_300/v1796128874/Live/Appraisals/9678943/ce2b0160-163a-44e2-bacb-437c1633bf97.jpg"
+    },
     {
       "registration": "LX25KCN",
       "appraisedAt": "2026-12-01T10:21:00.377Z",
@@ -373,16 +383,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--rarlaGzw--/c_fill,h_300,w_300/v1795441835/Live/Appraisals/9663786/5ce013e2-21bc-4859-8284-9bace0414cfa.jpg"
-    },
-    {
-      "registration": "NJ18RXC",
-      "appraisedAt": "2026-11-23T13:32:27.186Z",
-      "make": "BMW",
-      "model": "X1",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
       "registration": "LV71BNU",
