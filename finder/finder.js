@@ -84,7 +84,7 @@
   }
   function liveCount() {
     if (!S.ready) { $('#goText').innerHTML = 'Show my matches'; return; }
-    setTimeout(barSpace, 0);
+    setTimeout(placeFab, 0);
     var r = rankNow(), n = r.list.length, strong = r.list.filter(function (x) { return x.s.pct == null || x.s.pct >= 80; }).length;
     $('#goText').innerHTML = n ? 'Show my <b>' + n + '</b> match' + (n === 1 ? '' : 'es') + (FS.setCount(req()) ? '<span class="sub2">' + strong + ' at 80% or more</span>' : '') : 'No exact matches yet, see what is close';
     window.dispatchEvent(new CustomEvent('dsf:req', { detail: { count: n } }));
@@ -109,11 +109,23 @@
     $('#postcode').addEventListener('change', function () { R.postcode = this.value.trim().toUpperCase(); saveR(); distance(); });
     $('#moreSpecs').addEventListener('click', function () { showAll.specs = !showAll.specs; caps(); });
     $('#moreModels').addEventListener('click', function () { showAll.models = !showAll.models; caps(); });
-    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { caps(); barSpace(); }, 120); });
+    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { caps(); placeFab(); }, 120); });
     $('#goBtn').addEventListener('click', function () { showResults(); });
     $('#heroRevvy').addEventListener('click', function () { window.dsfRevvy && window.dsfRevvy.open('setup'); });
   }
   /* the sticky bar's real height, so the Revvy button sits above it and the form ends clear of both */
+  /* one Revvy button, never floating over content: on the form it sits in the sticky bar (label only at the very top,
+     a round icon once you scroll); on results it is a round icon in the sticky header beside WhatsApp Dan */
+  function placeFab() { var f = $('#revvyFab'); if (!f) return; var res = document.body.classList.contains('res');
+    var host = res ? $('.top-act') : $('.sticky-go'), before = res ? $('#topWa') : $('#goBtn');
+    if (f.parentNode !== host) host.insertBefore(f, before);
+    var ic = res || window.scrollY > 40 || window.innerWidth < 340;
+    if (!ic) { f.classList.remove('ic'); ic = !fits(f); }
+    if (f.classList.contains('ic') !== ic) f.classList.toggle('ic', ic); barSpace(); }
+  /* the label only shows where it covers nothing: wholly inside the solid bar, with Show my matches still on one line */
+  function fits(f) { var a = f.getBoundingClientRect(), b = $('.sticky-go').getBoundingClientRect(), g = $('#goBtn').getBoundingClientRect();
+    return a.top >= b.top && a.bottom <= b.bottom && a.right <= g.left && g.height <= 70; }
+  window.addEventListener('scroll', function () { placeFab(); }, { passive: true });
   function barSpace() { var b = $('.sticky-go'); if (b) document.documentElement.style.setProperty('--bar-h', b.offsetHeight + 'px'); }
   /* distance to Sidcup from a postcode (postcodes.io, public, no key). It never filters cars: Dan hands every car over in Sidcup. */
   var DIST = null;
@@ -159,7 +171,7 @@
   function showResults(opts) {
     opts = opts || {}; var y0 = window.scrollY; if (!S.ready) { $('#goText').textContent = 'Loading stock, one moment'; return loading.then(function () { showResults(opts); }); }
     var res = rankNow(); S.last = res; S.list = res.list; S.shown = 12;
-    $('#viewReq').hidden = true; $('#viewRes').hidden = false; document.body.classList.add('res'); window.scrollTo(0, opts.keep ? y0 : 0);
+    $('#viewReq').hidden = true; $('#viewRes').hidden = false; document.body.classList.add('res'); window.scrollTo(0, opts.keep ? y0 : 0); placeFab();
     var n = res.list.length, top = n && res.list[0].s.pct;
     var strong = res.list.filter(function (x) { return x.s.pct != null && x.s.pct >= 80; }).length, scored = FS.setCount(req()) > 0;
     $('#resTitle').textContent = !n ? 'Nothing matches every must have' : scored && strong ? strong + ' strong match' + (strong === 1 ? '' : 'es') : n + ' car' + (n === 1 ? '' : 's') + ' for you';
@@ -187,7 +199,7 @@
     w.classList.toggle('more', more); $('#sumMore').hidden = !more;
     var hidden = $$('span', el).filter(function (s) { return s.offsetLeft + s.offsetWidth > el.scrollLeft + el.clientWidth + 2; }).length;
     $('#sumMore').textContent = hidden ? '+' + hidden + ' more' : 'More'; }
-  function backToReq() { $('#viewRes').hidden = true; $('#viewReq').hidden = false; document.body.classList.remove('res'); drawReq(); barSpace(); if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); }
+  function backToReq() { $('#viewRes').hidden = true; $('#viewReq').hidden = false; document.body.classList.remove('res'); drawReq(); placeFab(); if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); }
 
   /* ---------- lead hand off: WhatsApp first, then a call request on WhatsApp, then the enquiry form ---------- */
   function waText(c, s) {
@@ -323,7 +335,7 @@
     if (CFG.PREVIEW) $('#pvRibbon').hidden = false;
     $('#topWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Dan, I am using Dan Sells Finder and would like some help.');
     $('#brokerLine').textContent = M.STD_BROKER;
-    bindReq(); drawReq(); barSpace(); if (R.postcode) distance();
+    bindReq(); drawReq(); placeFab(); if (R.postcode) distance();
     $('#cards').addEventListener('click', function (e) { var li = e.target.closest('.car'); if (li) openCar(li.dataset.id); });
     $('#cards').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var li = e.target.closest('.car'); if (li) openCar(li.dataset.id); } });
     $('#moreCars').addEventListener('click', function () { S.shown += 12; drawCards(); });
