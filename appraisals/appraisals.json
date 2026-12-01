@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-01T10:01:55.435Z",
+  "captured": "2026-12-01T12:01:56.084Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LX25KCN",
+      "appraisedAt": "2026-12-01T10:21:00.377Z",
+      "make": "BMW",
+      "model": "4 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "BG69FRN",
       "appraisedAt": "2026-12-01T09:03:19.857Z",
