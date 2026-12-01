@@ -169,7 +169,7 @@
   function ctaHTML(c, s) {
     return '<a class="c-wa" target="_blank" rel="noopener" data-lead="whatsapp" href="' + waHref(c, s) + '">' + WA_SVG + 'WhatsApp Dan about this car</a>' +
       '<div class="row"><a target="_blank" rel="noopener" data-lead="call" href="' + calHref(c) + '">Book a call</a><button type="button" data-lead="enquiry" data-enq="' + esc(c.id || c.reg) + '">Send an enquiry</button></div>' +
-      '<p class="cta-note">Dan of Dan Sells, Sidcup replies personally, usually within the hour in opening times.</p>'; }
+      '<p class="cta-note">Dan of Dan Sells, Sidcup replies to every message personally.</p>'; }
 
   /* ---------- car detail ---------- */
   function findCar(id) { for (var i = 0; i < S.cars.length; i++) if ((S.cars[i].id || S.cars[i].reg) === id) return S.cars[i]; return null; }
