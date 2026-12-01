@@ -71,6 +71,13 @@ async function main() {
   const nowMs = process.env.NOW ? Date.parse(process.env.NOW) : Date.now();
   const n = R.london(new Date(nowMs));
   console.log('UK now', n.date, n.dow, Math.floor(n.mins / 60) + ':' + String(n.mins % 60).padStart(2, '0'));
+  /* "Reload every screen" from a manual run (Dan, 1 December 2026: "Push refresh"): the
+     same timestamp the board's manager panel writes. Screens act on one newer than their
+     own load and under two minutes old, so it is the real clock, written first thing. */
+  if (process.env.BOARD_RELOAD) {
+    if (DRY) console.log('[dry] would reload every board screen');
+    else { await db.ref('boardcontrol/reload').set(Date.now()); console.log('Board: reload every screen sent'); }
+  }
 
   TEST = (await db.ref('lockup/config/testMode').get()).val() !== false;
   ROOT = TEST ? 'lockupTest' : 'lockup';

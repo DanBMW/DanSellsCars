@@ -28,6 +28,10 @@ on:
         description: 'Send the one-off showroom cover launch email to the live team (once only)'
         type: boolean
         default: false
+      board_reload:
+        description: 'Reload every screen showing the team board (the manager panel button)'
+        type: boolean
+        default: false
 
 # read only: the forecourt check asks the GitHub API when this morning's used car
 # Routine last committed its stock files (scripts/forecourt-auto.js stockFresh)
@@ -59,5 +63,6 @@ jobs:
           ROTA_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.rota_now && '1' || '' }}
           LAUNCH_EMAIL: ${{ github.event_name == 'workflow_dispatch' && inputs.launch_email && '1' || '' }}
           RECEPTION_RESET: ${{ github.event_name == 'workflow_dispatch' && inputs.reception_reset || '' }}
+          BOARD_RELOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.board_reload && '1' || '' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
           
