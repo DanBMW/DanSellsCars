@@ -1095,11 +1095,17 @@ body.haslock.hasticker .radio-fab{bottom:100px}
   font-size:clamp(4.2rem,14vw,9.4rem);text-shadow:0 0 36px rgba(224,179,82,.4),0 4px 0 rgba(0,0,0,.35);
   opacity:0;transform:translate3d(0,18px,0);
   animation:welcomeIn .7s ease .15s forwards;animation-play-state:paused}
-.welcomeview.show .welcome-kick,.welcomeview.show .welcome-title{animation-play-state:running}
+.welcome-alts{margin:clamp(18px,3.2vh,34px) 0 0;color:rgba(255,255,255,.62);line-height:1.55;
+  font-size:clamp(.85rem,1.45vw,1.2rem);max-width:880px;text-wrap:balance;
+  opacity:0;transform:translate3d(0,14px,0);
+  animation:welcomeIn .7s ease .6s forwards;animation-play-state:paused}
+.welcome-alts span{display:block;margin-bottom:6px;font-family:var(--display);font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold);font-size:.78em}
+.welcomeview.show .welcome-kick,.welcomeview.show .welcome-title,.welcomeview.show .welcome-alts{animation-play-state:running}
 @keyframes welcomeIn{to{opacity:1;transform:translate3d(0,0,0)}}
 @media(prefers-reduced-motion:reduce){
   .welcomeview{transition:none}
-  .welcome-kick,.welcome-title{animation:none;opacity:1;transform:none}
+  .welcome-kick,.welcome-title,.welcome-alts{animation:none;opacity:1;transform:none}
 }
 
 /* ---------- birthday ---------- */
@@ -2099,6 +2105,8 @@ body.premiere .rcrota{display:none!important}
   <div class="welcome-inner">
     <div class="welcome-kick">Welcome to the team</div>
     <div class="welcome-title">Patryk</div>
+    <!-- the running joke (Dan, 1 December 2026): 50 ways to spell it, none of them Patryk -->
+    <div class="welcome-alts"><span>Also known as</span>Patrick, Patrik, Patric, Patryck, Patrych, Patrique, Padraig, Pattrick, Patrikk, Patryyk, Pyatrik, Petryk, Patreek, Patreik, Pahtrik, Patryq, Partyk, Paytrick, Pattryk, Patryke, Patryik, Patrigk, P&auml;tryk, Patrek, Petrick, Patrijk, Patriek, Patrycks, Patrock, Patryx, Pateryk, Pratyk, Patryc, Paddyrick, Patterick, Patrikc, Patrykk, Ptaryk, Patyrk, Patreck, Patruk, Patrich, Patrickk, Paatryk, Patreyk, Patryque, Patrikas, Pattryck, Patriyk, Pawtrick</div>
   </div>
 </div>
 
