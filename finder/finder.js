@@ -183,7 +183,7 @@
     window.dispatchEvent(new CustomEvent('dsf:results', { detail: res }));
   }
   function cardHTML(x, i) { var c = x.car, s = x.s, ph = img(c);
-    var chips = s.why.slice(0, 4).map(function (w) { return '<span>' + esc(w) + '</span>'; }).concat(s.miss.slice(0, 2).map(function (w) { return '<span class="x">' + esc(w) + '</span>'; }), s.notes.slice(0, 1).map(function (w) { return '<span class="u">' + esc(w) + '</span>'; })).join('');
+    var chips = s.why.slice(0, 4).map(function (w) { return '<span>' + esc(w) + '</span>'; }).concat(s.miss.slice(0, 2).map(function (w) { return '<span class="miss">' + esc(w) + '</span>'; }), s.notes.slice(0, 1).map(function (w) { return '<span class="u">' + esc(w) + '</span>'; })).join('');
     var badge = c.kind === 'new_stock' ? '<span class="badge new">Brand new</span>' : (M.justArrived && M.justArrived(c) ? '<span class="badge">Just arrived</span>' : '');
     return '<li class="car" data-id="' + esc(c.id || c.reg) + '" tabindex="0"><div class="ph' + (ph ? '' : ' noimg') + '"' + (ph ? ' style="background-image:url(\'' + esc(ph) + '\')"' : '') + '>' + (ph ? '' : 'Photos coming soon') + badge + ringHTML(s.pct) + '<span class="rank">#' + (i + 1) + '</span></div>' +
       '<div class="cb"><h3>' + nb(carTitle(c)) + '</h3><p class="meta">' + esc(carMeta(c)) + '</p>' + priceHTML(c, s) + '<div class="why">' + chips + '</div></div></li>'; }

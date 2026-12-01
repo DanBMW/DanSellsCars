@@ -1294,7 +1294,7 @@ px_valuation_from_dan: c.px_valuation_gbp == null ? '' : M.gbp(c.px_valuation_gb
   /* ---------------- staff ---------------- */
   function setActing(id) { return store.customers().then(function (l) { S.cust = l.find(function (c) { return c.id === id; }) || null; sessionStorage.setItem('ctActing', id); S.deck = []; S.relax = null; return loadCust(); }); }
   /* New enquiries: Find my BMW and Tell me when it arrives sign ups (customers.desk.enquiry) nobody has actioned yet */
-  var ENQ_SRC = { referral: 'Referral', 'find-my-bmw': 'Find my BMW', alerts: 'Stock alert', home: 'Stock alert, homepage', 'new-cars': 'Stock alert, new cars', 'new-cars-empty': 'Stock alert, new cars', stock: 'Stock alert, used stock', 'stock-empty': 'Stock alert, used stock' };
+  var ENQ_SRC = { referral: 'Referral', 'find-my-bmw': 'Find my BMW', 'dan-sells-finder': 'Dan Sells Finder', alerts: 'Stock alert', home: 'Stock alert, homepage', 'new-cars': 'Stock alert, new cars', 'new-cars-empty': 'Stock alert, new cars', stock: 'Stock alert, used stock', 'stock-empty': 'Stock alert, used stock' };
   function enqSource(s) { s = String(s || '').replace(/^alert:/, ''); return ENQ_SRC[s] || (s ? 'Stock alert, ' + s : 'Website'); }
   function enqWhen(at) { var d = new Date(at); if (isNaN(d)) return ''; var mins = Math.round((Date.now() - d) / 60000);
     return mins < 60 ? (mins <= 1 ? 'just now' : mins + ' minutes ago') : mins < 1440 ? Math.round(mins / 60) + (Math.round(mins / 60) === 1 ? ' hour ago' : ' hours ago') : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); }
