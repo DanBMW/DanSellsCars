@@ -15,38 +15,38 @@
   var m = /[?&]reg=([A-Za-z0-9]+)/.exec(q);
   location.replace('/finder/' + (m ? '?car=' + encodeURIComponent(m[1].toUpperCase()) : ''));
 })();</script>
-<title>SwipeToDrive BETA | Find your perfect BMW</title>
-<meta name="description" content="Swipe through 600+ BMWs in and around London. Match, then book a test drive.">
+<title>Dan Sells Finder | BMW stock matched to you</title>
+<meta name="description" content="Dan's live BMW stock, matched to you. Dan of Dan Sells, Sidcup.">
 <link rel="canonical" href="https://dan-sells.co.uk/swipe-drive/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="SwipeToDrive">
-<meta property="og:title" content="SwipeToDrive BETA | Find your perfect BMW">
-<meta property="og:description" content="Swipe through 600+ BMWs in and around London. Match, then book a test drive.">
+<meta property="og:site_name" content="Dan Sells Finder">
+<meta property="og:title" content="Dan Sells Finder | BMW stock matched to you">
+<meta property="og:description" content="Dan's live BMW stock, matched to you. Dan of Dan Sells, Sidcup.">
 <meta property="og:url" content="https://dan-sells.co.uk/swipe-drive/">
-<meta property="og:image" content="https://dan-sells.co.uk/swipe-drive/img/og-1200x630.jpg?v=2">
+<meta property="og:image" content="https://dan-sells.co.uk/swipe-drive/img/og-1200x630.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SwipeToDrive BETA. Find your perfect BMW.">
+<meta property="og:image:alt" content="Dan Sells Finder. BMW stock matched to you.">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SwipeToDrive BETA | Find your perfect BMW">
-<meta name="twitter:description" content="Swipe through 600+ BMWs in and around London. Match, then book a test drive.">
-<meta name="twitter:image" content="https://dan-sells.co.uk/swipe-drive/img/og-1200x630.jpg?v=2">
-<meta name="twitter:image:alt" content="SwipeToDrive BETA. Find your perfect BMW.">
+<meta name="twitter:title" content="Dan Sells Finder | BMW stock matched to you">
+<meta name="twitter:description" content="Dan's live BMW stock, matched to you. Dan of Dan Sells, Sidcup.">
+<meta name="twitter:image" content="https://dan-sells.co.uk/swipe-drive/img/og-1200x630.jpg?v=3">
+<meta name="twitter:image:alt" content="Dan Sells Finder. BMW stock matched to you.">
 <meta name="theme-color" content="#0a0c0f">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/logo.svg?v=10" type="image/svg+xml">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/logo.svg?v=11" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="SwipeToDrive">
+<meta name="apple-mobile-web-app-title" content="DS Finder">
 <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" href="icons/splash-1170x2532.png">
 <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" href="icons/splash-1290x2796.png">
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" href="icons/splash-750x1334.png">
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=51">
+<link rel="stylesheet" href="app.css?v=52">
 <link rel="stylesheet" href="revvy-character.css?v=2">
 <link rel="stylesheet" href="premium-actions.css?v=1">
 <link rel="stylesheet" href="px-capture.css?v=3">
@@ -56,17 +56,20 @@
 <link rel="stylesheet" href="premium.css?v=7">
 <link rel="stylesheet" href="guest-free.css?v=1">
 <link rel="stylesheet" href="card-premium.css?v=1">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@400,500&f[]=satoshi@400,500,700&display=swap">
+<link rel="stylesheet" href="finder-skin.css?v=1">
 <script src="../motion.js?v=1" defer></script>
 <!-- Google Analytics loads only after the visitor accepts the cookie bar (consent.js) -->
-<script src="consent.js?v=1" defer></script>
+<script src="consent.js?v=2" defer></script>
 <script src="../analytics.js" defer></script>
 </head>
 <body class="ct">
-<script src="intro/intro.js?v=2"></script>
-<div class="ct-loader" id="loader" role="status" aria-label="Loading SwipeToDrive"><svg class="ct-wheel" viewBox="0 0 100 100" width="76" height="76" aria-hidden="true"><circle cx="50" cy="50" r="47" class="w-tyre"/><circle cx="50" cy="50" r="36" class="w-rim"/><g class="w-spokes"><path d="M50 50 L46 16 L54 16 Z" transform="rotate(0 50 50)"/><path d="M50 50 L46 16 L54 16 Z" transform="rotate(72 50 50)"/><path d="M50 50 L46 16 L54 16 Z" transform="rotate(144 50 50)"/><path d="M50 50 L46 16 L54 16 Z" transform="rotate(216 50 50)"/><path d="M50 50 L46 16 L54 16 Z" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" class="w-hub"/><circle cx="50" cy="44" r="1.6" class="w-nut" transform="rotate(36 50 50)"/><circle cx="50" cy="44" r="1.6" class="w-nut" transform="rotate(108 50 50)"/><circle cx="50" cy="44" r="1.6" class="w-nut" transform="rotate(180 50 50)"/><circle cx="50" cy="44" r="1.6" class="w-nut" transform="rotate(252 50 50)"/><circle cx="50" cy="44" r="1.6" class="w-nut" transform="rotate(324 50 50)"/></svg><p>Warming up the engine</p></div>
+<script src="intro/intro.js?v=3"></script>
+<div class="ct-loader" id="loader" role="status" aria-label="Loading Dan Sells Finder"><svg class="ct-wheel" viewBox="0 0 100 100" width="76" height="76" aria-hidden="true"><circle cx="50" cy="50" r="47" class="w-tyre"/><circle cx="50" cy="50" r="36" class="w-rim"/><g class="w-spokes"><path d="M50 50 L46 16 L54 16 Z" transform="rotate(0 50 50)"/><path d="M50 50 L46 16 L54 16 Z" transform="rotate(72 50 50)"/><path d="M50 50 L46 16 L54 16 Z" transform="rotate(144 50 50)"/><path d="M50 50 L46 16 L54 16 Z" transform="rotate(216 50 50)"/><path d="M50 50 L46 16 L54 16 Z" transform="rotate(288 50 50)"/></g><circle cx="50" cy="50" r="9" class="w-hub"/><circle cx="50" cy="44" r="1.6" class="w-nut" transform="rotate(36 50 50)"/><circle cx="50" cy="44" r="1.6" class="w-nut" transform="rotate(108 50 50)"/><circle cx="50" cy="44" r="1.6" class="w-nut" transform="rotate(180 50 50)"/><circle cx="50" cy="44" r="1.6" class="w-nut" transform="rotate(252 50 50)"/><circle cx="50" cy="44" r="1.6" class="w-nut" transform="rotate(324 50 50)"/></svg><p>Warming up the engine</p></div>
 <div class="ct-app" id="app">
   <header class="ct-top">
-    <div class="ct-brand"><img class="ct-logo" src="icons/logo.svg?v=10" width="32" height="32" alt=""><span class="ct-brand-t"><span class="ct-brand-w">SwipeTo<b>Drive</b><span class="ct-beta" aria-label="beta">BETA</span></span><small>BMW stock, matched to you</small></span></div>
+    <div class="ct-brand ds-brand" aria-label="Dan Sells Finder"><span class="ds-mark" aria-hidden="true">DS</span><span class="ct-brand-t"><b>Dan Sells</b><small>Finder</small></span></div>
     <div class="ct-acting" id="acting" hidden></div>
     <button class="ct-install-btn" id="installBtn" type="button" hidden>Install the app</button>
   </header>
@@ -75,7 +78,7 @@
   <!-- 0. public start: browse first, no account (guest) -->
   <section class="ct-screen ct-start" data-screen="start" hidden>
     <div class="ct-hero ct-start-hero" data-step="0">
-      <div class="ct-hero-media" aria-hidden="true"><img src="img/hero-i7-800.webp" srcset="img/hero-i7-800.webp 800w, img/hero-i7.webp 1280w" sizes="(min-width:520px) 520px, 100vw" alt="" width="1280" height="812" fetchpriority="high" decoding="async"><span class="ct-hud ct-hud-tl">SWIPETODRIVE</span><span class="ct-hud ct-hud-tr">BETA</span><span class="ct-hud-line"></span></div><a class="ct-credit" href="https://commons.wikimedia.org/wiki/File:BMW_i7_xDrive60_1X7A6822.jpg" target="_blank" rel="noopener">Photo: Alexander-93, CC BY-SA 4.0</a>
+      <div class="ct-hero-media" aria-hidden="true"><img src="img/hero-i7-800.webp" srcset="img/hero-i7-800.webp 800w, img/hero-i7.webp 1280w" sizes="(min-width:520px) 520px, 100vw" alt="" width="1280" height="812" fetchpriority="high" decoding="async"><span class="ct-hud ct-hud-tl">DAN SELLS FINDER</span><span class="ct-hud ct-hud-tr">LIVE STOCK</span><span class="ct-hud-line"></span></div><a class="ct-credit" href="https://commons.wikimedia.org/wiki/File:BMW_i7_xDrive60_1X7A6822.jpg" target="_blank" rel="noopener">Photo: Alexander-93, CC BY-SA 4.0</a>
       <p class="ct-eyebrow">600+ BMWs in and around London</p>
       <h1>Find your perfect BMW.</h1>
       <p>Swipe through real cars straight away. No account and no questions. Revvy learns your taste as you go.</p>
@@ -115,7 +118,7 @@
   <!-- 1. sign in -->
   <section class="ct-screen" data-screen="signin">
     <div class="ct-hero">
-      <div class="ct-hero-media" aria-hidden="true"><img src="img/hero-i7-800.webp" srcset="img/hero-i7-800.webp 800w, img/hero-i7.webp 1280w" sizes="(min-width:520px) 520px, 100vw" alt="" width="1280" height="812" fetchpriority="high" decoding="async"><span class="ct-hud ct-hud-tl">SWIPETODRIVE</span><span class="ct-hud ct-hud-tr">LIVE STOCK</span><span class="ct-hud-line"></span></div><a class="ct-credit" href="https://commons.wikimedia.org/wiki/File:BMW_i7_xDrive60_1X7A6822.jpg" target="_blank" rel="noopener">Photo: Alexander-93, CC BY-SA 4.0</a>
+      <div class="ct-hero-media" aria-hidden="true"><img src="img/hero-i7-800.webp" srcset="img/hero-i7-800.webp 800w, img/hero-i7.webp 1280w" sizes="(min-width:520px) 520px, 100vw" alt="" width="1280" height="812" fetchpriority="high" decoding="async"><span class="ct-hud ct-hud-tl">DAN SELLS FINDER</span><span class="ct-hud ct-hud-tr">LIVE STOCK</span><span class="ct-hud-line"></span></div><a class="ct-credit" href="https://commons.wikimedia.org/wiki/File:BMW_i7_xDrive60_1X7A6822.jpg" target="_blank" rel="noopener">Photo: Alexander-93, CC BY-SA 4.0</a>
       <p class="ct-eyebrow">Real BMW stock, Approved Used and brand new</p>
       <h1>Find the BMW you will fall for.</h1>
       <p>Tell me what you want, swipe through cars that fit, and I will do the rest.</p>
@@ -155,7 +158,7 @@
         <label class="ct-f"><span>Postcode <em class="ct-opt">optional</em></span><input name="postcode" autocomplete="postal-code"></label>
       </fieldset>
       <fieldset data-staff-only hidden id="consentBox"><legend>Messaging</legend>
-        <label class="ct-check"><input type="checkbox" id="commsConsent" name="comms_consent"> <span>The customer has agreed that I can message them, and that I can set them up on SwipeToDrive so they can use it themselves.</span></label>
+        <label class="ct-check"><input type="checkbox" id="commsConsent" name="comms_consent"> <span>The customer has agreed that I can message them, and that I can set them up on Dan Sells Finder so they can use it themselves.</span></label>
         <p class="ct-hint" id="commsConsentNote">Leave this unticked and nothing is ever sent to them. You can still print their customer page.</p>
       </fieldset>
       <details class="ct-sec" data-sec="budget"><summary>Budget <em class="ct-opt">optional</em></summary><div class="ct-sec-b">
@@ -353,7 +356,7 @@
       <button class="ct-btn" type="submit">Invite</button>
       <p class="ct-msg" id="invMsg" role="status"></p>
       <div class="ct-card-lite ct-share" id="invShare" hidden>
-        <p><b>Send this yourself.</b> SwipeToDrive does not email invites.</p>
+        <p><b>Send this yourself.</b> Dan Sells Finder does not email invites.</p>
         <p id="invShareText"></p>
         <div class="ct-row"><a class="ct-btn ct-wa" id="invWa" target="_blank" rel="noopener" href="#">Share on WhatsApp</a><button class="ct-btn ct-btn-ghost" type="button" id="invCopy">Copy invite message</button></div>
       </div>
@@ -367,7 +370,7 @@
       <h2 id="gmTitle">You are browsing as a guest</h2>
       <p class="ct-sub" id="gmSub">Your answers and swipes are saved on this phone only.</p>
       <div class="ct-revvy-row" data-revvy-row hidden><button class="ct-revvy" type="button" data-revvy><img src="icons/icon-192.png" alt="">Chat to Revvy</button></div>
-      <div class="ct-row"><a class="ct-btn ct-wa" target="_blank" rel="noopener" id="gmWa" href="https://wa.me/447827138197?text=Hi%2C%20I%27m%20looking%20for%20my%20next%20BMW%20on%20SwipeToDrive.">WhatsApp us</a></div>
+      <div class="ct-row"><a class="ct-btn ct-wa" target="_blank" rel="noopener" id="gmWa" href="https://wa.me/447827138197?text=Hi%2C%20I%27m%20looking%20for%20my%20next%20BMW%20on%20Dan%20Sells%20Finder.">WhatsApp us</a></div>
       <div class="ct-card-lite" id="gmSummary"></div>
       <div class="ct-row"><button class="ct-btn" type="button" id="gmSave">Save my details</button><a class="ct-btn ct-btn-ghost" href="#start" id="gmEdit">Change my answers</a></div>
       <h3>Keep your swipes on any device</h3>
@@ -388,7 +391,7 @@
 </div>
 
 <div class="ct-sheet" id="sheet" hidden><div class="ct-sheet-in" role="dialog" aria-modal="true" aria-label="Car details"><button class="ct-x" type="button" data-close aria-label="Close">&times;</button><div id="sheetBody"></div></div></div>
-<div class="ct-match" id="matchModal" hidden><canvas id="confetti"></canvas><div class="ct-match-in"><h2>It's a match!</h2><div class="ct-match-pics"><img id="mmCar" alt=""><span class="ct-match-heart"><svg class="pa-ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 6.9a4.2 4.2 0 0 1 7.5 2.6c0 5.4-7.5 10-7.5 10z"/></svg></span><img src="icons/icon-192.png" alt="SwipeToDrive"></div><p id="mmText"></p><button class="ct-btn ct-btn-big ct-short" id="mmSave" type="button" hidden>Save it</button><a class="ct-btn ct-btn-big ct-short" id="mmShort" href="#matches" data-close>View shortlist</a><a class="ct-btn ct-wa" id="mmWa" target="_blank" rel="noopener"><svg class="pa-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18.5l1.2-3.4A7.5 7.5 0 1 1 9 18z"/></svg>Message on WhatsApp</a><a class="ct-btn ct-td" id="mmTd" target="_blank" rel="noopener"><svg class="pa-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Book a test drive</a><button class="ct-btn ct-btn-ghost" type="button" data-close>Keep swiping</button></div></div>
+<div class="ct-match" id="matchModal" hidden><canvas id="confetti"></canvas><div class="ct-match-in"><h2>It's a match!</h2><div class="ct-match-pics"><img id="mmCar" alt=""><span class="ct-match-heart"><svg class="pa-ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 6.9a4.2 4.2 0 0 1 7.5 2.6c0 5.4-7.5 10-7.5 10z"/></svg></span><img src="icons/icon-192.png" alt="Dan Sells Finder"></div><p id="mmText"></p><button class="ct-btn ct-btn-big ct-short" id="mmSave" type="button" hidden>Save it</button><a class="ct-btn ct-btn-big ct-short" id="mmShort" href="#matches" data-close>View shortlist</a><a class="ct-btn ct-wa" id="mmWa" target="_blank" rel="noopener"><svg class="pa-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18.5l1.2-3.4A7.5 7.5 0 1 1 9 18z"/></svg>Message on WhatsApp</a><a class="ct-btn ct-td" id="mmTd" target="_blank" rel="noopener"><svg class="pa-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Book a test drive</a><button class="ct-btn ct-btn-ghost" type="button" data-close>Keep swiping</button></div></div>
 <div class="ct-rvp" id="revvyPrompt" hidden><div class="ct-rvp-scrim" data-rvp-later></div>
   <div class="ct-rvp-card" role="dialog" aria-modal="true" aria-labelledby="rvpTitle" aria-describedby="rvpP">
     <div class="ct-rvp-hud" aria-hidden="true"><span>REVVY</span><span>PROFILE 01</span></div>
@@ -424,10 +427,10 @@
     <button class="ct-btn ct-btn-ghost" type="button" data-ask-x>Keep swiping</button>
   </div>
 </div></div>
-<div class="ct-ios" id="iosGuide" hidden><div class="ct-ios-in"><button class="ct-x" type="button" data-close aria-label="Close">&times;</button><h2>Add SwipeToDrive to your Home Screen</h2><p>On iPhone, alerts only work once the app is on your Home Screen. It takes ten seconds:</p>
+<div class="ct-ios" id="iosGuide" hidden><div class="ct-ios-in"><button class="ct-x" type="button" data-close aria-label="Close">&times;</button><h2>Add Dan Sells Finder to your Home Screen</h2><p>On iPhone, alerts only work once the app is on your Home Screen. It takes ten seconds:</p>
   <ol><li><span class="ct-ios-ico"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3v12M7 8l5-5 5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M5 12v8h14v-8" stroke="currentColor" stroke-width="2" fill="none"/></svg></span>Tap the <b>Share</b> button in Safari's toolbar.</li>
   <li><span class="ct-ios-ico">&#x2795;</span>Scroll down and tap <b>Add to Home Screen</b>.</li>
-  <li><span class="ct-ios-ico"><img src="icons/icon-192.png" width="22" height="22" alt=""></span>Tap <b>Add</b>, then open SwipeToDrive from your Home Screen and turn on alerts.</li></ol>
+  <li><span class="ct-ios-ico"><img src="icons/icon-192.png" width="22" height="22" alt=""></span>Tap <b>Add</b>, then open Dan Sells Finder from your Home Screen and turn on alerts.</li></ol>
   <div class="ct-ios-arrow" aria-hidden="true">&darr;</div></div></div>
 <div class="ct-match ct-buym" id="buyModal" hidden><div class="ct-match-in">
   <div id="buyAsk"><h2 id="buyTitle">Buy this car?</h2><p id="buyText"></p><button class="ct-btn ct-btn-big" id="buyYes" type="button">Yes, buy this car</button><button class="ct-btn ct-btn-ghost" type="button" data-close>Not yet</button></div>
@@ -448,23 +451,23 @@
 <script src="chat/profile-save.js?v=41"></script>
 <script src="../stock-core.js?v=41"></script>
 <script src="../dsfinance.js?v=41"></script>
-<script src="match-core.js?v=48"></script>
+<script src="match-core.js?v=49"></script>
 <script src="std-brand.js?v=2"></script>
-<script src="alert-save.js?v=41"></script>
+<script src="alert-save.js?v=42"></script>
 <script src="guest-free.js?v=1"></script>
 <script src="card-premium.js?v=1"></script>
-<script src="app.js?v=63"></script>
+<script src="app.js?v=64"></script>
 <script src="../product-email.js?v=42"></script>
 <script src="../quote-email.js?v=41"></script>
 <script src="../email-signature.js?v=2"></script>
 <script src="crm/followups-core.js?v=51"></script>
-<script src="nostock-ui.js?v=42"></script>
+<script src="nostock-ui.js?v=43"></script>
 <script src="revvy-flow.js?v=43"></script>
-<script src="revvy.js?v=43"></script>
+<script src="revvy.js?v=44"></script>
 <script src="revvy-character.js?v=2"></script>
 <script src="px-capture.js?v=3"></script>
-<script src="crm/hub.js?v=48"></script>
-<script src="crm/followups-ui.js?v=49"></script>
-<script src="crd.js?v=2"></script>
+<script src="crm/hub.js?v=49"></script>
+<script src="crm/followups-ui.js?v=50"></script>
+<script src="crd.js?v=3"></script>
 </body>
 </html>

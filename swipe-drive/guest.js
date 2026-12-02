@@ -44,7 +44,7 @@
       (c.finance ? '<div class="g-fin"><b>' + esc(c.finance.headline) + '</b><strong>Representative example.</strong> ' + esc(c.finance.example) + (c.finance.legal ? ' ' + esc(c.finance.legal) : '') + '</div>' : c.maybe ? '<div class="g-maybe">' + MAYBE + '</div>' : '') +
       '<dl>' + rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
       '<button type="button" class="g-btn" id="g-buy">Buy this car</button><p class="g-ok" id="g-buy-msg" role="status"></p>' +
-      '<a class="g-btn g-ghost g-wa3" target="_blank" rel="noopener" href="https://wa.me/' + esc(S.wa) + '?text=' + encodeURIComponent('Hi, I like the ' + c.model + (c.reg && c.kind !== 'new_stock' ? ', reg ' + c.reg : '') + ' on SwipeToDrive. Is it still available?') + '">WhatsApp us about this car</a>' +
+      '<a class="g-btn g-ghost g-wa3" target="_blank" rel="noopener" href="https://wa.me/' + esc(S.wa) + '?text=' + encodeURIComponent('Hi, I like the ' + c.model + (c.reg && c.kind !== 'new_stock' ? ', reg ' + c.reg : '') + ' on Dan Sells Finder. Is it still available?') + '">WhatsApp us about this car</a>' +
       '<div class="g-acts"><button type="button" class="g-round g-pass" id="g-s-pass" aria-label="Pass"><svg class="pa-ic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button><button type="button" class="g-round g-like" id="g-s-like" aria-label="Like"><svg class="pa-ic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 6.9a4.2 4.2 0 0 1 7.5 2.6c0 5.4-7.5 10-7.5 10z"/></svg></button></div></div>';
     $('#g-sheet').hidden = false;
     $('#g-buy').onclick = function () { var b = this; if (b.getAttribute('data-sure') !== '1') { b.setAttribute('data-sure', '1'); b.textContent = 'Tap again to send'; return; }
@@ -88,7 +88,7 @@
   var okEmail = function (v) { return /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v) ? '' : 'That email does not look right. Have another go?'; };
   function confirmChat() {
     $('#g-chat').hidden = false; $('#g-log').innerHTML = ''; $('#g-tray').innerHTML = ''; $('#g-nudge').hidden = true;
-    var A = {}; bot("Hi, I'm Revvy, your SwipeToDrive assistant. Let's make sure we have the right details so we can send you more cars like these.");
+    var A = {}; bot("Hi, I'm Revvy, your Dan Sells Finder assistant. Let's make sure we have the right details so we can send you more cars like these.");
     call({ action: 'hints' }).then(function (h) { if (h._status !== 200) { bot('Sorry, I cannot check your details right now. You can always WhatsApp us instead.'); return; }
       function name() { bot("First, what's your first name?"); ask('Your first name', function (v) { return v.length > 40 ? 'Just your first name is fine.' : ''; }, function (v) { A.name = v; phone(); }); }
       function phone() { if (h.has_phone) { bot('We have ' + h.phone_hint + ' for you. Is that still right?');
@@ -131,7 +131,7 @@
           if (!r.ok) { bot('That did not save, sorry. WhatsApp us and we will sort it.'); return; } S.confirmed = true; $('#g-confirm-end').hidden = true;
           bot('All done, thank you. ' + (r.held && r.held.length ? 'We will check the new ' + r.held.join(' and ') + ' and update it for you. ' : '') + (changed ? 'Your car preferences are updated. ' : '') + 'We will keep sending cars that fit.');
           bot('Want to see your profile and save everything? Sign in or create a free account. Totally optional.');
-          var tr = $('#g-tray'); tr.innerHTML = '<a class="g-chip go" href="./">Sign in to SwipeToDrive</a>'; var c = document.createElement('button'); c.type = 'button'; c.className = 'g-chip'; c.textContent = 'Back to the cars'; c.onclick = function () { $('#g-chat').hidden = true; }; tr.appendChild(c); }); }
+          var tr = $('#g-tray'); tr.innerHTML = '<a class="g-chip go" href="./">Sign in to Dan Sells Finder</a>'; var c = document.createElement('button'); c.type = 'button'; c.className = 'g-chip'; c.textContent = 'Back to the cars'; c.onclick = function () { $('#g-chat').hidden = true; }; tr.appendChild(c); }); }
       name(); }); }
   if (!tok || !CFG.SUPABASE_URL) return fail(401);
   call({ action: 'deck' }).then(function (r) {

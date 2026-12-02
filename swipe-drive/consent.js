@@ -32,7 +32,7 @@
     if (bar) return; if (!document.getElementById('sdCcCss')) { var st = document.createElement('style'); st.id = 'sdCcCss'; st.textContent = CSS; document.head.appendChild(st); }
     bar = document.createElement('div'); bar.className = 'sd-cc'; bar.id = 'cookieBar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Cookie choice');
     var now = get();
-    bar.innerHTML = '<p>Can we use analytics cookies to see how SwipeToDrive is used? Nothing is collected unless you accept. <a href="privacy.html">Privacy</a></p>' +
+    bar.innerHTML = '<p>Can we use analytics cookies to see how Dan Sells Finder is used? Nothing is collected unless you accept. <a href="privacy.html">Privacy</a></p>' +
       '<div class="sd-cc-b"><button type="button" data-cc="no">No thanks</button><button type="button" class="ok" data-cc="yes">Accept</button></div>' +
       (now ? '<p style="flex-basis:100%;margin:0;color:#9b978d">Right now: ' + (now === 'yes' ? 'accepted' : 'not accepted') + '.</p>' : '');
     bar.addEventListener('click', function (e) { var b = e.target.closest('[data-cc]'); if (!b) return; var v = b.getAttribute('data-cc'); put(v); close();

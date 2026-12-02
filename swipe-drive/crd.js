@@ -47,12 +47,12 @@
     var fundOpts = (field('fund') || [])[2] || [];
     var ratings = c.px_condition_ratings || {}, rtxt = Object.keys(ratings).map(function (k) { var r = ratings[k]; return k.replace(/_/g, ' ') + ' ' + (r && r.rating != null ? r.rating : r) + '/5'; }).join(', ');
     var ok = !!(c.comms_consent_at || c.user_id);
-    var consentTxt = c.user_id ? 'Yes. Customer signed in to SwipeToDrive themselves.'
+    var consentTxt = c.user_id ? 'Yes. Customer signed in to Dan Sells Finder themselves.'
       : c.comms_consent_at ? 'Yes. Recorded ' + new Date(c.comms_consent_at).toLocaleDateString('en-GB') + (c.comms_consent_by_name ? ' by ' + c.comms_consent_by_name : '') + '.'
       : 'NO. Do not message this customer.';
 
     var h = '<header class="cp-head"><div><h1>Customer profile</h1><p>Dan Sells, Sidcup</p><p>Salesperson: ' + v(sales) + '</p></div>'
-      + '<div class="cp-r"><p>' + esc(stamp()) + '</p><p>Ref ' + esc(String(c.id || '').slice(0, 8).toUpperCase()) + '</p><p>SwipeToDrive</p></div></header>';
+      + '<div class="cp-r"><p>' + esc(stamp()) + '</p><p>Ref ' + esc(String(c.id || '').slice(0, 8).toUpperCase()) + '</p><p>Dan Sells Finder</p></div></header>';
     h += '<section class="cp-sec"><h2 class="cp-bar">Customer details</h2>' + tbl([
       tr('Name', v(c.name)), tr('Mobile', v(c.phone)), tr('Email', v(c.email)), tr('Postcode', v(c.postcode)),
       tr('OK to message', ok ? v(consentTxt) : '<span class="red">' + v(consentTxt) + '</span>')]) + notes('n_customer') + '</section>';

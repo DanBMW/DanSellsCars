@@ -49,7 +49,7 @@ async def run(b, mobile):
             if await pg.locator('#g-tray .g-chip', has_text=lab).count(): await pg.locator('#g-tray .g-chip', has_text=lab).first.click(); break
     log = await pg.text_content('#g-log')
     ok('For models, you have' in log and '3 Series, X3' in log and 'Petrol, Hybrid, Diesel' in log and '450' not in log and '£' not in log, t + ': every requirement walked one by one, no budget figures')
-    await pg.wait_for_selector('#g-tray .g-chip >> text=Skip'); await pg.click('#g-tray .g-chip >> text=Skip'); await pg.wait_for_selector('text=Sign in to SwipeToDrive >> nth=-1'); await pg.wait_for_timeout(300)
+    await pg.wait_for_selector('#g-tray .g-chip >> text=Skip'); await pg.click('#g-tray .g-chip >> text=Skip'); await pg.wait_for_selector('text=Sign in to Dan Sells Finder >> nth=-1'); await pg.wait_for_timeout(300)
     st = json.load(urllib.request.urlopen(MOCK + '/_state'))['confirm']; ok(st['proposed'].get('email') == 'lorna.new@example.com' and st['confirmed']['phone'] and st['confirmed']['prefs'] and not st['filled'], t + ': changed email held for Dan, confirmations saved')
     ok('We will check the new email' in await pg.text_content('#g-log'), t + ': tells them we will check the change'); await shot('6-revvy-done')
     full = await pg.text_content('body'); ok(not any(x in full for x in ['07700900111', 'lorna@example.com', 'Hayre']), t + ': no stored contact details anywhere on the page')

@@ -44,7 +44,7 @@ async def main():
             print('==', size)
             ctx, pg, errs, out = await new(b, size)
             await pg.goto(BASE); await pg.wait_for_selector('[data-screen=start]:not([hidden])')
-            ok(await pg.title() == 'SwipeToDrive BETA | Find your perfect BMW', f'{size} title')
+            ok(await pg.title() == 'Dan Sells Finder | BMW stock matched to you', f'{size} title')
             ok(await pg.locator('.sd-cc').is_visible(), f'{size} consent bar shows before any choice')
             ok(not out['ga'] and await pg.evaluate("!document.querySelector('script[src*=googletagmanager]')"), f'{size} no GA before consent')
             await shot(pg, f'guest-start-consent-bar-{size}')

@@ -505,8 +505,8 @@
   function waText(car, who) {
     if (car.kind === 'new_stock') return 'Hi' + (who ? ' ' + who : '') + ', a new ' + car.model + (car.colour ? ' in ' + car.colour : '') + ' has come into stock that could suit you. Shall I put a quote together?';
     var hi = 'Hi' + (who ? ' ' + who : '') + ', ';
-    if (car.kind === 'new') return hi + 'I matched with a new BMW ' + car.model + ' on SwipeToDrive. Can we talk options?';
-    return hi + 'I matched with the ' + car.model + (car.year ? ' (' + car.year + ')' : '') + ', reg ' + normReg(car.reg) + ', on SwipeToDrive. Is it still available?';
+    if (car.kind === 'new') return hi + 'I matched with a new BMW ' + car.model + ' on Dan Sells Finder. Can we talk options?';
+    return hi + 'I matched with the ' + car.model + (car.year ? ' (' + car.year + ')' : '') + ', reg ' + normReg(car.reg) + ', on Dan Sells Finder. Is it still available?';
   }
   function waLink(number, car, who) { return 'https://wa.me/' + (number || DAN_WA) + '?text=' + encodeURIComponent(waText(car, who)); }
   var gbp = function (n) { return '\u00a3' + Number(n).toLocaleString('en-GB', { maximumFractionDigits: 0 }); };

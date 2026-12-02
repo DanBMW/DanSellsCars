@@ -30,7 +30,7 @@
     init: function () { return Promise.resolve(); },
     user: function () { if (!isAdmin()) return Promise.resolve(null); if (!live()) return Promise.resolve({ id: 'demo-admin' });
       return sb().auth.getSession().then(function (r) { return r.data.session && r.data.session.user; }); },
-    signIn: function () { return Promise.reject(new Error('Sign in to SwipeToDrive first.')); },
+    signIn: function () { return Promise.reject(new Error('Sign in to Dan Sells Finder first.')); },
     signOut: function () { return Promise.resolve(); },
     getVault: function () { return live() ? sb().from('followup_vault').select('*').maybeSingle().then(ok) : Promise.resolve(demoGet().vault); },
     putVault: function (v) { if (live()) return sb().from('followup_vault').insert(v).then(ok); var d = demoGet(); d.vault = v; demoPut(d); return Promise.resolve(); },

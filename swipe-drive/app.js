@@ -33,7 +33,7 @@
      member of staff has ticked the consent box on their profile, and a customer who signed in themselves has consented
      by doing so. The server refuses too (guest-link, send-latest-stock), so this is not only a hidden button. */
   var NO_CONSENT = 'No messaging consent yet. Tick the consent box on their profile first.';
-  var CONSENT_TEXT = 'Customer agreed to be messaged by staff and to be set up on SwipeToDrive so they can use it themselves.';
+  var CONSENT_TEXT = 'Customer agreed to be messaged by staff and to be set up on Dan Sells Finder so they can use it themselves.';
   function consentOK(c) { return !!(c && (c.comms_consent_at || c.user_id)); }
   function stockCanSend(c) { return !!CFG.CUSTOMER_EMAIL_ENABLED && !!c.email && !c.closed_at && !c.email_opt_out && consentOK(c); }
   /* Send customer latest stock: an "Are you sure?" window with the email address and the cars that go in it */
@@ -310,7 +310,7 @@
       .map(function (p) { p.floor_cash = fc; p.floor_monthly = fm; return p; }); }
   function stockLabel(c) { return c.kind === 'new_stock' ? 'New, in stock' : c.kind === 'new' ? 'Brand new, ordered for you' : c.source === 'group' ? 'We can source this' : 'On my forecourt'; }
   function ready(c) { return c.lead_min && c.lead_max ? (c.lead_min === c.lead_max ? 'Ready in about ' + c.lead_min + ' weeks' : 'Ready in ' + c.lead_min + ' to ' + c.lead_max + ' weeks') : ''; }
-  function askModelWa(c) { return 'https://wa.me/' + String(waNum()).replace(/\D/g, '') + '?text=' + encodeURIComponent(hiWho() + ', I like the look of a new ' + c.model + ' on SwipeToDrive. Could you tell me about this model and what is available?'); }
+  function askModelWa(c) { return 'https://wa.me/' + String(waNum()).replace(/\D/g, '') + '?text=' + encodeURIComponent(hiWho() + ', I like the look of a new ' + c.model + ' on Dan Sells Finder. Could you tell me about this model and what is available?'); }
   function buyOrAsk(c) { return c.kind === 'new' ? '<a class="ct-btn ct-btn-big ct-wa ct-ask" target="_blank" rel="noopener" href="' + esc(askModelWa(c)) + '">Ask ' + esc(whoObj()) + ' about this model</a>'
     : '<button class="ct-btn ct-btn-big ct-buy" type="button" data-buy="' + esc(c.reg) + '">Buy this car</button>'; }
   function brandNew(c) { return c.kind === 'new' || c.kind === 'new_stock'; }
@@ -433,14 +433,14 @@
   function alertSheet() { var a = S.alertJust; if (!a) return; S.alertJust = null; var who = waWho();
     var what = a.model + (a.specs.length ? ' with ' + a.specs.map(function (k) { return M.specLabel ? M.specLabel(k) : k; }).join(', ') : '');
     var o = document.createElement('div'); o.className = 'ct-sheet'; o.id = 'alertSheet'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
-    o.innerHTML = '<div class="ct-sheet-in"><h2>Your alert is saved</h2><p>' + esc(what) + '.</p><p class="ct-sub">When one comes into stock that fits, ' + (who ? 'SwipeToDrive flags it to ' + esc(who) + ' and ' + esc(who) + ' messages you.' : 'SwipeToDrive flags it and we message you.') + ' Turn on notifications so the app can tell you directly as well.</p>' +
+    o.innerHTML = '<div class="ct-sheet-in"><h2>Your alert is saved</h2><p>' + esc(what) + '.</p><p class="ct-sub">When one comes into stock that fits, ' + (who ? 'Dan Sells Finder flags it to ' + esc(who) + ' and ' + esc(who) + ' messages you.' : 'Dan Sells Finder flags it and we message you.') + ' Turn on notifications so the app can tell you directly as well.</p>' +
       '<p class="ct-sub">The cars that fit right now are in Discover. To stop an alert at any time: Me, then Stock alerts, then Stop this alert, or reply STOP on WhatsApp.</p>' +
       '<div class="ct-row"><a class="ct-btn ct-btn-big" href="#me" data-alert-x>Turn on notifications</a></div>' +
-      '<div class="ct-row"><a class="ct-btn ct-wa" target="_blank" rel="noopener" href="https://wa.me/' + String(waNum()).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi ' + who + ', I have set an alert on SwipeToDrive for the ' + what + '. Can you keep an eye out for me?') + '">WhatsApp ' + esc(who) + '</a><button class="ct-btn ct-btn-ghost" type="button" data-alert-x>See the cars that fit now</button></div></div>';
+      '<div class="ct-row"><a class="ct-btn ct-wa" target="_blank" rel="noopener" href="https://wa.me/' + String(waNum()).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi ' + who + ', I have set an alert on Dan Sells Finder for the ' + what + '. Can you keep an eye out for me?') + '">WhatsApp ' + esc(who) + '</a><button class="ct-btn ct-btn-ghost" type="button" data-alert-x>See the cars that fit now</button></div></div>';
     o.addEventListener('click', function (e) { if (e.target.closest('[data-alert-x]') || e.target === o) o.remove(); }); document.body.appendChild(o); }
   /* alerts already allowed: quietly refresh the subscription so a key change never leaves a phone without alerts */
   function resyncPush() { try { if (!LIVE || !platform.pushSupported() || Notification.permission !== 'granted' || !CFG.VAPID_PUBLIC_KEY) return;
-    platform.subscribePush().then(function (sub) { return store.savePush(sub); }).catch(function (e) { console.warn('SwipeToDrive push resync', e); }); } catch (e) {} }
+    platform.subscribePush().then(function (sub) { return store.savePush(sub); }).catch(function (e) { console.warn('Dan Sells Finder push resync', e); }); } catch (e) {} }
   function loadCust() {
     if (!S.cust) { S.swipes = {}; S.owner = null; return Promise.resolve(); }
     return Promise.all([store.swipes(S.cust.id), store.owner(S.cust)]).then(function (r) { S.swipes = r[0]; S.owner = r[1]; badge(); });
@@ -528,7 +528,7 @@
     S.pxPhotos = (px.photos || []).slice(); drawThumbs(); showDeps(f);
     var dk = $('#deskBox'); if (dk.getAttribute('data-for') !== String(staff)) { dk.innerHTML = deskHtml(staff); dk.setAttribute('data-for', String(staff)); bindChoice(dk); } deskFill(f, c.desk);
     var cb = $('#commsConsent'); if (cb) { cb.checked = !!c.comms_consent_at; var nt = $('#commsConsentNote');
-      nt.textContent = c.user_id ? 'This customer signed in themselves, so they have agreed to use SwipeToDrive.' : c.comms_consent_at ? 'Consent recorded ' + new Date(c.comms_consent_at).toLocaleDateString('en-GB') + (c.comms_consent_by_name ? ' by ' + c.comms_consent_by_name : '') + '. Untick and save to withdraw it: their swipe links stop working.' : 'Leave this unticked and nothing is ever sent to them. You can still print their customer page.'; }
+      nt.textContent = c.user_id ? 'This customer signed in themselves, so they have agreed to use Dan Sells Finder.' : c.comms_consent_at ? 'Consent recorded ' + new Date(c.comms_consent_at).toLocaleDateString('en-GB') + (c.comms_consent_by_name ? ' by ' + c.comms_consent_by_name : '') + '. Untick and save to withdraw it: their swipe links stop working.' : 'Leave this unticked and nothing is ever sent to them. You can still print their customer page.'; }
     $('#pfSave').textContent = staff ? 'Save and find matches' : 'Find my match';
   }
   /* Body or size: one shape. Tap once for would like, twice for must have (only that shape), a third time to clear.
@@ -623,7 +623,7 @@
       if (staff && $('#commsConsent')) { var want = $('#commsConsent').checked, had = !!(S.cust && S.cust.comms_consent_at);
         if (want && !had) {
           /* failsafe: a second, plain statement of what ticking means, before anything is recorded */
-          if (!window.confirm('Please confirm.\n\n' + (c.name || 'This customer') + ' has agreed that you can message them, and that you can set them up on SwipeToDrive so they can use it themselves.\n\nNothing is sent automatically. You choose when to send anything.\n\nPress Cancel to save the profile WITHOUT recording consent.')) {
+          if (!window.confirm('Please confirm.\n\n' + (c.name || 'This customer') + ' has agreed that you can message them, and that you can set them up on Dan Sells Finder so they can use it themselves.\n\nNothing is sent automatically. You choose when to send anything.\n\nPress Cancel to save the profile WITHOUT recording consent.')) {
             /* the profile always saves; declining only means consent is not recorded */
             $('#commsConsent').checked = false; msg.textContent = 'Saved without messaging consent. Nothing will be sent to them.'; }
           else { c.comms_consent_at = new Date().toISOString(); c.comms_consent_text = CONSENT_TEXT; c.comms_consent_by_name = S.session.name || ''; } }
@@ -743,7 +743,7 @@
   }
   function paintEmpty() {
     var why = S.emptyWhy || { kind: 'seen' }, who = whoObj(), ask = 'https://wa.me/' + String(waNum()).replace(/\D/g, '');
-    var askLink = '<a class="ct-btn ct-btn-ghost" target="_blank" rel="noopener" href="' + esc(ask + '?text=' + encodeURIComponent(hiWho() + ', I could not find a car in my search on SwipeToDrive. Can you help?')) + '">Message ' + esc(who) + '</a>';
+    var askLink = '<a class="ct-btn ct-btn-ghost" target="_blank" rel="noopener" href="' + esc(ask + '?text=' + encodeURIComponent(hiWho() + ', I could not find a car in my search on Dan Sells Finder. Can you help?')) + '">Message ' + esc(who) + '</a>';
     var t = 'That is everyone for now.', p = 'New cars arrive most mornings. Turn on alerts and I will tell you when one fits.', acts = '<a class="ct-btn" href="#matches">See your matches</a>';
     if (why.kind === 'budget') { t = 'Nothing in your budget right now.'; p = M.budgetGapText(why.gap, who); acts = '<a class="ct-btn" href="#profile">Change my budget</a>' + askLink; }
     else if (why.kind === 'nonew') { t = 'No brand new cars in stock that fit.'; p = 'Brand new cars come in and out of stock. ' + whoSays('can', 'can') + ' order one to your spec.'; acts = '<a class="ct-btn" href="#profile">Change my choices</a>' + askLink; }
@@ -890,7 +890,7 @@
   function saveSwipe(reg, liked, extra) {
     var cid = S.cust && S.cust.id;
     (S.saving = S.saving || {})[reg] = Promise.resolve().then(function () { if (!cid) throw new Error('no customer'); return store.setSwipe(cid, reg, liked, extra); })
-      .catch(function (err) { console.warn('SwipeToDrive swipe save', err); toast('That swipe did not save. Carry on swiping.'); });
+      .catch(function (err) { console.warn('Dan Sells Finder swipe save', err); toast('That swipe did not save. Carry on swiping.'); });
   }
   /* Undo: put the last swiped card (up to UNDO_MAX back) on top again, and remove its swipe, like and shortlist */
   var UNDO_MAX = 5;
@@ -899,11 +899,11 @@
     if (rec.prev) S.swipes[reg] = rec.prev; else delete S.swipes[reg];
     x._decided = false; S.deck = S.deck.filter(function (y) { return y.car.reg !== reg; }); S.deck.unshift(x);
     closeOverlay($('#matchModal'));
-    try { drawDeck(); } catch (e) { console.warn('SwipeToDrive deck', e); }
+    try { drawDeck(); } catch (e) { console.warn('Dan Sells Finder deck', e); }
     badge(); toast('Undone: ' + x.car.model + ' is back');
     var saved = (S.saving && S.saving[reg]) || Promise.resolve();
     saved.then(function () { if (!cid) throw new Error('no customer'); return store.unswipe(cid, reg, rec.prev || null); })
-      .catch(function (err) { console.warn('SwipeToDrive undo save', err); toast('That undo did not save. Swipe the car again.'); });
+      .catch(function (err) { console.warn('Dan Sells Finder undo save', err); toast('That undo did not save. Swipe the car again.'); });
     track('swipe_undo', { kind: x.car.kind });
   }
   function decide(x, liked, superLike) {
@@ -912,7 +912,7 @@
     var prev = S.swipes[x.car.reg];
     S.swipes[x.car.reg] = { liked: liked, at: Date.now(), shortlisted: !!superLike };
     (S.undo = S.undo || []).push({ x: x, prev: prev }); if (S.undo.length > UNDO_MAX) S.undo.shift();
-    try { drawDeck(); } catch (e) { console.warn('SwipeToDrive deck', e); }
+    try { drawDeck(); } catch (e) { console.warn('Dan Sells Finder deck', e); }
     saveSwipe(x.car.reg, liked, superLike ? { shortlisted: true } : null);
     track(superLike ? 'super_like' : liked ? 'swipe_right' : 'swipe_left', { reg: brandNew(x.car) ? '' : x.car.reg, kind: x.car.kind, score: x.score });
     if (superLike) { badge(); matchMoment(x); freeCheck(); return; }
@@ -929,7 +929,7 @@
     if (!u) return 'https://wa.me/' + String(CFG.DAN_WA || waNum()).replace(/\D/g, '') + '?text=' + encodeURIComponent(hiWho() + ', I would like to arrange a test drive of the ' + car + '. When suits?');
     var k = CFG.TEST_DRIVE_NOTES_PARAM, cu = S.cust || {}, q = [];
     if (S.session && S.session.role === 'customer') { if (cu.name) q.push('name=' + encodeURIComponent(cu.name)); if (cu.email) q.push('email=' + encodeURIComponent(cu.email)); }
-    if (k) q.push(encodeURIComponent(k) + '=' + encodeURIComponent('Test drive: ' + car + '\nBooked via SwipeToDrive'));
+    if (k) q.push(encodeURIComponent(k) + '=' + encodeURIComponent('Test drive: ' + car + '\nBooked via Dan Sells Finder'));
     return q.length ? u + (u.indexOf('?') < 0 ? '?' : '&') + q.join('&') : u; }
   function tdButton(a, c) { if (tdGone(c)) { a.textContent = 'Reserved, see similar'; a.removeAttribute('href'); a.removeAttribute('target'); a.setAttribute('data-close', ''); a.setAttribute('data-td-similar', '1'); return; }
     a.removeAttribute('data-close'); a.removeAttribute('data-td-similar'); a.setAttribute('target', '_blank'); a.textContent = 'Book a test drive'; a.href = tdHref(c);
@@ -1055,7 +1055,7 @@
     link.addEventListener('click', function () { showTutorial(true); }); var acts = $('#deckActions'); acts.parentNode.insertBefore(link, acts.nextSibling); }
   function maybeTutorial() { var seen = null; try { seen = localStorage.getItem(TUT); } catch (e) {} if (!seen && !$('#deck').hidden) showTutorial(false); }
   function showTutorial(replay) { if ($('#tut')) return; var rm = reduced(), o = document.createElement('div'); o.className = 'ct-tut' + (rm ? ' is-static' : ''); o.id = 'tut';
-    o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'How SwipeToDrive works');
+    o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'How Dan Sells Finder works');
     var STEPS = [['like', 'Swipe right to add a car to your shortlist'], ['pass', 'Swipe left to pass'], ['tap', 'Tap the card for all the details'], ['info', 'Still swipe in the details to decide']];
     var demo = '<div class="tut-card"><div class="tut-ph"><span>BMW X3</span></div><div class="tut-meta"><b>BMW X3 xDrive20d</b><i></i><i class="s"></i></div><em class="tut-st tut-yes">SHORTLIST</em><em class="tut-st tut-no">PASS</em></div>' +
       '<div class="tut-sheet"><div class="tut-ph"></div><b>Full details</b><i></i><i></i><i class="s"></i></div><div class="tut-hand" aria-hidden="true"><svg viewBox="0 0 48 48" width="54" height="54"><path d="M19 6a3 3 0 0 1 6 0v15l2-1a3 3 0 0 1 4 1l1 1a3 3 0 0 1 4 1l1 1a3 3 0 0 1 4 2v8c0 7-5 12-12 12h-2c-4 0-7-2-9-5l-7-10a3 3 0 0 1 5-3l3 3z" fill="#f4f1ea" stroke="#0a0c0f" stroke-width="1.6"/></svg></div>';
@@ -1131,7 +1131,7 @@
   function sendLead() {
     var c = S.cust, L = liked(), msg = $('#sendMsg'), px = c.px || {};
     var lead = 'CT-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-    var body = { _subject: 'SwipeToDrive matches: ' + (c.name || '') + ' (' + L.length + ')', form_page: 'swipe-drive', lead_id: lead, name: c.name, phone: c.phone, email: c.email || S.session.email, postcode: c.postcode,
+    var body = { _subject: 'Dan Sells Finder matches: ' + (c.name || '') + ' (' + L.length + ')', form_page: 'swipe-drive', lead_id: lead, name: c.name, phone: c.phone, email: c.email || S.session.email, postcode: c.postcode,
       budget: c.budget_type === 'cash' ? 'Cash up to \u00a3' + (c.cash_gbp || '?') : 'Monthly up to \u00a3' + (c.monthly_gbp || '?'), deposit: c.deposit_gbp || '', annual_mileage: c.annual_mileage,
       colours: (c.colours || []).join(', ') || 'Any', colours_must_have: (c.colours_must || []).join(', '), specs_wanted: (c.specs || []).map(function (k) { var o = M.specOptions().find(function (x) { return x.key === k; }); return o ? o.label : k; }).join(', '), specs_must_have: (c.specs_must || []).map(function (k) { var o = M.specOptions().find(function (x) { return x.key === k; }); return o ? o.label : k; }).join(', '),
       fuel: fuelText(c), preferred_mileage: bandsText(c), body_or_size: c.body, models_must_have: (c.models_must || []).join(', ') || 'None', models_would_like: (c.models || []).filter(function (m) { return (c.models_must || []).indexOf(m) === -1; }).join(', ') || 'None', new_or_used: c.new_used,
@@ -1162,14 +1162,14 @@ px_valuation_from_dan: c.px_valuation_gbp == null ? '' : M.gbp(c.px_valuation_gb
     if (!S.cust) return Promise.resolve(null);
     var r = Object.assign({ id: uuid(), customer_id: S.cust.id }, extra);
     return Promise.resolve().then(function () { return store.buyRequest(r); })
-      .then(function (row) { Promise.resolve().then(function () { return store.notifyBuy(row.id); }).catch(function (e) { console.warn('SwipeToDrive notify', e); }); track('buy_request', { type: r.type }); return row; })
-      .catch(function (e) { console.warn('SwipeToDrive buy request', e); return null; });
+      .then(function (row) { Promise.resolve().then(function () { return store.notifyBuy(row.id); }).catch(function (e) { console.warn('Dan Sells Finder notify', e); }); track('buy_request', { type: r.type }); return row; })
+      .catch(function (e) { console.warn('Dan Sells Finder buy request', e); return null; });
   }
   /* customer side WhatsApp text: a real new car names its order number so Dan can find it straight away */
   function carWa(c) { if (c.kind !== 'new_stock') return M.waLink(waNum(), c, waWho());
-    return 'https://wa.me/' + String(waNum()).replace(/\D/g, '') + '?text=' + encodeURIComponent(hiWho() + ', I like the new ' + c.model + (c.colour ? ' in ' + c.colour : '') + ' in stock on SwipeToDrive (order ' + c.order_number + ', ' + c.price + '). Is it still available?'); }
+    return 'https://wa.me/' + String(waNum()).replace(/\D/g, '') + '?text=' + encodeURIComponent(hiWho() + ', I like the new ' + c.model + (c.colour ? ' in ' + c.colour : '') + ' in stock on Dan Sells Finder (order ' + c.order_number + ', ' + c.price + '). Is it still available?'); }
   function buyWa(c, ref) { var reg = c.kind === 'new' ? '' : c.kind === 'new_stock' ? ', order ' + c.order_number : ', reg ' + M.normReg(c.reg);
-    return 'https://wa.me/' + String(waNum()).replace(/\D/g, '') + '?text=' + encodeURIComponent(hiWho() + ', I would like to buy the ' + c.model + reg + (c.kind === 'new' || !c.price ? '' : ' (' + c.price + ')') + ' I found on SwipeToDrive.' + (ref ? ' Ref ' + ref.slice(0, 8).toUpperCase() + '.' : '')); }
+    return 'https://wa.me/' + String(waNum()).replace(/\D/g, '') + '?text=' + encodeURIComponent(hiWho() + ', I would like to buy the ' + c.model + reg + (c.kind === 'new' || !c.price ? '' : ' (' + c.price + ')') + ' I found on Dan Sells Finder.' + (ref ? ' Ref ' + ref.slice(0, 8).toUpperCase() + '.' : '')); }
   function askBuy(c) { S.buyCar = c;
     $('#buyTitle').textContent = 'Buy the ' + c.model + '?'; $('#buyText').textContent = whoSays('will', 'will') + ' call you to take a deposit and arrange collection.';
     $('#buyAsk').hidden = false; $('#buyDone').hidden = true; $('#buyYes').disabled = false; $('#buyModal').hidden = false; }
@@ -1230,7 +1230,7 @@ px_valuation_from_dan: c.px_valuation_gbp == null ? '' : M.gbp(c.px_valuation_gb
     var on = v === 'push' || v === 'both'; $('#notifyState').textContent = 'Phone notifications: ' + (on ? 'On' : 'Off, tap Turn on to hear when a car fits you') + (v === 'email' || v === 'both' ? '. Email alerts: On' : '');
     var b = $('#notifySeg [data-v=push]'); if (b) b.textContent = on ? 'On' : 'Turn on'; }
   /* The site notice on the Me page: only says confirmed after this person pressed Confirm here (or on the site). */
-  var TERMS = 'SwipeToDrive is an independent app that brings real BMW stock and the information that matters into one easy place for you. It is not an official BMW website. Full terms and conditions can be found <a href="terms.html" target="_blank" rel="noopener">here</a>.';
+  var TERMS = 'Dan Sells Finder is an independent app that brings real BMW stock and the information that matters into one easy place for you. It is not an official BMW website. Full terms and conditions can be found <a href="terms.html" target="_blank" rel="noopener">here</a>.';
   function termsAt() { try { return localStorage.getItem('sdTermsAt') || ''; } catch (e) { return ''; } }
   function termsBox() { var el = $('#meTerms'); if (!el) return; var at = termsAt();
     el.innerHTML = '<h3>Please read and confirm</h3><p class="ct-sub">' + TERMS + '</p>' + (at ? '<p class="ct-msg ok">You confirmed this on ' + esc(new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })) + '.</p>'
@@ -1434,7 +1434,7 @@ px_valuation_from_dan: c.px_valuation_gbp == null ? '' : M.gbp(c.px_valuation_gb
         shareInvite(inv); f.reset(); showInvites(); toast('Invite saved'); track('staff_invited'); })
       .catch(function (err) { busy(btn, false); console.warn('invite', err); banner(f, plainErr(err)); }); }); }
   function shareInvite(inv) { var link = location.origin + '/swipe-drive/';
-    var text = 'Hi ' + inv.name.split(' ')[0] + ', I have added you to SwipeToDrive. Open ' + link + ' and sign in with ' + inv.email + ' (that exact email). You will get a sign in link and code by email, and you will see your customers once you are in. Dan';
+    var text = 'Hi ' + inv.name.split(' ')[0] + ', I have added you to Dan Sells Finder. Open ' + link + ' and sign in with ' + inv.email + ' (that exact email). You will get a sign in link and code by email, and you will see your customers once you are in. Dan';
     var box = $('#invShare'); box.hidden = false; $('#invShareText').textContent = text;
     $('#invWa').href = 'https://wa.me/' + inv.whatsapp + '?text=' + encodeURIComponent(text);
     $('#invCopy').onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Invite message copied'); }, function () {
@@ -1444,7 +1444,7 @@ px_valuation_from_dan: c.px_valuation_gbp == null ? '' : M.gbp(c.px_valuation_gb
   function installInfo() {
     var el = $('#installInfo');
     if (platform.standalone) { el.innerHTML = '<p class="ct-sub">You are using the app. Nice.</p>'; return; }
-    if (platform.ios) { el.innerHTML = '<p class="ct-sub">Add SwipeToDrive to your Home Screen to use it like an app and get alerts.</p><button class="ct-btn ct-btn-ghost" type="button" id="iosOpen">Show me how</button>'; $('#iosOpen').onclick = function () { $('#iosGuide').hidden = false; track('ios_guide_open'); }; return; }
+    if (platform.ios) { el.innerHTML = '<p class="ct-sub">Add Dan Sells Finder to your Home Screen to use it like an app and get alerts.</p><button class="ct-btn ct-btn-ghost" type="button" id="iosOpen">Show me how</button>'; $('#iosOpen').onclick = function () { $('#iosGuide').hidden = false; track('ios_guide_open'); }; return; }
     el.innerHTML = '<button class="ct-btn" type="button" id="instNow">Install the app</button><div id="installHelp" class="ct-sub" role="status" aria-live="polite"></div>';
     $('#instNow').onclick = doInstall;
   }
@@ -1453,9 +1453,9 @@ px_valuation_from_dan: c.px_valuation_gbp == null ? '' : M.gbp(c.px_valuation_gb
     var android = /android/i.test(navigator.userAgent);
     var html = platform.ios ? 'On iPhone or iPad: tap the Share button in Safari, then Add to Home Screen.'
       : android ? 'On Android: open the browser menu (the three dots), then tap Install app or Add to Home screen.'
-      : 'On a computer: click the install icon at the right of the address bar in Chrome or Edge, or open the browser menu and choose Install SwipeToDrive. In Safari on a Mac choose File, then Add to Dock.';
+      : 'On a computer: click the install icon at the right of the address bar in Chrome or Edge, or open the browser menu and choose Install Dan Sells Finder. In Safari on a Mac choose File, then Add to Dock.';
     if (platform.ios) { $('#iosGuide').hidden = false; return; }
-    function show() { var h = $('#installHelp'); if (h && h.offsetParent !== null) { h.innerHTML = '<p>' + esc(html) + '</p>'; h.scrollIntoView({ block: 'center' }); } else toast(platform.ios || /android/i.test(navigator.userAgent) ? html : 'Click the install icon in the address bar, or open the browser menu and choose Install SwipeToDrive.'); }
+    function show() { var h = $('#installHelp'); if (h && h.offsetParent !== null) { h.innerHTML = '<p>' + esc(html) + '</p>'; h.scrollIntoView({ block: 'center' }); } else toast(platform.ios || /android/i.test(navigator.userAgent) ? html : 'Click the install icon in the address bar, or open the browser menu and choose Install Dan Sells Finder.'); }
     if ($('[data-screen=me]').hidden && S.session) { go('me'); setTimeout(show, 50); } else show(); track('install_help'); }
   function doInstall() { var p = platform.deferredInstall; if (!p) { installHelp(); return; } platform.deferredInstall = null;
     var shown; try { shown = p.prompt(); } catch (err) { console.warn('install prompt', err); installHelp(); return; }
@@ -1474,7 +1474,7 @@ px_valuation_from_dan: c.px_valuation_gbp == null ? '' : M.gbp(c.px_valuation_gb
      A public visitor answers three questions and swipes real cars straight away. Everything stays on this device
      (sd_guest_v1) until they choose to leave a name and a mobile or email, which is asked only when they like or
      match a car, or tap test drive, WhatsApp, Buy or Send. Their details then go to Dan alone (Formspree email, and
-     the funnel-lead function creates their SwipeToDrive record with Dan as owner). If they later sign in, their
+     the funnel-lead function creates their Dan Sells Finder record with Dan as owner). If they later sign in, their
      answers, consent and swipes are carried into the new account (guestCarry). Nothing here writes to the database
      directly: a guest has no sign in. */
   var GK = 'sd_guest_v1';
@@ -1616,7 +1616,7 @@ px_valuation_from_dan: c.px_valuation_gbp == null ? '' : M.gbp(c.px_valuation_gb
   /* the lead: an email to Dan (Formspree) and Dan's SwipeToDrive record (funnel-lead). Either one landing is a success. */
   function guestLead(ct, o) {
     var c = S.cust || {}, L = liked(), car = o && o.car, lead = 'STD-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-    var body = { _subject: 'SwipeToDrive guest: ' + ct.name + ' (' + L.length + ' liked)' + (car ? ', ' + car.model : ''), form_page: 'swipe-drive-guest', lead_id: lead, name: ct.name, phone: ct.phone || '', email: ct.email || '',
+    var body = { _subject: 'Dan Sells Finder guest: ' + ct.name + ' (' + L.length + ' liked)' + (car ? ', ' + car.model : ''), form_page: 'swipe-drive-guest', lead_id: lead, name: ct.name, phone: ct.phone || '', email: ct.email || '',
       reason: { like: 'Liked a car', match: 'Matched a car', td: 'Tapped Book a test drive', wa: 'Tapped WhatsApp', buy: 'Asked about a car', send: 'Sent their cars', notify: 'Asked to hear when one comes in', save: 'Saved their details', revvy: 'Saved after Revvy\u2019s questions' }[(o && o.why) || 'save'],
       car: car ? tdText(car) : '', budget: F.pending({ cust: c }) ? 'Not answered yet (browsing freely)' : c.budget_type === 'cash' ? 'Cash' + (c.cash_gbp ? ' up to \u00a3' + c.cash_gbp : '') : 'Monthly' + (c.monthly_gbp ? ' up to \u00a3' + c.monthly_gbp : ''),
       body_or_size: (c.body || 'any') + (M.bodyMust(c) ? ' (must have)' : ''), fuel: fuelText(c), new_or_used: c.new_used || 'both',
@@ -1709,6 +1709,6 @@ px_valuation_from_dan: c.px_valuation_gbp == null ? '' : M.gbp(c.px_valuation_gb
       return route(); })
     .then(function () { var l = $('#loader'); if (l) l.hidden = true; })
     .then(iosNudge)
-    .catch(function (e) { console.warn('SwipeToDrive start', e); route(); var l = document.getElementById('loader'); if (l) l.hidden = true; });
+    .catch(function (e) { console.warn('Dan Sells Finder start', e); route(); var l = document.getElementById('loader'); if (l) l.hidden = true; });
   window.ctDebug = { S: S, free: function () { return gDb().free || null; }, get store() { return store; }, /* live: a guest's store until they sign in */ safePrefs: safePrefs, platform: platform, route: route, allModels: allModels, DESK: DESK, colourList: colourList, pool: pool, redeck: function () { S.deck = []; if (location.hash === '#discover') showDeck(); } };
 })();

@@ -9,7 +9,7 @@
   function checkAlerts() { var st = D().store; if (!st || !st.notify) return;
     st.notify().then(function (v) { var push = (v === 'push' || v === 'both') && typeof Notification !== 'undefined' && Notification.permission === 'granted';
       var email = (v === 'email' || v === 'both') && !!(window.CT_CONFIG || {}).CUSTOMER_EMAIL_ENABLED; var was = alertsOn; alertsOn = push || email; if (was !== alertsOn) paint(); }).catch(function () {}); }
-  function acts(x, i) { var a = [], who = 'Hi, I am looking for a ' + x.model + ' on SwipeToDrive. Can you help?';
+  function acts(x, i) { var a = [], who = 'Hi, I am looking for a ' + x.model + ' on Dan Sells Finder. Can you help?';
     if (x.kind === 'none') { if (!alertsOn) a.push('<a class="ct-btn ct-sm" href="#me" data-ns-alerts>Turn on alerts</a>'); if (x.new_avail || (x.m_car && !x.budget_set)) a.push('<a class="ct-btn ct-btn-ghost ct-sm" href="../find-my-bmw.html">Look at ordering new</a>'); }
     if (x.kind === 'budget') a.push('<button class="ct-btn ct-sm" type="button" data-ns-open="budget">Adjust my budget</button>');
     var w = M.noStockWiden(x); if (w) a.push('<button class="ct-btn ct-sm" type="button" data-ns-widen="' + i + '">' + esc(w.label) + '</button>');

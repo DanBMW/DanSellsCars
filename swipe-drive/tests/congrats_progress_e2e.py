@@ -35,7 +35,7 @@ async def main():
         ok((await pg.text_content('#fx-wa')).strip() == 'Send by WhatsApp', 'button label')
         prev = await pg.inner_text('.fx-prev'); ok(prev.strip().endswith('Kind regards,'), 'ends Kind regards,')
         ok('Sergio' in await pg.inner_text('.fx-meta'), 'Sergio cc')
-        ok('SwipeToDrive record' in await pg.text_content('#fx-pmsg'), 'saved message')
+        ok('Dan Sells Finder record' in await pg.text_content('#fx-pmsg'), 'saved message')
         await shot(pg, '2-ticked')
         desk = await pg.evaluate("JSON.parse(localStorage.getItem('ctDemoV1')).customers.find(c=>c.id==='c-cp1').desk.purchase_progress")
         ok(desk and desk['deposit'] is True and desk['finance'] == 'na' and desk['type'] == 'order' and desk['seen'] == 'no' and desk['token'] == tok and desk['products'] == ['gap'] and desk.get('updated_at'), 'saved on desk.purchase_progress')
