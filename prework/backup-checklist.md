@@ -1,165 +1,144 @@
-# P12 — Backup Checklist
+# P12 – Backup Checklist
 
-**Generated:** 2 December 2026 · **Author:** Claude pre-work
-
-Run this before the One World launch (7 December 2026). Tick each item. The goal is to be able to restore the full site and backend within 2 hours if the launch goes wrong.
-
----
-
-## Backup 1 — Git repo tag
-
-**What:** A permanent tag pointing to the last working commit on `main` before One World rewrites begin.
-
-**Who:** Dan or Grok Bot
-
-**Steps:**
-1. On the `main` branch, confirm the site is working: open `https://dan-sells.co.uk/` in a browser
-2. Run:
-   ```bash
-   git tag pre-one-world-$(date +%Y%m%d) main
-   git push origin pre-one-world-$(date +%Y%m%d)
-   ```
-   Example tag name: `pre-one-world-20261207`
-3. Verify the tag is visible on GitHub: `https://github.com/DanBMW/DanSellsCars/tags`
-
-**Restore:**
-```bash
-git checkout pre-one-world-20261207
-# Or to roll back main:
-git checkout main
-git reset --hard pre-one-world-20261207
-git push --force-with-lease origin main
-```
-
-**Note:** The repo currently deploys to GitHub Pages from `main`. After One World, Cloudflare Workers Builds deploys from `main`. Rolling `main` back to the pre-tag restores the GitHub Pages site within minutes (GitHub Pages re-deploys on every push).
+**Purpose:** Pre-build-week backup of all data and configuration that cannot be regenerated from the repository. Grok to complete before 7 December 2026.  
+**Branch:** `claude/prework-p7-to-p14`  
+**Date:** 2026-12-02
 
 ---
 
-## Backup 2 — Git bundle (offline copy)
+## Why backups matter for this migration
 
-**What:** A self-contained `.bundle` file containing the full repository history. Can be used to restore the repo even if GitHub is unavailable.
+One World build week (7–11 Dec) will touch:
+- DNS settings (risk: misconfiguration locks out the site)
+- Cloudflare Pages deployment (new platform serving live traffic)
+- Supabase schema changes (irreversible without a backup)
+- GitHub repository structure (new branches, possibly new files touching protected paths)
 
-**Who:** Dan
-
-**Steps:**
-1. On Dan's machine:
-   ```bash
-   git bundle create ~/Backups/dan-sells-cars-$(date +%Y%m%d).bundle --all
-   ```
-2. Store the `.bundle` file in at least two locations (e.g. iCloud Drive + an external drive)
-3. Verify the bundle:
-   ```bash
-   git bundle verify ~/Backups/dan-sells-cars-20261207.bundle
-   ```
-
-**Restore:**
-```bash
-git clone ~/Backups/dan-sells-cars-20261207.bundle dan-sells-cars-restore
-cd dan-sells-cars-restore
-git remote set-url origin https://github.com/DanBMW/DanSellsCars.git
-git push --mirror origin   # WARNING: overwrites GitHub — use only in emergency
-```
+A good backup means: if everything breaks, we can be back to today's state within 1 hour.
 
 ---
 
-## Backup 3 — Supabase schema dump
+## Checklist
 
-**What:** A SQL dump of the Supabase database schema (not data — Dan decides if customer data should be backed up separately and complies with GDPR export rules).
-
-**Who:** Dan (needs Supabase dashboard or CLI access)
-
-**Steps (Supabase dashboard):**
-1. Log in to `supabase.com` → open the project
-2. Go to **Database** → **Backups** → **Download** (Supabase automatically keeps daily backups for 7 days on free tier)
-3. Or export the schema only:
-   - **SQL Editor** → paste: `\d+` or use the **Schema Visualiser**
-   - Or use Supabase CLI: `supabase db dump --schema-only -f schema-backup.sql`
-4. Store `schema-backup.sql` in iCloud Drive
-
-**Verify:** Open `schema-backup.sql` and confirm it contains `CREATE TABLE profiles`, `CREATE TABLE customers`, etc.
-
-**Restore:**
-```bash
-# In Supabase SQL editor or via CLI:
-supabase db push schema-backup.sql
-# Or restore from Supabase's own automatic backup (dashboard → Database → Backups → Restore)
-```
-
-**Note:** Supabase free tier keeps **7 days of automatic daily backups** (point-in-time recovery is Pro only). These backups are managed by Supabase, not by this workflow. The step above adds a manual schema-only snapshot as an additional safety net.
-
-**Data backup:** Customer data is personal data under GDPR. Dan must decide separately whether to export it. If exporting, use:
-```bash
-supabase db dump --data-only -f data-backup.sql
-```
-Store securely (encrypted, not in a public repo).
+Complete each item before Monday 7 December. Tick off as done.
 
 ---
 
-## Backup 4 — Firebase rules and data
+### A. Repository backup
 
-**What:** Firebase is used by `seed-reception-practice.yml` (staff training). The rules and structure should be noted.
+| # | Item | How | Done |
+|---|---|---|---|
+| A1 | Clone a full copy of the main branch | `git clone https://github.com/DanBMW/DanSellsCars.git DanSellsCars-backup-$(date +%Y%m%d)` | ☐ |
+| A2 | Confirm the clone has all history | `cd DanSellsCars-backup-... && git log --oneline -5` | ☐ |
+| A3 | Note the current HEAD SHA on main | `git rev-parse origin/main` → record it here: `___________` | ☐ |
+| A4 | Archive (zip) the clone to external storage | Compress and copy to a drive or cloud storage outside GitHub | ☐ |
 
-**Who:** Dan
-
-**Steps:**
-1. Firebase console → **Realtime Database** (or Firestore) → **Rules** → copy rules to `firebase-rules-backup.json`
-2. Firebase console → **Export JSON** (Realtime Database only) for the structure
-3. Store both in iCloud Drive
-
-**Who uses Firebase:** `seed-reception-practice.yml` workflow only (staff-side tool, not customer-facing). Low risk if data is lost — it can be re-seeded from `automation/`.
+**Why:** GitHub repositories are generally safe, but the CNAME, sitemap.xml, and all car page HTML are only in the repo. A local clone is the fastest rollback path.
 
 ---
 
-## Backup 5 — DNS records
+### B. Supabase database backup
 
-**What:** A snapshot of all DNS records before the nameserver move.
+| # | Item | How | Done |
+|---|---|---|---|
+| B1 | Export full database dump | Supabase Dashboard → Settings → Database → Backups → Download | ☐ |
+| B2 | Note the backup timestamp | Record here: `___________` | ☐ |
+| B3 | Store the dump file securely | Do NOT commit to any git repo. Store in encrypted storage. | ☐ |
+| B4 | Verify dump is not empty | `wc -l <dump>.sql` should show > 1000 lines | ☐ |
 
-**Status:** ✅ Already done in `prework/dns-snapshot.md` (2 December 2026).
+**Supabase project:** `dexqyqrbelmdjdhxaboq`  
+**Dashboard:** https://supabase.com/dashboard/project/dexqyqrbelmdjdhxaboq/settings/database
 
-**Restore:** If DNS is lost, manually recreate from `dns-snapshot.md`:
-- NS: `ns01.domaincontrol.com.`, `ns02.domaincontrol.com.` (or Cloudflare NS after move)
-- A: `185.199.108–111.153` (GitHub Pages) → then update to Cloudflare Workers after move
-- CNAME www → `danbmw.github.io.`
-- TXT: Google verification + SPF + DMARC
+**Note:** Supabase free tier includes daily backups for 1 day. Pro tier keeps 7 days. Depending on the plan, the dashboard download is the only reliable backup path.
 
----
-
-## Backup 6 — `worker.js` and `wrangler.toml`
-
-**What:** The Cloudflare Worker config. These files will exist after One World is built.
-
-**Who:** Grok Bot (create as part of One World; backup here is a reminder)
-
-**Steps (after One World build):**
-1. Confirm `worker.js` and `wrangler.toml` are committed to `main` (they should be — Cloudflare Workers Builds reads them from the repo)
-2. No separate backup needed: the git repo IS the backup for these files
-3. Verify: `git show main:worker.js | head -5` — should show Worker code
+**What's in the database (from data dictionary):**
+- `customers` table: 50+ columns, real customer personal data (GDPR-sensitive — handle the dump securely)
+- `swipes`, `purchases`, `alert_requests`: customer interaction history
+- `followup_vault`/`followups`: AES-GCM encrypted messages (the encryption keys are in the edge function environment — the dump alone is not enough to read these)
+- `stock_emails`, `customer_claims`: live deal pipeline data
 
 ---
 
-## Backup summary table
+### C. Supabase storage backup
 
-| Item | Method | Stored where | Who | Cadence |
-|---|---|---|---|---|
-| Repo tag | `git tag` + `git push` | GitHub (public) | Grok Bot | Before launch |
-| Git bundle | `git bundle` | iCloud Drive + external drive | Dan | Before launch, then monthly |
-| Supabase schema | `supabase db dump --schema-only` | iCloud Drive | Dan | Before launch, then after schema changes |
-| Supabase auto-backup | Supabase managed (7-day rolling) | Supabase | Automatic | Daily |
-| Firebase rules | Firebase console export | iCloud Drive | Dan | Before launch |
-| DNS snapshot | `prework/dns-snapshot.md` | GitHub repo | Done ✅ | Before nameserver move |
-| `worker.js` / `wrangler.toml` | In git repo | GitHub | Grok Bot | Automatic (via git commits) |
+| # | Item | How | Done |
+|---|---|---|---|
+| C1 | Export `px` storage bucket | Supabase Dashboard → Storage → px bucket → Download all files | ☐ |
+| C2 | Record file count | Note here: `___________` files | ☐ |
+| C3 | Store securely | These are customer PX (part-exchange) photos — GDPR-sensitive | ☐ |
+
+**Note:** The `px` bucket is private (no public access). Files are customer-submitted car photos. They cannot be regenerated.
 
 ---
 
-## Verify and restore quick reference
+### D. Cloudflare Worker configuration backup
 
-| Item | Verify command | Restore command |
+| # | Item | How | Done |
+|---|---|---|---|
+| D1 | Note the vehicleproxy Worker environment variables | Cloudflare Dashboard → Workers → vehicleproxy → Settings → Variables → record names and whether each is a secret | ☐ |
+| D2 | DO NOT export secret values to any file | Secret values (DVLA_API_KEY, APIFY_TOKEN, MOT_* keys, GITHUB_TOKEN) must stay in Cloudflare only | ☐ |
+| D3 | Save the wrangler.vehicleproxy.toml | Already in the repo — confirm it matches what's deployed: `npx wrangler deploy --dry-run -c wrangler.vehicleproxy.toml` | ☐ |
+
+---
+
+### E. DNS backup
+
+| # | Item | How | Done |
+|---|---|---|---|
+| E1 | Screenshot / export all DNS records from GoDaddy | GoDaddy → Domain `dan-sells.co.uk` → Manage → DNS → screenshot every record | ☐ |
+| E2 | Save the screenshot to secure storage | | ☐ |
+| E3 | Record nameservers | Current GoDaddy nameservers: `___________` | ☐ |
+
+This is also the §2 snapshot in `prework/dns-snapshot.md` — both documents need the same information.
+
+---
+
+### F. GitHub Actions secrets backup
+
+| # | Item | How | Done |
+|---|---|---|---|
+| F1 | List the secrets in the repository | GitHub → repo → Settings → Secrets and variables → Actions | ☐ |
+| F2 | Record secret NAMES (not values) | Note names here: `___________` | ☐ |
+| F3 | Confirm the secret values are stored securely elsewhere | Secrets in GitHub cannot be exported — the owner must have them stored somewhere | ☐ |
+
+**Known GitHub Actions workflows and their secret needs:**
+- `daily-lookup.yml` — rebuilds `lookup/stock.json`, does not use secrets
+- `board-check.yml`, `chrome-check.yml` — check status
+- `new-car-quotes.yml` — may use API keys
+- `lockup-emails.yml` — may use email sending credentials
+
+---
+
+### G. Data files snapshot (committed in repo — verify they're current)
+
+These files live in the repo and are updated by automation. Verify they were committed recently before build week starts:
+
+| File | Acceptable age | How to check |
 |---|---|---|
-| Repo tag | `git tag \| grep pre-one-world` | `git reset --hard pre-one-world-20261207` |
-| Git bundle | `git bundle verify backup.bundle` | `git clone backup.bundle` |
-| Supabase | Dashboard → Backups | Dashboard → Backups → Restore |
-| DNS | `curl https://cloudflare-dns.com/dns-query?name=dan-sells.co.uk&type=A -H "Accept: application/dns-json"` | Cloudflare/GoDaddy dashboard |
+| `lookup/stock.json` | < 24 hours | `git log -1 --format="%ar" -- lookup/stock.json` |
+| `automation/car-details.json` | < 7 days | `git log -1 --format="%ar" -- automation/car-details.json` |
+| `automation/car-descriptions.json` | < 30 days | `git log -1 --format="%ar" -- automation/car-descriptions.json` |
+| `automation/stock-arrivals.json` | < 24 hours | `git log -1 --format="%ar" -- automation/stock-arrivals.json` |
+| `automation/sold-archive.json` | < 7 days | `git log -1 --format="%ar" -- automation/sold-archive.json` |
 
 ---
 
-*No production changes were made in producing this document.*
+## Roll-back playbook (if something goes catastrophically wrong)
+
+| Scenario | Action | Time |
+|---|---|---|
+| DNS misconfigured — site unreachable | Revert GoDaddy nameservers to saved values (§E3) | ~10 min |
+| Cloudflare Pages serving wrong content | Roll back Pages deployment in Cloudflare dashboard | ~2 min |
+| Supabase data corruption | Restore from backup dump (§B1) via Supabase SQL Editor import | ~30 min |
+| Repository history corrupted | Restore from local clone (§A1) — push to new branch, open PR | ~15 min |
+| GitHub Actions secrets lost | Restore from secure storage (§F3) | ~10 min |
+
+---
+
+## Sensitive data reminder
+
+The following backup artefacts contain personal data subject to GDPR:
+- Supabase database dump (§B) — customer names, emails, phone numbers, deal history
+- Supabase storage dump (§C) — customer car photos with VIN associations
+
+**Do not** commit these to any git repository. Store on encrypted local storage or a trusted private cloud with access control. Delete after the migration is confirmed stable (suggest: 30 days).
