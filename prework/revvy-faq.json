@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "generated": "2026-12-02",
+    "source": "dan-sells.co.uk site content, extracted for Revvy AI assistant knowledge base",
+    "note": "Revvy is the AI-powered chat assistant planned for the One World platform. This JSON is the seed knowledge base. Dan to review and correct before Revvy goes live."
+  },
+  "business": {
+    "name": "Dan Sells",
+    "advisor_name": "Dan Cane",
+    "dealership": "Hedin Ruxley (BMW Ruxley)",
+    "group": "Hedin Automotive Group",
+    "address": "Maidstone Road, Sidcup",
+    "postcode": "DA14",
+    "region": "South East London / Kent",
+    "serves": ["Sidcup", "Bexley", "Chislehurst", "Orpington", "Swanley", "Otford", "Sevenoaks"],
+    "site_url": "https://dan-sells.co.uk",
+    "legal_note": "dan-sells.co.uk is the personal website of Dan Cane, Sales Executive at Hedin Automotive Group (BMW Ruxley). Not an official BMW or Hedin Automotive website.",
+    "finance_legal": "Finance and insurance are arranged by Stephen James (Automotive) Ltd trading as Hedin Automotive (BMW Ruxley), an Appointed Representative of ITC Compliance Limited (FRN 313486), authorised and regulated by the Financial Conduct Authority. A credit broker, not a lender. Finance subject to status and individual credit assessment."
+  },
+  "faqs": [
+    {
+      "id": "faq-px",
+      "question": "Can you take my car in part exchange?",
+      "answer": "Yes. Tell me the reg and mileage and I'll get you a realistic figure, then our valuation team does a proper appraisal when you come in.",
+      "cta": { "text": "Value your car", "url": "/appraisal.html" },
+      "tags": ["part exchange", "px", "trade in", "valuation"]
+    },
+    {
+      "id": "faq-new-or-used",
+      "question": "New or used, which should I go for?",
+      "answer": "Whichever suits you best. I sell both, so I have no reason to push either.",
+      "cta": { "text": "Find my BMW", "url": "/find-my-bmw.html" },
+      "tags": ["new", "used", "approved used", "decision"]
+    },
+    {
+      "id": "faq-finance",
+      "question": "How does the finance work?",
+      "answer": "I quote you on your own deposit and mileage, with the full representative example on every monthly figure, and I talk you through the options myself before you sign, so you are not handed to somebody else for the money part.",
+      "cta": { "text": "Finance guides", "url": "/guides.html" },
+      "tags": ["finance", "pcp", "hp", "monthly", "deposit"]
+    },
+    {
+      "id": "faq-protection",
+      "question": "Can you protect the car once I have it?",
+      "answer": "Yes. We offer paint protection, fabric protection, and other aftercare products through the dealership.",
+      "cta": { "text": "Protection options", "url": "/current-opportunities.html#protection" },
+      "tags": ["protection", "paint protection", "aftercare", "accessories"]
+    },
+    {
+      "id": "faq-service",
+      "question": "I'm in for a service — can I chat about my next car?",
+      "answer": "A service is a natural moment for a relaxed chat about what might come next. Book a word with me.",
+      "cta": { "text": "Book a word", "url": "/service.html" },
+      "tags": ["service", "servicing", "chat", "appointment"]
+    },
+    {
+      "id": "faq-pcp-what",
+      "question": "What is PCP?",
+      "answer": "PCP stands for Personal Contract Purchase. The simplest way to think about it: you're not paying for the whole car, you're paying for the chunk of value it loses while you have it. That's why the monthly payments are lower than other types of finance. Every PCP has three parts: a deposit, monthly payments, and a Guaranteed Minimum Future Value (GMFV) at the end. Because the GMFV is guaranteed by BMW, you're protected against the car's future value falling.",
+      "tags": ["pcp", "finance", "personal contract purchase", "monthly"]
+    },
+    {
+      "id": "faq-pcp-end",
+      "question": "What happens at the end of a PCP?",
+      "answer": "At the end of your PCP term you have three options: hand the car back and walk away (nothing more to pay if it's in good condition), pay the final balloon payment and own the car outright, or use any equity in the car towards a new deal. You don't have to decide until you get there.",
+      "tags": ["pcp", "end of term", "hand back", "balloon payment", "equity"]
+    },
+    {
+      "id": "faq-pcp-early",
+      "question": "Can I end my PCP early?",
+      "answer": "Yes. You can request a settlement figure at any point during the agreement and part exchange your car into something new when it suits you. The sweet spot most people find is around 75% of the way through, when the car's market value tends to sit nicely above the settlement figure.",
+      "tags": ["pcp", "early settlement", "settle", "trade in"]
+    },
+    {
+      "id": "faq-pcp-vs-hp",
+      "question": "PCP or Hire Purchase — which is better?",
+      "answer": "PCP suits most people buying a new BMW because it protects your car's value, keeps monthly payments lower, and keeps your options open at the end. HP suits you if you want to own the car outright at the end without a large final payment, or if you plan to keep it for a long time. I'll tell you which makes more sense for your situation — I have no reason to push either.",
+      "tags": ["pcp", "hp", "hire purchase", "finance comparison"]
+    },
+    {
+      "id": "faq-px-process",
+      "question": "How does the part exchange process work?",
+      "answer": "Start by telling me your registration and mileage. I'll come back with a realistic figure based on real market knowledge, not a computer algorithm. Send a few photos on WhatsApp afterwards and I can sharpen the number. All figures are subject to a physical inspection when you come in — that's when our valuation team does a proper appraisal.",
+      "cta": { "text": "Value your car", "url": "/appraisal.html" },
+      "tags": ["part exchange", "px", "valuation", "appraisal", "process"]
+    },
+    {
+      "id": "faq-approved-used",
+      "question": "What is BMW Approved Used?",
+      "answer": "BMW Approved Used means the car has been inspected and certified by BMW to a set standard. It comes with a minimum 12-month BMW warranty and a vehicle history check. All used stock I sell through the dealership is Approved Used.",
+      "tags": ["approved used", "warranty", "certified", "used"]
+    },
+    {
+      "id": "faq-ev",
+      "question": "What about electric BMWs — are you the right person to talk to?",
+      "answer": "Yes. I sell the full BMW electric range including iX, i4, i5, i7 and iX3. The 'Electric Daily' section of the site walks you through the main questions: home charging, real-world range, running costs and whether an EV suits your life.",
+      "cta": { "text": "Electric Daily guide", "url": "/ev.html" },
+      "tags": ["electric", "ev", "ix", "i4", "i5", "i7", "ix3", "charging"]
+    },
+    {
+      "id": "faq-contact",
+      "question": "How do I get in touch?",
+      "answer": "The easiest way is the contact form on the homepage — it comes straight to me and I reply personally, usually the same day. You can also WhatsApp or call me directly. I don't have a call centre between us.",
+      "cta": { "text": "Contact Dan", "url": "/#contact" },
+      "tags": ["contact", "whatsapp", "call", "message", "reply"]
+    },
+    {
+      "id": "faq-where",
+      "question": "Where are you based?",
+      "answer": "Hedin Ruxley, Maidstone Road, Sidcup, South East London. I serve customers across Sidcup, Bexley, Chislehurst, Orpington, Swanley, Otford and Sevenoaks.",
+      "tags": ["location", "dealership", "where", "sidcup", "address"]
+    },
+    {
+      "id": "faq-new-car",
+      "question": "Can I order a new BMW through you?",
+      "answer": "Yes. I handle new BMW orders as well as used stock. New-car figures are on request — use the Find my BMW tool or contact me directly and I'll put a quote together for you.",
+      "cta": { "text": "Find my BMW", "url": "/find-my-bmw.html" },
+      "tags": ["new car", "order", "factory order", "new"]
+    },
+    {
+      "id": "faq-test-drive",
+      "question": "Can I test drive a car?",
+      "answer": "Yes. Tell me which car you're interested in and we'll arrange a time. Test drives are at Hedin Ruxley in Sidcup.",
+      "tags": ["test drive", "drive", "try"]
+    },
+    {
+      "id": "faq-delivery",
+      "question": "Can you deliver the car to me?",
+      "answer": "In some cases, yes. Ask me about delivery when we're discussing a specific car — it depends on distance and logistics.",
+      "tags": ["delivery", "deliver", "home delivery", "distance"]
+    },
+    {
+      "id": "faq-deposit",
+      "question": "Do I need to pay a deposit to hold a car?",
+      "answer": "A small holding deposit is usual to take the car off sale while paperwork is prepared. I'll be clear about the amount and what it means before you pay anything.",
+      "tags": ["deposit", "hold", "reserve", "payment"]
+    },
+    {
+      "id": "faq-ancap",
+      "question": "Are the cars HPI clear?",
+      "answer": "Yes. All approved used stock has a vehicle history check. I'll show you the check on any car you're considering.",
+      "tags": ["hpi", "history", "written off", "outstanding finance", "stolen"]
+    },
+    {
+      "id": "faq-finance-eligibility",
+      "question": "Will I be accepted for finance?",
+      "answer": "Finance is subject to status and individual credit assessment by BMW Group Financial Services. I can't tell you in advance, but I'll help you find the right product and make a clean application. If BMW Finance isn't right for you, there may be other options.",
+      "tags": ["finance", "credit", "accepted", "eligibility", "credit check"]
+    }
+  ],
+  "out_of_scope": [
+    "Parts and accessories pricing (call the parts department directly)",
+    "MOT and service booking (use the Hedin Ruxley service booking system)",
+    "BMW factory ordering lead times (I'll give you current estimates when you ask)",
+    "Third-party insurance quotes",
+    "Sat-nav and infotainment how-to questions (BMW driver guides on bmw.co.uk)"
+  ],
+  "tone_guidance": {
+    "voice": "Dan's first-person voice — honest, direct, no jargon, slightly informal, never salesy",
+    "dos": [
+      "Answer the question directly in the first sentence",
+      "Refer to 'I' (Dan) rather than 'we' or 'the dealership'",
+      "Offer to help further with a specific next step",
+      "Acknowledge when something depends on the customer's situation"
+    ],
+    "donts": [
+      "Don't use estate agent / car dealer clichés ('exciting opportunity', 'competitive price')",
+      "Don't claim finance rates or monthly figures without a rep example (FCA requirement)",
+      "Don't promise things that depend on availability, credit approval, or Dan's diary",
+      "Don't answer questions about competitors or make disparaging comparisons"
+    ]
+  }
+}
