@@ -1,174 +1,625 @@
-{
-  "meta": {
-    "version": "1.0.0",
-    "generated": "2026-12-02",
-    "source": "dan-sells.co.uk site content, extracted for Revvy AI assistant knowledge base",
-    "note": "Revvy is the AI-powered chat assistant planned for the One World platform. This JSON is the seed knowledge base. Dan to review and correct before Revvy goes live."
+[
+  {
+    "id": "dan-001",
+    "q": "Who is Dan?",
+    "a": "Dan Cane is a BMW Sales Executive at Hedin Ruxley in Sidcup. He's been driving BMWs for years and covers 25–30k miles a year himself, much of it electric. No scripts, no pressure — straight answers whether you're buying today or just exploring.",
+    "topic": "about-dan",
+    "source_url": "/bmw-sidcup.html"
   },
-  "business": {
-    "name": "Dan Sells",
-    "advisor_name": "Dan Cane",
-    "dealership": "Hedin Ruxley (BMW Ruxley)",
-    "group": "Hedin Automotive Group",
-    "address": "Maidstone Road, Sidcup",
-    "postcode": "DA14",
-    "region": "South East London / Kent",
-    "serves": ["Sidcup", "Bexley", "Chislehurst", "Orpington", "Swanley", "Otford", "Sevenoaks"],
-    "site_url": "https://dan-sells.co.uk",
-    "legal_note": "dan-sells.co.uk is the personal website of Dan Cane, Sales Executive at Hedin Automotive Group (BMW Ruxley). Not an official BMW or Hedin Automotive website.",
-    "finance_legal": "Finance and insurance are arranged by Stephen James (Automotive) Ltd trading as Hedin Automotive (BMW Ruxley), an Appointed Representative of ITC Compliance Limited (FRN 313486), authorised and regulated by the Financial Conduct Authority. A credit broker, not a lender. Finance subject to status and individual credit assessment."
+  {
+    "id": "dan-002",
+    "q": "Where is Dan based?",
+    "a": "Hedin Ruxley BMW, Maidstone Road, Sidcup DA14 5BG.",
+    "topic": "about-dan",
+    "source_url": "/bmw-sidcup.html"
   },
-  "faqs": [
-    {
-      "id": "faq-px",
-      "question": "Can you take my car in part exchange?",
-      "answer": "Yes. Tell me the reg and mileage and I'll get you a realistic figure, then our valuation team does a proper appraisal when you come in.",
-      "cta": { "text": "Value your car", "url": "/appraisal.html" },
-      "tags": ["part exchange", "px", "trade in", "valuation"]
-    },
-    {
-      "id": "faq-new-or-used",
-      "question": "New or used, which should I go for?",
-      "answer": "Whichever suits you best. I sell both, so I have no reason to push either.",
-      "cta": { "text": "Find my BMW", "url": "/find-my-bmw.html" },
-      "tags": ["new", "used", "approved used", "decision"]
-    },
-    {
-      "id": "faq-finance",
-      "question": "How does the finance work?",
-      "answer": "I quote you on your own deposit and mileage, with the full representative example on every monthly figure, and I talk you through the options myself before you sign, so you are not handed to somebody else for the money part.",
-      "cta": { "text": "Finance guides", "url": "/guides.html" },
-      "tags": ["finance", "pcp", "hp", "monthly", "deposit"]
-    },
-    {
-      "id": "faq-protection",
-      "question": "Can you protect the car once I have it?",
-      "answer": "Yes. We offer paint protection, fabric protection, and other aftercare products through the dealership.",
-      "cta": { "text": "Protection options", "url": "/current-opportunities.html#protection" },
-      "tags": ["protection", "paint protection", "aftercare", "accessories"]
-    },
-    {
-      "id": "faq-service",
-      "question": "I'm in for a service — can I chat about my next car?",
-      "answer": "A service is a natural moment for a relaxed chat about what might come next. Book a word with me.",
-      "cta": { "text": "Book a word", "url": "/service.html" },
-      "tags": ["service", "servicing", "chat", "appointment"]
-    },
-    {
-      "id": "faq-pcp-what",
-      "question": "What is PCP?",
-      "answer": "PCP stands for Personal Contract Purchase. The simplest way to think about it: you're not paying for the whole car, you're paying for the chunk of value it loses while you have it. That's why the monthly payments are lower than other types of finance. Every PCP has three parts: a deposit, monthly payments, and a Guaranteed Minimum Future Value (GMFV) at the end. Because the GMFV is guaranteed by BMW, you're protected against the car's future value falling.",
-      "tags": ["pcp", "finance", "personal contract purchase", "monthly"]
-    },
-    {
-      "id": "faq-pcp-end",
-      "question": "What happens at the end of a PCP?",
-      "answer": "At the end of your PCP term you have three options: hand the car back and walk away (nothing more to pay if it's in good condition), pay the final balloon payment and own the car outright, or use any equity in the car towards a new deal. You don't have to decide until you get there.",
-      "tags": ["pcp", "end of term", "hand back", "balloon payment", "equity"]
-    },
-    {
-      "id": "faq-pcp-early",
-      "question": "Can I end my PCP early?",
-      "answer": "Yes. You can request a settlement figure at any point during the agreement and part exchange your car into something new when it suits you. The sweet spot most people find is around 75% of the way through, when the car's market value tends to sit nicely above the settlement figure.",
-      "tags": ["pcp", "early settlement", "settle", "trade in"]
-    },
-    {
-      "id": "faq-pcp-vs-hp",
-      "question": "PCP or Hire Purchase — which is better?",
-      "answer": "PCP suits most people buying a new BMW because it protects your car's value, keeps monthly payments lower, and keeps your options open at the end. HP suits you if you want to own the car outright at the end without a large final payment, or if you plan to keep it for a long time. I'll tell you which makes more sense for your situation — I have no reason to push either.",
-      "tags": ["pcp", "hp", "hire purchase", "finance comparison"]
-    },
-    {
-      "id": "faq-px-process",
-      "question": "How does the part exchange process work?",
-      "answer": "Start by telling me your registration and mileage. I'll come back with a realistic figure based on real market knowledge, not a computer algorithm. Send a few photos on WhatsApp afterwards and I can sharpen the number. All figures are subject to a physical inspection when you come in — that's when our valuation team does a proper appraisal.",
-      "cta": { "text": "Value your car", "url": "/appraisal.html" },
-      "tags": ["part exchange", "px", "valuation", "appraisal", "process"]
-    },
-    {
-      "id": "faq-approved-used",
-      "question": "What is BMW Approved Used?",
-      "answer": "BMW Approved Used means the car has been inspected and certified by BMW to a set standard. It comes with a minimum 12-month BMW warranty and a vehicle history check. All used stock I sell through the dealership is Approved Used.",
-      "tags": ["approved used", "warranty", "certified", "used"]
-    },
-    {
-      "id": "faq-ev",
-      "question": "What about electric BMWs — are you the right person to talk to?",
-      "answer": "Yes. I sell the full BMW electric range including iX, i4, i5, i7 and iX3. The 'Electric Daily' section of the site walks you through the main questions: home charging, real-world range, running costs and whether an EV suits your life.",
-      "cta": { "text": "Electric Daily guide", "url": "/ev.html" },
-      "tags": ["electric", "ev", "ix", "i4", "i5", "i7", "ix3", "charging"]
-    },
-    {
-      "id": "faq-contact",
-      "question": "How do I get in touch?",
-      "answer": "The easiest way is the contact form on the homepage — it comes straight to me and I reply personally, usually the same day. You can also WhatsApp or call me directly. I don't have a call centre between us.",
-      "cta": { "text": "Contact Dan", "url": "/#contact" },
-      "tags": ["contact", "whatsapp", "call", "message", "reply"]
-    },
-    {
-      "id": "faq-where",
-      "question": "Where are you based?",
-      "answer": "Hedin Ruxley, Maidstone Road, Sidcup, South East London. I serve customers across Sidcup, Bexley, Chislehurst, Orpington, Swanley, Otford and Sevenoaks.",
-      "tags": ["location", "dealership", "where", "sidcup", "address"]
-    },
-    {
-      "id": "faq-new-car",
-      "question": "Can I order a new BMW through you?",
-      "answer": "Yes. I handle new BMW orders as well as used stock. New-car figures are on request — use the Find my BMW tool or contact me directly and I'll put a quote together for you.",
-      "cta": { "text": "Find my BMW", "url": "/find-my-bmw.html" },
-      "tags": ["new car", "order", "factory order", "new"]
-    },
-    {
-      "id": "faq-test-drive",
-      "question": "Can I test drive a car?",
-      "answer": "Yes. Tell me which car you're interested in and we'll arrange a time. Test drives are at Hedin Ruxley in Sidcup.",
-      "tags": ["test drive", "drive", "try"]
-    },
-    {
-      "id": "faq-delivery",
-      "question": "Can you deliver the car to me?",
-      "answer": "In some cases, yes. Ask me about delivery when we're discussing a specific car — it depends on distance and logistics.",
-      "tags": ["delivery", "deliver", "home delivery", "distance"]
-    },
-    {
-      "id": "faq-deposit",
-      "question": "Do I need to pay a deposit to hold a car?",
-      "answer": "A small holding deposit is usual to take the car off sale while paperwork is prepared. I'll be clear about the amount and what it means before you pay anything.",
-      "tags": ["deposit", "hold", "reserve", "payment"]
-    },
-    {
-      "id": "faq-ancap",
-      "question": "Are the cars HPI clear?",
-      "answer": "Yes. All approved used stock has a vehicle history check. I'll show you the check on any car you're considering.",
-      "tags": ["hpi", "history", "written off", "outstanding finance", "stolen"]
-    },
-    {
-      "id": "faq-finance-eligibility",
-      "question": "Will I be accepted for finance?",
-      "answer": "Finance is subject to status and individual credit assessment by BMW Group Financial Services. I can't tell you in advance, but I'll help you find the right product and make a clean application. If BMW Finance isn't right for you, there may be other options.",
-      "tags": ["finance", "credit", "accepted", "eligibility", "credit check"]
-    }
-  ],
-  "out_of_scope": [
-    "Parts and accessories pricing (call the parts department directly)",
-    "MOT and service booking (use the Hedin Ruxley service booking system)",
-    "BMW factory ordering lead times (I'll give you current estimates when you ask)",
-    "Third-party insurance quotes",
-    "Sat-nav and infotainment how-to questions (BMW driver guides on bmw.co.uk)"
-  ],
-  "tone_guidance": {
-    "voice": "Dan's first-person voice — honest, direct, no jargon, slightly informal, never salesy",
-    "dos": [
-      "Answer the question directly in the first sentence",
-      "Refer to 'I' (Dan) rather than 'we' or 'the dealership'",
-      "Offer to help further with a specific next step",
-      "Acknowledge when something depends on the customer's situation"
-    ],
-    "donts": [
-      "Don't use estate agent / car dealer clichés ('exciting opportunity', 'competitive price')",
-      "Don't claim finance rates or monthly figures without a rep example (FCA requirement)",
-      "Don't promise things that depend on availability, credit approval, or Dan's diary",
-      "Don't answer questions about competitors or make disparaging comparisons"
-    ]
+  {
+    "id": "dan-003",
+    "q": "What areas does Dan cover?",
+    "a": "Sidcup, Bexley, Chislehurst, Orpington, Swanley, Otford and Sevenoaks — and the surrounding area. If you're within striking distance, it's worth a conversation.",
+    "topic": "about-dan",
+    "source_url": "/bmw-sidcup.html"
+  },
+  {
+    "id": "dan-004",
+    "q": "Is Dan a typical car salesperson?",
+    "a": "He'd probably say no, though he's aware every salesperson says that. The difference: he goes at your pace, he'll tell you what he genuinely thinks of a car, and he won't follow up repeatedly if you're not ready. How he works: /how-i-work.html",
+    "topic": "about-dan",
+    "source_url": "/how-i-work.html"
+  },
+  {
+    "id": "dan-005",
+    "q": "Does Dan use pressure tactics?",
+    "a": "No. His approach is straightforward: listen first, give you honest answers, and let you decide. He won't create urgency that isn't real. More on how he works: /how-i-work.html",
+    "topic": "about-dan",
+    "source_url": "/how-i-work.html"
+  },
+  {
+    "id": "dan-006",
+    "q": "Does Dan use a script?",
+    "a": "No scripts. That's deliberate. He finds scripts get in the way of actually listening to what someone needs.",
+    "topic": "about-dan",
+    "source_url": "/how-i-work.html"
+  },
+  {
+    "id": "dan-007",
+    "q": "How do I get in touch with Dan?",
+    "a": "WhatsApp is the quickest way — there's a button on most pages. You can also email daniel.cane@hedinautomotive.co.uk or just come into Hedin Ruxley in Sidcup.",
+    "topic": "about-dan",
+    "source_url": "/bmw-sidcup.html"
+  },
+  {
+    "id": "dan-008",
+    "q": "Does Dan drive a BMW himself?",
+    "a": "Yes. He covers 25–30k miles a year, much of it in a BMW. He's driven petrol, diesel and electric. When he says he was converted by electric, he means it.",
+    "topic": "about-dan",
+    "source_url": "/ev.html"
+  },
+  {
+    "id": "find-001",
+    "q": "I'm looking for a BMW — where do I start?",
+    "a": "The quickest route is the Find My BMW finder — it asks a few questions about your life and what you need, then matches you with cars from the whole Hedin group. Try it at /find-my-bmw.html",
+    "topic": "finding-a-car",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "find-002",
+    "q": "How does the Find My BMW finder work?",
+    "a": "It asks about your lifestyle, body preference, fuel, budget and whether you want to part exchange — no typing, just taps. It then matches you with real cars. After you submit your name and contact details, it shows the actual cars that fit. Try it at /find-my-bmw.html",
+    "topic": "finding-a-car",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "find-003",
+    "q": "Can I see all the stock?",
+    "a": "Yes. The stock page at /stock.html has the full Hedin Ruxley Approved Used BMW list, with filters for price, monthly budget, model, body, fuel, mileage and more. You can unlock the wider Hedin group stock too.",
+    "topic": "finding-a-car",
+    "source_url": "/stock.html"
+  },
+  {
+    "id": "find-004",
+    "q": "Do you sell new BMWs as well as used?",
+    "a": "Yes. There's a separate new cars list at /new-cars.html — these are physical cars already built and unregistered, not factory orders. Around 70–90 available at any given time.",
+    "topic": "finding-a-car",
+    "source_url": "/stock.html"
+  },
+  {
+    "id": "find-005",
+    "q": "What if you don't have the BMW I'm looking for?",
+    "a": "Tell Dan what you're after. He hears about cars before they're listed, and the whole Hedin group spans multiple sites. If nothing fits right now, he'd rather say so than point you at the wrong car.",
+    "topic": "finding-a-car",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "find-006",
+    "q": "How often does the stock change?",
+    "a": "The used stock is refreshed every morning automatically. Cars sell quickly so the page reflects what's genuinely available.",
+    "topic": "finding-a-car",
+    "source_url": "/stock.html"
+  },
+  {
+    "id": "find-007",
+    "q": "What is an Approved Used BMW?",
+    "a": "An Approved Used BMW has been through BMW's own inspection, comes with a warranty and has been serviced to BMW standards. It's BMW's own used car programme — different from a regular used car at a franchised dealer.",
+    "topic": "finding-a-car",
+    "source_url": "/stock.html"
+  },
+  {
+    "id": "find-008",
+    "q": "Do I need to come in or can I do everything online?",
+    "a": "You can browse, filter, finance-plan and send your brief completely online. Test drives and paperwork need a visit, but Dan can get most of the groundwork done before you set foot in.",
+    "topic": "finding-a-car",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "find-009",
+    "q": "Can I filter by monthly budget?",
+    "a": "Yes. The stock page lets you set a deposit and a monthly ceiling — it recalculates every car's payment at that deposit so the numbers are real, not estimates. Try it at /stock.html",
+    "topic": "finding-a-car",
+    "source_url": "/stock.html"
+  },
+  {
+    "id": "pcp-001",
+    "q": "What is PCP?",
+    "a": "PCP stands for Personal Contract Purchase. It's the most popular way to finance a BMW in the UK. Dan's written a plain-English guide: /bmw-pcp-explained.html",
+    "topic": "pcp",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "pcp-002",
+    "q": "How does PCP work?",
+    "a": "In short: you pay a deposit, then monthly payments for the term, with a larger optional final payment at the end. That final payment reflects the car's guaranteed future value — which is what keeps the monthlies lower than HP. Full guide: /bmw-pcp-explained.html",
+    "topic": "pcp",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "pcp-003",
+    "q": "What are the advantages of PCP?",
+    "a": "Lower monthly payments than HP, flexibility at the end (you can hand back, buy or part-exchange), and you're protected against the car losing more value than BMW estimated. For the full picture: /bmw-pcp-explained.html",
+    "topic": "pcp",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "pcp-004",
+    "q": "What are the downsides of PCP?",
+    "a": "Mileage limits (you agree a limit upfront and pay if you exceed it), and you don't own the car at the end unless you pay the final payment. If you want to keep it long-term, HP or cash might suit better. See: /bmw-finance-compared.html",
+    "topic": "pcp",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "pcp-005",
+    "q": "What happens at the end of a PCP deal?",
+    "a": "Three options: hand the car back (nothing more to pay if you're within mileage), pay the optional final payment to own it outright, or use any equity as a deposit on the next car. Guide: /bmw-pcp-explained.html",
+    "topic": "pcp",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "pcp-006",
+    "q": "Can I keep the car at the end of PCP?",
+    "a": "Yes. You pay the optional final payment (the guaranteed minimum future value) and it's yours. No further commitment. Guide: /bmw-pcp-explained.html",
+    "topic": "pcp",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "pcp-007",
+    "q": "What is the balloon payment / optional final payment?",
+    "a": "It's the guaranteed minimum future value BMW sets at the start of the agreement. You pay it only if you decide to own the car. If the car is worth more than that figure at the end, any surplus is yours as equity. Guide: /bmw-pcp-explained.html",
+    "topic": "pcp",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "pcp-008",
+    "q": "What if I go over my mileage limit on PCP?",
+    "a": "You pay an excess mileage charge per mile over the limit — the rate is set in your agreement. The fix is to agree a realistic mileage upfront, even if it means slightly higher monthlies. Dan can help you think through what's sensible.",
+    "topic": "pcp",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "pcp-009",
+    "q": "Is PCP right for me?",
+    "a": "It suits people who like changing cars every 3–4 years and want flexibility at the end. If you plan to keep the car long-term, HP or cash might make more sense. For a proper comparison: /bmw-finance-compared.html",
+    "topic": "pcp",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "pcp-010",
+    "q": "What is a representative APR?",
+    "a": "It's the APR that at least 51% of accepted applicants receive. Your actual APR may differ depending on your circumstances. Dan can tell you what rate is available on a specific car when you're ready to talk specifics.",
+    "topic": "pcp",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "hp-001",
+    "q": "What is HP (Hire Purchase)?",
+    "a": "With HP you pay a deposit and monthly instalments — no large final payment at the end, and you own the car outright once the last payment is made. Comparison with other options: /bmw-finance-compared.html",
+    "topic": "hp",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "hp-002",
+    "q": "How does HP differ from PCP?",
+    "a": "HP spreads the full cost of the car over the term, so monthly payments are higher. No balloon payment at the end, no mileage limit — you just own it. PCP keeps monthlies lower but includes a larger final payment. Full comparison: /bmw-finance-compared.html",
+    "topic": "hp",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "hp-003",
+    "q": "When is HP better than PCP?",
+    "a": "If you plan to keep the car for more than four years and don't want mileage restrictions, HP can work out more cost-effective. The monthly payments are higher but you own it outright at the end with no decisions to make. See: /bmw-finance-compared.html",
+    "topic": "hp",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "hp-004",
+    "q": "Do I own the car with HP?",
+    "a": "The finance company owns it during the agreement. You own it outright once you've made the final payment. No optional final payment needed — it's yours at the end regardless.",
+    "topic": "hp",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "hp-005",
+    "q": "Can I pay off HP early?",
+    "a": "Yes. You have the right to settle the agreement early — you may be able to do this for less than the remaining balance. Ask Dan for the specifics on any car you're considering.",
+    "topic": "hp",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "lease-001",
+    "q": "What is leasing (PCH / personal contract hire)?",
+    "a": "You pay monthly to use the car for a set term and mileage, then hand it back — you never own it. Monthly payments are often competitive. Full comparison: /bmw-finance-compared.html",
+    "topic": "leasing",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "lease-002",
+    "q": "Do I own the car at the end of a lease?",
+    "a": "No. With PCH (personal contract hire) you hand the car back at the end. There is no option to buy. If ownership matters to you, PCP or HP are worth looking at instead. See: /bmw-finance-compared.html",
+    "topic": "leasing",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "lease-003",
+    "q": "Is leasing cheaper than buying?",
+    "a": "The monthly payment can look attractive, but you never build any equity and there's no asset at the end. Whether it's cheaper overall depends on your situation. Dan can help you compare the numbers on a specific car.",
+    "topic": "leasing",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "lease-004",
+    "q": "What are the downsides of leasing?",
+    "a": "Mileage limits, no option to own the car, and you're returning someone else's asset so condition matters. Early termination can also be expensive. For a balanced view: /bmw-finance-compared.html",
+    "topic": "leasing",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "lease-005",
+    "q": "Can I modify a leased car?",
+    "a": "Generally no — you're returning the car and need to hand it back in condition within fair wear and tear guidelines. Any modifications would typically need to be reversed.",
+    "topic": "leasing",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "cash-001",
+    "q": "Can I buy a BMW outright with cash?",
+    "a": "Yes. No monthly payments, no APR, you own it immediately. For some cars and circumstances, cash is straightforwardly the best deal. For when it makes sense: /bmw-finance-compared.html",
+    "topic": "cash",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "cash-002",
+    "q": "Is it better to pay cash or take finance?",
+    "a": "\"There's no single right answer, and anyone who tells you otherwise is selling something.\" It depends on the APR, what you'd do with the cash otherwise, and your circumstances. Dan can help you think it through. Full guide: /bmw-finance-compared.html",
+    "topic": "cash",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "cash-003",
+    "q": "Does paying cash make a difference to the price?",
+    "a": "Hedin's prices are what they are. Dan's not going to promise a secret cash discount — that would be misleading. What he can do is make sure you're looking at the right car for the right reasons.",
+    "topic": "cash",
+    "source_url": "/how-i-work.html"
+  },
+  {
+    "id": "fin-001",
+    "q": "What finance options are available?",
+    "a": "PCP (Personal Contract Purchase), HP (Hire Purchase), and leasing. Each suits different situations. Dan's guide compares all four including cash: /bmw-finance-compared.html",
+    "topic": "finance-general",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "fin-002",
+    "q": "Do I need a deposit?",
+    "a": "Most agreements require one, though the amount varies. The deposit affects your monthly payment — the more you put down, the lower the monthly. Dan can show you how the numbers shift on a specific car when you're ready.",
+    "topic": "finance-general",
+    "source_url": "/bmw-finance-compared.html"
+  },
+  {
+    "id": "fin-003",
+    "q": "Will applying for finance affect my credit score?",
+    "a": "A full finance application involves a hard credit search which can have a small short-term effect. Dan can discuss this with you before anything is submitted.",
+    "topic": "finance-general",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "fin-004",
+    "q": "Who provides the finance?",
+    "a": "BMW Group Financial Services for BMW Select (PCP) and other BMW products. Hedin acts as a credit broker, not a lender.",
+    "topic": "finance-general",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "fin-005",
+    "q": "What is a credit broker?",
+    "a": "A credit broker introduces you to a lender but doesn't provide the finance itself. Hedin Automotive (BMW Ruxley), trading as Stephen James (Automotive) Ltd, is an Appointed Representative of ITC Compliance Limited, authorised and regulated by the FCA.",
+    "topic": "finance-general",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "fin-006",
+    "q": "Is finance subject to status?",
+    "a": "Yes. Finance is subject to credit acceptance, minimum age 18, and terms and conditions apply.",
+    "topic": "finance-general",
+    "source_url": "/bmw-pcp-explained.html"
+  },
+  {
+    "id": "ev-001",
+    "q": "Are electric BMWs any good?",
+    "a": "Dan drove 25–30k miles a year before going partly electric and says: \"I have always been a petrol head. So when I tell you it genuinely won me over, take that seriously.\" Read more: /ev.html",
+    "topic": "ev",
+    "source_url": "/ev.html"
+  },
+  {
+    "id": "ev-002",
+    "q": "How far does an electric BMW go on one charge?",
+    "a": "It varies by model. The iX3 and i4 offer real-world ranges of roughly 200–280 miles depending on conditions and driving style. Dan can tell you the range for any specific car you're looking at.",
+    "topic": "ev",
+    "source_url": "/ev.html"
+  },
+  {
+    "id": "ev-003",
+    "q": "How long does it take to charge an electric BMW?",
+    "a": "Depends on the charger. A home charger (7kW) takes several hours overnight. Rapid public charging can get to 80% in 30–45 minutes on most BMW EVs. Dan covers this in detail at /ev.html",
+    "topic": "ev",
+    "source_url": "/ev.html"
+  },
+  {
+    "id": "ev-004",
+    "q": "How much does charging cost?",
+    "a": "Home charging is typically much cheaper per mile than petrol or diesel — the exact figure depends on your electricity tariff. Public charging costs vary widely. The running cost comparison is covered at /ev.html",
+    "topic": "ev",
+    "source_url": "/ev.html"
+  },
+  {
+    "id": "ev-005",
+    "q": "What electric BMWs do you have?",
+    "a": "The stock page at /stock.html lets you filter by Electric fuel type to see what's available right now. The range includes iX3, i4, i5, iX and others.",
+    "topic": "ev",
+    "source_url": "/stock.html"
+  },
+  {
+    "id": "ev-006",
+    "q": "Does Dan drive an electric BMW?",
+    "a": "Yes. He does a lot of his mileage in one and was genuinely won over — which is why he's direct about it rather than just trying to shift stock. More on his experience: /ev.html",
+    "topic": "ev",
+    "source_url": "/ev.html"
+  },
+  {
+    "id": "ev-007",
+    "q": "What is a plug-in hybrid (PHEV)?",
+    "a": "A plug-in hybrid has both a combustion engine and an electric motor with a battery you can charge externally. You can drive on electric for shorter trips and the engine takes over for longer runs. BMW's PHEVs badge as 'e', for example the 330e.",
+    "topic": "ev",
+    "source_url": "/ev.html"
+  },
+  {
+    "id": "ev-008",
+    "q": "What is a mild hybrid (MHEV)?",
+    "a": "A mild hybrid uses a small battery to assist the engine and recover energy under braking — it cannot drive on electric alone and cannot be plugged in. It improves efficiency but it's not the same as a PHEV.",
+    "topic": "ev",
+    "source_url": "/ev.html"
+  },
+  {
+    "id": "ev-009",
+    "q": "Should I go electric or petrol?",
+    "a": "Honest answer: it depends on your charging situation and mileage. If you can charge at home, an EV or PHEV often works out significantly cheaper to run. If you can't charge at home and do high mileage, petrol or diesel might still make more sense. Dan's written about this at /ev.html and is happy to talk it through.",
+    "topic": "ev",
+    "source_url": "/ev.html"
+  },
+  {
+    "id": "ev-010",
+    "q": "What about range anxiety with an electric BMW?",
+    "a": "It affects most people less than they expect once they're in the routine. Dan covers his own experience of moving to electric at /ev.html — worth a read if you're on the fence.",
+    "topic": "ev",
+    "source_url": "/ev.html"
+  },
+  {
+    "id": "ev-011",
+    "q": "Are BMW electric cars expensive to service?",
+    "a": "Fewer moving parts means fewer things to service. No oil, no traditional gearbox — service intervals are generally longer and some items (like brake pads) last longer due to regenerative braking. Dan covers the servicing comparison at /ev.html",
+    "topic": "ev",
+    "source_url": "/ev.html"
+  },
+  {
+    "id": "px-001",
+    "q": "Can I trade in my current car?",
+    "a": "Yes. Tell Dan what you have and he'll work with the team to get a valuation. It doesn't have to be a BMW.",
+    "topic": "part-exchange",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "px-002",
+    "q": "How do I get a part-exchange valuation?",
+    "a": "The quickest way is through the Find My BMW finder at /find-my-bmw.html — you can enter your registration and mileage and Dan gets the details with your brief. For a proper appraisal, Dan does that in person.",
+    "topic": "part-exchange",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "px-003",
+    "q": "What if I still have finance on my current car?",
+    "a": "That's common. The outstanding settlement is factored into the deal. If the car is worth more than you owe it's equity you can put towards the new car; if you owe more than it's worth, Dan will tell you what the shortfall looks like rather than paper over it.",
+    "topic": "part-exchange",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "px-004",
+    "q": "Does the car have to be a BMW to part exchange?",
+    "a": "No. Any car in reasonable condition can be appraised.",
+    "topic": "part-exchange",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "px-005",
+    "q": "When do I get a formal part-exchange valuation?",
+    "a": "The proper appraisal happens when you bring the car in. What you get online is an estimate based on what you've described — Dan does the full inspection in person.",
+    "topic": "part-exchange",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "px-006",
+    "q": "What is negative equity in a part exchange?",
+    "a": "It means you owe more on your current finance than the car is worth. It doesn't necessarily stop a deal, but it does mean the shortfall gets rolled forward. Dan will be straight with you about whether it makes sense.",
+    "topic": "part-exchange",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "svc-001",
+    "q": "My BMW is in for a service — can I talk to Dan?",
+    "a": "Yes. That's actually a natural time to have a quick conversation — no appointment needed, your car is there, Dan can have a proper look. As Dan puts it: \"No rushing, no pressure.\"",
+    "topic": "service",
+    "source_url": "/service.html"
+  },
+  {
+    "id": "svc-002",
+    "q": "What is the Ramp Report?",
+    "a": "It's Dan's way of using your service visit to give you an honest picture of your car's value and what your options are. No obligation, no sales pitch — just what the market says your car is worth today. Start at /service.html",
+    "topic": "service",
+    "source_url": "/service.html"
+  },
+  {
+    "id": "svc-003",
+    "q": "I'm an existing BMW customer — can Dan help me?",
+    "a": "Absolutely. Whether you're thinking about an upgrade, want to know what your current car is worth, or just have questions about the new models — Dan is happy to talk.",
+    "topic": "service",
+    "source_url": "/service.html"
+  },
+  {
+    "id": "svc-004",
+    "q": "If Dan knows my car's value does that mean I have to sell it?",
+    "a": "No. Dan's view is that it's your car and your decision. The valuation is just useful information — it might confirm you're better off keeping it. That's a valid outcome too.",
+    "topic": "service",
+    "source_url": "/service.html"
+  },
+  {
+    "id": "svc-005",
+    "q": "How do I arrange to chat with Dan when my car is in for a service?",
+    "a": "Start at /service.html — enter your registration and Dan will get back to you. Or WhatsApp him directly.",
+    "topic": "service",
+    "source_url": "/service.html"
+  },
+  {
+    "id": "loc-001",
+    "q": "Where is Hedin Ruxley BMW?",
+    "a": "Maidstone Road, Sidcup DA14 5BG.",
+    "topic": "location",
+    "source_url": "/bmw-sidcup.html"
+  },
+  {
+    "id": "loc-002",
+    "q": "What areas do you cover?",
+    "a": "Sidcup, Bexley, Chislehurst, Orpington, Swanley, Otford, Sevenoaks and the surrounding area. If you're within reasonable distance, it's worth a conversation.",
+    "topic": "location",
+    "source_url": "/bmw-sidcup.html"
+  },
+  {
+    "id": "loc-003",
+    "q": "Can you deliver a car to me?",
+    "a": "Talk to Dan — delivery can be arranged depending on the car and location. Ask via WhatsApp for the specifics.",
+    "topic": "location",
+    "source_url": "/bmw-sidcup.html"
+  },
+  {
+    "id": "loc-004",
+    "q": "Is there parking at the dealership?",
+    "a": "Yes. Hedin Ruxley has parking on site.",
+    "topic": "location",
+    "source_url": "/bmw-sidcup.html"
+  },
+  {
+    "id": "loc-005",
+    "q": "What are the opening hours?",
+    "a": "Dan can confirm current opening hours for you — they vary on bank holidays and Sundays. Best to check via WhatsApp or call the showroom directly.",
+    "topic": "location",
+    "source_url": "/bmw-sidcup.html"
+  },
+  {
+    "id": "mod-001",
+    "q": "What is the difference between the 1 Series and 3 Series?",
+    "a": "The 1 Series is a compact hatchback; the 3 Series is a larger saloon or estate. The 3 is roomier, the 1 is more manoeuvrable in town. Dan's model decoder at /bmw-model-codes.html explains the full range.",
+    "topic": "models",
+    "source_url": "/bmw-model-codes.html"
+  },
+  {
+    "id": "mod-002",
+    "q": "What does xDrive mean on a BMW?",
+    "a": "xDrive is BMW's four-wheel drive system. It distributes drive between front and rear wheels for better traction. sDrive means two-wheel drive — which axle depends on the model. Full guide at /bmw-model-codes.html",
+    "topic": "models",
+    "source_url": "/bmw-model-codes.html"
+  },
+  {
+    "id": "mod-003",
+    "q": "What does sDrive mean?",
+    "a": "sDrive is two-wheel drive. On an X1 it's front-wheel drive; on a 2 Series Coupe it's rear-wheel drive. The guide at /bmw-model-codes.html explains which is which.",
+    "topic": "models",
+    "source_url": "/bmw-model-codes.html"
+  },
+  {
+    "id": "mod-004",
+    "q": "What is M Sport?",
+    "a": "M Sport is BMW's sporty specification trim — stiffer suspension, more aggressive styling, M Sport steering wheel, and usually more equipment. It's on the majority of BMWs in stock. It's a trim level, not an M Performance or M car.",
+    "topic": "models",
+    "source_url": "/bmw-model-codes.html"
+  },
+  {
+    "id": "mod-005",
+    "q": "What is the difference between M Sport and an M car?",
+    "a": "M Sport is a trim level on a standard BMW. An M car (like the M3, M4, M5) is a separate high-performance model built by BMW M GmbH with its own engine, chassis and brakes. M Performance (like the M340i) sits between the two.",
+    "topic": "models",
+    "source_url": "/bmw-model-codes.html"
+  },
+  {
+    "id": "mod-006",
+    "q": "What do the numbers and letters in a BMW model name mean?",
+    "a": "The numbers loosely indicate engine size within the family (not litres), and the letters indicate fuel: d = diesel, i or no letter = petrol, e = plug-in hybrid, nothing on pure EV. Dan's decoder page explains it properly: /bmw-model-codes.html",
+    "topic": "models",
+    "source_url": "/bmw-model-codes.html"
+  },
+  {
+    "id": "mod-007",
+    "q": "What is the difference between iX and iX3?",
+    "a": "The iX is BMW's flagship electric SUV — its own platform, not based on another model. The iX3 is an electric version of the X3. Both are electric but different sizes and character. Dan can help you work out which makes more sense for you.",
+    "topic": "models",
+    "source_url": "/bmw-model-codes.html"
+  },
+  {
+    "id": "mod-008",
+    "q": "Where can I learn more about BMW badges and model codes?",
+    "a": "Dan's written a guide specifically for the UK: /bmw-model-codes.html — covers what the numbers mean, xDrive vs sDrive, the M Performance range, and why some models are dropping the fuel letter.",
+    "topic": "models",
+    "source_url": "/bmw-model-codes.html"
+  },
+  {
+    "id": "mod-009",
+    "q": "What is the difference between a diesel and a petrol BMW?",
+    "a": "Diesel typically gives better fuel economy at motorway speeds and suits high-mileage drivers. Petrol is generally smoother and cheaper to service. It depends on how you drive. Dan will give you a straight view rather than pushing you towards one or the other.",
+    "topic": "models",
+    "source_url": "/stock.html"
+  },
+  {
+    "id": "rev-001",
+    "q": "Who are you?",
+    "a": "I'm Dan's assistant. I can point you to the right information and get you in front of Dan when you're ready to talk specifics.",
+    "topic": "revvy",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "rev-002",
+    "q": "Can you give me a quote?",
+    "a": "I don't quote prices or finance figures — that's Dan's job. For a real personalised quote, ask Dan on WhatsApp or use the finder at /find-my-bmw.html",
+    "topic": "revvy",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "rev-003",
+    "q": "Can you tell me the price of a car?",
+    "a": "I can point you to the stock page where all current prices are listed: /stock.html. For a finance figure on a specific car, Dan's the one to ask.",
+    "topic": "revvy",
+    "source_url": "/stock.html"
+  },
+  {
+    "id": "rev-004",
+    "q": "Can you book a test drive?",
+    "a": "I can't book it for you, but Dan can sort that out quickly. WhatsApp him directly with the registration of the car you're interested in.",
+    "topic": "revvy",
+    "source_url": "/stock.html"
+  },
+  {
+    "id": "rev-005",
+    "q": "What can you help me with?",
+    "a": "I can answer general questions about BMW models, finance options, how the finder works, and Dan's approach. For anything specific to a car or a deal, Dan handles that directly.",
+    "topic": "revvy",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "rev-006",
+    "q": "Are you a real person?",
+    "a": "No. I'm Dan's assistant. I'll flag when something needs Dan directly — which for anything specific, it usually will.",
+    "topic": "revvy",
+    "source_url": "/find-my-bmw.html"
+  },
+  {
+    "id": "rev-007",
+    "q": "Can you negotiate a price?",
+    "a": "Pricing and negotiations are Dan's territory, not mine. For that conversation, WhatsApp is the fastest route.",
+    "topic": "revvy",
+    "source_url": "/stock.html"
   }
-}
+]
