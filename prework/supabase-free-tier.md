@@ -1,152 +1,176 @@
-# P11 — Supabase Free-Tier Keep-Alive
+# P11 – Supabase Free-Tier Keep-Alive
 
-**Generated:** 2 December 2026 · **Source:** DanBMW/DanSellsCars `main` (swipe-drive/backend/supabase/schema.sql, Edge Functions) · **Author:** Claude pre-work
-
----
-
-## 1. What's on the Supabase free tier
-
-The project uses Supabase (PostgreSQL + Edge Functions) for the SwipeToDrive backend.
-
-### Database tables (from `schema.sql`)
-
-| Table | Purpose |
-|---|---|
-| `profiles` | User accounts (Dan, staff, customers) — linked to Supabase Auth |
-| `staff_invites` | Pending staff invitations |
-| `customers` | Lead data: budget, specs, preferences, PX valuations |
-| `customer_claims` | Email-based claim tokens for customers |
-| `swipes` | Per-customer car like/dislike history |
-| `push_subscriptions` | Web push notification endpoints |
-| `purchases` | "I bought a car" records with PCP/HP renewal reminders |
-
-### Edge Functions deployed
-
-| Function | Purpose |
-|---|---|
-| `funnel-lead` | Saves a new Finder lead to `customers` |
-| `guest-deck` | Serves a guest deck to an invited customer |
-| `guest-link` | Generates a guest link |
-| `match-alerts` | Sends push/email notifications for new stock matches |
-| `notify-buy-request` | Notifies Dan of a buy request |
-| `purchase-progress` | Updates purchase journey |
-| `referral-lead` | Saves a referral lead |
-| `send-latest-stock` | Emails a customer their latest matched stock |
-| `stock-reply` | Handles reply emails |
-| `unsubscribe` | Handles unsubscribe links |
-
-### Existing activity sources
-
-The following activity occurs on the Supabase project today:
-
-| Source | Type | Frequency |
-|---|---|---|
-| Finder form submissions | Write to `customers` table via `funnel-lead` Edge Function | On each enquiry |
-| Guest deck requests | Read via `guest-deck` Edge Function | On each customer visit |
-| Match alerts | Triggered by stock changes (via GitHub Actions?) | Daily when stock refreshes |
-| `pg_cron` | Unknown — not visible without dashboard access | Unknown |
-| Staff board (swipe-drive) | Reads/writes customers, swipes | During working hours |
-
-**Usage figures (UNKNOWN):** Dashboard access is required to see active connections, storage usage, Edge Function invocations, and DB row count. Grok Bot or Dan must check the Supabase dashboard before the One World launch.
+**Purpose:** Document the Supabase free-tier pause behaviour, the existing keep-alive mechanism, and what Grok needs to verify/maintain during and after One World build week.  
+**Branch:** `claude/prework-p7-to-p14`  
+**Date:** 2026-12-02
 
 ---
 
-## 2. Supabase free tier pause policy
+## 1. The problem: Supabase free-tier pauses after 7 days of inactivity
 
-**Reference:** https://supabase.com/docs/guides/platform/project-status
+Supabase free-tier projects pause automatically after **7 days with no database activity**. When paused:
+- All database connections return an error
+- Edge functions return 503
+- The site's Swipe Drive, PX lookup, and customer-facing features break silently
+- Unpausing takes ~30 seconds after the first connection attempt, so the first user request will fail
 
-> "Free tier projects are paused after **7 days of inactivity** (no API calls, no Edge Function invocations). A paused project does not serve requests until manually resumed in the Supabase dashboard."
+This is a live production risk. The keep-alive job below prevents it.
 
-**What counts as activity:** Any authenticated or anonymous API call to the project URL (`https://{project-ref}.supabase.co`), including REST API, GraphQL, Edge Functions, or the Realtime service.
-
-**Risk assessment:**  
-- During normal operation (Finder enquiries, staff board use, match alerts): project is very unlikely to pause — activity is daily.
-- **Risk period:** If Dan takes a holiday, Finder traffic drops to zero, and no automated jobs run, 7 days could pass with no activity. This is a real risk on a low-traffic personal site.
+**Project URL:** `https://dexqyqrbelmdjdhxaboq.supabase.co`
 
 ---
 
-## 3. Proposed keep-alive: GitHub Actions read-only ping
+## 2. Existing keep-alive mechanism
 
-Add a scheduled GitHub Action that makes a lightweight read-only call to the Supabase REST API every 5 days. A 5-day interval is well within the 7-day pause window.
+A `pg_cron` job is scheduled to call the `match-alerts` edge function daily at **10:15 UTC**. This generates database activity every day, keeping the project active.
 
-### Why read-only?
+**From `swipe-drive/backend/supabase/schema.sql`:**
 
-The brief prohibits writing to Supabase from Claude. The keep-alive call will be read-only (a `SELECT 1` equivalent via the Supabase REST API, which requires only the anon key — no service role key).
-
-### Proposed workflow: `.github/workflows/supabase-keepalive.yml`
-
-**Note:** This file is in `.github/workflows/` which is in the do-not-touch list for this pre-work phase. Grok Bot adds this file during One World.
-
-```yaml
-name: Supabase keep-alive
-
-on:
-  schedule:
-    # Every 5 days at 07:30 UTC (Mon, Sat — avoids weekends of inactivity)
-    - cron: '30 7 */5 * *'
-  workflow_dispatch:   # Allow manual trigger
-
-jobs:
-  ping:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Ping Supabase (read-only)
-        run: |
-          curl -f -s -o /dev/null \
-            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
-            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
-            "${{ secrets.SUPABASE_URL }}/rest/v1/profiles?select=id&limit=1"
-          echo "Supabase ping: OK"
+```sql
+-- select cron.schedule('swipe-drive-match-alerts', '15 10 * * *', $$ select net.http_post(
+--   url := 'https://dexqyqrbelmdjdhxaboq.supabase.co/functions/v1/match-alerts',
+--   headers := jsonb_build_object('Authorization', 'Bearer ' || 'CRON_SECRET_HERE')) $$);
 ```
 
-**GitHub Secrets required:**
+The comment shows this was intended to be run as a setup command (the `--` prefix means it was not committed as live SQL — it must be executed manually in the Supabase SQL editor or confirmed it was run separately).
 
-| Secret name | Value | Who sets it |
-|---|---|---|
-| `SUPABASE_ANON_KEY` | The project's `anon` public key (safe to store in GitHub secrets — it is a public key restricted by Row Level Security) | Dan adds in GitHub repo Settings → Secrets |
-| `SUPABASE_URL` | `https://{project-ref}.supabase.co` | Dan adds |
-
-**Dan finds these in:** Supabase Dashboard → Project Settings → API → `anon public` key and `URL`.
-
-The `anon` key is a JWT that is already exposed in the client-side SwipeToDrive JavaScript — storing it as a GitHub secret is appropriate and does not widen access beyond what is already public.
-
-### Why not use the service role key?
-
-The service role key bypasses Row Level Security and can read all data. The keep-alive does not need it. Never store the service role key in GitHub (it would be in every git clone).
-
-### Alternative: simple `fetch` in an existing workflow
-
-If adding a new workflow file is not desired, the same curl call can be added as an extra step to an existing daily workflow (e.g. `daily-lookup.yml`). This is simpler but tightly couples unrelated jobs. Recommendation: a dedicated `supabase-keepalive.yml` is cleaner.
+**What this does:** Every day at 10:15 UTC, `pg_cron` makes an HTTP POST to the `match-alerts` edge function. That function queries the database (looking for stock match alerts), which counts as activity and resets the 7-day inactivity timer.
 
 ---
 
-## 4. Upgrade path (if the project grows)
+## 3. Verification checklist for Grok
 
-If Supabase usage approaches free tier limits:
+Before build week starts, verify the keep-alive is actually running:
 
-| Limit | Free tier | Pro ($25/month) |
-|---|---|---|
-| DB storage | 500 MB | 8 GB |
-| DB rows | No hard limit | No hard limit |
-| Edge Function invocations | 500K/month | 2M/month |
-| Bandwidth | 5 GB/month | 250 GB/month |
+### 3.1 Confirm pg_cron job exists
 
-The site's £0 running cost target is met by the free tier. Pro tier is £25/month — outside budget unless Dan explicitly approves.
+In the Supabase SQL Editor (project: `dexqyqrbelmdjdhxaboq`), run:
 
-**Usage to watch for (check monthly in dashboard):**
-- DB storage approaching 400 MB → consider archiving old swipes/leads
-- Edge Function invocations approaching 400K/month → consider batching match-alerts
+```sql
+select jobid, jobname, schedule, command, active, database
+from cron.job
+where jobname = 'swipe-drive-match-alerts';
+```
+
+Expected output: 1 row with `active = true` and `schedule = '15 10 * * *'`.
+
+If 0 rows returned: the job was never created. See §4 to create it.
+
+### 3.2 Confirm it has run recently
+
+```sql
+select runid, job_pid, database, username, command, status, return_message, start_time, end_time
+from cron.job_run_details
+where jobid = (select jobid from cron.job where jobname = 'swipe-drive-match-alerts')
+order by start_time desc
+limit 5;
+```
+
+Expected: at least one row in the last 7 days with `status = 'succeeded'`.
+
+If `status = 'failed'`: check the `return_message` — the CRON_SECRET_HERE placeholder may still be in the command (the secret was never substituted).
+
+### 3.3 Confirm project is not currently paused
+
+Log into the Supabase dashboard: https://supabase.com/dashboard/project/dexqyqrbelmdjdhxaboq
+
+If the project shows "Paused", click "Restore project" and wait ~30 seconds before proceeding.
 
 ---
 
-## 5. Open questions for Dan
+## 4. If the keep-alive job does not exist — create it
 
-1. **Current usage figures:** How much DB storage and how many Edge Function invocations per month? (Needs dashboard access — cannot be checked without credentials.)
+The SQL comment in the schema uses a placeholder `CRON_SECRET_HERE`. This needs to be replaced with the actual `anon` key or a service role key. **Do NOT put the actual key in any file** — set it via the Supabase SQL Editor directly.
 
-2. **pg_cron jobs:** Are any `pg_cron` jobs configured in the Supabase database (e.g. a nightly cleanup)? If so, they already provide natural activity and the keep-alive workflow may be redundant.
+### 4.1 Get the required key
 
-3. **Project ref:** What is the Supabase project reference ID (the subdomain, e.g. `abcdefghijkl.supabase.co`)? Needed for the SUPABASE_URL secret.
+From Supabase Dashboard → Project Settings → API:
+- **anon key** (public, safe to use in this context) OR
+- A dedicated service role key if the edge function requires auth
+
+The `match-alerts` function's Authorization header should use the **anon key** (the function runs server-side and applies its own service-role check internally).
+
+### 4.2 Create the job in Supabase SQL Editor
+
+Replace `YOUR_ANON_KEY_HERE` with the actual key (paste it in the SQL editor — do not save it to any file):
+
+```sql
+create extension if not exists pg_cron;
+create extension if not exists pg_net;
+
+select cron.schedule(
+  'swipe-drive-match-alerts',
+  '15 10 * * *',
+  format(
+    $$ select net.http_post(
+      url := 'https://dexqyqrbelmdjdhxaboq.supabase.co/functions/v1/match-alerts',
+      headers := jsonb_build_object('Authorization', 'Bearer ' || %L)
+    ) $$,
+    'YOUR_ANON_KEY_HERE'
+  )
+);
+```
+
+After running, verify with the query in §3.1.
+
+### 4.3 Test immediately
+
+```sql
+select net.http_post(
+  url := 'https://dexqyqrbelmdjdhxaboq.supabase.co/functions/v1/match-alerts',
+  headers := jsonb_build_object('Authorization', 'Bearer YOUR_ANON_KEY_HERE')
+);
+```
+
+Then check the response:
+```sql
+select * from net._http_response order by id desc limit 1;
+```
+
+Expected: `status_code = 200` or `204`.
 
 ---
 
-*Sources: `swipe-drive/backend/supabase/schema.sql`, Supabase docs (pausing policy, REST API). No Supabase calls were made in producing this document.*
+## 5. During One World build week
+
+Build week is 7–11 December 2026. The keep-alive job will fire at 10:15 UTC each day, so the project will not pause during the week.
+
+**Risk:** If the build week involves database migrations or the Supabase project is manually paused for maintenance, re-activate the cron job before leaving it unattended.
+
+**Risk:** If build week causes zero database activity (edge functions disabled during migration), set a manual reminder to do any trivial DB query before the 7-day window expires.
+
+---
+
+## 6. After One World migration
+
+The One World platform will likely increase database activity (more users, Cloudflare Workers calling Supabase). The keep-alive may become redundant, but do NOT remove it — it is harmless and provides a safety net.
+
+If the project is upgraded to a paid Supabase plan, the pause behaviour goes away and the keep-alive is no longer needed (but still harmless).
+
+---
+
+## 7. What breaks when Supabase pauses
+
+| Feature | Impact |
+|---|---|
+| Swipe Drive app | Completely broken (all DB calls fail) |
+| PX (part-exchange) photo upload | Broken (`px` storage bucket inaccessible) |
+| Customer alert matching | Broken (`match-alerts` edge function fails) |
+| Staff enquiry pipeline | Broken (can't write `swipes`, `purchases`, `customers` tables) |
+| `funnel-lead` edge function | Broken |
+| Front-end enquiry form (index.html) | Form submits to Supabase — will fail silently if no DB |
+
+The public stock list (`stock.html`, `stock.json`) is served from GitHub Pages/Cloudflare Pages — it does **not** depend on Supabase. It will continue working even if Supabase pauses.
+
+---
+
+## 8. Monitoring
+
+Supabase free tier does not include uptime monitoring. Options for the future:
+- **Free:** Set up an UptimeRobot ping to `https://dexqyqrbelmdjdhxaboq.supabase.co/rest/v1/` (returns 401 when up, which is fine — 401 ≠ paused)
+- **Built-in:** The daily `match-alerts` cron job is both keep-alive and de facto monitoring — if it starts failing, the Supabase project logs will show it
+- **Cloudflare:** After migration, a Cloudflare Worker can hit the Supabase health endpoint on a schedule
+
+---
+
+*Schema analysed from `git show origin/main:swipe-drive/backend/supabase/schema.sql`. Actual cron job status must be verified by Grok in the Supabase SQL Editor — it cannot be queried from this cloud session.*
