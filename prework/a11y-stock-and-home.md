@@ -1,222 +1,308 @@
-# P7 — Accessibility Fix List: stock.html and Homepage
+# P7 – Accessibility Fix List: stock.html & index.html
 
-**Generated:** 2 December 2026 · **Tool:** Lighthouse 13.7.0 (accessibility-only audit) · **Target:** Live site at https://dan-sells.co.uk/ · **Author:** Claude pre-work
-
-**Note:** These are findings on the current live site. The fix instructions tell Grok Bot exactly what to change during the One World rebuild. No files were modified.
+**Status:** Pre-work research — static analysis only. Grok to implement fixes.  
+**Branch:** `claude/prework-p7-to-p14`  
+**Date:** 2026-12-02  
+**Analyst:** Claude (static code review; no live Lighthouse/axe-core run — see P8 for Lighthouse)
 
 ---
 
-## Summary scores
+## Scope
 
-| Page | Lighthouse Accessibility | Issues found |
+| Page | URL | File |
 |---|---|---|
-| `/stock.html` | **91 / 100** | 4 categories, see below |
-| `/` (homepage) | **98 / 100** | 1 category |
+| Home | `dansellscars.co.uk/` | `index.html` |
+| Stock list | `dansellscars.co.uk/stock.html` | `stock.html` |
+
+Both files are on the `main` branch protected list. All fixes are for Grok to implement during the One World build week. This document is the brief.
 
 ---
 
-## stock.html — Issues
+## Summary Table
 
-### A1 · Color contrast — `#847f75` metadata text
-
-**Audit:** `color-contrast`  
-**WCAG criterion:** 1.4.3 Contrast (Minimum) — Level AA  
-**Severity:** Serious (fails all users with low vision; not a nit)  
-**Item count:** ~400 instances (the same 4 CSS classes repeated per card)
-
-**Affected selectors and contrast ratios:**
-
-| Selector | Foreground | Contrast ratio | Required | Status |
+| # | Page | Severity | Category | Issue |
 |---|---|---|---|---|
-| `.sl-meta` | `#847f75` | 4.47:1 | 4.5:1 | ❌ Fails by 0.03 |
-| `span` (inside `.sl-meta`) | `#847f75` | 4.47:1 | 4.5:1 | ❌ Fails by 0.03 |
-| `a.sl-sec` (email/external link) | `#847f75` | 4.47:1 | 4.5:1 | ❌ Fails by 0.03 |
+| A1 | Both | High | Heading order | Footer h2 → h4 (skips h3), then h3 reversal |
+| A2 | Both | Medium | Navigation | No skip-to-content link |
+| A3 | Both | Low | Language | `lang="en"` → should be `lang="en-GB"` |
+| A4 | stock.html | High | Form | Filter facet groups have no `<fieldset>/<legend>` |
+| A5 | index.html | Medium | Live regions | Form success state ("Thanks") has no `aria-live` announcement |
+| A6 | index.html | Low | Heading | "Thanks" h2 stays in DOM when hidden — should be `aria-hidden` or removed |
 
-**Root cause:** `#847f75` is used for secondary metadata text (mileage, body, fuel) and secondary links (email, source URL). Background colour is white/near-white. The contrast is 4.47:1 — just below the 4.5:1 minimum.
+**Severity key:**  
+- **High** = WCAG 2.2 AA failure, would fail an automated audit  
+- **Medium** = best-practice issue, degrades screen reader UX significantly  
+- **Low** = minor, cosmetic or regional preference  
 
-**Fix:**  
-Darken to `#786e63` (estimated 4.57:1 on white `#ffffff`) or use `#766e63`.  
-Exact fix — in `stock.html` or its linked stylesheet:
-```css
-/* Change this: */
-.sl-meta, .sl-meta span, .sl-sec { color: #847f75; }
-/* To this: */
-.sl-meta, .sl-meta span, .sl-sec { color: #736860; }
+---
+
+## A1 — Footer heading order skip and reversal (Both pages)
+
+**WCAG criterion:** 1.3.1 Info and Relationships (Level A) / 2.4.6 Headings and Labels (Level AA)
+
+### What is wrong
+
+The footer is shared between index.html and stock.html. Its static heading sequence is:
+
 ```
-Run the fix through a contrast checker (e.g. WebAIM) before deploying — target ≥ 4.6:1 to give a margin above the 4.5:1 floor.
+h2  "One conversation, whenever you are ready."
+  h4  "Find your way"          ← SKIP: jumps from h2 to h4, skipping h3
+  h4  "More"
+h3  "Send me a message"        ← REVERSAL: steps back up from h4 to h3
+h3  "Request a callback"
+h3  "Legal & Financial Information"
+  h4  "Website Independence"
+  h4  "Credit Broking: Important Information"
+  h4  "No Financial Advice"
+  h4  "Information Collection & Use"
+  h4  "General"
+```
+
+Two violations:
+1. Jump from `h2` to `h4` (level 4 without a level 3 parent) in the footer nav columns.
+2. After the h4 nav columns, `h3` appears — heading level goes backwards.
+
+### Fix
+
+Restructure the footer headings so each level is nested correctly:
+
+```
+h2  "One conversation, whenever you are ready."
+  h3  "Find your way"          ← was h4
+  h3  "More"                   ← was h4
+h2  [contact section — currently missing a heading]
+  h3  "Send me a message"      ← stays h3 (promoted to child of a new h2)
+  h3  "Request a callback"
+h2  "Legal & Financial Information"  ← was h3; promote to h2 to avoid reversal
+  h3  "Website Independence"   ← was h4
+  h3  "Credit Broking: Important Information"
+  h3  "No Financial Advice"
+  h3  "Information Collection & Use"
+  h3  "General"
+```
+
+Alternatively keep all footer headings visually styled the same (they all look like small caps) and just change the semantic tag. The visual style is in CSS so only the HTML tag needs to change.
+
+**Affects:** The shared footer partial — fix once, applies to both pages (and all other pages that use the same footer).
 
 ---
 
-### A2 · Color contrast — `.n` number badges
+## A2 — No skip-to-content link (Both pages)
 
-**Selector:** `span.n[aria-hidden="true"]`  
-**Foreground:** `#62615d`  
-**Contrast ratio:** 3.15:1  
-**Required:** 4.5:1 (or 3:1 if text is ≥ 18pt / 14pt bold)  
-**Status:** ❌ Fails (not large text)
+**WCAG criterion:** 2.4.1 Bypass Blocks (Level A)
 
-**Note:** These spans carry `aria-hidden="true"` — they are decorative numbers (car count badges) hidden from screen readers. Because they are `aria-hidden`, they are **not** required to meet WCAG 1.4.3. However, Lighthouse still flags them because they are visible to sighted users. Low-vision users who do not use screen readers (most of them) also cannot read them.
+### What is wrong
 
-**Fix:**  
-Option A — darken text to meet 4.5:1: `color: #4a4947` (against `#f5f4f2` typical card background).  
-Option B — add `role="presentation"` or confirm that the `.n` badge information is provided elsewhere without relying on these badges, and keep `aria-hidden` as the definitive hiding mechanism. Screen readers already skip them.  
-Recommendation: **Option A** (darkening is simpler and helps low-vision sighted users).
+Neither page has a "skip to main content" link. Keyboard-only and screen reader users must tab through the entire navigation header on every page load before reaching the main content.
 
----
+stock.html has a skip-related JS function (`rowsFor(skip, …)`) but no skip link in the HTML.
 
-### A3 · Color contrast — `.sl-fresh` badge
+### Fix
 
-**Selector:** `span.sl-fresh`  
-**Foreground:** `#ffffff`  
-**Contrast ratio:** 4.11:1  
-**Required:** 4.5:1 for normal text  
-**Status:** ❌ Fails
+Add a visually-hidden, focus-visible skip link as the **first element inside `<body>`** on both pages (and all other pages in the new build):
 
-**Context:** This is a "New arrival" / "Fresh stock" badge (green background). White text on the current green does not reach 4.5:1.
-
-**Fix:**  
-Darken the background colour. If the current colour is approximately `#4caf50` (medium green, contrast with white ≈ 4.11:1), darken to `#3d8b40` (contrast ≈ 5.1:1).  
-Or use a dark text colour `#1a3a1b` on the original green background (contrast ≈ 7:1 — better for all users).  
-The badge uses `aria-hidden` — but the same low-vision concern as A2 applies.
-
----
-
-### A4 · Heading order
-
-**Audit:** `heading-order`  
-**WCAG criterion:** 1.3.1 Info and Relationships — advisory (not a hard fail under WCAG AA, but good practice and flagged by Lighthouse as a failure)  
-**Item count:** 2 heading-order violations on stock.html, 1 on homepage
-
-**stock.html:**  
-- An `<h3>` appears before or outside of an `<h2>` context  
-- An `<h4>` follows without an `<h3>` parent
-
-**Expected pattern:** `<h1>` page title → `<h2>` section → `<h3>` card/subsection. Skipping levels (h1 → h3, or h2 → h4) causes screen reader users to miss hierarchy.
-
-**Fix:**  
-Audit the heading levels in `stock.html` and remap:
-- Change any card-level heading that is `<h3>` to `<h2>` if it is the first heading level below `<h1>`  
-- Change `<h4>` to `<h3>` if it is a sub-heading of a card heading  
-- Do not add heading levels just to fix the order — if content is not logically a heading, use `<p>` or a styled non-heading instead
-
-**Homepage:**  
-- 1 `<h4>` with order violation — change to `<h3>` or `<h2>` as appropriate to the page section it belongs to
-
----
-
-### A5 · Label/accessible name mismatch — deposit/monthly chip buttons
-
-**Audit:** `label-content-name-mismatch`  
-**WCAG criterion:** 2.5.3 Label in Name — Level A  
-**Severity:** Moderate  
-**Item count:** 12 buttons
-
-**Affected elements:**  
-Deposit filter chips and monthly filter chips, e.g.:
 ```html
-<button class="sl-chip" type="button" data-d="0" aria-pressed="false" aria-label="£0 deposit, 3 cars">
+<a href="#main-content" class="skip-link">Skip to main content</a>
 ```
 
-**Problem:**  
-The `aria-label` says `"£0 deposit, 3 cars"`. The visible text inside the button is presumed to be `"£0"` or `"No deposit"` — it does not contain the word "deposit" or the car count. WCAG 2.5.3 requires that the accessible name **contains** the visible text label as a substring. When a voice-control user says "click £0", assistive technology checks if "£0" is in the accessible name — it is, so this may actually pass in practice. However, if the visible text is literally `"£0"` and the aria-label starts with `"£0 deposit"`, the aria-label does start with the visible text and should satisfy 2.5.3.
+The `<main>` element (already present on both pages as a semantic landmark) should have:
 
-**Root issue:** The aria-label _augments_ the button text with live car counts (`"3 cars"`), which is dynamic content. Screen reader users benefit from hearing the car count. Voice control users who say "£0" are served by the fact that the aria-label starts with "£0".
-
-**Suggested fix:**  
-Make the visible text match the full aria-label, or use `aria-describedby` for the car count instead of packing it into aria-label:
 ```html
-<!-- Option A: Put the full context in visible text, hide count visually -->
-<button class="sl-chip" type="button" data-d="0" aria-pressed="false">
-  £0 <span class="sl-chip-count" aria-label="3 cars">3</span>
-</button>
-
-<!-- Option B: Keep aria-label, ensure visible text is a substring -->
-<button class="sl-chip" type="button" data-d="0" aria-pressed="false" aria-label="£0 deposit (3 cars)">
-  £0 deposit
-</button>
+<main id="main-content" tabindex="-1">
 ```
 
-Option B is simpler. Update the chip label generation in `stock-core.js` to include "deposit" and "a month" in the button's visible text.
+The `tabindex="-1"` is required so programmatic focus (from clicking the skip link) works in Safari.
 
----
+CSS (add to shared stylesheet):
 
-### A6 · Touch target size — `<summary>` elements
-
-**Audit:** `target-size`  
-**WCAG criterion:** 2.5.8 Target Size (Minimum) — Level AA (new in WCAG 2.2)  
-**Severity:** Minor  
-**Item count:** 55 `<summary>` elements  
-**Current size:** 340.8px wide × **20px tall** (insufficient; minimum is 24px × 24px)
-
-**Affected elements:**  
-`<details><summary>` elements used for the representative example collapsible sections on stock cards.
-
-**Fix:**  
-Add minimum height to `<summary>` elements:
 ```css
-details summary {
-  min-height: 24px;
-  padding-block: 4px; /* or enough to reach 24px height */
-  cursor: pointer;
+.skip-link {
+  position: absolute;
+  transform: translateY(-100%);
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5em 1em;
+  background: var(--brand, #000);
+  color: #fff;
+  border-radius: 4px;
+  font-weight: 600;
+  z-index: 9999;
+  transition: transform 0.1s;
+}
+.skip-link:focus {
+  transform: translateY(0);
 }
 ```
-Alternatively, increase `line-height` on summary to push height to ≥ 24px.
 
 ---
 
-## Homepage — Issues
+## A3 — `lang="en"` should be `lang="en-GB"` (Both pages)
 
-### B1 · Heading order
+**WCAG criterion:** 3.1.1 Language of Page (Level A) — technically passes with `en`, but `en-GB` is more accurate for screen reader pronunciation and British English spell-check.
 
-**Audit:** `heading-order`  
-**Item count:** 1  
-**Detail:** An `<h4>` appears in the page (likely a section sub-heading in the shared chrome footer or a page section) without a preceding `<h3>`.
+### What is wrong
 
-**Fix:** As per A4 — change the `<h4>` to `<h3>` or verify that an intervening `<h3>` exists and is loaded before this element. Check whether this comes from `partials/footer.html` (the shared footer partial) — if so, the same fix applies site-wide once `build.js` rebuilds.
-
----
-
-## Priority order for Grok Bot
-
-| Priority | Issue | Pages | WCAG | Effort |
-|---|---|---|---|---|
-| 1 | A1 — `.sl-meta` contrast (`#847f75`) | stock.html (400 instances) | 1.4.3 AA | Low — 1 CSS change |
-| 2 | A5 — chip button aria-label mismatch | stock.html (12 buttons) | 2.5.3 A | Low — template change in stock-core.js |
-| 3 | A4 / B1 — heading order | stock.html + homepage | advisory | Low — rename 2–3 heading tags |
-| 4 | A3 — `.sl-fresh` badge contrast | stock.html | 1.4.3 AA | Low — 1 CSS change |
-| 5 | A2 — `.n` badge contrast | stock.html | 1.4.3 AA (advisory) | Low — 1 CSS change |
-| 6 | A6 — `<summary>` touch target size | stock.html (55 elements) | 2.5.8 AA | Low — 1 CSS change |
-
-**All 6 issues are low-effort CSS or template changes.** None require structural HTML rewrites. Total estimated effort: < 1 hour.
-
----
-
-## What was not tested
-
-- `finder/` pages — not in scope for P7 (brief specifies stock.html and /)
-- Mobile viewport at 375px — Lighthouse ran at default 412px emulated viewport
-- Screen reader manual testing — automated tools find structural issues; manual testing with VoiceOver/NVDA would surface more
-- Keyboard navigation traps — not flagged by Lighthouse but worth a manual pass
-- Colour mode: dark mode was not tested separately
-
----
-
-## Methodology
-
-```
-npx lighthouse https://dan-sells.co.uk/stock.html \
-  --only-categories=accessibility \
-  --output=json \
-  --chrome-flags="--headless --no-sandbox --disable-gpu"
-
-npx lighthouse https://dan-sells.co.uk/ \
-  --only-categories=accessibility \
-  --output=json \
-  --chrome-flags="--headless --no-sandbox --disable-gpu"
+```html
+<html lang="en">
 ```
 
-Lighthouse version: 13.7.0 · Run at: 2 December 2026 22:56 UTC · Emulated device: Moto G Power (default Lighthouse mobile preset)
+The site uses British English throughout (£, "colour", "authorised", etc.). Screen readers will apply US English pronunciation rules with `lang="en"`.
+
+### Fix
+
+```html
+<html lang="en-GB">
+```
+
+Applies to every HTML page in the build, ideally set in the layout template.
 
 ---
 
-*No production files were modified in producing this document.*
+## A4 — Filter facets not in `<fieldset>/<legend>` (stock.html only)
+
+**WCAG criterion:** 1.3.1 Info and Relationships (Level A)
+
+### What is wrong
+
+The stock list filter panel groups related choices (e.g. body style, fuel type, series, price range) under a visual `<p class="sl-facet-h">` heading, but each group of filter chips is NOT wrapped in a `<fieldset>` with a matching `<legend>`.
+
+Without `<fieldset>/<legend>`, screen readers announce each chip as an isolated button with no group context. A user hears "Coupe" with no indication it means "body style: Coupe".
+
+The filter chips use `aria-pressed="true/false"` correctly for toggle state — the grouping is the missing piece.
+
+### Fix
+
+Wrap each filter group in a `<fieldset>` and replace the `<p class="sl-facet-h">` with a `<legend>`:
+
+**Before (current pattern):**
+```html
+<div class="sl-facet">
+  <p class="sl-facet-h">Body</p>
+  <div class="sl-chips">
+    <button class="sl-chip" aria-pressed="false">Coupe</button>
+    <button class="sl-chip" aria-pressed="false">Estate</button>
+    …
+  </div>
+</div>
+```
+
+**After (fix):**
+```html
+<fieldset class="sl-facet">
+  <legend class="sl-facet-h">Body</legend>
+  <div class="sl-chips">
+    <button class="sl-chip" aria-pressed="false">Coupe</button>
+    <button class="sl-chip" aria-pressed="false">Estate</button>
+    …
+  </div>
+</fieldset>
+```
+
+CSS: `fieldset { border: none; padding: 0; margin: 0; }` to avoid default browser fieldset styling. The existing `.sl-facet` styles apply normally to the fieldset element.
+
+**Affects:** All filter facets in `stock.html` (body, fuel type, series, transmission, price, mileage, age, colour). The filter panel appears to be generated by `home-quick.js` — the template that renders each facet group needs this change.
+
+**Note:** The sort `<select>` already has a correctly associated `<label for="slSort">` — no change needed there.
+
+---
+
+## A5 — Form success state has no `aria-live` announcement (index.html only)
+
+**WCAG criterion:** 4.1.3 Status Messages (Level AA)
+
+### What is wrong
+
+The homepage enquiry form swaps the form UI for a "Thanks. I'll be in touch shortly." success message via JavaScript (class toggle or display change). The success `<h2>` is in the DOM at page load but hidden; when the form submits successfully it becomes visible.
+
+Screen readers do not automatically announce content that becomes visible via CSS change unless it is inside an `aria-live` region or focus is explicitly moved to it.
+
+### Fix
+
+Option A — wrap the success state in an `aria-live` region:
+
+```html
+<div aria-live="polite" aria-atomic="true">
+  <h2 class="hq-success" hidden>Thanks. I'll be in touch shortly.</h2>
+  <p class="hq-success-sub" hidden>…</p>
+</div>
+```
+
+Use the HTML `hidden` attribute (not CSS `display:none`) so toggling it via JS triggers the live region. Remove `hidden` on success; JS: `el.removeAttribute('hidden')`.
+
+Option B — move focus to the success heading:
+
+```js
+successHeading.removeAttribute('hidden');
+successHeading.setAttribute('tabindex', '-1');
+successHeading.focus();
+```
+
+Option A is simpler and doesn't require JS focus management. Either is WCAG-compliant; Option A is preferred.
+
+---
+
+## A6 — Hidden "Thanks" h2 stays in heading tree when form is visible (index.html only)
+
+**WCAG criterion:** 2.4.6 Headings and Labels (Level AA) — minor
+
+### What is wrong
+
+The success state `<h2>` is in the DOM at all times (hidden via CSS). When the form is showing, this invisible h2 still appears in screen reader heading navigation (jump-to-headings list), creating a phantom heading before "Three easy steps."
+
+### Fix
+
+Add `aria-hidden="true"` to the success state container when it is not active, and remove it when activated:
+
+```js
+// On form submit success:
+successContainer.removeAttribute('aria-hidden');
+successContainer.removeAttribute('hidden');
+
+// On page load / form reset:
+successContainer.setAttribute('aria-hidden', 'true');
+```
+
+Or use Option B from A5 above (focus management) — moving focus into the success block makes it contextually clear and avoids the phantom heading.
+
+---
+
+## Positive findings — do not change
+
+The following are correctly implemented and should be preserved in the new build:
+
+| Item | Detail |
+|---|---|
+| Filter chip toggle state | `aria-pressed="true/false"` on all chips — correct |
+| Sort dropdown | `<select id="slSort">` paired with `<label for="slSort">` — correct |
+| Filter modal | `role="dialog" aria-modal="true"` with 3 internal focus-trap references — correct |
+| Stock list live region | `aria-live="polite"` on result count — correct |
+| Touch target sizes | 44px min-height on interactive elements — meets WCAG 2.5.5 |
+| Images | All `<img>` tags have alt text — no violations |
+| Icon buttons | No icon-only buttons without accessible labels found |
+| Representative example | Finance rep example present in stock list — FCA compliant position |
+| Semantic HTML5 | `<header>`, `<main>`, `<footer>`, `<nav>`, `<section>` used throughout — good |
+| `tabindex="-1"` inputs | Used for multi-step form flow (intentional, correct) |
+
+---
+
+## Recommended implementation order for Grok
+
+1. **A3** (lang) — global template, 1-line change, affects every page, do first
+2. **A2** (skip link) — add to shared layout/partial, affects every page
+3. **A1** (heading order) — fix shared footer partial, affects all pages at once
+4. **A4** (fieldset) — stock.html filter panel JS template
+5. **A5 + A6** (live region) — homepage form JS and HTML
+
+---
+
+## Notes for Grok
+
+- The footer is shared across all pages. Fix heading levels in the footer partial/template once.
+- The filter panel appears to be JS-rendered (home-quick.js). The fix is in the JS template string that generates each facet group, not in static HTML.
+- Do NOT use `role="heading" aria-level="N"` as a workaround — use native `<hN>` elements.
+- The existing visual styling uses CSS class names for heading appearance, so changing the HTML tag does not break the visual design.
+- axe-core rules that will fire against the current code: `heading-order`, `bypass`, `html-has-lang` (passes but GB-specific), `region` (may flag unlabelled sections).
+
+---
+
+*This document was produced by static code analysis of `git show origin/main:stock.html` and `git show origin/main:index.html`. A live axe-core run against the deployed site may surface additional issues. See `prework/performance-baseline.md` (P8) for Lighthouse scores.*
