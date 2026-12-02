@@ -30,7 +30,7 @@ async def main():
         tok = re.search(r't=([A-Za-z0-9_-]+)', link).group(1); ok(len(tok) >= 22, 'token 22+ chars')
         ok('c=120' in await pg.inner_html('.fx-prev'), 'email preview carries the ticks')
         wa = await pg.get_attribute('#fx-wa', 'href'); ok(wa.startswith('https://wa.me/447700900123?text='), 'Send by WhatsApp to 44 mobile')
-        txt = urllib.parse.unquote(wa.split('text=')[1]); ok(txt.startswith("Congratulations Ann on your purchase with BMW Ruxley, please find some useful information and FAQ's within the link below.") and 'c=120' in txt, 'WhatsApp wording')
+        txt = urllib.parse.unquote(wa.split('text=')[1]); ok(txt.startswith("Hi Ann,\n\nCongratulations on your purchase with BMW Ruxley.") and 'FAQs' in txt and 'c=120' in txt and txt.endswith('\n\nDan'), 'WhatsApp wording (Medium is the default version)')
         ok('Tyre & Alloy Insurance' in txt and 'GAP Insurance' not in txt, 'WhatsApp mentions products not taken'); ok('Extended Warranty' in await pg.inner_text('.fx-prev'), 'email mentions products not taken')
         ok((await pg.text_content('#fx-wa')).strip() == 'Send by WhatsApp', 'button label')
         prev = await pg.inner_text('.fx-prev'); ok(prev.strip().endswith('Kind regards,'), 'ends Kind regards,')

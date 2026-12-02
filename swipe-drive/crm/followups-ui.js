@@ -4,7 +4,7 @@
    Set window.FU_STORE to swap in a mock store. */
 (function () {
   var F = window.FollowUps, root = null; if (!F) return;
-  var AUTOLOCK_MS = 10 * 60 * 1000, key = null, vault = null, rows = [], recs = [], timer = null, sb = null, view = 'list', sel = null, variant = 0;
+  var AUTOLOCK_MS = 10 * 60 * 1000, key = null, vault = null, rows = [], recs = [], timer = null, sb = null, view = 'list', sel = null, variant = 1, uid = '';
   function today() { return F.iso(new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()))); }
   function e(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function nice(d) { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
@@ -22,6 +22,18 @@
     put: function (row) { return sb.from('followups').upsert(row).then(function (r) { if (r.error) throw r.error; }); },
     del: function (id) { return sb.from('followups').delete().eq('id', id).then(function (r) { if (r.error) throw r.error; }); }
   };
+
+  /* ---------- message version: Short, Medium or Friendly (0, 1, 2). The last choice is remembered on this device, per signed in user ---------- */
+  function styleKey() { return 'dsf_fu_style_v1:' + uid; }
+  function chosenStyle() { try { var v = parseInt(localStorage.getItem(styleKey()), 10); if (v >= 0 && v <= 2) return v; } catch (er) {} return 1; }
+  function rememberStyle(v) { try { localStorage.setItem(styleKey(), String(v)); } catch (er) {} }
+  function segHtml(cur) { return '<div class="fx-sub">Version</div><div class="fx-ver" role="group" aria-label="Message version">' + F.STYLES.map(function (st, i) {
+    return '<button type="button" class="fx-vb' + (i === cur ? ' on' : '') + '" data-v="' + i + '" aria-pressed="' + (i === cur) + '"><b>' + st.label + '</b><small>' + st.hint + '</small></button>'; }).join('') + '</div>'; }
+  function segBind(m, onPick) { var bs = m.querySelectorAll('.fx-vb'); bs.forEach(function (b) { b.onclick = function () { var v = +b.getAttribute('data-v'); rememberStyle(v);
+    bs.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); onPick(v); }; }); }
+  function copyText(t, msgEl, done) { function ok() { if (msgEl) msgEl.textContent = done; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { if (msgEl) msgEl.textContent = 'Could not copy. Long press the preview to copy it.'; });
+    else if (msgEl) msgEl.textContent = 'Could not copy on this device.'; }
 
   /* ---------- lock handling ---------- */
   function lock(msg) { key = null; recs = []; clearTimeout(timer); render('unlock', msg || 'Locked. Enter your passphrase to continue.'); }
@@ -170,26 +182,30 @@
     box.querySelector('#fx-pmsg').textContent = rec.progress && rec.progress.updated_at ? progStamp(rec.progress.updated_at, rec.progress.updated_by_name) : '';
     box.querySelectorAll('[data-pg]').forEach(function (b) { b.onclick = function () { var tk = F.normProgress(rec.progress).token || F.newToken(); rec.progress = Object.assign(progTap(rec.progress, b.getAttribute('data-pg')), { token: tk, updated_at: (rec.progress || {}).updated_at, updated_by_name: (rec.progress || {}).updated_by_name });
       paint(); box.querySelector('#fx-pmsg').textContent = 'Saving...'; progSave(rec, box.querySelector('#fx-pmsg')); if (onChange) onChange(); }; }); paint(); }
-  function waBtn(rec) { return '<a class="fx-wa" id="fx-wa" href="' + e(F.waLink(rec, rec.phone)) + '" target="_blank" rel="noopener">Send by WhatsApp</a>'; }
+  function waBtn(rec, v, stage) { return '<a class="fx-wa" id="fx-wa" href="' + e(F.waLink(rec, rec.phone, v, stage)) + '" target="_blank" rel="noopener">Send by WhatsApp</a>'; }
   /* progress sheet: update the ticks any time after purchase and resend the updated link */
   function progress(id) { var r = recs.find(function (x) { return x.id === id; }); progRestore(r).then(function (rec) {
-    var m = modal('<div class="fx-h">Purchase progress for ' + e(rec.firstName) + '</div><div class="fx-sub">' + e(rec.car || '') + '</div>' + progHtml(rec.progress)
-      + '<div class="fx-actions"><button class="fx-btn" id="fx-pmail">Copy and open Outlook</button>' + waBtn(rec) + '<button class="fx-ghost" id="fx-pcopy">Copy message</button><button class="fx-ghost" data-close>Close</button></div>');
-    progBind(m, rec, function () { m.querySelector('#fx-wa').href = F.waLink(rec, rec.phone); });
-    m.querySelector('#fx-pmail').onclick = function () { var buy = F.stagesFor(rec.term || 48).filter(function (x) { return x.kind === 'purchase'; })[0], mail = F.build(rec, F.suggestVariant(rec) % 3, buy);
+    var pv = chosenStyle(), buy = F.stagesFor(rec.term || 48).filter(function (x) { return x.kind === 'purchase'; })[0];
+    var m = modal('<div class="fx-h">Purchase progress for ' + e(rec.firstName) + '</div><div class="fx-sub">' + e(rec.car || '') + '</div>' + progHtml(rec.progress) + segHtml(pv)
+      + '<div class="fx-actions"><button class="fx-btn" id="fx-pmail">Copy and open Outlook</button>' + waBtn(rec, pv, buy) + '<button class="fx-ghost" id="fx-pcopy">Copy message</button><button class="fx-ghost" data-close>Close</button></div>');
+    progBind(m, rec, function () { m.querySelector('#fx-wa').href = F.waLink(rec, rec.phone, pv, buy); });
+    segBind(m, function (v) { pv = v; m.querySelector('#fx-wa').href = F.waLink(rec, rec.phone, pv, buy); });
+    m.querySelector('#fx-pmail').onclick = function () { var mail = F.build(rec, pv, buy);
       window.EmailSignature.openEmail(mail).then(function (ok) { m.querySelector('#fx-pmsg') && (m.querySelector('#fx-pmsg').textContent = ok ? EmailSignature.TOAST : EmailSignature.TOAST_FAIL); }); };
-    m.querySelector('#fx-pcopy').onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(F.waText(rec)).then(function () { m.querySelector('#fx-pmsg').textContent = 'Copied.'; }); }; }); }
+    m.querySelector('#fx-pcopy').onclick = function () { copyText(F.waText(rec, pv, buy), m.querySelector('#fx-pmsg'), 'Copied.'); }; }); }
   var sendDate = null, pending = null;
-  function send(id, onDate) { sel = recs.find(function (x) { return x.id === id; }); sendDate = onDate || today(); variant = F.suggestVariant(sel); var k = F.nextStage(sel); draw(); if (k && k.kind === 'purchase') { var was = JSON.stringify(sel.progress || null), me = sel; progRestore(sel).then(function () { if (sel === me && JSON.stringify(sel.progress || null) !== was && document.getElementById('fx-prog')) draw(); }); } }
-  function draw() { var stg = F.nextStage(sel), vs = F.variants(stg.kind), mail = F.build(sel, variant);
-    var m = modal('<div class="fx-h">Send next follow up to ' + e(sel.firstName) + '</div><div class="fx-sub">' + e(stg.label) + (stg.m != null ? ' &middot; month ' + stg.m + ' of ' + sel.term : '') + ' &middot; choose a wording</div><div class="fx-vars">'
-      + vs.map(function (v, i) { var b = F.build(sel, i); return '<button class="fx-var' + (i === variant ? ' on' : '') + '" data-v="' + i + '"><span class="fx-vn">Option ' + (i + 1) + (i === F.suggestVariant(sel) ? ' &middot; suggested' : '') + '</span><b>' + e(b.subject) + '</b><small>' + e(b.text.split('\n\n')[2].slice(0, 110)) + '...</small></button>'; }).join('')
-      + '</div>' + (stg.kind === 'purchase' ? progHtml(sel.progress) : '') + '<div class="fx-meta"><b>To:</b> ' + e(mail.to) + '<br><b>Cc:</b> ' + e(mail.cc) + '<br><b>Subject:</b> ' + e(mail.subject) + '</div><div class="fx-prev">' + mail.html + '</div>'
+  function send(id, onDate) { sel = recs.find(function (x) { return x.id === id; }); sendDate = onDate || today(); variant = chosenStyle(); var k = F.nextStage(sel); draw(); if (k && k.kind === 'purchase') { var was = JSON.stringify(sel.progress || null), me = sel; progRestore(sel).then(function () { if (sel === me && JSON.stringify(sel.progress || null) !== was && document.getElementById('fx-prog')) draw(); }); } }
+  function metaHtml(mail) { return '<b>To:</b> ' + e(mail.to) + '<br><b>Cc:</b> ' + e(mail.cc) + '<br><b>Subject:</b> ' + e(mail.subject); }
+  function draw() { var stg = F.nextStage(sel), mail = F.build(sel, variant);
+    var m = modal('<div class="fx-h">Send next follow up to ' + e(sel.firstName) + '</div><div class="fx-sub">' + e(stg.label) + (stg.m != null ? ' &middot; month ' + stg.m + ' of ' + sel.term : '') + '</div>' + segHtml(variant)
+      + (stg.kind === 'purchase' ? progHtml(sel.progress) : '') + '<div class="fx-meta" id="fx-meta">' + metaHtml(mail) + '</div><div class="fx-prev">' + mail.html + '</div>'
       + (stg.kind === 'initial' && !mail.products && window.dashOpen ? '<p class="fx-hint">Tip: send the Product presentation email too. <a href="#p=presentation">Open it</a></p>' : '')
       + '<p class="fx-msg" id="fx-smsg">Nothing sends from here. The email is copied, then Outlook opens a new message. Long press in the body and tap Paste, then press Send.</p>'
-      + '<div class="fx-actions"><button class="fx-btn" id="fx-open">Copy and open Outlook</button>' + (stg.kind === 'purchase' ? waBtn(sel) : '') + '<button class="fx-ok" id="fx-done">Mark as sent</button><button class="fx-ghost" data-close>Close</button></div>');
-    m.querySelectorAll('[data-v]').forEach(function (b) { b.onclick = function () { variant = +b.getAttribute('data-v'); draw(); }; });
-    if (stg.kind === 'purchase') progBind(m, sel, function () { mail = F.build(sel, variant); m.querySelector('.fx-prev').innerHTML = mail.html; m.querySelector('#fx-wa').href = F.waLink(sel, sel.phone); });
+      + '<div class="fx-actions"><button class="fx-btn" id="fx-open">Copy and open Outlook</button>' + waBtn(sel, variant, stg) + '<button class="fx-ghost" id="fx-copy">Copy message</button><button class="fx-ok" id="fx-done">Mark as sent</button><button class="fx-ghost" data-close>Close</button></div>');
+    function repaint() { mail = F.build(sel, variant); m.querySelector('.fx-prev').innerHTML = mail.html; m.querySelector('#fx-meta').innerHTML = metaHtml(mail); m.querySelector('#fx-wa').href = F.waLink(sel, sel.phone, variant, stg); }
+    segBind(m, function (v) { variant = v; repaint(); });
+    document.getElementById('fx-copy').onclick = function () { copyText(F.waText(sel, variant, stg), document.getElementById('fx-smsg'), 'Message copied. Paste it into WhatsApp or a text.'); };
+    if (stg.kind === 'purchase') progBind(m, sel, repaint);
     document.getElementById('fx-open').onclick = function () {
       window.EmailSignature.openEmail(mail).then(function (ok) {
         var el = document.getElementById('fx-smsg');
@@ -199,7 +215,7 @@
   }
 
   /* ---------- start ---------- */
-  function start() { if (/[?&]fu=1/.test(location.search) && window.dashOpen) window.dashOpen('followups'); store.init().then(store.user).then(function (u) { if (!u) return render('signin');
+  function start() { if (/[?&]fu=1/.test(location.search) && window.dashOpen) window.dashOpen('followups'); store.init().then(store.user).then(function (u) { if (!u) return render('signin'); uid = String(u.id || u.email || '');
     return store.getVault().then(function (v) { vault = v; render(v ? 'unlock' : 'create'); }); })
     .catch(function (er) { shell('<p class="fx-msg">Follow ups could not load: ' + e(er.message || er) + '</p>'); }); }
   window.FollowUpsUI = { mount: function (el) { root = el; start(); }, open: function (id) { journey(id); }, progress: function (id) { progress(id); },
