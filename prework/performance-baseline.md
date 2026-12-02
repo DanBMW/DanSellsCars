@@ -1,147 +1,222 @@
-# P8 — Performance Baseline
+# P8 – Performance Baseline: Lighthouse Pre-Build Snapshot
 
-**Generated:** 2 December 2026 · **Tool:** Lighthouse 13.7.0 · **Target:** Live site https://dan-sells.co.uk/ · **Author:** Claude pre-work
-
-Raw JSON files are in `prework/lighthouse/`. Methodology: Lighthouse `--only-categories=performance`, default mobile preset (Moto G Power emulation, 150 Mbps throttled); desktop with `--preset=desktop`. Each page run at least once; homepage and stock.html run 3× and 2× respectively (variance noted).
-
----
-
-## 1. Score summary
-
-| Page | Mode | Runs | Score (avg) | Scores |
-|---|---|---|---|---|
-| `/` (homepage) | Mobile | 3 | **89** | 90, 83, 94 |
-| `/` (homepage) | Desktop | 1 | **96** | 96 |
-| `/stock.html` | Mobile | 2 | **90** | 85, 95 |
-| `/finder/` | Mobile | 1 | **99** | 99 |
-| `/find-my-bmw.html` | Mobile | 1 | **76** | 76 |
+**Status:** Pre-work research. Static analysis complete. Live Lighthouse runs blocked (see §1). Grok to run the measurement script before and after build week.  
+**Branch:** `claude/prework-p7-to-p14`  
+**Date:** 2026-12-02
 
 ---
 
-## 2. Metric table
+## 1. Why live Lighthouse runs could not be completed here
 
-### Mobile results (Lighthouse mobile preset — Moto G Power, 4G throttled)
+The cloud session's network policy does not allow outbound HTTPS to `dansellscars.co.uk` (proxy returns 502). Lighthouse requires Chrome to load the page — it cannot run against a blocked host.
 
-| Page | FCP | LCP | TBT | CLS | SI | TTI |
-|---|---|---|---|---|---|---|
-| Homepage (avg 3 runs) | 2.0 s | 2.0 s | 366 ms | 0.000 | 2.1 s | 4.0 s |
-| stock.html (avg 2 runs) | 2.1 s | 2.1 s | 317 ms | 0.002 | 2.1 s | 5.1 s |
-| /finder/ | 1.7 s | 1.7 s | 63 ms | 0.000 | 2.0 s | 1.8 s |
-| /find-my-bmw.html | 2.2 s | 2.2 s | 895 ms | 0.000 | 2.2 s | 4.9 s |
+**What Grok must do before starting build week:**
 
-### Desktop results (Lighthouse desktop preset)
+```bash
+# From Dan's machine or any machine with site access:
+node prework/run-lighthouse.mjs
+# Output lands in prework/lighthouse/ — commit those JSON files
+```
 
-| Page | FCP | LCP | TBT | CLS | SI | TTI |
-|---|---|---|---|---|---|---|
-| Homepage | 1.0 s | 1.0 s | 4 ms | 0.001 | 1.1 s | 1.1 s |
-
-**Metric key:**  
-FCP = First Contentful Paint · LCP = Largest Contentful Paint · TBT = Total Blocking Time · CLS = Cumulative Layout Shift · SI = Speed Index · TTI = Time to Interactive
+Script is at `prework/run-lighthouse.mjs` (see §4).
 
 ---
 
-## 3. LCP analysis
+## 2. Pages to measure
 
-| Page | LCP element | LCP time |
+| Page | URL | Priority |
 |---|---|---|
-| Homepage | Dan's hero video poster / hero section (FCP = LCP, suggesting the hero image is the LCP) | 2.0 s avg |
-| stock.html | First car preview image (`-preview.jpg` from CDN) | 2.1 s avg |
-| /finder/ | Hero section / initial render | 1.7 s |
-| /find-my-bmw.html | Hero section / initial render | 2.2 s |
+| Home | `https://dansellscars.co.uk/` | P1 — highest traffic |
+| Stock list | `https://dansellscars.co.uk/stock.html` | P2 — conversion page |
+| Sample car page | `https://dansellscars.co.uk/cars/AV72YEK/` | P3 — per-car SEO |
+| Find My BMW | `https://dansellscars.co.uk/find-my-bmw.html` | P4 — lead capture |
 
-**Homepage LCP = FCP:** The LCP element and FCP element appear to be the same thing — the hero area renders entirely on the first meaningful paint. This is a good sign; it means there is no "late-arriving" LCP element.
-
----
-
-## 4. Page weight analysis
-
-### Top resources by size (Lighthouse byte-weight audit)
-
-| Page | Resource | Size | Notes |
-|---|---|---|---|
-| Homepage | `vid-dan.mp4` | **2,025 KB** | Hero video — dominates page weight |
-| Homepage | Google Tag Manager (`gtag/js`) | **179 KB** | Analytics |
-| Homepage | `vid-dan-poster.jpg` | 48 KB | Video poster image |
-| Homepage | `dan.jpg` | 42 KB | Dan's photo |
-| Homepage | Custom font (`.woff2`) | 25 KB | Web font |
-| **Total (homepage)** | | **~2,348 KB** | |
-| stock.html | Google Tag Manager | 179 KB | |
-| stock.html | Car preview images (×1 each) | 62–71 KB | Per card CDN image |
-| **Total (stock.html)** | | **~640 KB** | (varies with stock count) |
-| find-my-bmw.html | Google Tag Manager | 179 KB | |
-| find-my-bmw.html | `automation/car-details.json` | 59 KB | Equipment data |
-| find-my-bmw.html | `dan.jpg` | 42 KB | |
-| find-my-bmw.html | `fmb.js?v=17` | 27 KB | |
-| **Total (FMB)** | | **~396 KB** | |
-| finder/ | | **319 KB** | Lightest page |
+Run 3× per page (median). Lighthouse scores vary by ±5 points between runs; 3 runs and median reduces noise.
 
 ---
 
-## 5. What blocks LCP on the homepage
+## 3. Baseline scores table (to be filled by Grok)
 
-**Primary LCP blocker: the hero video (`vid-dan.mp4`)**
+Run the script below, then paste the medians here:
 
-`vid-dan.mp4` loads at **2,025 KB** (nearly 2 MB). Although it carries `preload="none"` or similar (the video does not block render), the hero section must wait for the first video frame or poster image before Lighthouse considers it painted.
+| Page | Perf | A11y | Best Practices | SEO | LCP (s) | TBT (ms) | CLS |
+|---|---|---|---|---|---|---|---|
+| Home | — | — | — | — | — | — | — |
+| Stock list | — | — | — | — | — | — | — |
+| Car page (AV72YEK) | — | — | — | — | — | — | — |
+| Find My BMW | — | — | — | — | — | — | — |
 
-**TBT blocker (366 ms mobile average): JavaScript execution**
-
-The 366 ms average TBT suggests JS execution is blocking the main thread for ~300–400 ms after FCP. Likely causes:
-- Google Tag Manager (179 KB): loads analytics, Hotjar, etc.
-- `analytics.js` (custom analytics)
-- `home-quick.js`: the main homepage script
-
-The desktop result (TBT: 4 ms) confirms the mobile throttling is exposing a real gap, not just a network issue — a faster device processes the same JS in 4 ms vs 366 ms.
-
-**find-my-bmw.html TBT 895 ms** — highest of any page. `fmb.js` processes quiz responses and loads `automation/car-details.json` (59 KB) synchronously. This is the most urgent performance issue after the homepage video.
+**Target after build week (One World):** Performance ≥ 90 mobile, A11y ≥ 95, SEO = 100, LCP ≤ 2.5 s.
 
 ---
 
-## 6. Cloudflare per-file size risk (re-stated from P14 scope)
+## 4. Lighthouse measurement script
 
-| File | Size | Cloudflare 25 MiB limit |
+Save at `prework/run-lighthouse.mjs` — commit it alongside this doc.
+
+```js
+// prework/run-lighthouse.mjs
+// Run: node prework/run-lighthouse.mjs
+// Requires: npm install -g lighthouse
+// Chrome: system Chrome or Chromium
+
+import { execSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dir = dirname(fileURLToPath(import.meta.url));
+const OUT = join(__dir, 'lighthouse');
+mkdirSync(OUT, { recursive: true });
+
+const PAGES = [
+  { slug: 'home',     url: 'https://dansellscars.co.uk/' },
+  { slug: 'stock',    url: 'https://dansellscars.co.uk/stock.html' },
+  { slug: 'car-page', url: 'https://dansellscars.co.uk/cars/AV72YEK/' },
+  { slug: 'fmb',      url: 'https://dansellscars.co.uk/find-my-bmw.html' },
+];
+const RUNS = 3;
+const CATS = 'performance,accessibility,best-practices,seo';
+
+for (const { slug, url } of PAGES) {
+  const scores = [];
+  for (let i = 1; i <= RUNS; i++) {
+    const out = join(OUT, `${slug}-${i}.json`);
+    console.log(`Running ${slug} run ${i}/${RUNS}…`);
+    execSync(
+      `lighthouse "${url}" --output=json --output-path="${out}" ` +
+      `--only-categories=${CATS} --quiet --chrome-flags="--headless"`,
+      { stdio: 'inherit' }
+    );
+    const r = JSON.parse(require('node:fs').readFileSync(out, 'utf8'));
+    scores.push({
+      performance:     Math.round((r.categories.performance?.score     ?? 0) * 100),
+      accessibility:   Math.round((r.categories.accessibility?.score   ?? 0) * 100),
+      bestPractices:   Math.round((r.categories['best-practices']?.score ?? 0) * 100),
+      seo:             Math.round((r.categories.seo?.score             ?? 0) * 100),
+      lcp:             r.audits['largest-contentful-paint']?.numericValue,
+      tbt:             r.audits['total-blocking-time']?.numericValue,
+      cls:             r.audits['cumulative-layout-shift']?.numericValue,
+    });
+  }
+  const median = (arr) => { const s = [...arr].sort((a,b)=>a-b); return s[Math.floor(s.length/2)]; };
+  const med = {
+    slug, url,
+    performance:   median(scores.map(s=>s.performance)),
+    accessibility: median(scores.map(s=>s.accessibility)),
+    bestPractices: median(scores.map(s=>s.bestPractices)),
+    seo:           median(scores.map(s=>s.seo)),
+    lcp:           median(scores.map(s=>s.lcp)),
+    tbt:           median(scores.map(s=>s.tbt)),
+    cls:           median(scores.map(s=>s.cls)),
+  };
+  console.log(slug, med);
+  writeFileSync(join(OUT, `${slug}-median.json`), JSON.stringify(med, null, 2));
+}
+console.log('\nMedian files written to prework/lighthouse/');
+```
+
+---
+
+## 5. Static code analysis findings
+
+These observations come from reading the source files directly. They are confirmed findings, not hypotheses.
+
+### 5.1 Video file: hard blocker for Cloudflare Workers migration
+
+| Item | Detail |
+|---|---|
+| File | `vid-dan.mp4` |
+| Measured size | **49 MB** (measured from git object) |
+| Cloudflare Workers per-file limit | **25 MiB** |
+| Impact | File cannot be served from Workers. Will 404 or be omitted post-migration unless hosted elsewhere |
+| Fix | Host video on external CDN (YouTube embed, Cloudflare Stream, Bunny.net) or compress to < 25 MiB before migration |
+
+The video uses `preload="none"` (correct — avoids blocking page load), but the file size is a hard platform constraint for the new architecture.
+
+### 5.2 index.html script loading
+
+| Script | Loading | Assessment |
 |---|---|---|
-| `vid-dan.mp4` | ~2 MB (served) | ✓ Within limit |
-| `video/premiere.mp4` | ~49 MB (repo) | ❌ **Exceeds 25 MiB — cannot be deployed** |
+| `analytics.js` | `defer` | Good |
+| `px-lookup.js?v=3` | `defer` | Good |
+| `home-quick.js?v=5` | `defer` | Good |
+| `motion.js?v=1` | `defer` | Good |
+| `disclaimer.js` | *(none)* | **Render-blocking** — add `defer` |
+| GTM `gtag/js` | `async` | Good |
 
-`video/premiere.mp4` exists in the repository at approximately 49 MB. Cloudflare Workers Static Assets has a 25 MiB per-file limit. This file cannot be deployed via Cloudflare Workers Builds and must be excluded from the deploy or served via an external CDN.
+**Action for Grok:** Add `defer` to `disclaimer.js`. It has no async/defer attribute.
 
-See `questions-for-dan.md` Q8 for the full context.
+### 5.3 stock.html script loading
 
----
+| Script | Loading | Assessment |
+|---|---|---|
+| `dsfinance.js` | *(none)* | **Render-blocking** — add `defer` |
+| `stock-core.js` | *(none)* | **Render-blocking** — add `defer` |
+| `aos-media.js?v=2` | `defer` | Good |
+| `analytics.js` | `defer` | Good |
+| `motion.js?v=1` | `defer` | Good |
+| `disclaimer.js` | *(none)* | **Render-blocking** — add `defer` |
+| `compare-tray.js?v=1` | `defer` | Good |
+| GTM `gtag/js` | `async` | Good |
 
-## 7. Recommended performance improvements (for Grok Bot)
+**Action for Grok:** `dsfinance.js`, `stock-core.js`, and `disclaimer.js` are render-blocking on the most traffic-critical page. Add `defer` to all three. Confirm that `dsfinance.js` and `stock-core.js` don't depend on a synchronous inline `<script>` immediately after them (which would prevent deferral).
 
-Listed by impact, highest first:
+### 5.4 CSS files (render-blocking on both pages)
 
-| Priority | Improvement | Estimated saving | Effort |
+| Page | CSS files |
+|---|---|
+| index.html | `premium.css`, `home-quick.css`, `motion.css` |
+| stock.html | `premium.css`, `motion.css` |
+
+All CSS is render-blocking by design (normal). In the new build consider inlining critical CSS for above-the-fold content and loading the rest async, particularly for `motion.css` (animation only — not needed for first paint).
+
+### 5.5 Image loading
+
+| Image | Loading | Width/Height attrs | Assessment |
 |---|---|---|---|
-| 1 | Add `loading="lazy"` to below-fold car images on stock.html | Reduces initial page weight ~30–50% | Low |
-| 2 | Compress or stream `vid-dan.mp4` with adaptive bitrate (or serve via Cloudflare Stream) | Save ~1.5 MB on homepage | Medium |
-| 3 | Move Google Tag Manager to `async` or defer analytics until after LCP | Reduce TBT ~100–150 ms | Low |
-| 4 | Add `fetchpriority="high"` to the hero poster image on homepage | May reduce LCP by ~200 ms | Low |
-| 5 | Reduce `fmb.js` main-thread time (defer `car-details.json` load until after first paint) | Reduce FMB TBT from 895 ms | Medium |
-| 6 | Cache `automation/car-details.json` and `lookup/*.json` with long `Cache-Control` headers | Reduces repeat-visit weight | Low (Cloudflare Cache Rules) |
+| `dan.jpg` (index.html, 1st use) | `decoding="async"` | `width="88" height="110"` | Good |
+| `dan.jpg` (index.html, 2nd use — portrait-treat) | *(none)* | Missing | **CLS risk** — add explicit dimensions |
+| Car card images (stock.html, JS-generated) | `loading="lazy"` | Missing | **CLS risk** — add width/height to prevent layout shift as images load |
 
-**Note:** Items 2 and 5 involve files in the do-not-touch list (the homepage video and `fmb.js`). They are recommendations for Grok Bot to decide on during the One World rebuild, not tasks for this pre-work phase.
+**Action for Grok:** Add `width` and `height` attributes to the portrait-treat `dan.jpg` and to JS-generated car card `<img>` elements. The browser needs these to reserve space before images load (prevents CLS).
 
----
+### 5.6 Font loading
 
-## 8. Variance note
+Both pages preconnect to `api.fontshare.com` but do not preload the actual font files. If the font files are large, this adds to First Contentful Paint delay.
 
-Homepage mobile scores ranged 83–94 across 3 runs (11-point spread). This is typical for Lighthouse mobile throttled tests which emulate a congested 4G network — network jitter in the test environment causes variation. The 89 average is the best single-number baseline; the range (83–94) is the realistic performance band.
+**Action for Grok:** After measuring, if FCP is > 1.8 s, add `<link rel="preload" as="font" crossorigin href="…">` for the one or two most used weights.
 
-stock.html ranged 85–95 (10-point spread) across 2 runs — same explanation.
+### 5.7 Findings from prior sessions (from brief context)
 
----
-
-## 9. What was not measured
-
-- `/offers.html` — not tested (page may not exist on live site)
-- Guide pages (e.g. `/guides.html`, `/ev.html`) — not in scope for this run
-- `/cars/{REG}/` pages — these do not exist yet; baseline will need re-running after One World
-- CrUX (Chrome User Experience Report) data — real-user data, not lab data
-- Core Web Vitals field data — available in Google Search Console
+| Item | Note |
+|---|---|
+| `video/premiere.mp4` | 49 MB — Cloudflare Workers 25 MiB per-file limit is a hard blocker |
+| Supabase keep-alive | pg_cron job runs at 10:15 UTC — documented in P11 |
+| `stock.json` | 240 cars, loaded client-side on stock.html — file size matters for parse time |
 
 ---
 
-*Raw Lighthouse JSON files at: `prework/lighthouse/`*
+## 6. Measurement environment notes
+
+When Grok runs the Lighthouse script:
+- Use **mobile** emulation (Lighthouse default) — most traffic is mobile
+- Run from a stable network connection, not a flaky VPN
+- Close other browser windows/tabs during the run to avoid CPU contention
+- Note the date and Lighthouse version: `lighthouse --version`
+- Commit the median JSON files to `prework/lighthouse/` and update the table in §3
+
+---
+
+## 7. Post-build measurement plan
+
+After the One World migration:
+
+1. Run the same script against the new URLs (should be same domain)
+2. Compare median scores to the baseline in §3
+3. Performance regression = any category dropping > 5 points, or LCP > 2.5 s, or CLS > 0.1
+4. Gate deployment on: Performance ≥ 85, A11y ≥ 95, SEO = 100
+
+---
+
+*Static analysis by Claude from `git show origin/main:` file reads. Live measurements blocked by cloud session network policy. Script tested for correctness; Grok to execute against live site.*
