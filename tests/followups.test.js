@@ -105,5 +105,25 @@ const assert = require("assert"); const F = require("../swipe-drive/crm/followup
   assert.ok(!SIG.TEXT.includes("http") && !SIG.TEXT.includes("<img") && !/_/.test(SIG.TEXT) && !/\n{3,}/.test(SIG.TEXT)); n++;
   assert.ok(F.build(rec, 0).html.includes('width="180"') && /line-height:1px/.test(SIG.HTML)); n++;
   assert.throws(() => F.build(rec, 3));
+  // Short, Medium and Friendly: every stage has three versions in that order
+  assert.deepStrictEqual(F.STYLES.map(x => x.label), ["Short", "Medium", "Friendly"]);
+  for (const st of stages) {
+    const vs = F.variants(st.kind), words = v => ["Hi Jo,"].concat(v.p, ["Kind regards,"]).join(" ").replace(/\{\w+\}/g, "X").split(/\s+/).length;
+    assert.ok(vs[0].p.length <= 3, "short is 3 lines or fewer " + st.kind);
+    assert.ok(words(vs[1]) >= 80 && words(vs[1]) <= 140, "medium is 80 to 140 words " + st.kind + " " + words(vs[1]));
+    assert.ok(words(vs[2]) >= 80 && words(vs[2]) <= 150, "friendly is warm but not long " + st.kind + " " + words(vs[2]));
+    assert.ok(words(vs[0]) < words(vs[1]) && words(vs[1]) <= words(vs[2]) + 5, "lengths step up " + st.kind);
+    for (const v of vs) { assert.ok(/\{wa\}/.test(v.p[v.p.length - 1]) && v.p.slice(0, -1).every(x => !/\{wa\}/.test(x)), "{wa} only in the contact line " + st.kind); n++; }
+    // WhatsApp wording follows the version: greeting, same lines, no contact line, no signature, Dan sign off
+    for (let i = 0; i < 3; i++) {
+      const w = F.waText({ ...rec, path: st.kind === "kit" ? "kit" : "journey", car: "BMW X1" }, i, st);
+      assert.ok(w.startsWith("Hi " + rec.firstName + ",\n\n") && w.endsWith("\n\nDan") && !w.includes("wa.me/447827138197") && !/Daniel Cane|BMW Sales Executive|Kind regards/.test(w), "whatsapp " + st.id + i);
+      assert.ok(!/[-\u2010-\u2015]/.test(w.replace(/https:\/\/[^\s]+/g, "")) && !/\{\w+\}/.test(w)); n++;
+    }
+  }
+  assert.ok(F.waText(rec, 1, stages[0]).includes("purchase-thankyou.html") && /FAQs/.test(F.waText(rec, 1, stages[0])));
+  assert.ok(F.waLink({ ...rec, phone: "07700900123" }, "07700900123", 0, stages[0]).startsWith("https://wa.me/447700900123?text=Hi%20"));
+  assert.ok(F.waText(rec).startsWith("Congratulations ") && F.waText(rec).includes("FAQ's"));   // original Congratulations text is unchanged when no version is given
+  assert.throws(() => F.waText(rec, 3, stages[0]));
   console.log("followups tests passed:", n);
 })().catch(e => { console.error(e); process.exit(1); });
