@@ -1,7 +1,8 @@
 /* Dan's email signature and Outlook open flow for staff follow up templates.
-   mailto cannot carry HTML, so on a phone we copy rich HTML plus plain text,
-   then open Outlook compose with the subject (and recipient if known) and an
-   empty body. Long press in the body and tap Paste. */
+   mailto cannot carry HTML, so we copy rich HTML plus plain text, then open
+   Outlook compose with the subject (and recipient if known) and an empty body.
+   On a phone that uses the Outlook app if it is installed, and Outlook on the
+   web if it is not. Long press in the body and tap Paste. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.EmailSignature = factory();
@@ -133,19 +134,66 @@
     });
   }
 
-  function openCompose(opts) {
-    if (typeof location === 'undefined') return;
-    location.href = composeUrl(opts);
+  function webComposeUrl(opts) {
+    opts = opts || {};
+    var q = [];
+    if (opts.to) q.push('to=' + encodeURIComponent(opts.to));
+    if (opts.cc) q.push('cc=' + encodeURIComponent(opts.cc));
+    if (opts.subject) q.push('subject=' + encodeURIComponent(opts.subject));
+    return 'https://outlook.office.com/mail/deeplink/compose' + (q.length ? '?' + q.join('&') : '');
   }
 
-  /* Copy first (in the user gesture), then open compose with an empty body. */
+  /* Open a URL from a tap. For mailto, same-window location.href lets the OS
+     hand off to the mail client. For the Outlook app (and Outlook on the web),
+     a temporary link with target=_blank opens it without navigating the staff
+     page away. Do not use display:none: some browsers ignore those clicks. */
+  function openUrl(url, sameWindow) {
+    if (sameWindow || typeof document === 'undefined' || !document.body) {
+      if (typeof location !== 'undefined') location.href = url;
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function openCompose(opts) {
+    opts = opts || {};
+    var url = composeUrl(opts);
+    var mobile = opts.mobile != null ? !!opts.mobile : isMobileUa(opts.ua);
+    if (!mobile) {
+      openUrl(url, true);
+      return;
+    }
+    /* Open the Outlook app in the same tap, without waiting for the clipboard
+       and without setting location.href on this page. Waiting made iPhone treat
+       the handoff as a redirect, and Outlook then showed "Redirect failed". */
+    openUrl(url, false);
+    if (typeof document === 'undefined' || typeof setTimeout === 'undefined') return;
+    var hidden = false;
+    function onVis() { if (document.hidden) hidden = true; }
+    document.addEventListener('visibilitychange', onVis);
+    setTimeout(function () {
+      document.removeEventListener('visibilitychange', onVis);
+      if (hidden || document.hidden) return;
+      openUrl(webComposeUrl(opts), false);
+    }, 1200);
+  }
+
+  /* Start the copy and open Outlook in the same tap. The body stays empty. */
   function openEmail(opts) {
-    var html = opts.html, text = opts.text;
-    var go = function () { openCompose(opts); };
-    return copyRich(html, text).then(function () { go(); return true; }, function () { go(); return false; });
+    var pending = copyRich(opts.html, opts.text);
+    openCompose(opts);
+    return pending.then(function () { return true; }, function () { return false; });
   }
 
   return { TEXT: TEXT, HTML: HTML, LOGO: LOGO, TOAST: TOAST, TOAST_FAIL: TOAST_FAIL, FONT: FONT,
     withSignature: withSignature, toHtml: toHtml, tidy: tidy, hasSignature: hasSignature,
-    composeUrl: composeUrl, isMobileUa: isMobileUa, copyRich: copyRich, openCompose: openCompose, openEmail: openEmail };
+    composeUrl: composeUrl, webComposeUrl: webComposeUrl, isMobileUa: isMobileUa,
+    copyRich: copyRich, openUrl: openUrl, openCompose: openCompose, openEmail: openEmail };
 });

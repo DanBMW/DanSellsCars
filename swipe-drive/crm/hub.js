@@ -1,6 +1,6 @@
 /* SwipeToDrive admin hub: follow ups, Send quotation and Product presentation inside the app.
    Admin only (app.js routes these screens for role admin and nobody else). Reuses the app's signed in
-   Supabase client, so there is no second sign in. Nothing sends from here: emails open in Outlook (mailto)
+   Supabase client, so there is no second sign in. Nothing sends from here: emails open in Outlook
    with Sergio on cc after the HTML is copied. Customer email sending stays off. */
 (function () {
   var D = function () { return window.ctDebug || {}; };
@@ -50,7 +50,11 @@
       '<div class="ct-row ct-wrap"><button class="ct-btn" type="button" data-mail>Copy and open Outlook</button><button class="ct-btn ct-btn-ghost" type="button" data-copy>Copy email only</button></div><p class="hb-note" data-msg>Nothing sends from here. Paste into the new email and press Send.</p>';
     var prev = $('.hb-html', box), msg = $('[data-msg]', box);
     $('[data-copy]', box).onclick = function () { copyHtml(m.html, prev).then(function () { msg.textContent = 'Copied. Paste it into the email body.'; toast('Copied'); }, function () { msg.textContent = 'Copy was blocked. Select the preview and copy it by hand.'; }); };
-    $('[data-mail]', box).onclick = function () { copyHtml(m.html, prev).then(function () { msg.textContent = 'Copied. In the new email, click in the body, paste and press Send.'; }, function () { msg.textContent = 'Copy was blocked. Select the preview and copy it by hand.'; }).then(function () { openMail(m); }); };
+    $('[data-mail]', box).onclick = function () {
+      var text = window.ProductEmail ? ProductEmail.toText(m.html) : '';
+      if (window.EmailSignature) EmailSignature.openEmail({ to: m.to, cc: m.cc, subject: m.subject, html: m.html, text: text }).then(function (ok) { msg.textContent = ok ? EmailSignature.TOAST : EmailSignature.TOAST_FAIL; });
+      else { copyHtml(m.html, prev).then(function () { msg.textContent = 'Copied. In the new email, click in the body, paste and press Send.'; }, function () { msg.textContent = 'Copy was blocked. Select the preview and copy it by hand.'; }).then(function () { openMail(m); }); }
+    };
     box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   function chips(name, list, on) { return '<div class="hb-chips" data-chips="' + name + '">' + list.map(function (p) { return '<button type="button" class="hb-chip" data-v="' + esc(p[0]) + '" aria-pressed="' + (on.indexOf(p[0]) >= 0) + '">' + esc(p[1]) + '</button>'; }).join('') + '</div>'; }
   function seg(name, list, cur) { return '<div class="ct-seg" data-seg="' + name + '">' + list.map(function (p) { return '<button type="button" data-v="' + p + '" aria-pressed="' + (p === cur) + '">' + p + '</button>'; }).join('') + '</div>'; }
