@@ -86,3 +86,7 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--gold
 .ct-hud{font:500 10.5px/1 var(--sans)!important;letter-spacing:.22em}
 .ct-hud::before{background:var(--gold)!important;box-shadow:0 0 12px rgba(201,169,107,.7)!important}
 .ct-hud-line{background:linear-gradient(90deg,transparent,var(--gold),transparent)!important}
+
+/* sign in box (auth-ui.js): gold tab when on, paper button */
+.au-tabs button.on{background:var(--gold)!important;border-color:var(--gold)!important;color:#17120a!important}
+.au-go{background:var(--grad)!important;color:var(--ink)!important;border-radius:999px!important}

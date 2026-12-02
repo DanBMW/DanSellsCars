@@ -33,13 +33,13 @@ export function renderStockEmail({ toName, items, replyUrls, unsubUrl, brokerTex
   if (!unsubUrl) throw new Error('every customer email needs an unsubscribe link');
   if (!replyUrls || !replyUrls.interested || !replyUrls.offmarket || !replyUrls.keepinformed) throw new Error('reply links missing');
   const n = items.length;
-  const subject = `${n} ${n === 1 ? 'car' : 'cars'} picked out for you | SwipeToDrive`;
+  const subject = `${n} ${n === 1 ? 'car' : 'cars'} picked out for you | Dan Sells Finder`;
   const anyFinance = items.some(it => it.finance);
   const why = 'You are getting this because you gave us your requirements and asked to hear about suitable cars. One tap below stops these emails.';
   const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(subject)}</title></head>
 <body style="margin:0;background:#f2f4f8"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f4f8"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">
-<tr><td style="background:#0b1220;border-radius:16px 16px 0 0;padding:22px 24px;font:700 20px Helvetica,Arial,sans-serif;color:#fff">SwipeToDrive <span style="color:#9fc3ff;font-weight:400;font-size:14px">BMW stock, matched to you</span></td></tr>
+<tr><td style="background:#0b1220;border-radius:16px 16px 0 0;padding:22px 24px;font:700 20px Helvetica,Arial,sans-serif;color:#fff">Dan Sells Finder <span style="color:#9fc3ff;font-weight:400;font-size:14px">BMW stock, matched to you</span></td></tr>
 <tr><td style="background:#ffffff;padding:22px 24px 10px;font:16px/1.55 Helvetica,Arial,sans-serif;color:#0b1220">Hi ${esc(toName || 'there')},<br><br>${esc(OPENING)}</td></tr>
 ${swipeUrl ? `<tr><td style="background:#ffffff;padding:8px 24px 14px" align="center"><a href="${esc(swipeUrl)}" style="display:block;background:#1c69d4;color:#ffffff;font:800 18px Helvetica,Arial,sans-serif;padding:16px 22px;border-radius:30px;text-decoration:none;text-align:center">Swipe your matches</a><div style="font:13px/1.5 Helvetica,Arial,sans-serif;color:#4a5568;padding:8px 0 0">Like or pass on each car in seconds. No login needed.</div></td></tr>` : ''}
 <tr><td style="background:#ffffff;padding:12px 20px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${items.map(carBlock).join('')}</table></td></tr>

@@ -1,12 +1,12 @@
-/* SwipeToDrive sign in box: email and password (sign in, create account, forgot password), email code,
+/* Dan Sells Finder sign in box: email and password (sign in, create account, forgot password), email code,
    and Continue with Google (only when CT_CONFIG.GOOGLE_LOGIN_ENABLED is true). Used by the app sign in
    screen and the end of the Revvy chat. Needs a supabase-js client. */
 (function(g){
-var CSS=".au{width:100%;background:#161a20;border:1px solid #2a2f37;border-radius:16px;padding:14px;color:#ece9e1;font:15px/1.45 Satoshi,system-ui,sans-serif;text-align:left}"+
-".au-tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.au-tabs button{flex:1;min-width:0;background:#1d2229;color:#ece9e1;border:1px solid #363c46;border-radius:20px;padding:8px 6px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer}.au-tabs button.on{background:#5b8ac9;border-color:#5b8ac9}"+
+var CSS=".au{width:100%;background:#11151a;border:1px solid rgba(236,233,225,.13);border-radius:16px;padding:14px;color:#ece9e1;font:15px/1.45 Satoshi,system-ui,sans-serif;text-align:left}"+
+".au-tabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.au-tabs button{flex:1;min-width:0;background:transparent;color:#ece9e1;border:1px solid rgba(236,233,225,.13);border-radius:999px;padding:8px 6px;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer}.au-tabs button.on{background:#c9a96b;border-color:#c9a96b;color:#17120a}"+
 ".au label{display:block;margin:0 0 10px}.au label span{display:block;font-size:13px;color:#a7a59e;margin:0 0 4px;font-weight:600}"+
-".au input{width:100%;box-sizing:border-box;background:#0f1216;border:1px solid #2a2f37;border-radius:10px;color:#ece9e1;padding:12px;font-size:16px;font-family:inherit}.au input:focus{outline:2px solid #5b8ac9;border-color:transparent}"+
-".au-go{width:100%;background:linear-gradient(180deg,#6b98d4,#4a76b2);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}.au-go[disabled]{opacity:.6}"+
+".au input{width:100%;box-sizing:border-box;background:#0a0c0f;border:1px solid rgba(236,233,225,.13);border-radius:10px;color:#ece9e1;padding:12px;font-size:16px;font-family:inherit}.au input:focus{outline:2px solid #c9a96b;border-color:transparent}"+
+".au-go{width:100%;background:linear-gradient(180deg,#f1ede4,#d9d3c6);color:#0a0c0f;border:0;border-radius:999px;padding:13px;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}.au-go[disabled]{opacity:.6}"+
 ".au-g{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:0;border-radius:12px;padding:12px;font-weight:600;font-size:15px;font-family:inherit;cursor:pointer;margin:0 0 12px}"+
 ".au-link{background:none;border:0;color:#9dbbe6;text-decoration:underline;font-size:13px;font-family:inherit;padding:8px 0 0;cursor:pointer}.au-msg{min-height:1.2em;font-size:14px;color:#ffd2dd;margin:8px 0 0}.au-msg.ok{color:#9df0bf}"+
 ".au-or{text-align:center;color:#a7a59e;font-size:12px;margin:0 0 10px}";

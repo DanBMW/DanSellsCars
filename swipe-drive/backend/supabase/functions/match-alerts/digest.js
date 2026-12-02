@@ -21,20 +21,20 @@ function carBlock(it) {
   </table></td></tr>`;
 }
 export function renderDigest({ toName, staff, items, matchesUrl, unsubUrl, manageUrl, brokerText }) {
-  if (!unsubUrl) throw new Error('every SwipeToDrive email needs an unsubscribe link');
+  if (!unsubUrl) throw new Error('every Dan Sells Finder email needs an unsubscribe link');
   // customers stop their emails on their own account page; colleagues keep the one click unsubscribe
   const stopUrl = manageUrl || unsubUrl, stopLabel = manageUrl ? 'Manage email alerts' : 'Unsubscribe from these emails';
-  const why = staff ? 'You are getting this because you are a SwipeToDrive colleague and match emails are on for your customers.'
-                    : 'You are getting this because email match alerts are set up for you on SwipeToDrive. To stop them, untick email alerts on your account page: use the button below.';
+  const why = staff ? 'You are getting this because you are a Dan Sells Finder colleague and match emails are on for your customers.'
+                    : 'You are getting this because email match alerts are set up for you on Dan Sells Finder. To stop them, untick email alerts on your account page: use the button below.';
   const n = items.length;
-  const subject = staff ? `${n} new ${n === 1 ? 'match' : 'matches'} for your customers | SwipeToDrive`
-                        : `${n} new ${n === 1 ? 'match' : 'matches'} for you | SwipeToDrive`;
+  const subject = staff ? `${n} new ${n === 1 ? 'match' : 'matches'} for your customers | Dan Sells Finder`
+                        : `${n} new ${n === 1 ? 'match' : 'matches'} for you | Dan Sells Finder`;
   const intro = staff ? `New stock came in today that matches ${n === 1 ? 'one of your customers' : 'your customers'}. Here it is in one place.`
                       : `New stock came in today that matches what you told us you want.`;
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(subject)}</title></head>
 <body style="margin:0;background:#f2f4f8"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f4f8"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">
-<tr><td style="background:#0b1220;border-radius:16px 16px 0 0;padding:22px 24px;font:700 20px Helvetica,Arial,sans-serif;color:#fff">SwipeToDrive <span style="color:#ff4f7b;font-weight:400;font-size:14px">BMW stock, matched to you</span></td></tr>
+<tr><td style="background:#0b1220;border-radius:16px 16px 0 0;padding:22px 24px;font:700 20px Helvetica,Arial,sans-serif;color:#fff">Dan Sells Finder <span style="color:#ff4f7b;font-weight:400;font-size:14px">BMW stock, matched to you</span></td></tr>
 <tr><td style="background:#ffffff;padding:22px 24px 8px;font:16px/1.5 Helvetica,Arial,sans-serif;color:#0b1220">Hi ${esc(toName || 'there')},<br><br>${intro}</td></tr>
 <tr><td style="background:#ffffff;padding:12px 20px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${items.map(carBlock).join('')}</table></td></tr>
 <tr><td style="background:#ffffff;padding:0 24px 24px" align="center"><a href="${esc(matchesUrl)}" style="display:inline-block;background:#1c69d4;color:#fff;font:700 15px Helvetica,Arial,sans-serif;padding:12px 24px;border-radius:24px;text-decoration:none">See all matches</a></td></tr>
