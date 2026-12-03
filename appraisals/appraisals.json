@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-03T06:01:55.960Z",
+  "captured": "2026-12-03T10:01:55.208Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LY73FLE",
+      "appraisedAt": "2026-12-03T09:02:53.310Z",
+      "make": "BMW",
+      "model": "X3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--4YtRGD36--/c_fill,h_300,w_300/v1792141443/Live/Appraisals/9581712/5f87dc27-f55b-46ce-a236-d160192ea5a1.jpg"
+    },
     {
       "registration": "OV23XEM",
       "appraisedAt": "2026-12-02T16:33:57.779Z",
@@ -2493,16 +2503,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--26twLFGh--/c_fill,h_300,w_300/v1792146425/Live/Appraisals/9582075/20ccb82e-4112-45f0-914a-dc5bc6fca391.jpg"
-    },
-    {
-      "registration": "LY73FLE",
-      "appraisedAt": "2026-10-16T09:03:57.270Z",
-      "make": "BMW",
-      "model": "X3",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--4YtRGD36--/c_fill,h_300,w_300/v1792141443/Live/Appraisals/9581712/5f87dc27-f55b-46ce-a236-d160192ea5a1.jpg"
     },
     {
       "registration": "YT74BLZ",
