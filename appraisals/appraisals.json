@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-03T10:01:55.208Z",
+  "captured": "2026-12-03T14:01:55.598Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "D21CTA",
+      "appraisedAt": "2026-12-03T13:51:26.629Z",
+      "make": "BMW",
+      "model": "X4",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "S18OMO",
+      "appraisedAt": "2026-12-03T12:23:42.775Z",
+      "make": "BMW",
+      "model": "3 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--fNXUpLic--/c_fill,h_300,w_300/v1796300683/Live/Appraisals/9682178/31d48aee-26c4-489c-a718-2b7074db367d.jpg"
+    },
     {
       "registration": "LY73FLE",
       "appraisedAt": "2026-12-03T09:02:53.310Z",
