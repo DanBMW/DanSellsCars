@@ -1,0 +1,49 @@
+old_url_pattern,example,new_url,param_mapping,status,notes
+https://dan-sells.co.uk/step1.html,https://dan-sells.co.uk/step1.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Meta refresh + location.replace; passes location.search through. step1–step8 all redirect to find-my-bmw.html
+https://dan-sells.co.uk/step1.html?life=family&body=suv,https://dan-sells.co.uk/step1.html?life=family&body=suv,https://dan-sells.co.uk/find-my-bmw.html?life=family&body=suv,life→?life body→?body,JS-stub,Query string preserved by location.replace('find-my-bmw.html' + location.search)
+https://dan-sells.co.uk/step2.html,https://dan-sells.co.uk/step2.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Same as step1
+https://dan-sells.co.uk/step3.html,https://dan-sells.co.uk/step3.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Same as step1
+https://dan-sells.co.uk/step4.html,https://dan-sells.co.uk/step4.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Same as step1
+https://dan-sells.co.uk/step5.html,https://dan-sells.co.uk/step5.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Same as step1
+https://dan-sells.co.uk/step6.html,https://dan-sells.co.uk/step6.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Same as step1
+https://dan-sells.co.uk/step7.html,https://dan-sells.co.uk/step7.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Same as step1
+https://dan-sells.co.uk/step8.html,https://dan-sells.co.uk/step8.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Same as step1
+https://dan-sells.co.uk/start.html,https://dan-sells.co.uk/start.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Identical redirect stub to find-my-bmw.html
+https://dan-sells.co.uk/step1b.html,https://dan-sells.co.uk/step1b.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Variant step stub
+https://dan-sells.co.uk/step4b.html,https://dan-sells.co.uk/step4b.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Variant step stub
+https://dan-sells.co.uk/step4c.html,https://dan-sells.co.uk/step4c.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Variant step stub
+https://dan-sells.co.uk/step4m.html,https://dan-sells.co.uk/step4m.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Variant step stub
+https://dan-sells.co.uk/step5b.html,https://dan-sells.co.uk/step5b.html,https://dan-sells.co.uk/find-my-bmw.html,,JS-stub,Variant step stub
+https://dan-sells.co.uk/swipe-drive/,https://dan-sells.co.uk/swipe-drive/,https://dan-sells.co.uk/finder/,,JS-stub,Public visitors go to /finder/; staff auth flow handled separately; installed PWA (?source=pwa) uses start_url logic
+https://dan-sells.co.uk/swipe-drive/?reg=AB12CDE,https://dan-sells.co.uk/swipe-drive/?reg=AB12CDE,https://dan-sells.co.uk/finder/?car=AB12CDE,?reg=<REG>→?car=<REG>,JS-stub,swipe-drive/index.html JS converts ?reg= to ?car= and redirects to /finder/
+https://dan-sells.co.uk/car-tinder/,https://dan-sells.co.uk/car-tinder/,https://dan-sells.co.uk/finder/,,JS-stub,Meta refresh + location.replace('../finder/' + location.search)
+https://dan-sells.co.uk/car-tinder/?reg=AB12CDE,https://dan-sells.co.uk/car-tinder/?reg=AB12CDE,https://dan-sells.co.uk/finder/?reg=AB12CDE,?reg preserved,JS-stub,Query string passed through; Finder reads ?reg= as alias for ?car=
+https://dan-sells.co.uk/stock.html,https://dan-sells.co.uk/stock.html,https://dan-sells.co.uk/stock.html,,200,stock.html stays live (Grok makes it a redirect stub on Tuesday 8 Dec). Params below.
+https://dan-sells.co.uk/stock.html?price=u20,https://dan-sells.co.uk/stock.html?price=u20,https://dan-sells.co.uk/finder/?price=u20,?price=<band>→?price=<band>,JS-stub (Tuesday),stock.html price bands (u20 / 20to30 / 30to50 / 50to70 / o70) match Finder exactly
+https://dan-sells.co.uk/stock.html?price=u30,https://dan-sells.co.uk/stock.html?price=u30,https://dan-sells.co.uk/finder/?price=u20%2C20to30,?price=u30 (ALIAS)→?price=u20,20to30,JS-stub (Tuesday),ALIAS map: u30 expands to u20+20to30
+https://dan-sells.co.uk/stock.html?price=o50,https://dan-sells.co.uk/stock.html?price=o50,https://dan-sells.co.uk/finder/?price=50to70%2Co70,?price=o50 (ALIAS)→?price=50to70,o70,JS-stub (Tuesday),ALIAS map: o50 expands to 50to70+o70
+https://dan-sells.co.uk/stock.html?miles=u10,https://dan-sells.co.uk/stock.html?miles=u10,https://dan-sells.co.uk/finder/?miles=u10,?miles=<band>→?miles=<band>,JS-stub (Tuesday),miles bands (u10 / 10to20 / 20to40 / o40) match Finder exactly
+https://dan-sells.co.uk/stock.html?miles=u20,https://dan-sells.co.uk/stock.html?miles=u20,https://dan-sells.co.uk/finder/?miles=u10%2C10to20,?miles=u20 (ALIAS)→?miles=u10,10to20,JS-stub (Tuesday),ALIAS map: u20 expands to u10+10to20
+https://dan-sells.co.uk/stock.html?miles=u40,https://dan-sells.co.uk/stock.html?miles=u40,https://dan-sells.co.uk/finder/?miles=u10%2C10to20%2C20to40,?miles=u40 (ALIAS)→?miles=u10,10to20,20to40,JS-stub (Tuesday),ALIAS map: u40 expands to u10+10to20+20to40
+https://dan-sells.co.uk/stock.html?monthly=u400,https://dan-sells.co.uk/stock.html?monthly=u400,NO EQUIVALENT,?monthly=u400→no-equiv,JS-stub (Tuesday),Finder uses ?mo=<number> not band names. No equivalent band mapping. Closest: ?mo=400
+https://dan-sells.co.uk/stock.html?monthly=u500,https://dan-sells.co.uk/stock.html?monthly=u500,NO EQUIVALENT,?monthly=u500→no-equiv,JS-stub (Tuesday),Same: Finder uses ?mo=500 not band names. Need to decide: drop or convert to ?mo=
+https://dan-sells.co.uk/stock.html?monthly=u700,https://dan-sells.co.uk/stock.html?monthly=u700,NO EQUIVALENT,?monthly=u700→no-equiv,JS-stub (Tuesday),Same: Finder uses ?mo=700 not band names
+https://dan-sells.co.uk/stock.html?series=3+Series,https://dan-sells.co.uk/stock.html?series=3+Series,https://dan-sells.co.uk/finder/?series=3+Series,?series=<model>→?series=<model>,JS-stub (Tuesday),Derived facet; values are whatever cars have (3 Series / X3 / M4 etc). Pass through directly
+https://dan-sells.co.uk/stock.html?body=suv,https://dan-sells.co.uk/stock.html?body=suv,https://dan-sells.co.uk/finder/?body=suv,?body=<key>→?body=<key>,JS-stub (Tuesday),Body keys: suv / suv-coupe / saloon / estate / hatch / mpv / coupe / gran-coupe / convertible. Same in Finder
+https://dan-sells.co.uk/stock.html?fuel=electric,https://dan-sells.co.uk/stock.html?fuel=electric,https://dan-sells.co.uk/finder/?fuel=electric,?fuel=<key>→?fuel=<key>,JS-stub (Tuesday),Fuel keys: petrol / diesel / mhev-petrol / mhev-diesel / phev / electric. Same in Finder
+https://dan-sells.co.uk/stock.html?colour=White,https://dan-sells.co.uk/stock.html?colour=White,https://dan-sells.co.uk/finder/?colour=White,?colour=<val>→?colour=<val>,JS-stub (Tuesday),Derived from stock data; pass through
+https://dan-sells.co.uk/stock.html?year=2023,https://dan-sells.co.uk/stock.html?year=2023,https://dan-sells.co.uk/finder/?year=2023,?year=<year>→?year=<year>,JS-stub (Tuesday),Derived; pass through
+https://dan-sells.co.uk/stock.html?q=X3+heated+seats,https://dan-sells.co.uk/stock.html?q=X3+heated+seats,https://dan-sells.co.uk/finder/?q=X3+heated+seats,?q=<text>→?q=<text>,JS-stub (Tuesday),Free text search; same param name in Finder
+https://dan-sells.co.uk/stock.html?sort=price-asc,https://dan-sells.co.uk/stock.html?sort=price-asc,https://dan-sells.co.uk/finder/?sort=price-asc,?sort=<val>→?sort=<val>,JS-stub (Tuesday),Sort param same in Finder; default is price-asc so usually omitted
+https://dan-sells.co.uk/stock.html?all=1,https://dan-sells.co.uk/stock.html?all=1,https://dan-sells.co.uk/finder/?all=1,?all=1→?all=1,JS-stub (Tuesday),Unlocks extra cars; same in Finder
+https://dan-sells.co.uk/stock.html?dep=5000,https://dan-sells.co.uk/stock.html?dep=5000,https://dan-sells.co.uk/finder/?dep=5000,?dep=<number>→?dep=<number>,JS-stub (Tuesday),Deposit filter; same param name in Finder
+https://dan-sells.co.uk/stock.html?mo=500,https://dan-sells.co.uk/stock.html?mo=500,https://dan-sells.co.uk/finder/?mo=500,?mo=<number>→?mo=<number>,JS-stub (Tuesday),Monthly budget (number); same in Finder
+https://dan-sells.co.uk/finder/?car=AB12CDE,https://dan-sells.co.uk/finder/?car=AB12CDE,https://dan-sells.co.uk/finder/?car=AB12CDE,,200 (live),Direct Finder car deep link; already the canonical form
+https://dan-sells.co.uk/finder/?reg=AB12CDE,https://dan-sells.co.uk/finder/?reg=AB12CDE,https://dan-sells.co.uk/finder/?car=AB12CDE,?reg=→?car= (Finder handles both),200 (live),Finder reads ?car or ?reg and normalises the reg
+https://dan-sells.co.uk/finder/?s=<base64>,https://dan-sells.co.uk/finder/?s=eyJtb2RlbHMiOlsiWDMiXX0=,https://dan-sells.co.uk/finder/?s=<base64>,,200 (live),Saved/shared search as base64 JSON; Finder's native format
+https://dan-sells.co.uk/find-my-bmw.html,https://dan-sells.co.uk/find-my-bmw.html,https://dan-sells.co.uk/find-my-bmw.html,,200 (live),FMB stays live (Q1 for Dan). Passes through ?life= ?body= ?fuel= ?interest= ?model= params
+https://dan-sells.co.uk/find-my-bmw.html?life=family,https://dan-sells.co.uk/find-my-bmw.html?life=family,https://dan-sells.co.uk/find-my-bmw.html?life=family,,200 (live),fmb.js preAnswers() reads ?life= (lifestyle) and pre-fills that question
+https://dan-sells.co.uk/find-my-bmw.html?body=suv,https://dan-sells.co.uk/find-my-bmw.html?body=suv,https://dan-sells.co.uk/find-my-bmw.html?body=suv,,200 (live),fmb.js reads ?body= (comma-separated body style keys)
+https://dan-sells.co.uk/find-my-bmw.html?fuel=electric,https://dan-sells.co.uk/find-my-bmw.html?fuel=electric,https://dan-sells.co.uk/find-my-bmw.html?fuel=electric,,200 (live),fmb.js reads ?fuel= (comma-separated fuel keys)
+https://dan-sells.co.uk/1series-offer.html,https://dan-sells.co.uk/1series-offer.html,https://dan-sells.co.uk/finder/,,(see redirect_to),1 series offer expired; check redirect target in inventory CSV
+https://dan-sells.co.uk/ix3-offer.html,https://dan-sells.co.uk/ix3-offer.html,https://dan-sells.co.uk/finder/,,(see redirect_to),iX3 offer expired; check redirect target in inventory CSV
