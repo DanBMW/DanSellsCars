@@ -8,7 +8,7 @@
 
 ## 1. What was built
 
-`prework/revvy-faq.json` — 83 Q&A entries across 13 topics:
+`prework/revvy-faq.json` — 89 Q&A entries across 13 topics:
 
 | Topic key | Entries | Covers |
 |---|---|---|

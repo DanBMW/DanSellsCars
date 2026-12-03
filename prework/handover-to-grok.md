@@ -46,6 +46,8 @@ Pre-work for the One World build (w/c 7 Dec 2026). Claude produced research docu
 | `claude/prework-p6-finance` | PR #68 | P6 finance wording templates |
 | `claude/prework-p7-to-p14` | **PR #69** | P7–P14 (this PR) |
 
+> **Note on P7:** `claude/prework-a11y` is an earlier draft of P7 from a separate session. The authoritative P7 output is in PR #69 (`claude/prework-p7-to-p14`). Ignore `claude/prework-a11y`.
+
 ---
 
 ## Critical findings Grok must know before Monday
