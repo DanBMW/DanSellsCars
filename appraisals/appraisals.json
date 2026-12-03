@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-03T14:01:55.598Z",
+  "captured": "2026-12-03T16:01:58.256Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "WG74VDA",
+      "appraisedAt": "2026-12-03T15:02:15.497Z",
+      "make": "AUDI",
+      "model": "A6 Avant",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--zTHHm6jb--/c_fill,h_300,w_300/v1792762892/Live/Appraisals/9597767/7f476acb-8efb-4b7d-b2d5-f2f547e7973d.jpg"
+    },
+    {
+      "registration": "AP72BHU",
+      "appraisedAt": "2026-12-03T14:43:40.539Z",
+      "make": "BMW",
+      "model": "5 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "D21CTA",
       "appraisedAt": "2026-12-03T13:51:26.629Z",
@@ -2133,16 +2153,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "WG74VDA",
-      "appraisedAt": "2026-10-23T13:41:26.167Z",
-      "make": "AUDI",
-      "model": "A6 Avant",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--zTHHm6jb--/c_fill,h_300,w_300/v1792762892/Live/Appraisals/9597767/7f476acb-8efb-4b7d-b2d5-f2f547e7973d.jpg"
     },
     {
       "registration": "LX24HNY",
