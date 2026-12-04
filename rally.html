@@ -52,7 +52,7 @@ ol,ul{padding-left:20px;margin:6px 0}
     <div><label>Drive-time multiplier</label><input id="mult" type="number" value="0.7" min="0.5" step="0.05"></div>
     <div><label>Max controls</label><input id="cap" type="number" value="18" min="1"></div>
   </div>
-  <label>what3words API key (optional, free plan at developer.what3words.com; saved only in this browser)</label>
+  <label>what3words API key (optional; needs the Basic plan or above at developer.what3words.com, as the free plan cannot turn words into a position; saved only in this browser)</label>
   <input id="key" placeholder="paste key" autocapitalize="off" autocomplete="off">
   <div class="btns"><button id="b-start" class="sec">Locate start</button><button id="b-demo" class="sec">Load last rally as a test</button></div>
   <div class="msg" id="m-start"></div>
@@ -76,6 +76,7 @@ ol,ul{padding-left:20px;margin:6px 0}
 
 <details class="card"><summary>How it works / tonight's checklist</summary>
 <ul>
+<li>No key? Each stop has a w3w button that opens the exact spot in what3words for free, with its own Navigate button. The route order still works from the grid squares.</li>
 <li>Controls get exact coordinates from the what3words API (key needed), or from a "lat,lng" you type in per control, or fall back to the centre of the printed 1 km grid square (about 700 m accuracy, tagged "approx").</li>
 <li>Every resolved point is checked against its printed grid square. A red warning means a mistyped word or wrong coordinates.</li>
 <li>Drive times come from OSRM road routing when online, otherwise a straight-line estimate. Both are multiplied by the drive-time multiplier.</li>
@@ -217,7 +218,7 @@ async function plan(replan){save();const o='m-plan';msg(o,'Planning…');$('out'
  if(apx)h+='<div class="msg warn">'+apx+' stops use approximate grid-square positions, so drive times are rougher.</div>';
  h+='<div class="msg">Times from '+src+' × '+$('mult').value+', '+(dwell/60)+' min per control.</div><h2 style="margin-top:12px">Route</h2>';
  h+='<div class="stop"><div class="time">'+hm(leave)+'</div><div><b>'+(replan?'Your position':'Start')+'</b></div><div></div></div>';
- sc.stops.forEach(s=>{const c=act[s.i-1],e=latLonToEN(c.lat,c.lon);h+='<div class="stop"><div class="time">'+hm(s.arrive)+'<div class="drv">'+Math.round(s.drive/60)+' min drive</div></div><div><b>#'+c.no+' '+esc(c.words)+'</b> · '+c.sq+(c.src==='approx'?'<span class="tag warn">approx</span>':'')+'<div class="q">'+esc(c.q)+' · '+enToRef(e.E,e.N,6)+'</div></div><div><a class="btn sec sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+c.lat.toFixed(6)+','+c.lon.toFixed(6)+'&travelmode=driving">Go</a></div></div>';});
+ sc.stops.forEach(s=>{const c=act[s.i-1],e=latLonToEN(c.lat,c.lon);h+='<div class="stop"><div class="time">'+hm(s.arrive)+'<div class="drv">'+Math.round(s.drive/60)+' min drive</div></div><div><b>#'+c.no+' '+esc(c.words)+'</b> · '+c.sq+(c.src==='approx'?'<span class="tag warn">approx</span>':'')+'<div class="q">'+esc(c.q)+' · '+enToRef(e.E,e.N,6)+'</div></div><div><a class="btn sec sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+c.lat.toFixed(6)+','+c.lon.toFixed(6)+'&travelmode=driving">Go</a> <a class="btn sec sm" target="_blank" rel="noopener" href="https://w3w.co/'+encodeURIComponent(c.words)+'">w3w</a></div></div>';});
  h+='<div class="stop"><div class="time">'+hm(sc.finish)+'<div class="drv">'+Math.round(sc.lastDrive/60)+' min drive</div></div><div><b>Finish</b></div><div></div></div>';
  h+='<h2 style="margin-top:12px">Google Maps legs (open in order)</h2><div class="btns">'+legs.map((l,k)=>'<a class="btn" target="_blank" rel="noopener" href="'+l.url+'">Leg '+(k+1)+' · '+l.stops+' stops</a>').join('')+'</div>';
  if(cut.length)h+='<h2 style="margin-top:12px">Running late? Drop these first</h2><ol>'+cut.map(x=>'<li>#'+act[x.i-1].no+' '+esc(act[x.i-1].words)+' saves about '+Math.round(x.save/60)+' min</li>').join('')+'</ol>';
