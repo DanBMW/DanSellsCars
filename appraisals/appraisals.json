@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-03T16:01:58.256Z",
+  "captured": "2026-12-04T06:02:01.560Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -289,7 +289,7 @@
       "appraisedAt": "2026-11-26T14:06:29.657Z",
       "make": "BMW",
       "model": "1 Series",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--uFhjIiFJ--/c_fill,h_300,w_300/v1785327071/Live/Appraisals/9383444/5ea90c5f-7d67-4160-961c-4892053fe536.jpg"
@@ -299,7 +299,7 @@
       "appraisedAt": "2026-11-26T13:21:52.272Z",
       "make": "BMW",
       "model": "i3",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--B_jta6pQ--/c_fill,h_300,w_300/v1795699327/Live/Appraisals/9669396/a664d2a6-ea17-4565-bff0-97072233b485.jpg"
@@ -309,7 +309,7 @@
       "appraisedAt": "2026-11-26T13:16:32.305Z",
       "make": "MERCEDES-BENZ",
       "model": "GLE",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--xLdBUVSA--/c_fill,h_300,w_300/v1795699024/Live/Appraisals/9669371/b4a23b68-22b1-4545-9687-2c72e5fe91ad.jpg"
@@ -319,7 +319,7 @@
       "appraisedAt": "2026-11-26T12:01:47.510Z",
       "make": "AUDI",
       "model": "Q5",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
@@ -329,7 +329,7 @@
       "appraisedAt": "2026-11-26T11:40:35.372Z",
       "make": "BMW",
       "model": "X1",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
@@ -349,7 +349,7 @@
       "appraisedAt": "2026-11-26T09:52:09.450Z",
       "make": "BMW",
       "model": "1 Series",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
@@ -5063,7 +5063,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--WXLNdvPu--/c_fill,h_300,w_300/v1788452702/Live/Appraisals/9469356/86c60b07-d5bc-45b9-880e-1e3131737a74.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--WXLNdvPu--/c_fill,h_300,w_300/v1788452702/Live/Appraisals/9469356/86c60b07-d5bc-45b9-880e-1e3131737a74.jpg",
+      "droppedAt": "2026-12-04T06:02:01.559Z"
     },
     {
       "registration": "CA25UNN",
@@ -5073,7 +5074,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--YouIDYax--/c_fill,h_300,w_300/v1788436359/Live/Appraisals/9467956/1c021885-59c3-480d-b7a6-60ed0ae0a4a0.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--YouIDYax--/c_fill,h_300,w_300/v1788436359/Live/Appraisals/9467956/1c021885-59c3-480d-b7a6-60ed0ae0a4a0.jpg",
+      "droppedAt": "2026-12-04T06:02:01.559Z"
     },
     {
       "registration": "LV72CWO",
@@ -5083,7 +5085,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-04T06:02:01.559Z"
     },
     {
       "registration": "D4WHU",
@@ -5093,7 +5096,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-04T06:02:01.559Z"
     },
     {
       "registration": "LV70APK",
@@ -5103,7 +5107,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-04T06:02:01.559Z"
     },
     {
       "registration": "LX24HMH",
