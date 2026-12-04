@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T16:13:38.000Z",
+ "generated_at": "2026-12-04T06:04:54.000Z",
  "retailer_id": "22181",
  "retailer_name": "Hedin Automotive Ruxley",
  "count": 380,
@@ -7,13 +7,13 @@
   {
    "retailer_id": "22181",
    "retailer_name": "Hedin Automotive Ruxley",
-   "count": 68,
+   "count": 59,
    "ok": true
   },
   {
    "retailer_id": "26177",
    "retailer_name": "Hedin Automotive Bromley",
-   "count": 105,
+   "count": 109,
    "ok": true
   },
   {
@@ -25,7 +25,7 @@
   {
    "retailer_id": "16215",
    "retailer_name": "Hedin Automotive Woolwich",
-   "count": 72,
+   "count": 77,
    "ok": true
   }
  ],
@@ -135,9 +135,10 @@
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33rCV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAolv1feQh4khZtr2aEyt4MGVSjQXMafJFCgS0cAY6N%25%25BxoI5mANB8fY40nOoDz4ZmM7dGwMbrTmgfNTuP3WwABRnJBtNjm9pHE3BCrS1z78mcPOFvDGrhJ6DtzOP3aEl0v7J5GKxet7aifqoOcBGVAXd6vrfIj8gnxLAYCHwpoIjsczN1e2CWhvBFwscL3tmDhShQ50rlaj3UiePvuC5%25VyJteVikIZa0yBV2YbGe95I7sufaD5Y4WnAGuUsMLpjfnzWTQ1CAygLRUFcm66Q9%25DhrYEUSkl3PcG%25O2x5Iqsk67oiYBX2E4dVsmA7KMgIW4S4qTwYL2aMXRNsQLcT89BWUQRRHSmL%25kM9zOrQkUDSv6PU2%25AOtEJ%25skl60KakW2T",
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33rCV2vEH%25f2I5mfnCUCWKnFv8WIsVPeNhJ5RJb274arpFGAh6xazpqZrGs%25rR4i84Tp%25OnO1xLDRSTI9xd42E1OSZAR7%25cjdGUNq4tH4EW5LbpLAVLQ9%259njV7USu2XleQ%25LA75uN4k6pVHHIchORYkVIx%2560Nanhjd0rYet3UiePsyY5%25VyJWTKikIZaLIwV2YbGo1TI7sufdtxY4WnAgjUsMLpjwdnWTQ1CNgtLRUFcBwtQ9%25Dhn4IUSkl3pgs%25O2x5acqk67oiGhO2E4dVfBv7KMgIAiE4qTwYjMuMXRNsCQ2T89BWgJ7RHSmLwBS9zOrQNmISv6PUBbROtEJ%25QjR60KakUJ8EeqG2%25adKyXf7km5qZ8A4YppXbHjMs618uzCTW4UHnvcRODEzpth96Ilv103SEYktFe5OK0u0Dyi6qvQelZVEXq4yxbIK8XZZouYqHzebdnsXz8jugpW8vHknw1LHEzCpNFQzKvy"
    ],
-   "retailer_id": "22181",
-   "retailer_name": "Hedin Automotive Ruxley",
-   "first_seen": "2026-10-29"
+   "retailer_id": "26177",
+   "retailer_name": "Hedin Automotive Bromley",
+   "first_seen": "2026-10-29",
+   "first_seen_seed": true
   },
   {
    "order_number": "6200835",
@@ -191,8 +192,8 @@
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu3LrhV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAolv1feQh4khZtr2aEyt4MGVSjQXMafJFCgSdzAY6N%25%25BxoI5mANB8fY40nOoDz4ZmM7dGwMbrTmgfNTuP3WwABRnJBtNjm9pHE3BCrS1z78mcPOFvDGrhJ6DtzOP3aEl0v7J5GKxet7aifqoOcBGVAXd6vrfIj8gnxLAYCHwpoIjsczN1e2CWhvBFwscL3tmDhShQ50rlaj3UiePvuC5%25VyJteVikIZa0yBV2YbGe95I7sufaD5Y4WnAGuUsMLpjfnzWTQ1CAygLRUFcm66Q9%25DhrYEUSkl3PcG%25O2x5Iqsk67oiYBX2E4dVsmA7KMgIW4S4qTwYL2aMXRNsQLcT89BWUQRRHSmL%25kM9zOrQkUDSv6PU2%25AOtEJ%25skl60KakW2T",
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu3LrhV2vEH%25f2I5mfnCUCWKnFv8WIsVPeNhJ5RJb274arpFGAh6xazpqZrGs%25rR4i84Tp%25OnO1xLDRSTI9xd42E1OSZAR7%25cjdGUNq4tH4EW5LbpLAVLQ9%259njV7USu2XleQ%25LA75u3dk6pVHHIchORYkVIx%2560Nanhjd0rYet3UiePsyY5%25VyJWTKikIZaLIwV2YbGo1TI7sufdtxY4WnAgjUsMLpjwdnWTQ1CNgtLRUFcBwtQ9%25Dhn4IUSkl3pgs%25O2x5acqk67oiGhO2E4dVfBv7KMgIAiE4qTwYjMuMXRNsCQ2T89BWgJ7RHSmLwBS9zOrQNmISv6PUBbROtEJ%25QjR60KakUJ8EeqG2%25adKyXf7km5qZ8A4YppXbHjMs618uzCTW4UHnvcRODEzpth96Ilv103SEYktFe5OK0u0Dyi6qvQelZVEXq4yxbIK8XZZouYqHzebdnsXz8jugpW8vHknw1LHEzCpNFQzKvy"
    ],
-   "retailer_id": "22181",
-   "retailer_name": "Hedin Automotive Ruxley",
+   "retailer_id": "26177",
+   "retailer_name": "Hedin Automotive Bromley",
    "first_seen": "2026-11-24"
   },
   {
@@ -248,9 +249,10 @@
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33MVV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAolv1feQh4khZtr2aEyt4MGVSjQXMafJFCgSdzAY6N%25%25BxoI5mANB8fY40nOoDz4ZmM7dGwMbrTmgfNTuP3WwABRnJBtNjm9pHE3BCrS1zpjmcPOFv4HrhJ6DtlfP3aEl0v6J5GKxet4aifqoy04GVAXd6hmfIj8gEtPAYCHwpoQjsczN1dYCWhvBFy7cL3tmDNWhQ50rl3O3UiePxGC5%25VyJtncikIZa0yIV2YbGeZmI7sufySiY4WnAGlisMLpjfn%25WTQ1CApvLRUFcjZwQ9%25DhrEEUSkl3PsK%25O2x5Jhfk67oiYXW2E4dVsm87KMgIWrj4qTwYLMOMXRNsQ7GT89BWUQhRHSmL%25U99zOrQk2TSv6PU2%25lOtEJ%257kj60KakW2xEeqG2L7R",
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33MVV2vEH%25f2I5mfnCUCWKnFv8WIsVPeNhJ5RJb274arpFGAh6xazpqZrGs%25rR4i84Tp%25OnO1xLDRSTI9xd42E1OSZAR7%25cjdGUNq4tH4EW5LbpLAVLQ9%259njV7USu2XleQ%25LA75u3dk6pVHHIchORYkVIx%2560Nanhjd0rYet3UiePsyY5%25VyJWTKikIZaLIwV2YbGo1TI7sufdG2Y4WnAg0osMLpjwC%25WTQ1CNgpLRUFcBw0Q9%25DhmN0USkl3pMY%25O2x51wWk67oiGhX2E4dVf367KMgIAmt4qTwYjVKMXRNsCTnT89BWcU7RHSmLwa49zOrQNmOSv6PUBrYOtEJ%25mu960KakUC9EeqG2%25aHKyXf7kGgqZ8A42riXbHjMs118uzCTWEFHnvcRLM%25zpth96lKv103SEYxtFe5OKs20Dyi6qenelZVEXtUyxbIK8XMZouYqH8bbdnsXzvyugpW8vHCnw1LHtz2pNFQzKvc1BDUvqtZ"
    ],
-   "retailer_id": "22181",
-   "retailer_name": "Hedin Automotive Ruxley",
-   "first_seen": "2026-10-29"
+   "retailer_id": "26177",
+   "retailer_name": "Hedin Automotive Bromley",
+   "first_seen": "2026-10-29",
+   "first_seen_seed": true
   },
   {
    "order_number": "6197416",
@@ -305,8 +307,8 @@
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33LwV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAolv1feQh4khZtr2aEyt4MGVSjQXMafJFCgS0cAY6N%25%25BxoI5mANlcGY40nOoDz4ZmM7dGwMbrTmgfNTuP3WwABRnJBtNjm9pHE3BCrS1z78mcPOFvDGrhJ6DtzOP3aEl0v7J5GKxet7aifqoOcBGVAXd6vrfIj8gnxLAYCHwpoIjsczN1e2CWhvBFwscL3tmDhShQ50rlaj3UiePvuC5%25VyJteVikIZa0yBV2YbGe95I7sufaD5Y4WnAGuUsMLpjfnzWTQ1CAygLRUFcm66Q9%25DhrYEUSkl3PcG%25O2x5Iqsk67oiYBX2E4dVsmA7KMgIW4S4qTwYL2aMXRNsQLcT89BWUQRRHSmL%25kM9zOrQkUDSv6PU2%25AOtEJ%25skl60KakW2T",
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33LwV2vEH%25f2I5mfnCUCWKnFv8WIsVPeNhJ5RJb274arpFGAh6xazpqZrGs%25rR4i84Tp%25OnO1xLDRSTI9xd42E1OSZAR7%25cjdGUNq4tH4EW5LbpLAVLQ9%259njV7USu2XleQ%25LA75uN4k6pVHHIchORYkVC4U60Nanhjd0rYet3UiePsyY5%25VyJWTKikIZaLIwV2YbGo1TI7sufdtxY4WnAgjUsMLpjwdnWTQ1CNgtLRUFcBwtQ9%25Dhn4IUSkl3pgs%25O2x5acqk67oiGhO2E4dVfBv7KMgIAiE4qTwYjMuMXRNsCQ2T89BWgJ7RHSmLwBS9zOrQNmISv6PUBbROtEJ%25QjR60KakUJ8EeqG2%25adKyXf7km5qZ8A4YppXbHjMs618uzCTW4UHnvcRODEzpth96Ilv103SEYktFe5OK0u0Dyi6qvQelZVEXq4yxbIK8XZZouYqHzebdnsXz8jugpW8vHknw1LHEzCpNFQzKvy"
    ],
-   "retailer_id": "22181",
-   "retailer_name": "Hedin Automotive Ruxley",
+   "retailer_id": "26177",
+   "retailer_name": "Hedin Automotive Bromley",
    "first_seen": "2026-10-20"
   },
   {
@@ -362,8 +364,8 @@
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu3LMsV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAolv1feQh4khZtr2aEyt4MGVSjQXMafJFCgno1AY6N%25%25BxoI5mANlcGY40nOoDz4ZmM7dGwMbrTmgfNTuP3WwABRnJBtNjm9pHE3BCrS1z78mcPOFvDGrhJ6DtzOP3aEl0v7J5GKxet7aifqoOcBGVAXd6vrfIj8gnxLAYCHwpoIjsczN1e2CWhvBFwscL3tmDhShQ50rlaj3UiePvuC5%25VyJteVikIZa0yBV2YbGe95I7sufaD5Y4WnAGuUsMLpjfnzWTQ1CAygLRUFcm66Q9%25DhrYEUSkl3PcG%25O2x5Iqsk67oiYBX2E4dVsmA7KMgIW4S4qTwYL2aMXRNsQLcT89BWUQRRHSmL%25kM9zOrQkUDSv6PU2%25AOtEJ%25skl60KakW2T",
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu3LMsV2vEH%25f2I5mfnCUCWKnFv8WIsVPeNhJ5RJb274arpFGAh6xazpqZrGs%25rR4i84Tp%25OnO1xLDRSTI9xd42E1OSZAR7%25cjdGUNq4tH4EW5LbpLAVLQ9%259njV7USu2XleQ%25LA75ahfk6pVHHIchORYkVC4U60Nanhjd0rYet3UiePsyY5%25VyJWTKikIZaLIwV2YbGo1TI7sufdtxY4WnAgjUsMLpjwdnWTQ1CNgtLRUFcBwtQ9%25Dhn4IUSkl3pgs%25O2x5acqk67oiGhO2E4dVfBv7KMgIAiE4qTwYjMuMXRNsCQ2T89BWgJ7RHSmLwBS9zOrQNmISv6PUBbROtEJ%25QjR60KakUJ8EeqG2%25adKyXf7km5qZ8A4YppXbHjMs618uzCTW4UHnvcRODEzpth96Ilv103SEYktFe5OK0u0Dyi6qvQelZVEXq4yxbIK8XZZouYqHzebdnsXz8jugpW8vHknw1LHEzCpNFQzKvy"
    ],
-   "retailer_id": "22181",
-   "retailer_name": "Hedin Automotive Ruxley",
+   "retailer_id": "16215",
+   "retailer_name": "Hedin Automotive Woolwich",
    "first_seen": "2026-11-23"
   },
   {
@@ -419,9 +421,10 @@
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33LcV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAolv1feQh4khZtr2aEyt4MGVSjQXMafJFCgno1AY6N%25%25BxoI5mANlcGY40nOoDz4ZmM7dGwMbrTmgfNTuP3WwABRnJBtNjm9pHE3BCrS1z78mcPOFvDGrhJ6DtzOP3aEl0v7J5GKxet7aifqoOcBGVAXd6vrfIj8gnxLAYCHwpoIjsczN1e2CWhvBFwscL3tmDhShQ50rlaj3UiePvuC5%25VyJteVikIZa0yBV2YbGe95I7sufaD5Y4WnAGuUsMLpjfnzWTQ1CAygLRUFcm66Q9%25DhrYEUSkl3PcG%25O2x5Iqsk67oiYBX2E4dVsmA7KMgIW4S4qTwYL2aMXRNsQLcT89BWUQRRHSmL%25kM9zOrQkUDSv6PU2%25AOtEJ%25skl60KakW2T",
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33LcV2vEH%25f2I5mfnCUCWKnFv8WIsVPeNhJ5RJb274arpFGAh6xazpqZrGs%25rR4i84Tp%25OnO1xLDRSTI9xd42E1OSZAR7%25cjdGUNq4tH4EW5LbpLAVLQ9%259njV7USu2XleQ%25LA75ahfk6pVHHIchORYkVC4U60Nanhjd0rYet3UiePsyY5%25VyJWTKikIZaLIwV2YbGo1TI7sufdtxY4WnAgjUsMLpjwdnWTQ1CNgtLRUFcBwtQ9%25Dhn4IUSkl3pgs%25O2x5acqk67oiGhO2E4dVfBv7KMgIAiE4qTwYjMuMXRNsCQ2T89BWgJ7RHSmLwBS9zOrQNmISv6PUBbROtEJ%25QjR60KakUJ8EeqG2%25adKyXf7km5qZ8A4YppXbHjMs618uzCTW4UHnvcRODEzpth96Ilv103SEYktFe5OK0u0Dyi6qvQelZVEXq4yxbIK8XZZouYqHzebdnsXz8jugpW8vHknw1LHEzCpNFQzKvy"
    ],
-   "retailer_id": "22181",
-   "retailer_name": "Hedin Automotive Ruxley",
-   "first_seen": "2026-10-29"
+   "retailer_id": "16215",
+   "retailer_name": "Hedin Automotive Woolwich",
+   "first_seen": "2026-10-29",
+   "first_seen_seed": true
   },
   {
    "order_number": "6197400",
@@ -475,8 +478,8 @@
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33MVV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAolv1feQh4khZtr2aEyt4MGVSjQXMafJFCgSdzAY6N%25%25BxoI5mANB8fY40nOoDz4ZmM7dGwMbrTmgfNTuP3WwABRnJBtNjm9pHE3BCrS1z78mcPOFvDGrhJ6DtzOP3aEl0v7J5GKxet7aifqoOcBGVAXd6vrfIj8gnxLAYCHwpoIjsczN1e2CWhvBFwscL3tmDhShQ50rlaj3UiePvuC5%25VyJteVikIZa0yBV2YbGe95I7sufaD5Y4WnAGuUsMLpjfnzWTQ1CAygLRUFcm66Q9%25DhrYEUSkl3PcG%25O2x5Iqsk67oiYBX2E4dVsmA7KMgIW4S4qTwYL2aMXRNsQLcT89BWUQRRHSmL%25kM9zOrQkUDSv6PU2%25AOtEJ%25skl60KakW2T",
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33MVV2vEH%25f2I5mfnCUCWKnFv8WIsVPeNhJ5RJb274arpFGAh6xazpqZrGs%25rR4i84Tp%25OnO1xLDRSTI9xd42E1OSZAR7%25cjdGUNq4tH4EW5LbpLAVLQ9%259njV7USu2XleQ%25LA75u3dk6pVHHIchORYkVIx%2560Nanhjd0rYet3UiePsyY5%25VyJWTKikIZaLIwV2YbGo1TI7sufdtxY4WnAgjUsMLpjwdnWTQ1CNgtLRUFcBwtQ9%25Dhn4IUSkl3pgs%25O2x5acqk67oiGhO2E4dVfBv7KMgIAiE4qTwYjMuMXRNsCQ2T89BWgJ7RHSmLwBS9zOrQNmISv6PUBbROtEJ%25QjR60KakUJ8EeqG2%25adKyXf7km5qZ8A4YppXbHjMs618uzCTW4UHnvcRODEzpth96Ilv103SEYktFe5OK0u0Dyi6qvQelZVEXq4yxbIK8XZZouYqHzebdnsXz8jugpW8vHknw1LHEzCpNFQzKvy"
    ],
-   "retailer_id": "22181",
-   "retailer_name": "Hedin Automotive Ruxley",
+   "retailer_id": "16215",
+   "retailer_name": "Hedin Automotive Woolwich",
    "first_seen": "2026-10-20"
   },
   {
@@ -533,9 +536,10 @@
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33MVV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAolv1feQh4khZtr2aEyt4MGVSjQXMafJFCgSdzAY6N%25%25BxoI5mANB8fY40nOoDz4ZmM7dGwMbrTmgfNTuP3WwABRnJBfNjm9pHE3BCrS1z78mcPOFvDGrhJ6DtzOP3aEl0v7J5GKxet7aifqoOcBGVAXd6vrfIj8gER1AYCHwpoQjsczN1dYCWhvBFy7cL3tmDNWhQ50rl3O3UiePxGC5%25VyJtncikIZa0yIV2YbGeZmI7sufySiY4WnAGlisMLpjfn%25WTQ1CApvLRUFcjZwQ9%25DhrEEUSkl3PsK%25O2x5Jhfk67oiYXW2E4dVsm87KMgIWrj4qTwYLMOMXRNsQ7GT89BWUQhRHSmL%25U99zOrQk2TSv6PU2%25lOtEJ%257kj60KakW2xEeqG2L7R",
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSu33MVV2vEH%25f2I5mfnCUCWKnFv8WIsVPeNhJ5RJb274arpFGAh6xazpqZrGs%25rR4i84Tp%25OnO1xLDRSTI9xd42E1OSZAR7%25cjdGUNq4tH4EW5LbpLAVLQ9%259njV7USu2XleQ%25LA75u3dk6pVHHIchORYkVIx%2560Nanhjd0rYet3UiePsyY5%25VyJWTKikIZaLI%25V2YbGo1TI7sufdtxY4WnAgjUsMLpjwdnWTQ1CNgtLRUFcBwtQ9%25Dhn4IUSkl3pgs%25O2x51Zfk67oiGhX2E4dVf367KMgIAmt4qTwYjVKMXRNsCTnT89BWcU7RHSmLwa49zOrQNmOSv6PUBrYOtEJ%25mu960KakUC9EeqG2%25aHKyXf7kGgqZ8A42riXbHjMs118uzCTWEFHnvcRLM%25zpth96lKv103SEYxtFe5OKs20Dyi6qenelZVEXtUyxbIK8XMZouYqH8bbdnsXzvyugpW8vHCnw1LHtz2pNFQzKvc1BDUvqtZ"
    ],
-   "retailer_id": "22181",
-   "retailer_name": "Hedin Automotive Ruxley",
-   "first_seen": "2026-10-29"
+   "retailer_id": "16215",
+   "retailer_name": "Hedin Automotive Woolwich",
+   "first_seen": "2026-10-29",
+   "first_seen_seed": true
   },
   {
    "order_number": "6197397",
@@ -648,8 +652,8 @@
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSuaBrKV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAolv1feQh4khZtr2aEyt4MGVSjQXMafJFCgSt%25AY6N%25%25BxoI5mANlnkY40nOoDz4ZmM7dGwMbrTmgfNTuP3WwABRnJBtNjm9pHE3BCrS1z78mcPOFvDGrhJ6DtzOP3aEl0v7J5GKxet7aifqoOcBGVAXd6vrfIj8gnxLAYCHwpoIjsczN1e2CWhvBFwscL3tmDhShQ50rlaj3UiePvuC5%25VyJteVikIZa0yBV2YbGe95I7sufaD5Y4WnAGuUsMLpjfnzWTQ1CAygLRUFcm66Q9%25DhrYEUSkl3PcG%25O2x5Iqsk67oiYBX2E4dVsmA7KMgIW4S4qTwYL2aMXRNsQLcT89BWUQRRHSmL%25kM9zOrQkUDSv6PU2%25AOtEJ%25skl60KakW2T",
     "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESW3foSMXl9aV015toFnqItSuaBrKV2vEH%25f2I5mfnCUCWKnFv8WIsVPeNhJ5RJb274arpFGAh6xazpqZrGs%25rR4i84Tp%25OnO1xLDRSTI9xd42E1OSZAR7%25cjdGUNq4tH4EW5LbpLAVLQ9%259njV7USu2XleQ%25LA75uwHk6pVHHIchORYkVCaz60Nanhjd0rYet3UiePsyY5%25VyJWTKikIZaLIwV2YbGo1TI7sufdtxY4WnAgjUsMLpjwdnWTQ1CNgtLRUFcBwtQ9%25Dhn4IUSkl3pgs%25O2x5acqk67oiGhO2E4dVfBv7KMgIAiE4qTwYjMuMXRNsCQ2T89BWgJ7RHSmLwBS9zOrQNmISv6PUBbROtEJ%25QjR60KakUJ8EeqG2%25adKyXf7km5qZ8A4YppXbHjMs618uzCTW4UHnvcRODEzpth96Ilv103SEYktFe5OK0u0Dyi6qvQelZVEXq4yxbIK8XZZouYqHzebdnsXz8jugpW8vHknw1LHEzCpNFQzKvy"
    ],
-   "retailer_id": "22181",
-   "retailer_name": "Hedin Automotive Ruxley",
+   "retailer_id": "16215",
+   "retailer_name": "Hedin Automotive Woolwich",
    "first_seen": "2026-10-09"
   },
   {
@@ -7252,8 +7256,8 @@
    "monthly": "£511.90",
    "monthly_gbp": 511.9,
    "apr": 2.9,
-   "lead_time_weeks_min": 3,
-   "lead_time_weeks_max": 5,
+   "lead_time_weeks_min": 2,
+   "lead_time_weeks_max": 4,
    "on_hold": false,
    "options": [
     "Black Sapphire",
@@ -24474,181 +24478,6 @@
   }
  ],
  "removed": [
-  {
-   "order_number": "4398593",
-   "description": "330e M Sport Saloon",
-   "range": "BMW 330e M Sport Saloon",
-   "series": "3 Series",
-   "colour": "Black Sapphire",
-   "fuel": "PHEV",
-   "transmission": "Automatic",
-   "drive": "Rear",
-   "wheels": "19\" wheels",
-   "upholstery": "Synthetic Leather",
-   "seats": 5,
-   "engine_cc": 1998,
-   "zero_to_62": 5.9,
-   "price": "£46,905.00",
-   "price_gbp": 46905,
-   "monthly": "£556.13",
-   "monthly_gbp": 556.13,
-   "apr": 3.9,
-   "finance_example": {
-    "product": "BMW Select (PCP)",
-    "lender": "BMW Financial Services (GB) Limited",
-    "apr": 3.9,
-    "monthly": 556.13,
-    "payments": 47,
-    "term_months": 48,
-    "deposit": 4500,
-    "cash_price": 46905.0,
-    "amount_of_credit": 42405.0,
-    "final_payment": 21174.29,
-    "total_payable": 51812.4,
-    "charge_for_credit": 4907.4,
-    "annual_mileage": 8000,
-    "contract_mileage": 32000,
-    "excess_pence": null,
-    "basis": "BMW publish the monthly payment, the APR and the cash price for this car. The optional final payment, total amount payable and total charge for credit are worked out from those on the terms BMW state, and are not a quotation."
-   },
-   "lead_time_weeks_min": 3,
-   "lead_time_weeks_max": 5,
-   "on_hold": false,
-   "options": [
-    "19\" M light alloy wheels double spoke style 995 M Bicolour with mixed tyres",
-    "Black Perforated Sensatec",
-    "Sun Protection Glass",
-    "Black Sapphire"
-   ],
-   "standard": [
-    "Connected Package Professional",
-    "Parking Assistant",
-    "Widescreen Display",
-    "Folding Wing Mirrors with Auto-dimming",
-    "Charging cable Professional (Mode 3)",
-    "Rear-view Mirror with Auto dimming",
-    "BMW Online Services",
-    "Cruise Control",
-    "Split Folding Rear Seats",
-    "Rear Folding Headrests",
-    "DAB Radio",
-    "Automatic Air Conditioning",
-    "BMW TeleServices",
-    "Extended storage",
-    "Front Heated Seats",
-    "Active Guard Plus",
-    "Personal eSIM",
-    "Aluminium Rhombicle Interior Trim",
-    "eDrive Exterior Sound",
-    "High-gloss Shadowline Exterior Trim",
-    "Live Cockpit Plus"
-   ],
-   "retailer_price": true,
-   "image": "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWm2oOMXl9aV015toFnqItSuaorMV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAoXmnwiFTWESWlpCO3tDpEK5%25HITyK3ihNYadPwV2vf99ArPkQjVfss52E1dzPBuEljK6J5GKxCqhaifqocL4GVAXdhAdfIj8gbtLAYCHwu6ZjsczNnBHCWhvBpuzcL3tm1n1hQ50rHYf3UiePzuj5%25VyJom4ikIZadr%25V2YbGg1TI7sufwFXY4WnAN5msMLpjBWHWTQ1Cm3rLRUFcr5YQ9%25DhPJ1USkl3Je4%25O2x5aisk67oiGj22E4dVlBU7KMgIxV%254qTwYogsMXRNsd0GT89BWgejRHSmLwyM9zOrQWfMSv6PULrqOtEJ%25QPx60KakUJHEeqG2%25fSKyXf7km5qZ8A42QSXbHjM7VA8uzCT4LsHnvcRLDDzpth9Qlkv103SUXxtFe5O%25970Dyi6qd8elZVEXLgyxbIK8QMZouYqHbNbdnsXzeDugpW8vZ7nw1LHtvSpNFQz0t11BDUvey6Fml%25tyZpDrxk0ZeilPo2ebyRxJd7yuqYoag4ZnXldGwMbtezgfNTu0va",
-   "images": [
-    "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWm2oOMXl9aV015toFnqItSuaorMV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAoXmnwiFTWESWlpCO3tDpEK5%25HITyK3ihNYadPwV2vf99ArPkQjVfss52E1dzPBuEljK6J5GKxCqhaifqocL4GVAXdhAdfIj8gbtLAYCHwu6ZjsczNnBHCWhvBpuzcL3tm1n1hQ50rHYf3UiePzuj5%25VyJom4ikIZadr%25V2YbGg1TI7sufwFXY4WnAN5msMLpjBWHWTQ1Cm3rLRUFcr5YQ9%25DhPJ1USkl3Je4%25O2x5aisk67oiGj22E4dVlBU7KMgIxV%254qTwYogsMXRNsd0GT89BWgejRHSmLwyM9zOrQWfMSv6PULrqOtEJ%25QPx60KakUJHEeqG2%25fSKyXf7km5qZ8A42QSXbHjM7VA8uzCT4LsHnvcRLDDzpth9Qlkv103SUXxtFe5O%25970Dyi6qd8elZVEXLgyxbIK8QMZouYqHbNbdnsXzeDugpW8vZ7nw1LHtvSpNFQz0t11BDUvey6Fml%25tyZpDrxk0ZeilPo2ebyRxJd7yuqYoag4ZnXldGwMbtezgfNTu0va",
-    "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWm2oOMXl9aV015toFnqItSuaorMV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAom9jdGUNq4tH4mgYzLpBgt0Q9bkqD0LUWf23JcG%25Oni88VCcSTI%25i77QOtwJucAotmI0vhQ50rYeW3UiePsME5%25VyJWVJikIZaxpMV2YbGovlI7sufdAbY4WnAgousMLpjwdwWTQ1Cb2iLRUFcuoIQ9%25DhPjEUSkl3JC9%25O2x5awqk67oiGNy2E4dVfQj7KMgIA4b4qTwYjLCMXRNsCQ2T89BWchwRHSmLhFE9zOrQ3U7Sv6PU5IOOtEJ%25mAR60Kakr%259EeqG2Pa7KyXf7J15qZ8A4aFIXbHjMGDK8uzCT4iKHnvcRMCezpth9Tcrv103SRhbtFe5O9iH0Dyi6SjQelZVEOTHyxbIK6%25VZouYqEM7bdnsXMBBugpW8TmSnw1LHRyrpNFQz9861BDUveJZFml%25tyMaDrxk0ZTKlPo2ebxfxJd7yuFBoag4Znl6dGwMbpnHgfNTu1pwwABRnFDvNjm9pDlgBCrS1lFUmcPOFxDXrhJ6Doe2P3aEldymJ5GKxpFuaifqo1n3",
-    "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWm2oOMXl9aV015toFnqItSuaorMV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAomnjdGUNq4tH4mgYzLpBgt0Q9bkqD0LUWf23JcG%25Oni88VCcSTI%25i77QOtwJucAotmI0vhQ50rYeW3UiePsME5%25VyJWVJikIZaxpMV2YbGovlI7sufdAbY4WnAgousMLpjwdwWTQ1Cb2iLRUFcuoIQ9%25DhPjEUSkl3JC9%25O2x5awqk67oiGNy2E4dVfQj7KMgIA4b4qTwYjLCMXRNsCQ2T89BWchwRHSmLhFE9zOrQ3U7Sv6PU5IOOtEJ%25mAR60Kakr%259EeqG2Pa7KyXf7J15qZ8A4aFIXbHjMGDK8uzCT4iKHnvcRMCezpth9Tcrv103SRhbtFe5O9iH0Dyi6SjQelZVEOTHyxbIK6%25VZouYqEM7bdnsXMBBugpW8TmSnw1LHRyrpNFQz9861BDUveJZFml%25tyMaDrxk0ZTKlPo2ebxfxJd7yuFBoag4Znl6dGwMbpnHgfNTu1pwwABRnFDvNjm9pDlgBCrS1lFUmcPOFxDXrhJ6Doe2P3aEldymJ5GKxpFuaifqo1n3",
-    "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWm2oOMXl9aV015toFnqItSuaorMV2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAolv1feQh4khZtr2aEyt4MGVSjQXMafJFCgno1AY6N%25%25BxoI5mANccGY40nOoDz4ZmM7dGwMbrTJgfNTuP3WwABRnJBnNjm9pHE3BCrS1z78mcPOFvDSrhJ6DtzOP3aEl0v0J5GKxSCNaifqoOzmGVAXdulWfIj8gnxVAYCHwp0QjsczN1eRCWhvBFGlcL3tmDhShQ50rlax3UiePxGC5%25VyJod0ikIZadqWV2YbGgfcI7sufwmYY4WnAZDisMLpjbAVWTQ1CupcLRUFcnKwQ9%25DhpqmUSkl31XL%25O2x5hNLk67oi3xT2E4dV5ob7KMgIidS4qTwYVNkMXRNsIlGT89BWY5kRHSmLsAB9zOrQW3cSv6PU3yyOtEJ%255ZI60KakiRbEeqG2V%25sKyXf7Tn9qZ8A4R3pXbHjM95L8uzCTSHFHnvcROqyzpth968sv103SE6ktFe5OKE00Dyi6qX7elZVEX8tyxbIK8qfZouYqHXUbdnsXzTCugpW8vRZnw1LHEqOpNFQzK6g",
-    "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWm2oOMXl9aV015toFnqItSuaorMV2vEH%25f2I5mfnCUCWKnFv8WIsVPeNhJ5RJb274arpFGAh6xazpqZrGs%25rR4i84Tp%25OnO1xLDRSTI9xd42E1OSZAR7%25cjdGUNq4tH4EW5LbpLAVLQ9%259njV7USu2XleQ%25LA75ahfk6pVHHIchORYkV44U60Nanhjd0rYet3UiePsyL5%25VyJWTKikIZaLIaV2YbGo1TI7sufdtxY4WnAgjusMLpjwdnWTQ1CNgNLRUFcu7VQ9%25DhndYUSkl3JCK%25O2x5acSk67oiGNX2E4dVfBZ7KMgIAUC4qTwYjMuMXRNsCQcT89BWcU7RHSmLh3N9zOrQ3DKSv6PU5%254OtEJ%25iY660Kakrj9EeqG2PkSKyXf7JG4qZ8A4aFiXbHjMGDY8uzCTflqHnvcRMVqzpth9Tcyv103SRhPtFe5O93u0Dyi6SVzelZVEOCUyxbIK6RzZouYqEkIbdnsXKT4ugpW8Tmmnw1LHRrOpNFQz9ZP1BDUvSHEFml%25tyabDrxk0ZTGlPo2ebRqxJd7yuoAoag4ZnDmdGwMbpxEgfNTu1pzwABRnF1NNjm9pDltBCrS1lxwmcPOFxD%25rhJ6Dol8P3aEldy7J5GKxgZraifqo1DnGVAXdFp5"
-   ],
-   "retailer_id": "26177",
-   "retailer_name": "Hedin Automotive Bromley",
-   "first_seen": "2026-10-29",
-   "first_seen_seed": true,
-   "removed_at": "2026-11-03"
-  },
-  {
-   "order_number": "6197939",
-   "description": "X3 30e xDrive M Sport",
-   "range": "BMW X3 30e xDrive M Sport",
-   "series": "X3",
-   "colour": "Sophisto Grey",
-   "fuel": "PHEV",
-   "transmission": "Automatic",
-   "drive": "All Wheel",
-   "wheels": "20\" wheels",
-   "upholstery": "Synthetic Leather",
-   "seats": 5,
-   "engine_cc": 1998,
-   "zero_to_62": 6.2,
-   "price": "£63,675.00",
-   "price_gbp": 63675,
-   "monthly": "£781.03",
-   "monthly_gbp": 781.03,
-   "apr": 4.9,
-   "finance_example": {
-    "product": "BMW Select (PCP)",
-    "lender": "BMW Financial Services (GB) Limited",
-    "apr": 4.9,
-    "monthly": 781.03,
-    "payments": 47,
-    "term_months": 48,
-    "deposit": 4500,
-    "cash_price": 63675.0,
-    "amount_of_credit": 59175.0,
-    "final_payment": 31200.91,
-    "total_payable": 72409.32,
-    "charge_for_credit": 8734.32,
-    "annual_mileage": 8000,
-    "contract_mileage": 32000,
-    "excess_pence": null,
-    "basis": "BMW publish the monthly payment, the APR and the cash price for this car. The optional final payment, total amount payable and total charge for credit are worked out from those on the terms BMW state, and are not a quotation."
-   },
-   "lead_time_weeks_min": 3,
-   "lead_time_weeks_max": 5,
-   "on_hold": false,
-   "options": [
-    "20\" M light alloy wheels Double-spoke style 1036 M Bicolour",
-    "Sun Protection Glass",
-    "Sophisto Grey",
-    "Heated Steering Wheel",
-    "Panoramic Glass Sunroof"
-   ],
-   "packages": [
-    "Technology Pack",
-    "Comfort Pack"
-   ],
-   "standard": [
-    "Wireless Charging Tray",
-    "M Sport Leather Steering Wheel",
-    "Charging cable Professional (Mode 3)",
-    "Variable Sport Steering",
-    "M Sport Suspension",
-    "Anthracite Headlining",
-    "DAB Radio",
-    "Automatic Air Conditioning",
-    "Luggage Net",
-    "Electric Front Seats + Driver Memory",
-    "BMW TeleServices",
-    "Front Heated Seats",
-    "BMW IconicSounds Electric",
-    "Ambient Lighting",
-    "Driving Assistant",
-    "Personal eSIM",
-    "Active Guard",
-    "AC Fast Charging Preparation",
-    "eDrive Exterior Sound",
-    "M Decor Fine-Brushed Aluminium Interior Trim",
-    "Front Sport Seats",
-    "High-gloss Shadowline Exterior Trim",
-    "Comfort Access"
-   ],
-   "retailer_price": true,
-   "image": "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWAVoBMXl9aV015toFnqItSuaAr%25V2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAoXmnwiFTWESWlpCO3tDpEK5%25HITyK3ihNYaXAMV2vf99ArPkQjVfcs52E1dzPBuEljK6J5GKxCW7aifqoyzsGVAXdZoifIj8gbOyAYCHwuN3jsczNnbHCWhvBpupcL3tm1nmhQ50rHYf3UiePzBA5%25VyJvnCikIZatI9V2YbGgQcI7sufwRNY4WnANa9sMLpjBG4WTQ1CmxjLRUFcrdQQ9%25DhPUtUSkl3J%259%25O2x5aILk67oiG8i2E4dVfb27KMgIAYQ4qTwYjhKMXRNsC3TT89BWc5TRHSmLhA19zOrQNGMSv6PUBA4OtEJ%25mPE60KakrJOEeqG2PaLKyXf7J1aqZ8A4236XbHjM78Z8uzCT4j0HnvcRMCmzpth9Truv103SRfWtFe5O9420Dyi6knzelZVE2ggyxbIK7vwZouYq4ERbdnsXMequgpW8T7lnw1LHtrepNFQz07P1BDUve46Fml%25tyDgDrxk0Z19lPo2ebZqxJd7yubooag4ZnpldGwMbpusgfNTu1n6wABRnFzdNjm9pDvTBCrS1ZuemcPOFbDUrhJ6DulgP3aElnxv",
-   "images": [
-    "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWAVoBMXl9aV015toFnqItSuaAr%25V2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAoXmnwiFTWESWlpCO3tDpEK5%25HITyK3ihNYaXAMV2vf99ArPkQjVfcs52E1dzPBuEljK6J5GKxCW7aifqoyzsGVAXdZoifIj8gbOyAYCHwuN3jsczNnbHCWhvBpupcL3tm1nmhQ50rHYf3UiePzBA5%25VyJvnCikIZatI9V2YbGgQcI7sufwRNY4WnANa9sMLpjBG4WTQ1CmxjLRUFcrdQQ9%25DhPUtUSkl3J%259%25O2x5aILk67oiG8i2E4dVfb27KMgIAYQ4qTwYjhKMXRNsC3TT89BWc5TRHSmLhA19zOrQNGMSv6PUBA4OtEJ%25mPE60KakrJOEeqG2PaLKyXf7J1aqZ8A4236XbHjM78Z8uzCT4j0HnvcRMCmzpth9Truv103SRfWtFe5O9420Dyi6knzelZVE2ggyxbIK7vwZouYq4ERbdnsXMequgpW8T7lnw1LHtrepNFQz07P1BDUve46Fml%25tyDgDrxk0Z19lPo2ebZqxJd7yubooag4ZnpldGwMbpusgfNTu1n6wABRnFzdNjm9pDvTBCrS1ZuemcPOFbDUrhJ6DulgP3aElnxv",
-    "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWAVoBMXl9aV015toFnqItSuaAr%25V2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAom9jdGUNq4tH4mgYzLpBgt0Q9bkqD0LUWf23yVK%25Oni88VCcSTI%25is7QOtwJucAotmI0vhQ50rY463UiePDu75%25VyJlPUikIZaxzDV2YbGofLI7sufdxbY4WnAgogsMLpjwdjWTQ1Cb2iLRUFcuAVQ9%25DhndYUSkl3pk8%25O2x5aTsk67oiGXf2E4dVf387KMgIA5E4qTwYjrIMXRNsCJTT89BWcRpRHSmLh989zOrQ3kMSv6PU5ZUOtEJ%25ixO60KakV2TEeqG2IW0KyXf7YLqqZ8A4sQqXbHjMWVw8uzCTf5KHnvcRAVEzpth9jctv103SChztFe5Oc3M0Dyi6hw3elZVEOLvyxbIK6ZlZouYqEI1bdnsXKYjugpW8qConw1LHXi4pNFQz8EO1BDUvSduFml%25tOaaDrxk06nGlPo2eEtXxJd7yKFeoag4Zq6mdGwMbpCFgfNTu16cwABRnFEvNjm9pDBaBCrS1lw8mcPOFxlerhJ6DoxPP3aEldgmJ5GKxgo7aifqowdvGVAXdNuJfIj8gBnqAYCHwloFjsczNxBRCWhvBomacL3tmdrn",
-    "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWAVoBMXl9aV015toFnqItSuaAr%25V2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAomnjdGUNq4tH4mgYzLpBgt0Q9bkqD0LUWf23yVK%25Oni88VCcSTI%25is7QOtwJucAotmI0vhQ50rY463UiePDu75%25VyJlPUikIZaxzDV2YbGofLI7sufdxbY4WnAgogsMLpjwdjWTQ1Cb2iLRUFcuAVQ9%25DhndYUSkl3pk8%25O2x5aTsk67oiGXf2E4dVf387KMgIA5E4qTwYjrIMXRNsCJTT89BWcRpRHSmLh989zOrQ3kMSv6PU5ZUOtEJ%25ixO60KakV2TEeqG2IW0KyXf7YLqqZ8A4sQqXbHjMWVw8uzCTf5KHnvcRAVEzpth9jctv103SChztFe5Oc3M0Dyi6hw3elZVEOLvyxbIK6ZlZouYqEI1bdnsXKYjugpW8qConw1LHXi4pNFQz8EO1BDUvSduFml%25tOaaDrxk06nGlPo2eEtXxJd7yKFeoag4Zq6mdGwMbpCFgfNTu16cwABRnFEvNjm9pDBaBCrS1lw8mcPOFxlerhJ6DoxPP3aEldgmJ5GKxgo7aifqowdvGVAXdNuJfIj8gBnqAYCHwloFjsczNxBRCWhvBomacL3tmdrn",
-    "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWAVoBMXl9aV015toFnqItSuaAr%25V2vEH%25f2I5mNbd37TsVdloDzURlv1fvkrPJtH4cWaJe%25KaYp4T8xwcVxUWf2T0AY6YKHaXiI5mVHvhCWKYI9DicAolv1feQh4khZtr2aEyt4MGVSjQXMafJFCgRBLAY6N%25%25BxoI5mANPcGY40nOoDz4ZmM7dGwMbrhsgfNTuXOcwABRn8ufNjm9pH2XBCrS1zFamcPOFvHSrhJ6DtztP3aEl0vlJ5GKxSCNaifqoODBGVAXd6vrfIj8gEj%25AYCHwp5PjsczN1UFCWhvBFg%25cL3tmDwWhQ50rlbm3UiePxn55%25VyJoiEikIZadV%25V2YbGgj3I7sufw9fY4WnANHYsMLpjBC5WTQ1CmJMLRUFcraQQ9%25DhPGQUSkl3JB0%25O2x5FwLk67oiDBW2E4dVlo47KMgIxd24qTwYog3MXRNsd0gT89BWYa7RHSmLs989zOrQWmKSv6PULrlOtEJ%25Qxz60KakUNhEeqG2%25WYKyXf7IvOqZ8A4YppXbHjMs618uzCTW4UHnvcRLqTzpth9QsZv103SExqtFe5OKso0Dyi6qW7elZVEXypyxbIK80%25ZouYqH8TbdnsXzHuugpW8vtZnw1LHtzcpNFQz0v71BDUveOnFml%25ty6QDrxk08zqlPo2eHyixJd7yzZpoag4Zvb6",
-    "https://prod.cosy.bmw.cloud/vss/cosySec?COSY-EU-100-1713kmbZb2UCeOzVsMe6B3gwI8ESWAVoBMXl9aV015toFnqItSuaAr%25V2vEH%25f2I5mfnCUCWKnFv8WIsVPeNhJ5RJb274arpFGAh6xazpqZrGs%25rR4i84Tp%25OnO1xLDRSTI9xd42E1OSZAR7%25cjdGUNq4tH4EW5LbpLAVLQ9%259njV7USu2XleQ%25LA75ZIqk6pVHHIchORYkVW4U60Nanhjd0rYet3UiePsME5%25VyJln4ikIZaxJ%25V2YbGovlI7sufdAQY4WnAgousMLpjwdwWTQ1CNgCLRUFcu7VQ9%25DhnjIUSkl3pgs%25O2x512Hk67oiGRW2E4dVf8A7KMgIA5H4qTwYjiKMXRNsCPYT89BWcaRRHSmLh919zOrQ3SHSv6PU52TOtEJ%25ib%2560KakVo6EeqG2I7RKyXf7YLeqZ8A4sQXXbHjMWUX8uzCTLINHnvcRAiqzpth9jIKv103SCh0tFe5Oc3v0Dyi6h5TelZVE3N5yxbIK6QtZouYqEbxbdnsXKYFugpW8qsCnw1LHXcdpNFQz8VM1BDUvHK6Fml%25tOgnDrxk06GGlPo2eEpfxJd7yK08oag4ZqDydGwMbXErgfNTu1cDwABRnFEhNjm9pDKtBCrS1lmGmcPOFxNHrhJ6DoxyP3aEldoJJ5GKxgwraifqowd4GVAXdNgtfIj8gBnaAYCHwmpXjsczNxdDCWhvBom9cL3tmdrGhQ50rgPp"
-   ],
-   "retailer_id": "26177",
-   "retailer_name": "Hedin Automotive Bromley",
-   "first_seen": "2026-10-29",
-   "first_seen_seed": true,
-   "removed_at": "2026-11-03"
-  },
   {
    "order_number": "4702657",
    "description": "iX3 40 M Sport Pro",
