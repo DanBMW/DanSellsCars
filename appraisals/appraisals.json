@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-04T08:01:52.929Z",
+  "captured": "2026-12-04T10:02:04.048Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "RV71AVM",
+      "appraisedAt": "2026-12-04T09:17:19.862Z",
+      "make": "TOYOTA",
+      "model": "RAV4",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--UcaICGzR--/c_fill,h_300,w_300/v1796375871/Live/Appraisals/9683163/2e21aa7d-2726-46e9-b8d7-4afa1d106813.jpg"
+    },
     {
       "registration": "WG74VDA",
       "appraisedAt": "2026-12-03T15:02:15.497Z",
@@ -1243,16 +1253,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "RV71AVM",
-      "appraisedAt": "2026-11-09T12:20:00.980Z",
-      "make": "TOYOTA",
-      "model": "RAV4",
-      "status": "Expired",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--rF6Ja9qK--/c_fill,h_300,w_300/v1794226872/Live/Appraisals/9636105/531f9ec7-7406-4d69-87f8-1a555d8198a7.jpg"
     },
     {
       "registration": "LV64SOU",
