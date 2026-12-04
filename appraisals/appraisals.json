@@ -1,9 +1,49 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-04T10:02:04.048Z",
+  "captured": "2026-12-04T12:01:58.045Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "YE64CVW",
+      "appraisedAt": "2026-12-04T11:48:09.066Z",
+      "make": "BMW",
+      "model": "3 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "BJ25HGP",
+      "appraisedAt": "2026-12-04T11:28:46.146Z",
+      "make": "BMW",
+      "model": "1 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--jPRmALmm--/c_fill,h_300,w_300/v1796383728/Live/Appraisals/9683559/62a4e4b7-d85f-4235-b50a-26fe43284663.jpg"
+    },
+    {
+      "registration": "MM17HYF",
+      "appraisedAt": "2026-12-04T10:41:52.089Z",
+      "make": "BMW",
+      "model": "3 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--RGIJTKY6--/c_fill,h_300,w_300/v1796380914/Live/Appraisals/9683405/0bccccb1-0360-41a2-bdea-c132d03b13b2.jpg"
+    },
+    {
+      "registration": "YG74JZE",
+      "appraisedAt": "2026-12-04T10:34:52.267Z",
+      "make": "BMW",
+      "model": "3 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--wtmfMLCE--/c_fill,h_300,w_300/v1796380493/Live/Appraisals/9683385/e8235b20-4eb6-4ee8-b6a9-da9f49fe422e.jpg"
+    },
     {
       "registration": "RV71AVM",
       "appraisedAt": "2026-12-04T09:17:19.862Z",
