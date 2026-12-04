@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-04T06:02:01.560Z",
+  "captured": "2026-12-04T08:01:52.929Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -6409,17 +6409,6 @@
       "droppedAt": "2026-11-08T06:02:40.163Z"
     },
     {
-      "registration": "DX20XYJ",
-      "appraisedAt": "2026-08-07T13:14:47.669Z",
-      "make": "KIA",
-      "model": "Niro",
-      "status": "Returned",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--TlU112hL--/c_fill,h_300,w_300/v1786108505/Live/Appraisals/9404336/d6109181-036e-4bfb-a4b3-d8e10d12c04c.jpg",
-      "droppedAt": "2026-11-04T06:02:29.701Z"
-    },
-    {
       "registration": "JC62UCE",
       "appraisedAt": "2026-08-07T11:54:22.509Z",
       "make": "BMW",
@@ -6594,61 +6583,6 @@
       "condition": "Good",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--_aiqO_7V--/c_fill,h_300,w_300/v1785830742/Live/Appraisals/9396010/acd38ece-0945-4447-af6b-86d389421c86.jpg",
       "droppedAt": "2026-11-05T06:02:13.166Z"
-    },
-    {
-      "registration": "X7TSA",
-      "appraisedAt": "2026-08-03T13:53:59.427Z",
-      "make": "BMW",
-      "model": "2 Series Gran Coupe",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-04T06:02:29.701Z"
-    },
-    {
-      "registration": "X27DLG",
-      "appraisedAt": "2026-08-03T13:27:05.709Z",
-      "make": "LAND ROVER",
-      "model": "Range Rover Evoque",
-      "status": "SaleInProgress",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Igl2jckO--/c_fill,h_300,w_300/v1785763697/Live/Appraisals/9394952/d3c0807c-6bf1-4197-9ce8-27ec8ef1e39c.jpg",
-      "droppedAt": "2026-11-04T06:02:29.701Z"
-    },
-    {
-      "registration": "EJ71SXV",
-      "appraisedAt": "2026-08-03T12:54:42.200Z",
-      "make": "MINI",
-      "model": "Countryman",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--ut36-Wjy--/c_fill,h_300,w_300/v1785761683/Live/Appraisals/9394810/f6170a81-9932-4a4e-8dce-0d7d70d26949.jpg",
-      "droppedAt": "2026-11-04T06:02:29.701Z"
-    },
-    {
-      "registration": "AM09RAY",
-      "appraisedAt": "2026-08-03T11:55:42.052Z",
-      "make": "ASTON MARTIN",
-      "model": "Vantage",
-      "status": "SaleInProgress",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--oW6L02Z3--/c_fill,h_300,w_300/v1785758149/Live/Appraisals/9394548/d532b0a2-9266-47e4-9454-68586ff8ca1b.jpg",
-      "droppedAt": "2026-11-04T06:02:29.701Z"
-    },
-    {
-      "registration": "E7DGT",
-      "appraisedAt": "2026-08-03T11:30:57.570Z",
-      "make": "LAND ROVER",
-      "model": "Range Rover Evoque",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--1fVSybhk--/c_fill,h_300,w_300/v1785756672/Live/Appraisals/9394432/c4d62170-2e65-4942-bdba-d28e1c530092.jpg",
-      "droppedAt": "2026-11-04T06:02:29.701Z"
     }
   ]
 }
