@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-04T12:01:58.045Z",
+  "captured": "2026-12-04T14:01:55.426Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LP17EOA",
+      "appraisedAt": "2026-12-04T12:05:01.691Z",
+      "make": "FORD",
+      "model": "Edge",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "LV72NAO",
+      "appraisedAt": "2026-12-04T12:04:20.032Z",
+      "make": "BMW",
+      "model": "2 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Average",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--wh8MG-PT--/c_fill,h_300,w_300/v1796385904/Live/Appraisals/9683684/123a281b-854d-463b-9b60-f8885dfea6a3.jpg"
+    },
     {
       "registration": "YE64CVW",
       "appraisedAt": "2026-12-04T11:48:09.066Z",
