@@ -152,7 +152,7 @@ const S={start:null,controls:[],net:true};
 const hm=s=>{s=Math.round(s/60)*60;const h=Math.floor(s/3600)%24,m=Math.floor(s%3600/60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');};
 const secOf=v=>{const[h,m]=v.split(':').map(Number);return h*3600+m*60;};
 const msg=(id,t,c='')=>{const e=$(id);e.textContent=t;e.className='msg '+c;};
-const save=()=>{try{localStorage.setItem('rp',JSON.stringify({paste:$('paste').value,key:$('key').value,start:$('start').value}));}catch(e){}};
+const save=()=>{try{localStorage.setItem('rp',JSON.stringify({paste:$('paste').value,key:$('key').value,start:$('start').value,leave:$('leave').value,backby:$('backby').value,startPt:S.start,controls:S.controls}));}catch(e){}};
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
 function gps(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('No GPS available'));navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude}),e=>rej(new Error('GPS: '+e.message)),{enableHighAccuracy:true,timeout:10000});});}
 async function w3w(words){const k=$('key').value.trim();if(!k)throw new Error('no API key');const j=await getJSON('https://api.what3words.com/v3/convert-to-coordinates?words='+encodeURIComponent(words)+'&key='+encodeURIComponent(k));if(j.error)throw new Error(j.error.message||j.error.code);return{lat:j.coordinates.lat,lon:j.coordinates.lng};}
@@ -177,7 +177,7 @@ async function resolveAll(){if(!S.start&&!(await setStart()))return;let ok=0,fai
 function renderCtls(){$('ctls').innerHTML=S.controls.map((c,i)=>{const e=c.lat!=null?latLonToEN(c.lat,c.lon):null;
  const tag=c.src==='w3w'?'<span class="tag ok">exact</span>':c.src==='manual'||c.src==='gps'?'<span class="tag ok">manual</span>':c.src==='approx'?'<span class="tag warn">approx</span>':'<span class="tag">unresolved</span>';
  return '<div class="ctl '+(c.done?'done ':'')+(c.mode==='skip'?'skip':'')+'"><div><span class="w">#'+c.no+' '+esc(c.words)+'</span> · '+c.sq+tag+(c.bad?'<span class="tag bad">⚠ outside '+c.sq+'</span>':'')+'</div><div class="q">'+esc(c.q)+(e?' · '+enToRef(e.E,e.N,6):'')+'</div>'+
- '<div class="row" style="margin-top:6px;grid-template-columns:1fr auto auto auto"><input data-i="'+i+'" data-k="loc" placeholder="lat,lng or grid ref" value="'+(c.src==='manual'?esc(c.lat.toFixed(6)+','+c.lon.toFixed(6)):'')+'"><button class="sec sm" data-i="'+i+'" data-k="mode">'+({auto:'Auto',must:'Must',skip:'Skip'}[c.mode])+'</button><button class="sec sm" data-i="'+i+'" data-k="done">'+(c.done?'Undo':'Done')+'</button><span></span></div></div>';}).join('');}
+ '<div class="row" style="margin-top:6px;grid-template-columns:1fr auto auto auto"><input data-i="'+i+'" data-k="loc" placeholder="lat,lng or grid ref" value="'+(c.src==='manual'?esc(c.lat.toFixed(6)+','+c.lon.toFixed(6)):'')+'"><button class="sec sm" data-i="'+i+'" data-k="mode">'+({auto:'Auto',must:'Must',skip:'Skip'}[c.mode])+'</button><button class="sec sm" data-i="'+i+'" data-k="done">'+(c.done?'Undo':'Done')+'</button><span></span></div></div>';}).join('');save();}
 $('ctls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=S.controls[+b.dataset.i];if(b.dataset.k==='mode')c.mode={auto:'must',must:'skip',skip:'auto'}[c.mode];if(b.dataset.k==='done')c.done=!c.done;renderCtls();});
 $('ctls').addEventListener('change',async e=>{const t=e.target;if(t.dataset.k!=='loc')return;const c=S.controls[+t.dataset.i];if(!t.value.trim()){c.lat=null;c.src='';if(S.start)approx(c);renderCtls();return;}
  try{const l=await resolveLoc(t.value);c.lat=l.lat;c.lon=l.lon;c.src='manual';c.bad=!inSquare(l.lat,l.lon,c.sq);}catch(er){msg('m-res',er.message,'bad');}renderCtls();});
@@ -216,7 +216,7 @@ async function plan(replan){save();const o='m-plan';msg(o,'Planning…');$('out'
  h+='<h2 style="margin-top:12px">Google Maps legs (open in order)</h2><div class="btns">'+legs.map((l,k)=>'<a class="btn" target="_blank" rel="noopener" href="'+l.url+'">Leg '+(k+1)+' · '+l.stops+' stops</a>').join('')+'</div>';
  if(cut.length)h+='<h2 style="margin-top:12px">Running late? Drop these first</h2><ol>'+cut.map(x=>'<li>#'+act[x.i-1].no+' '+esc(act[x.i-1].words)+' saves about '+Math.round(x.save/60)+' min</li>').join('')+'</ol>';
  if(bonus.length)h+='<h2 style="margin-top:12px">Running early? Cheapest extras</h2><ol>'+bonus.map(x=>'<li>#'+act[x.i-1].no+' '+esc(act[x.i-1].words)+' adds about '+Math.round(x.add/60)+' min</li>').join('')+'</ol>';
- $('out').innerHTML=h;if(!late)msg(o,replan?'Replanned from now.':'');}
+ $('out').innerHTML=h;if(!late&&!$(o).classList.contains('warn'))msg(o,replan?'Replanned from now.':'');}
 
 $('b-start').onclick=setStart;$('b-parse').onclick=loadRows;$('b-resolve').onclick=resolveAll;$('b-plan').onclick=()=>plan(false);$('b-replan').onclick=()=>plan(true);
 $('b-demo').onclick=()=>{$('start').value='TQ 4742';$('paste').value=DEMO;S.start=null;loadRows();setStart().then(()=>{S.controls.forEach(approx);renderCtls();msg('m-res','Test data from the last rally (Markbeech). Positions are approximate grid-square centres. Press Plan route.');});};
@@ -244,8 +244,12 @@ const DEMO=`1 dairy.spill.noises 4948 Brand of padlock
 22 reap.polite.dogs 4041 What is the phone number?
 23 areas.waters.bunk 4539 What letters/numbers are on the post?
 24 senior.weeps.targeted 5039 What letters/numbers are on the cover?`;
-(function init(){const d=new Date();d.setMinutes(d.getMinutes()+10);$('leave').value='20:10';
- try{const s=JSON.parse(localStorage.getItem('rp')||'{}');if(s.paste)$('paste').value=s.paste;if(s.key)$('key').value=s.key;if(s.start)$('start').value=s.start;}catch(e){}})();
+['key','start','leave','backby'].forEach(id=>$(id).addEventListener('change',save));
+$('start').addEventListener('change',()=>{S.start=null;});
+(function init(){$('leave').value='20:10';
+ try{const s=JSON.parse(localStorage.getItem('rp')||'{}');if(s.paste)$('paste').value=s.paste;if(s.key)$('key').value=s.key;if(s.start)$('start').value=s.start;if(s.leave)$('leave').value=s.leave;if(s.backby)$('backby').value=s.backby;
+  if(s.startPt&&s.startPt.lat!=null)S.start=s.startPt;if(Array.isArray(s.controls)&&s.controls.length){S.controls=s.controls;renderCtls();msg('m-res','Restored '+s.controls.length+' controls, '+s.controls.filter(c=>c.done).length+' ticked Done.');}}catch(e){}
+ const m=location.hash.match(/^#sheet=(.+)$/);if(m){try{const d=JSON.parse(decodeURIComponent(m[1]));if(d.start)$('start').value=d.start;if(d.leave)$('leave').value=d.leave;if(d.backby)$('backby').value=d.backby;$('paste').value=d.rows;S.start=null;loadRows();msg('m-res',S.controls.length+' controls loaded from the link. Tap Resolve locations.');}catch(e){msg('m-res','That link could not be read.','bad');}history.replaceState(null,'',location.pathname);}})();
 </script>
 </body>
 </html>
