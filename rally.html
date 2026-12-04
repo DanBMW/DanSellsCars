@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Scatter Rally Planner</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#14181f;--mute:#5b6573;--line:#dde1e7;--acc:#0b5fff;--ok:#12805c;--warn:#b25e00;--bad:#c0262d;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#171b22;--ink:#e8ecf2;--mute:#9aa5b4;--line:#2a313c;--acc:#6ea0ff;--ok:#44c59a;--warn:#f0a548;--bad:#ff7b80;--chip:#232a34}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:12px;max-width:760px;margin:0 auto}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:16px;margin:0 0 8px}
+.sub{color:var(--mute);font-size:13px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+label{display:block;font-size:12px;color:var(--mute);margin:8px 0 3px}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px}
+textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+button,a.btn{font:inherit;border:0;border-radius:9px;padding:10px 14px;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+button.sec,a.sec{background:var(--chip);color:var(--ink)}button.sm{padding:6px 10px;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ctl{border-top:1px solid var(--line);padding:9px 0}.ctl:first-child{border-top:0}
+.ctl.done{opacity:.5}.ctl.skip .w{text-decoration:line-through}
+.w{font-weight:600}.q{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:99px;background:var(--chip);color:var(--mute);margin-left:4px}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.bad{color:var(--bad)}
+.stop{display:grid;grid-template-columns:64px 1fr auto;gap:8px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.stop:first-child{border-top:0}.time{font-variant-numeric:tabular-nums;font-weight:700}.drv{font-size:12px;color:var(--mute)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.sum div{background:var(--chip);border-radius:9px;padding:8px}.sum b{display:block;font-size:18px}
+.msg{font-size:13px;margin-top:8px;color:var(--mute);white-space:pre-line}.msg.bad{color:var(--bad)}.msg.warn{color:var(--warn)}
+details summary{cursor:pointer;font-weight:600}
+ol,ul{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<h1>Scatter Rally Planner</h1>
+<div class="sub">Paste the clue sheet, resolve the locations, plan the route, tap the Google Maps legs.</div>
+
+<div class="card" id="setup">
+  <h2>1. Setup</h2>
+  <label>Start / finish (postcode, what3words, OS grid ref, "lat,lng", or "gps")</label>
+  <input id="start" placeholder="e.g. TN27 0NB  or  grab.poems.usual  or  TQ 9549" autocapitalize="off">
+  <div class="row3">
+    <div><label>Leave at</label><input id="leave" type="time"></div>
+    <div><label>Back by</label><input id="backby" type="time" value="22:00"></div>
+    <div><label>Safety buffer (min)</label><input id="buffer" type="number" value="10" min="0"></div>
+  </div>
+  <div class="row3">
+    <div><label>Minutes per control</label><input id="dwell" type="number" value="4" min="0" step="0.5"></div>
+    <div><label>Drive-time multiplier</label><input id="mult" type="number" value="1.2" min="0.8" step="0.05"></div>
+    <div><label>Max controls</label><input id="cap" type="number" value="18" min="1"></div>
+  </div>
+  <label>what3words API key (optional, free plan at developer.what3words.com; saved only in this browser)</label>
+  <input id="key" placeholder="paste key" autocapitalize="off" autocomplete="off">
+  <div class="btns"><button id="b-start" class="sec">Locate start</button><button id="b-demo" class="sec">Load last rally as a test</button></div>
+  <div class="msg" id="m-start"></div>
+</div>
+
+<div class="card">
+  <h2>2. Clue sheet</h2>
+  <label>Paste rows: number, three words, grid square, question (one per line)</label>
+  <textarea id="paste" placeholder="10 duty.enable.mice 4944 Who's selling the property?"></textarea>
+  <div class="btns"><button id="b-parse">Load controls</button><button id="b-resolve" class="sec">Resolve locations</button></div>
+  <div class="msg" id="m-res"></div>
+  <div id="ctls"></div>
+</div>
+
+<div class="card">
+  <h2>3. Plan</h2>
+  <div class="btns"><button id="b-plan">Plan route</button><button id="b-replan" class="sec">Replan from here (GPS, now)</button></div>
+  <div class="msg" id="m-plan"></div>
+  <div id="out"></div>
+</div>
+
+<details class="card"><summary>How it works / tonight's checklist</summary>
+<ul>
+<li>Controls get exact coordinates from the what3words API (key needed), or from a "lat,lng" you type in per control, or fall back to the centre of the printed 1 km grid square (about 700 m accuracy, tagged "approx").</li>
+<li>Every resolved point is checked against its printed grid square. A red warning means a mistyped word or wrong coordinates.</li>
+<li>Drive times come from OSRM road routing when online, otherwise a straight-line estimate. Both are multiplied by the drive-time multiplier.</li>
+<li>Mark a control "Skip" if the question looks slow, or "Must" to force it in. Tick "Done" as you go, then use Replan from here when you are behind or ahead of time.</li>
+<li>Google Maps takes about 8 stops between start and end, so the route is split into legs. Open them in order.</li>
+</ul></details>
+
+<script>
+/*CORE-START*/
+const RAD=Math.PI/180;
+const ELL={wgs:{a:6378137,b:6356752.314245},airy:{a:6377563.396,b:6356256.909}};
+const H_TO_OS={tx:-446.448,ty:125.157,tz:-542.060,s:20.4894,rx:-0.1502,ry:-0.2470,rz:-0.8421};
+const H_TO_WGS={tx:446.448,ty:-125.157,tz:542.060,s:-20.4894,rx:0.1502,ry:0.2470,rz:0.8421};
+function toCart(lat,lon,el){const a=el.a,b=el.b,e2=1-b*b/(a*a),f=lat*RAD,l=lon*RAD,nu=a/Math.sqrt(1-e2*Math.sin(f)**2);return[nu*Math.cos(f)*Math.cos(l),nu*Math.cos(f)*Math.sin(l),(1-e2)*nu*Math.sin(f)];}
+function fromCart(c,el){const[x,y,z]=c,a=el.a,b=el.b,e2=1-b*b/(a*a),p=Math.hypot(x,y);let f=Math.atan2(z,p*(1-e2));for(let i=0;i<12;i++){const nu=a/Math.sqrt(1-e2*Math.sin(f)**2);f=Math.atan2(z+e2*nu*Math.sin(f),p);}return{lat:f/RAD,lon:Math.atan2(y,x)/RAD};}
+function helmert(c,h){const[x,y,z]=c,s=h.s*1e-6,rx=h.rx/3600*RAD,ry=h.ry/3600*RAD,rz=h.rz/3600*RAD;return[h.tx+x*(1+s)-y*rz+z*ry,h.ty+x*rz+y*(1+s)-z*rx,h.tz-x*ry+y*rx+z*(1+s)];}
+const TM={a:6377563.396,b:6356256.909,F0:0.9996012717,f0:49*RAD,l0:-2*RAD,N0:-100000,E0:400000};
+function meridian(f){const{a,b,F0,f0,N0}=TM,n=(a-b)/(a+b);const d=f-f0,s=f+f0;
+ return b*F0*((1+n+1.25*n*n+1.25*n**3)*d-(3*n+3*n*n+21/8*n**3)*Math.sin(d)*Math.cos(s)+(15/8*n*n+15/8*n**3)*Math.sin(2*d)*Math.cos(2*s)-35/24*n**3*Math.sin(3*d)*Math.cos(3*s));}
+function tmForward(latDeg,lonDeg){const{a,b,F0,l0,N0,E0}=TM,e2=1-b*b/(a*a),f=latDeg*RAD,l=lonDeg*RAD;
+ const sf=Math.sin(f),cf=Math.cos(f),t=Math.tan(f),t2=t*t,t4=t2*t2,nu=a*F0/Math.sqrt(1-e2*sf*sf),rho=a*F0*(1-e2)/Math.pow(1-e2*sf*sf,1.5),eta2=nu/rho-1,dl=l-l0;
+ const I=meridian(f)+N0,II=nu/2*sf*cf,III=nu/24*sf*cf**3*(5-t2+9*eta2),IIIA=nu/720*sf*cf**5*(61-58*t2+t4),IV=nu*cf,V=nu/6*cf**3*(nu/rho-t2),VI=nu/120*cf**5*(5-18*t2+t4+14*eta2-58*t2*eta2);
+ return{E:E0+IV*dl+V*dl**3+VI*dl**5,N:I+II*dl**2+III*dl**4+IIIA*dl**6};}
+function tmInverse(E,N){const{a,b,F0,f0,l0,N0,E0}=TM,e2=1-b*b/(a*a);let f=f0,M=0;
+ do{f=(N-N0-M)/(a*F0)+f;M=meridian(f);}while(Math.abs(N-N0-M)>=1e-5);
+ const sf=Math.sin(f),cf=Math.cos(f),sec=1/cf,t=Math.tan(f),t2=t*t,t4=t2*t2,t6=t4*t2,nu=a*F0/Math.sqrt(1-e2*sf*sf),rho=a*F0*(1-e2)/Math.pow(1-e2*sf*sf,1.5),eta2=nu/rho-1,dE=E-E0;
+ const VII=t/(2*rho*nu),VIII=t/(24*rho*nu**3)*(5+3*t2+eta2-9*t2*eta2),IX=t/(720*rho*nu**5)*(61+90*t2+45*t4),X=sec/nu,XI=sec/(6*nu**3)*(nu/rho+2*t2),XII=sec/(120*nu**5)*(5+28*t2+24*t4),XIIA=sec/(5040*nu**7)*(61+662*t2+1320*t4+720*t6);
+ return{lat:(f-VII*dE**2+VIII*dE**4-IX*dE**6)/RAD,lon:(l0+X*dE-XI*dE**3+XII*dE**5-XIIA*dE**7)/RAD};}
+function latLonToEN(lat,lon){const c=helmert(toCart(lat,lon,ELL.wgs),H_TO_OS);const p=fromCart(c,ELL.airy);return tmForward(p.lat,p.lon);}
+function enToLatLon(E,N){const p=tmInverse(E,N);const c=helmert(toCart(p.lat,p.lon,ELL.airy),H_TO_WGS);return fromCart(c,ELL.wgs);}
+const LET='ABCDEFGHJKLMNOPQRSTUVWXYZ';
+function enToRef(E,N,digits=6){const e=Math.floor(E/1e5),n=Math.floor(N/1e5);if(e<0||e>6||n<0||n>12)return'';
+ const l1=(19-n)-(19-n)%5+Math.floor((e+10)/5),l2=(19-n)*5%25+e%5,h=digits/2,f=Math.pow(10,5-h);
+ const pad=v=>String(Math.floor((v%1e5)/f)).padStart(h,'0');return LET[l1]+LET[l2]+' '+pad(E)+' '+pad(N);}
+function parseRef(s){const m=String(s).trim().toUpperCase().replace(/\s+/g,'').match(/^([A-HJ-Z])([A-HJ-Z])(\d{2,10})$/);if(!m||m[3].length%2)return null;
+ const l1=LET.indexOf(m[1]),l2=LET.indexOf(m[2]),e=((l1-2)%5)*5+(l2%5),n=(19-Math.floor(l1/5)*5)-Math.floor(l2/5);
+ const h=m[3].length/2,f=Math.pow(10,5-h);return{E:e*1e5+parseInt(m[3].slice(0,h),10)*f+f/2,N:n*1e5+parseInt(m[3].slice(h),10)*f+f/2};}
+// 4-digit printed square (EENN) -> centre, choosing the 100 km tile nearest a reference easting/northing
+function squareToEN(sq,refE,refN){const ee=parseInt(sq.slice(0,2),10),nn=parseInt(sq.slice(2),10);let bE=null,bN=null;
+ for(let k=Math.floor(refE/1e5)-1;k<=Math.floor(refE/1e5)+1;k++){const v=k*1e5+ee*1000+500;if(bE===null||Math.abs(v-refE)<Math.abs(bE-refE))bE=v;}
+ for(let k=Math.floor(refN/1e5)-1;k<=Math.floor(refN/1e5)+1;k++){const v=k*1e5+nn*1000+500;if(bN===null||Math.abs(v-refN)<Math.abs(bN-refN))bN=v;}
+ return{E:bE,N:bN};}
+function inSquare(lat,lon,sq){const{E,N}=latLonToEN(lat,lon);return String(Math.floor(E/1000)%100).padStart(2,'0')+String(Math.floor(N/1000)%100).padStart(2,'0')===sq;}
+function hav(a,b){const R=6371,dl=(b.lat-a.lat)*RAD,dn=(b.lon-a.lon)*RAD,x=Math.sin(dl/2)**2+Math.cos(a.lat*RAD)*Math.cos(b.lat*RAD)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+function haversineMatrix(nodes,kmh=50,circ=1.35){return nodes.map(a=>nodes.map(b=>a===b?0:hav(a,b)*circ/kmh*3600));}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+/* Orienteering search. Nodes: 0 origin, 1..n controls, n+1 finish. T = seconds matrix. */
+function optimise(T,n,o){const{budget,dwell,cap,must=[],skip=[],iters=300,seed=7}=o,rnd=mulberry(seed);
+ const elig=[];for(let i=1;i<=n;i++)if(!skip.includes(i))elig.push(i);
+ const cost=r=>{let t=0,p=0;for(const c of r){t+=T[p][c]+dwell;p=c;}return t+T[p][n+1];};
+ const ins=(r,c,p)=>r.slice(0,p).concat([c],r.slice(p));
+ function bestIns(r,noise,chk){const base=cost(r);let best=null;for(const c of elig){if(r.includes(c))continue;for(let p=0;p<=r.length;p++){const nr=ins(r,c,p),cc=cost(nr);if(chk&&cc>budget)continue;const add=(cc-base)*(1+noise*rnd());if(!best||add<best.add)best={r:nr,c:cc,add};}}return best;}
+ function two(r,c){for(let i=0;i<r.length-1;i++)for(let j=i+1;j<r.length;j++){const nr=r.slice(0,i).concat(r.slice(i,j+1).reverse(),r.slice(j+1)),nc=cost(nr);if(nc<c-.5)return{r:nr,c:nc};}return null;}
+ function reloc(r,c){for(let i=0;i<r.length;i++){const x=r[i],rest=r.slice(0,i).concat(r.slice(i+1));for(let p=0;p<=rest.length;p++){if(p===i)continue;const nr=ins(rest,x,p),nc=cost(nr);if(nc<c-.5)return{r:nr,c:nc};}}return null;}
+ function fill(r,c){if(r.length>=cap)return null;const b=bestIns(r,0,true);return b?{r:b.r,c:b.c}:null;}
+ function swap(r,c){for(let i=0;i<r.length;i++){if(must.includes(r[i]))continue;for(const u of elig){if(r.includes(u))continue;const nr=r.slice();nr[i]=u;const nc=cost(nr);if(nc<c-.5)return{r:nr,c:nc};}}return null;}
+ function improve(r){let c=cost(r),m;while((m=two(r,c)||reloc(r,c)||fill(r,c)||swap(r,c))){r=m.r;c=m.c;}return r;}
+ let best=null;
+ for(let it=0;it<iters;it++){let r=[];for(const m of must){let bp=0,bc=Infinity;for(let p=0;p<=r.length;p++){const c=cost(ins(r,m,p));if(c<bc){bc=c;bp=p;}}r=ins(r,m,bp);}
+  const noise=it===0?0:0.6;let b;while(r.length<cap&&(b=bestIns(r,noise,true)))r=b.r;
+  r=improve(r);const c=cost(r);if(!best||r.length>best.r.length||(r.length===best.r.length&&c<best.c))best={r,c};}
+ return{route:best.r,cost:best.c,cost_of:cost,elig};}
+function schedule(route,T,n,dwell,leaveSec){let t=leaveSec,p=0;const stops=[];for(const c of route){const drive=T[p][c];t+=drive;stops.push({i:c,arrive:t,drive});t+=dwell;p=c;}const drive=T[p][n+1];return{stops,finish:t+drive,lastDrive:drive};}
+function mapsLegs(points,size=10){const f=p=>p.lat.toFixed(6)+','+p.lon.toFixed(6),legs=[];let i=0;
+ while(i<points.length-1){const j=Math.min(i+size-1,points.length-1),seg=points.slice(i,j+1),w=seg.slice(1,-1).map(f).join('|');
+  legs.push({from:seg[0],to:seg[seg.length-1],stops:seg.length-2,url:'https://www.google.com/maps/dir/?api=1&origin='+f(seg[0])+'&destination='+f(seg[seg.length-1])+(w?'&waypoints='+encodeURIComponent(w):'')+'&travelmode=driving'});i=j;}
+ return legs;}
+function parseRows(text){const rows=[];for(const line of String(text).split(/\r?\n/)){const m=line.replace(/\/\/\//g,'').match(/^\s*(\d{1,2})[\s.)\-:]+([a-z]+\.[a-z]+\.[a-z]+)\s+(\d{4})\s*(.*)$/i);if(m)rows.push({no:+m[1],words:m[2].toLowerCase(),sq:m[3],q:m[4].trim()});}return rows;}
+/*CORE-END*/
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={start:null,controls:[],net:true};
+const hm=s=>{s=Math.round(s/60)*60;const h=Math.floor(s/3600)%24,m=Math.floor(s%3600/60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');};
+const secOf=v=>{const[h,m]=v.split(':').map(Number);return h*3600+m*60;};
+const msg=(id,t,c='')=>{const e=$(id);e.textContent=t;e.className='msg '+c;};
+const save=()=>{try{localStorage.setItem('rp',JSON.stringify({paste:$('paste').value,key:$('key').value,start:$('start').value}));}catch(e){}};
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
+function gps(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('No GPS available'));navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude}),e=>rej(new Error('GPS: '+e.message)),{enableHighAccuracy:true,timeout:10000});});}
+async function w3w(words){const k=$('key').value.trim();if(!k)throw new Error('no API key');const j=await getJSON('https://api.what3words.com/v3/convert-to-coordinates?words='+encodeURIComponent(words)+'&key='+encodeURIComponent(k));if(j.error)throw new Error(j.error.message||j.error.code);return{lat:j.coordinates.lat,lon:j.coordinates.lng};}
+async function resolveLoc(s){s=s.trim();let m;
+ if(/^(gps|here|me)$/i.test(s))return{...await gps(),src:'gps'};
+ if((m=s.match(/^(-?\d{1,2}\.\d+)\s*[,\s]\s*(-?\d{1,3}\.\d+)$/)))return{lat:+m[1],lon:+m[2],src:'manual'};
+ if(parseRef(s)){const p=parseRef(s),l=enToLatLon(p.E,p.N);return{...l,src:'manual'};}
+ if(/^[a-z]{1,2}\d[a-z\d]?\s*\d[a-z]{2}$/i.test(s)){const j=await getJSON('https://api.postcodes.io/postcodes/'+encodeURIComponent(s.replace(/\s+/g,'')));return{lat:j.result.latitude,lon:j.result.longitude,src:'manual'};}
+ if(/^\/*[a-z]+\.[a-z]+\.[a-z]+$/i.test(s))return{...await w3w(s.replace(/\//g,'')),src:'w3w'};
+ throw new Error('Not recognised: '+s);}
+async function setStart(){try{save();S.start=await resolveLoc($('start').value);const e=latLonToEN(S.start.lat,S.start.lon);
+  msg('m-start','Start found: '+S.start.lat.toFixed(5)+', '+S.start.lon.toFixed(5)+'  ('+enToRef(e.E,e.N,6)+')');return true;}
+ catch(e){S.start=null;msg('m-start','Could not locate the start: '+e.message+(S.net?'':' (no network here)'),'bad');return false;}}
+function approx(c){if(c.lat!=null)return;const e=latLonToEN(S.start.lat,S.start.lon),p=squareToEN(c.sq,e.E,e.N),l=enToLatLon(p.E,p.N);c.lat=l.lat;c.lon=l.lon;c.src='approx';}
+function loadRows(){const rows=parseRows($('paste').value);if(!rows.length){msg('m-res','No rows recognised. Each line needs: number, three.words, 4-digit square, question.','bad');return;}
+ S.controls=rows.map(r=>({...r,lat:null,lon:null,src:'',mode:'auto',done:false,bad:false}));msg('m-res',rows.length+' controls loaded. Tap Resolve locations.');save();renderCtls();}
+async function resolveAll(){if(!S.start&&!(await setStart()))return;let ok=0,fail=0,first='';
+ const todo=S.controls.filter(c=>c.src!=='manual');let idx=0;
+ await Promise.all(Array.from({length:4},async()=>{while(idx<todo.length){const c=todo[idx++];try{const l=await w3w(c.words);c.lat=l.lat;c.lon=l.lon;c.src='w3w';ok++;}catch(e){fail++;first=first||e.message;if(c.src!=='w3w'){c.lat=null;c.src='';}}}}));
+ S.controls.forEach(c=>{if(c.lat==null)approx(c);c.bad=c.lat!=null&&c.src!=='approx'&&!inSquare(c.lat,c.lon,c.sq);});
+ msg('m-res',ok+' exact via what3words, '+S.controls.filter(c=>c.src==='approx').length+' approximate from grid squares'+(fail?'\nwhat3words lookups failed ('+first+'). Approximate positions are used instead. Type "lat,lng" into any control to make it exact.':'')+(S.controls.some(c=>c.bad)?'\nRed warnings: coordinates fall outside the printed square. Check the words.':''),fail||S.controls.some(c=>c.bad)?'warn':'');renderCtls();}
+function renderCtls(){$('ctls').innerHTML=S.controls.map((c,i)=>{const e=c.lat!=null?latLonToEN(c.lat,c.lon):null;
+ const tag=c.src==='w3w'?'<span class="tag ok">exact</span>':c.src==='manual'||c.src==='gps'?'<span class="tag ok">manual</span>':c.src==='approx'?'<span class="tag warn">approx</span>':'<span class="tag">unresolved</span>';
+ return '<div class="ctl '+(c.done?'done ':'')+(c.mode==='skip'?'skip':'')+'"><div><span class="w">#'+c.no+' '+esc(c.words)+'</span> · '+c.sq+tag+(c.bad?'<span class="tag bad">⚠ outside '+c.sq+'</span>':'')+'</div><div class="q">'+esc(c.q)+(e?' · '+enToRef(e.E,e.N,6):'')+'</div>'+
+ '<div class="row" style="margin-top:6px;grid-template-columns:1fr auto auto auto"><input data-i="'+i+'" data-k="loc" placeholder="lat,lng or grid ref" value="'+(c.src==='manual'?esc(c.lat.toFixed(6)+','+c.lon.toFixed(6)):'')+'"><button class="sec sm" data-i="'+i+'" data-k="mode">'+({auto:'Auto',must:'Must',skip:'Skip'}[c.mode])+'</button><button class="sec sm" data-i="'+i+'" data-k="done">'+(c.done?'Undo':'Done')+'</button><span></span></div></div>';}).join('');}
+$('ctls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=S.controls[+b.dataset.i];if(b.dataset.k==='mode')c.mode={auto:'must',must:'skip',skip:'auto'}[c.mode];if(b.dataset.k==='done')c.done=!c.done;renderCtls();});
+$('ctls').addEventListener('change',async e=>{const t=e.target;if(t.dataset.k!=='loc')return;const c=S.controls[+t.dataset.i];if(!t.value.trim()){c.lat=null;c.src='';if(S.start)approx(c);renderCtls();return;}
+ try{const l=await resolveLoc(t.value);c.lat=l.lat;c.lon=l.lon;c.src='manual';c.bad=!inSquare(l.lat,l.lon,c.sq);}catch(er){msg('m-res',er.message,'bad');}renderCtls();});
+
+async function matrix(nodes){const mult=+$('mult').value||1;
+ try{const q=nodes.map(n=>n.lon.toFixed(6)+','+n.lat.toFixed(6)).join(';');const j=await getJSON('https://router.project-osrm.org/table/v1/driving/'+q+'?annotations=duration');
+  if(j.code!=='Ok')throw new Error(j.code);S.net=true;return{T:j.durations.map(r=>r.map(v=>(v??1e6)*mult)),src:'road routing (OSRM)'};}
+ catch(e){S.net=false;return{T:haversineMatrix(nodes).map(r=>r.map(v=>v*mult)),src:'straight-line estimate (offline)'};}}
+
+async function plan(replan){save();const o='m-plan';msg(o,'Planning…');$('out').innerHTML='';
+ if(!S.start&&!(await setStart()))return msg(o,'Set the start first.','bad');
+ if(!S.controls.length)return msg(o,'Load the clue sheet first.','bad');
+ S.controls.forEach(c=>{if(c.lat==null)approx(c);});
+ let origin=S.start;
+ if(replan){const now=new Date();$('leave').value=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  try{origin=await gps();}catch(e){const lastDone=[...S.controls].reverse().find(c=>c.done);origin=lastDone?{lat:lastDone.lat,lon:lastDone.lon}:S.start;msg(o,e.message+'. Using '+(lastDone?'your last ticked control':'the start')+' as your position.','warn');}}
+ const act=S.controls.filter(c=>!c.done),n=act.length;if(!n)return msg(o,'Every control is ticked. Head for the finish.','warn');
+ const nodes=[origin,...act,S.start],{T,src}=await matrix(nodes);
+ const dwell=(+$('dwell').value||0)*60,leave=secOf($('leave').value||'20:10'),end=secOf($('backby').value||'22:00')-(+$('buffer').value||0)*60,budget=end-leave;
+ if(budget<=0)return msg(o,'No time left before the deadline.','bad');
+ const must=[],skip=[];act.forEach((c,k)=>{if(c.mode==='must')must.push(k+1);if(c.mode==='skip')skip.push(k+1);});
+ const res=optimise(T,n,{budget,dwell,cap:Math.max(1,+$('cap').value||18)-S.controls.filter(c=>c.done).length,must,skip,iters:300});
+ const sc=schedule(res.route,T,n,dwell,leave),late=sc.finish>secOf($('backby').value||'22:00');
+ // cut order and bonus options
+ const cut=res.route.map(i=>({i,save:res.cost-res.cost_of(res.route.filter(x=>x!==i))})).filter(x=>!must.includes(x.i)).sort((a,b)=>b.save-a.save).slice(0,4);
+ const bonus=res.elig.filter(i=>!res.route.includes(i)).map(i=>{let best=Infinity;for(let p=0;p<=res.route.length;p++){const r=res.route.slice(0,p).concat([i],res.route.slice(p));best=Math.min(best,res.cost_of(r)-res.cost);}return{i,add:best};}).sort((a,b)=>a.add-b.add).slice(0,3);
+ const pts=[{lat:origin.lat,lon:origin.lon},...res.route.map(i=>act[i-1]),{lat:S.start.lat,lon:S.start.lon}],legs=mapsLegs(pts);
+ const apx=res.route.filter(i=>act[i-1].src==='approx').length;
+ let h='<div class="sum"><div><b>'+res.route.length+'</b>controls</div><div><b>'+hm(sc.finish)+'</b>back at</div><div><b>'+Math.round((secOf($('backby').value||'22:00')-sc.finish)/60)+' min</b>spare</div></div>';
+ if(late)h+='<div class="msg bad">Must-visit controls push you past the deadline. Remove a "Must".</div>';
+ if(apx)h+='<div class="msg warn">'+apx+' stops use approximate grid-square positions, so drive times are rougher.</div>';
+ h+='<div class="msg">Times from '+src+' × '+$('mult').value+', '+(dwell/60)+' min per control.</div><h2 style="margin-top:12px">Route</h2>';
+ h+='<div class="stop"><div class="time">'+hm(leave)+'</div><div><b>'+(replan?'Your position':'Start')+'</b></div><div></div></div>';
+ sc.stops.forEach(s=>{const c=act[s.i-1],e=latLonToEN(c.lat,c.lon);h+='<div class="stop"><div class="time">'+hm(s.arrive)+'<div class="drv">'+Math.round(s.drive/60)+' min drive</div></div><div><b>#'+c.no+' '+esc(c.words)+'</b> · '+c.sq+(c.src==='approx'?'<span class="tag warn">approx</span>':'')+'<div class="q">'+esc(c.q)+' · '+enToRef(e.E,e.N,6)+'</div></div><div><a class="btn sec sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+c.lat.toFixed(6)+','+c.lon.toFixed(6)+'&travelmode=driving">Go</a></div></div>';});
+ h+='<div class="stop"><div class="time">'+hm(sc.finish)+'<div class="drv">'+Math.round(sc.lastDrive/60)+' min drive</div></div><div><b>Finish</b></div><div></div></div>';
+ h+='<h2 style="margin-top:12px">Google Maps legs (open in order)</h2><div class="btns">'+legs.map((l,k)=>'<a class="btn" target="_blank" rel="noopener" href="'+l.url+'">Leg '+(k+1)+' · '+l.stops+' stops</a>').join('')+'</div>';
+ if(cut.length)h+='<h2 style="margin-top:12px">Running late? Drop these first</h2><ol>'+cut.map(x=>'<li>#'+act[x.i-1].no+' '+esc(act[x.i-1].words)+' saves about '+Math.round(x.save/60)+' min</li>').join('')+'</ol>';
+ if(bonus.length)h+='<h2 style="margin-top:12px">Running early? Cheapest extras</h2><ol>'+bonus.map(x=>'<li>#'+act[x.i-1].no+' '+esc(act[x.i-1].words)+' adds about '+Math.round(x.add/60)+' min</li>').join('')+'</ol>';
+ $('out').innerHTML=h;if(!late)msg(o,replan?'Replanned from now.':'');}
+
+$('b-start').onclick=setStart;$('b-parse').onclick=loadRows;$('b-resolve').onclick=resolveAll;$('b-plan').onclick=()=>plan(false);$('b-replan').onclick=()=>plan(true);
+$('b-demo').onclick=()=>{$('start').value='TQ 4742';$('paste').value=DEMO;S.start=null;loadRows();setStart().then(()=>{S.controls.forEach(approx);renderCtls();msg('m-res','Test data from the last rally (Markbeech). Positions are approximate grid-square centres. Press Plan route.');});};
+const DEMO=`1 dairy.spill.noises 4948 Brand of padlock
+2 allow.toys.than 4746 Number of telegraph pole
+3 having.scale.leader 4743 Both numbers on hydrant sign
+4 tent.fires.they 4741 Name of bus stop
+5 comet.ranks.desk 4640 Number of footpath
+6 over.movies.deal 4853 Colour of plastic on chain
+7 grand.rested.ahead 5446 Railway bridge number
+8 twice.free.torch 4552 Animal on road sign
+9 voice.penny.trunk 4047 Height of tunnel
+10 duty.enable.mice 4944 Who's selling the property?
+11 drama.incomes.upset 3947 Height of barrier into car park
+12 prone.scouts.range 5543 What's for sale?
+13 grand.logo.agents 5645 What animal is grazing?
+14 seagull.dabbling.comb 5742 Colour of building site fencing
+15 mooring.crucially.since 5439 Name of road
+16 harvest.explained.pitchers 5241 What eggs are for sale?
+17 rich.dates.person 5145 On the bridge facing north, which side is the oak tree?
+18 bride.decay.hooks 5448 What ornaments are on either side of the driveway?
+19 grew.lifts.took 5250 What is the person doing on the village sign?
+20 slug.tens.reply 4748 Colour of bike
+21 youth.cherry.porch 4145 What is the danger?
+22 reap.polite.dogs 4041 What is the phone number?
+23 areas.waters.bunk 4539 What letters/numbers are on the post?
+24 senior.weeps.targeted 5039 What letters/numbers are on the cover?`;
+(function init(){const d=new Date();d.setMinutes(d.getMinutes()+10);$('leave').value='20:10';
+ try{const s=JSON.parse(localStorage.getItem('rp')||'{}');if(s.paste)$('paste').value=s.paste;if(s.key)$('key').value=s.key;if(s.start)$('start').value=s.start;}catch(e){}})();
+</script>
+</body>
+</html>
