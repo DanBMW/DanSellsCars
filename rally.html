@@ -48,9 +48,9 @@ ol,ul{padding-left:20px;margin:6px 0}
     <div><label>Safety buffer (min)</label><input id="buffer" type="number" value="10" min="0"></div>
   </div>
   <div class="row3">
-    <div><label>Minutes per control</label><input id="dwell" type="number" value="4" min="0" step="0.5"></div>
-    <div><label>Drive-time multiplier</label><input id="mult" type="number" value="1.2" min="0.8" step="0.05"></div>
-    <div><label>Max controls</label><input id="cap" type="number" value="18" min="1"></div>
+    <div><label>Minutes per control</label><input id="dwell" type="number" value="1" min="0" step="0.5"></div>
+    <div><label>Drive-time multiplier</label><input id="mult" type="number" value="0.9" min="0.5" step="0.05"></div>
+    <div><label>Max controls</label><input id="cap" type="number" value="40" min="1"></div>
   </div>
   <label>what3words API key (optional, free plan at developer.what3words.com; saved only in this browser)</label>
   <input id="key" placeholder="paste key" autocapitalize="off" autocomplete="off">
@@ -79,6 +79,7 @@ ol,ul{padding-left:20px;margin:6px 0}
 <li>Controls get exact coordinates from the what3words API (key needed), or from a "lat,lng" you type in per control, or fall back to the centre of the printed 1 km grid square (about 700 m accuracy, tagged "approx").</li>
 <li>Every resolved point is checked against its printed grid square. A red warning means a mistyped word or wrong coordinates.</li>
 <li>Drive times come from OSRM road routing when online, otherwise a straight-line estimate. Both are multiplied by the drive-time multiplier.</li>
+<li>Tick Done as you reach each control. After two or more, Replan from here compares your real pace with the plan and adjusts the drive-time multiplier for you.</li>
 <li>Mark a control "Skip" if the question looks slow, or "Must" to force it in. Tick "Done" as you go, then use Replan from here when you are behind or ahead of time.</li>
 <li>Google Maps takes about 8 stops between start and end, so the route is split into legs. Open them in order.</li>
 </ul></details>
@@ -152,7 +153,7 @@ const S={start:null,controls:[],net:true};
 const hm=s=>{s=Math.round(s/60)*60;const h=Math.floor(s/3600)%24,m=Math.floor(s%3600/60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');};
 const secOf=v=>{const[h,m]=v.split(':').map(Number);return h*3600+m*60;};
 const msg=(id,t,c='')=>{const e=$(id);e.textContent=t;e.className='msg '+c;};
-const save=()=>{try{localStorage.setItem('rp',JSON.stringify({paste:$('paste').value,key:$('key').value,start:$('start').value,leave:$('leave').value,backby:$('backby').value,startPt:S.start,controls:S.controls}));}catch(e){}};
+const save=()=>{try{localStorage.setItem('rp',JSON.stringify({paste:$('paste').value,key:$('key').value,start:$('start').value,leave:$('leave').value,backby:$('backby').value,startPt:S.start,controls:S.controls,planLeave:S.planLeave,mult:$('mult').value,dwell:$('dwell').value,cap:$('cap').value}));}catch(e){}};
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
 function gps(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('No GPS available'));navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude}),e=>rej(new Error('GPS: '+e.message)),{enableHighAccuracy:true,timeout:10000});});}
 async function w3w(words){const k=$('key').value.trim();if(!k)throw new Error('no API key');const j=await getJSON('https://api.what3words.com/v3/convert-to-coordinates?words='+encodeURIComponent(words)+'&key='+encodeURIComponent(k));if(j.error)throw new Error(j.error.message||j.error.code);return{lat:j.coordinates.lat,lon:j.coordinates.lng};}
@@ -178,7 +179,7 @@ function renderCtls(){$('ctls').innerHTML=S.controls.map((c,i)=>{const e=c.lat!=
  const tag=c.src==='w3w'?'<span class="tag ok">exact</span>':c.src==='manual'||c.src==='gps'?'<span class="tag ok">manual</span>':c.src==='approx'?'<span class="tag warn">approx</span>':'<span class="tag">unresolved</span>';
  return '<div class="ctl '+(c.done?'done ':'')+(c.mode==='skip'?'skip':'')+'"><div><span class="w">#'+c.no+' '+esc(c.words)+'</span> · '+c.sq+tag+(c.bad?'<span class="tag bad">⚠ outside '+c.sq+'</span>':'')+'</div><div class="q">'+esc(c.q)+(e?' · '+enToRef(e.E,e.N,6):'')+'</div>'+
  '<div class="row" style="margin-top:6px;grid-template-columns:1fr auto auto auto"><input data-i="'+i+'" data-k="loc" placeholder="lat,lng or grid ref" value="'+(c.src==='manual'?esc(c.lat.toFixed(6)+','+c.lon.toFixed(6)):'')+'"><button class="sec sm" data-i="'+i+'" data-k="mode">'+({auto:'Auto',must:'Must',skip:'Skip'}[c.mode])+'</button><button class="sec sm" data-i="'+i+'" data-k="done">'+(c.done?'Undo':'Done')+'</button><span></span></div></div>';}).join('');save();}
-$('ctls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=S.controls[+b.dataset.i];if(b.dataset.k==='mode')c.mode={auto:'must',must:'skip',skip:'auto'}[c.mode];if(b.dataset.k==='done')c.done=!c.done;renderCtls();});
+$('ctls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=S.controls[+b.dataset.i];if(b.dataset.k==='mode')c.mode={auto:'must',must:'skip',skip:'auto'}[c.mode];if(b.dataset.k==='done'){c.done=!c.done;const d=new Date();c.doneAt=c.done?d.getHours()*3600+d.getMinutes()*60+d.getSeconds():null;}renderCtls();});
 $('ctls').addEventListener('change',async e=>{const t=e.target;if(t.dataset.k!=='loc')return;const c=S.controls[+t.dataset.i];if(!t.value.trim()){c.lat=null;c.src='';if(S.start)approx(c);renderCtls();return;}
  try{const l=await resolveLoc(t.value);c.lat=l.lat;c.lon=l.lon;c.src='manual';c.bad=!inSquare(l.lat,l.lon,c.sq);}catch(er){msg('m-res',er.message,'bad');}renderCtls();});
 
@@ -194,13 +195,17 @@ async function plan(replan){save();const o='m-plan';msg(o,'Planning…');$('out'
  let origin=S.start;
  if(replan){const now=new Date();$('leave').value=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
   try{origin=await gps();}catch(e){const lastDone=[...S.controls].reverse().find(c=>c.done);origin=lastDone?{lat:lastDone.lat,lon:lastDone.lon}:S.start;msg(o,e.message+'. Using '+(lastDone?'your last ticked control':'the start')+' as your position.','warn');}}
+ if(replan&&S.planLeave!=null){const dn=S.controls.filter(c=>c.done&&c.doneAt!=null&&c.plannedAt!=null).sort((a,b)=>b.doneAt-a.doneAt);
+  if(dn.length>=2){const c=dn[0],ratio=(c.doneAt-S.planLeave)/Math.max(60,c.plannedAt-S.planLeave);if(ratio>0.4&&ratio<2.5){const old=+$('mult').value||1,nm=Math.min(2,Math.max(0.5,Math.round(old*ratio*20)/20));
+   if(nm!==old){$('mult').value=nm;S.paceNote='Pace check: you are running '+(ratio<1?Math.round((1-ratio)*100)+'% faster':Math.round((ratio-1)*100)+'% slower')+' than planned, so drive times are now × '+nm+' (was × '+old+').';}}}}
  const act=S.controls.filter(c=>!c.done),n=act.length;if(!n)return msg(o,'Every control is ticked. Head for the finish.','warn');
  const nodes=[origin,...act,S.start],{T,src}=await matrix(nodes);
  const dwell=(+$('dwell').value||0)*60,leave=secOf($('leave').value||'20:10'),end=secOf($('backby').value||'22:00')-(+$('buffer').value||0)*60,budget=end-leave;
  if(budget<=0)return msg(o,'No time left before the deadline.','bad');
  const must=[],skip=[];act.forEach((c,k)=>{if(c.mode==='must')must.push(k+1);if(c.mode==='skip')skip.push(k+1);});
  const res=optimise(T,n,{budget,dwell,cap:Math.max(1,+$('cap').value||18)-S.controls.filter(c=>c.done).length,must,skip,iters:300});
- const sc=schedule(res.route,T,n,dwell,leave),late=sc.finish>secOf($('backby').value||'22:00');
+ const sc=schedule(res.route,T,n,dwell,leave);if(!replan){S.planLeave=leave;S.controls.forEach(c=>c.plannedAt=null);sc.stops.forEach(s=>{act[s.i-1].plannedAt=s.arrive+dwell;});}
+ const late=sc.finish>secOf($('backby').value||'22:00');
  // cut order and bonus options
  const cut=res.route.map(i=>({i,save:res.cost-res.cost_of(res.route.filter(x=>x!==i))})).filter(x=>!must.includes(x.i)).sort((a,b)=>b.save-a.save).slice(0,4);
  const bonus=res.elig.filter(i=>!res.route.includes(i)).map(i=>{let best=Infinity;for(let p=0;p<=res.route.length;p++){const r=res.route.slice(0,p).concat([i],res.route.slice(p));best=Math.min(best,res.cost_of(r)-res.cost);}return{i,add:best};}).sort((a,b)=>a.add-b.add).slice(0,3);
@@ -208,6 +213,7 @@ async function plan(replan){save();const o='m-plan';msg(o,'Planning…');$('out'
  const apx=res.route.filter(i=>act[i-1].src==='approx').length;
  let h='<div class="sum"><div><b>'+res.route.length+'</b>controls</div><div><b>'+hm(sc.finish)+'</b>back at</div><div><b>'+Math.round((secOf($('backby').value||'22:00')-sc.finish)/60)+' min</b>spare</div></div>';
  if(late)h+='<div class="msg bad">Must-visit controls push you past the deadline. Remove a "Must".</div>';
+ if(S.paceNote){h+='<div class="msg">'+esc(S.paceNote)+'</div>';S.paceNote='';}
  if(apx)h+='<div class="msg warn">'+apx+' stops use approximate grid-square positions, so drive times are rougher.</div>';
  h+='<div class="msg">Times from '+src+' × '+$('mult').value+', '+(dwell/60)+' min per control.</div><h2 style="margin-top:12px">Route</h2>';
  h+='<div class="stop"><div class="time">'+hm(leave)+'</div><div><b>'+(replan?'Your position':'Start')+'</b></div><div></div></div>';
@@ -216,7 +222,7 @@ async function plan(replan){save();const o='m-plan';msg(o,'Planning…');$('out'
  h+='<h2 style="margin-top:12px">Google Maps legs (open in order)</h2><div class="btns">'+legs.map((l,k)=>'<a class="btn" target="_blank" rel="noopener" href="'+l.url+'">Leg '+(k+1)+' · '+l.stops+' stops</a>').join('')+'</div>';
  if(cut.length)h+='<h2 style="margin-top:12px">Running late? Drop these first</h2><ol>'+cut.map(x=>'<li>#'+act[x.i-1].no+' '+esc(act[x.i-1].words)+' saves about '+Math.round(x.save/60)+' min</li>').join('')+'</ol>';
  if(bonus.length)h+='<h2 style="margin-top:12px">Running early? Cheapest extras</h2><ol>'+bonus.map(x=>'<li>#'+act[x.i-1].no+' '+esc(act[x.i-1].words)+' adds about '+Math.round(x.add/60)+' min</li>').join('')+'</ol>';
- $('out').innerHTML=h;if(!late&&!$(o).classList.contains('warn'))msg(o,replan?'Replanned from now.':'');}
+ $('out').innerHTML=h;save();if(!late&&!$(o).classList.contains('warn'))msg(o,replan?'Replanned from now.':'');}
 
 $('b-start').onclick=setStart;$('b-parse').onclick=loadRows;$('b-resolve').onclick=resolveAll;$('b-plan').onclick=()=>plan(false);$('b-replan').onclick=()=>plan(true);
 $('b-demo').onclick=()=>{$('start').value='TQ 4742';$('paste').value=DEMO;S.start=null;loadRows();setStart().then(()=>{S.controls.forEach(approx);renderCtls();msg('m-res','Test data from the last rally (Markbeech). Positions are approximate grid-square centres. Press Plan route.');});};
@@ -244,11 +250,11 @@ const DEMO=`1 dairy.spill.noises 4948 Brand of padlock
 22 reap.polite.dogs 4041 What is the phone number?
 23 areas.waters.bunk 4539 What letters/numbers are on the post?
 24 senior.weeps.targeted 5039 What letters/numbers are on the cover?`;
-['key','start','leave','backby'].forEach(id=>$(id).addEventListener('change',save));
+['key','start','leave','backby','mult','dwell','cap'].forEach(id=>$(id).addEventListener('change',save));
 $('start').addEventListener('change',()=>{S.start=null;});
 (function init(){$('leave').value='20:10';
  try{const s=JSON.parse(localStorage.getItem('rp')||'{}');if(s.paste)$('paste').value=s.paste;if(s.key)$('key').value=s.key;if(s.start)$('start').value=s.start;if(s.leave)$('leave').value=s.leave;if(s.backby)$('backby').value=s.backby;
-  if(s.startPt&&s.startPt.lat!=null)S.start=s.startPt;if(Array.isArray(s.controls)&&s.controls.length){S.controls=s.controls;renderCtls();msg('m-res','Restored '+s.controls.length+' controls, '+s.controls.filter(c=>c.done).length+' ticked Done.');}}catch(e){}
+  if(s.startPt&&s.startPt.lat!=null)S.start=s.startPt;if(s.planLeave!=null)S.planLeave=s.planLeave;if(s.mult)$('mult').value=s.mult;if(s.dwell)$('dwell').value=s.dwell;if(s.cap)$('cap').value=s.cap;if(Array.isArray(s.controls)&&s.controls.length){S.controls=s.controls;renderCtls();msg('m-res','Restored '+s.controls.length+' controls, '+s.controls.filter(c=>c.done).length+' ticked Done.');}}catch(e){}
  const m=location.hash.match(/^#sheet=(.+)$/);if(m){try{const d=JSON.parse(decodeURIComponent(m[1]));if(d.start)$('start').value=d.start;if(d.leave)$('leave').value=d.leave;if(d.backby)$('backby').value=d.backby;$('paste').value=d.rows;S.start=null;loadRows();msg('m-res',S.controls.length+' controls loaded from the link. Tap Resolve locations.');}catch(e){msg('m-res','That link could not be read.','bad');}history.replaceState(null,'',location.pathname);}})();
 </script>
 </body>
