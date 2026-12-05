@@ -1,9 +1,39 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-05T14:01:56.242Z",
+  "captured": "2026-12-05T16:01:48.604Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "AM16DAS",
+      "appraisedAt": "2026-12-05T15:50:38.035Z",
+      "make": "BMW",
+      "model": "X5",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "GN72SRX",
+      "appraisedAt": "2026-12-05T15:40:47.186Z",
+      "make": "BMW",
+      "model": "2 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "LV73HJO",
+      "appraisedAt": "2026-12-05T15:28:45.050Z",
+      "make": "BMW",
+      "model": "X3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Average",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "X88HLW",
       "appraisedAt": "2026-12-05T12:14:08.394Z",
@@ -3505,16 +3535,6 @@
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
-      "registration": "AM16DAS",
-      "appraisedAt": "2026-10-01T12:34:38.352Z",
-      "make": "BMW",
-      "model": "X5",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
       "registration": "LX24KUT",
       "appraisedAt": "2026-10-01T11:18:22.343Z",
       "make": "LAND ROVER",
@@ -4932,7 +4952,8 @@
       "status": "Returned",
       "price": null,
       "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--M34FFXq---/c_fill,h_300,w_300/v1788793905/Live/Appraisals/9486045/5cff53fe-687f-49be-968e-e74ceeea51f7.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--M34FFXq---/c_fill,h_300,w_300/v1788793905/Live/Appraisals/9486045/5cff53fe-687f-49be-968e-e74ceeea51f7.jpg",
+      "droppedAt": "2026-12-05T16:01:48.602Z"
     },
     {
       "registration": "RJ14DCF",
