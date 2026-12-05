@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-05T12:01:58.124Z",
+  "captured": "2026-12-05T14:01:56.242Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "X88HLW",
+      "appraisedAt": "2026-12-05T12:14:08.394Z",
+      "make": "MERCEDES-BENZ",
+      "model": "A Class",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--a9OOs1ow--/c_fill,h_300,w_300/v1796472877/Live/Appraisals/9685653/870c20ac-0468-4171-973d-bd12b1ac7e51.jpg"
+    },
     {
       "registration": "EY66EUU",
       "appraisedAt": "2026-12-05T11:57:19.127Z",
