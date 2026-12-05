@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-05T08:01:51.689Z",
+  "captured": "2026-12-05T10:02:05.867Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "YE64CVW",
+      "appraisedAt": "2026-12-05T09:26:34.751Z",
+      "make": "BMW",
+      "model": "3 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Fair",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "LV72JVA",
+      "appraisedAt": "2026-12-05T09:16:20.821Z",
+      "make": "BMW",
+      "model": "1 Series",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--T5x0ul5_--/c_fill,h_300,w_300/v1796462194/Live/Appraisals/9684921/b3d70a9c-08c0-460d-a84a-aaf21ddcc05c.jpg"
+    },
     {
       "registration": "LP17EOA",
       "appraisedAt": "2026-12-04T12:05:01.691Z",
@@ -23,16 +43,6 @@
       "price": null,
       "condition": "Average",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--wh8MG-PT--/c_fill,h_300,w_300/v1796385904/Live/Appraisals/9683684/123a281b-854d-463b-9b60-f8885dfea6a3.jpg"
-    },
-    {
-      "registration": "YE64CVW",
-      "appraisedAt": "2026-12-04T11:48:09.066Z",
-      "make": "BMW",
-      "model": "3 Series",
-      "status": "Valued",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
       "registration": "BJ25HGP",
@@ -903,16 +913,6 @@
       "price": null,
       "condition": "Good",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--hCzcXkOn--/c_fill,h_300,w_300/v1794999282/Live/Appraisals/9653858/6dd2de89-9758-4923-a5fd-fe14e3b45549.jpg"
-    },
-    {
-      "registration": "LV72JVA",
-      "appraisedAt": "2026-11-18T10:51:05.435Z",
-      "make": "BMW",
-      "model": "1 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
       "registration": "L12AEN",
