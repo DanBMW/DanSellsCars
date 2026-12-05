@@ -1,9 +1,39 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-05T10:02:05.867Z",
+  "captured": "2026-12-05T12:01:58.124Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "EY66EUU",
+      "appraisedAt": "2026-12-05T11:57:19.127Z",
+      "make": "LAND ROVER",
+      "model": "Range Rover Evoque",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--SgeJADHT--/c_fill,h_300,w_300/v1796471856/Live/Appraisals/9685582/36b5d095-5a84-44d9-8642-3a34e475142c.jpg"
+    },
+    {
+      "registration": "LY21OGO",
+      "appraisedAt": "2026-12-05T11:44:15.728Z",
+      "make": "BMW",
+      "model": "X3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--7vQcHUaQ--/c_fill,h_300,w_300/v1796471111/Live/Appraisals/9685516/6cea01ef-b006-4fe8-b84c-ced37cbc0639.jpg"
+    },
+    {
+      "registration": "LK24HYT",
+      "appraisedAt": "2026-12-05T10:56:58.232Z",
+      "make": "BMW",
+      "model": "1 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "YE64CVW",
       "appraisedAt": "2026-12-05T09:26:34.751Z",
@@ -4892,8 +4922,7 @@
       "status": "Returned",
       "price": null,
       "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--M34FFXq---/c_fill,h_300,w_300/v1788793905/Live/Appraisals/9486045/5cff53fe-687f-49be-968e-e74ceeea51f7.jpg",
-      "droppedAt": "2026-12-05T06:01:50.752Z"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--M34FFXq---/c_fill,h_300,w_300/v1788793905/Live/Appraisals/9486045/5cff53fe-687f-49be-968e-e74ceeea51f7.jpg"
     },
     {
       "registration": "RJ14DCF",
