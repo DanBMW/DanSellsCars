@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-04T14:01:55.426Z",
+  "captured": "2026-12-05T06:01:50.753Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -319,7 +319,7 @@
       "appraisedAt": "2026-11-27T13:09:10.900Z",
       "make": "AUDI",
       "model": "A3",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--gMFvuzJK--/c_fill,h_300,w_300/v1795785080/Live/Appraisals/9671519/6622d528-6972-47a8-a705-58f918db9ee5.jpg"
@@ -4892,7 +4892,8 @@
       "status": "Returned",
       "price": null,
       "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--M34FFXq---/c_fill,h_300,w_300/v1788793905/Live/Appraisals/9486045/5cff53fe-687f-49be-968e-e74ceeea51f7.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--M34FFXq---/c_fill,h_300,w_300/v1788793905/Live/Appraisals/9486045/5cff53fe-687f-49be-968e-e74ceeea51f7.jpg",
+      "droppedAt": "2026-12-05T06:01:50.752Z"
     },
     {
       "registration": "RJ14DCF",
@@ -5053,7 +5054,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--3tspjVvN--/c_fill,h_300,w_300/v1788536763/Live/Appraisals/9476762/b028256e-ef6a-419f-9439-63f9c2302fc5.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--3tspjVvN--/c_fill,h_300,w_300/v1788536763/Live/Appraisals/9476762/b028256e-ef6a-419f-9439-63f9c2302fc5.jpg",
+      "droppedAt": "2026-12-05T06:01:50.752Z"
     },
     {
       "registration": "34GS",
@@ -5063,7 +5065,8 @@
       "status": "Expired",
       "price": null,
       "condition": "",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-05T06:01:50.752Z"
     },
     {
       "registration": "J15RCM",
@@ -5073,7 +5076,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-05T06:01:50.752Z"
     },
     {
       "registration": "LV71WRK",
@@ -5083,7 +5087,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-05T06:01:50.752Z"
     },
     {
       "registration": "ET11XHB",
@@ -5093,7 +5098,8 @@
       "status": "Returned",
       "price": null,
       "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--ypsDm3E0--/c_fill,h_300,w_300/v1788527437/Live/Appraisals/9476044/b84aaa9d-32a3-49e7-b619-1e9f6da0f872.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--ypsDm3E0--/c_fill,h_300,w_300/v1788527437/Live/Appraisals/9476044/b84aaa9d-32a3-49e7-b619-1e9f6da0f872.jpg",
+      "droppedAt": "2026-12-05T06:01:50.752Z"
     },
     {
       "registration": "P6VST",
@@ -5103,7 +5109,8 @@
       "status": "Expired",
       "price": null,
       "condition": "",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--y5GnUUPD--/c_fill,h_300,w_300/v1788521137/Live/Appraisals/9475443/60e2ffda-6b3b-416f-89a6-1adfb7bbb983.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--y5GnUUPD--/c_fill,h_300,w_300/v1788521137/Live/Appraisals/9475443/60e2ffda-6b3b-416f-89a6-1adfb7bbb983.jpg",
+      "droppedAt": "2026-12-05T06:01:50.752Z"
     },
     {
       "registration": "LV73UCU",
@@ -5113,7 +5120,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--g6a62Tkh--/c_fill,h_300,w_300/v1788518880/Live/Appraisals/9475161/382b673e-9ece-41f8-a231-ae5c8b25e9f6.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--g6a62Tkh--/c_fill,h_300,w_300/v1788518880/Live/Appraisals/9475161/382b673e-9ece-41f8-a231-ae5c8b25e9f6.jpg",
+      "droppedAt": "2026-12-05T06:01:50.752Z"
     },
     {
       "registration": "BL22CKY",
