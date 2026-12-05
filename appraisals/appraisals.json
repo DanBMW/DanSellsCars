@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-05T06:01:50.753Z",
+  "captured": "2026-12-05T08:01:51.689Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -6585,72 +6585,6 @@
       "condition": "Fair",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--PkvJ4axA--/c_fill,h_300,w_300/v1785920915/Live/Appraisals/9398320/033c8dc1-5a8f-424a-a74b-520e69138210.jpg",
       "droppedAt": "2026-11-06T06:02:34.241Z"
-    },
-    {
-      "registration": "KY19DSB",
-      "appraisedAt": "2026-08-04T16:19:07.416Z",
-      "make": "MERCEDES-BENZ",
-      "model": "CLS",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-05T06:02:13.166Z"
-    },
-    {
-      "registration": "EK24RWY",
-      "appraisedAt": "2026-08-04T14:59:52.213Z",
-      "make": "BMW",
-      "model": "1 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-05T06:02:13.166Z"
-    },
-    {
-      "registration": "LV23RZD",
-      "appraisedAt": "2026-08-04T12:23:31.791Z",
-      "make": "MINI",
-      "model": "Electric Hatch",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-05T06:02:13.166Z"
-    },
-    {
-      "registration": "GJ71SZY",
-      "appraisedAt": "2026-08-04T10:44:16.175Z",
-      "make": "AUDI",
-      "model": "Q2",
-      "status": "Returned",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--nRAFelNh--/c_fill,h_300,w_300/v1785840281/Live/Appraisals/9396562/6f00351e-1cf8-4682-9f27-32ea4222e284.jpg",
-      "droppedAt": "2026-11-05T06:02:13.166Z"
-    },
-    {
-      "registration": "DA22CSU",
-      "appraisedAt": "2026-08-04T10:35:50.748Z",
-      "make": "AUDI",
-      "model": "Q5",
-      "status": "Returned",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--qx53E83d--/c_fill,h_300,w_300/v1785839784/Live/Appraisals/9396525/447c3561-4785-4dac-be51-1b011f239047.jpg",
-      "droppedAt": "2026-11-05T06:02:13.166Z"
-    },
-    {
-      "registration": "YE70FYK",
-      "appraisedAt": "2026-08-04T08:05:41.585Z",
-      "make": "BMW",
-      "model": "1 Series",
-      "status": "Returned",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--_aiqO_7V--/c_fill,h_300,w_300/v1785830742/Live/Appraisals/9396010/acd38ece-0945-4447-af6b-86d389421c86.jpg",
-      "droppedAt": "2026-11-05T06:02:13.166Z"
     }
   ]
 }
