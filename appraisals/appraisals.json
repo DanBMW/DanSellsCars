@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-06T06:02:09.412Z",
+  "captured": "2026-12-06T08:01:46.443Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -6621,39 +6621,6 @@
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--3FdgR5c0--/c_fill,h_300,w_300/v1786002742/Live/Appraisals/9400392/c1b1c4cc-0584-4b90-a9aa-7b8522115f87.jpg",
       "droppedAt": "2026-11-07T06:02:01.640Z"
-    },
-    {
-      "registration": "EF66JXL",
-      "appraisedAt": "2026-08-05T12:07:58.689Z",
-      "make": "BMW",
-      "model": "2 Series Active Tourer",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--6T2FrUU0--/c_fill,h_300,w_300/v1785931772/Live/Appraisals/9399079/0f65117d-5f38-4fca-a6b0-e9daa790f029.jpg",
-      "droppedAt": "2026-11-06T06:02:34.241Z"
-    },
-    {
-      "registration": "STV969",
-      "appraisedAt": "2026-08-05T11:09:33.289Z",
-      "make": "AUDI",
-      "model": "Q5",
-      "status": "SaleInProgress",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Ry1YDYPD--/c_fill,h_300,w_300/v1785928194/Live/Appraisals/9398835/79146821-d7a7-4b5d-b2f3-3824a4e47022.jpg",
-      "droppedAt": "2026-11-06T06:02:34.241Z"
-    },
-    {
-      "registration": "LX69HWT",
-      "appraisedAt": "2026-08-05T09:07:30.098Z",
-      "make": "BMW",
-      "model": "5 Series",
-      "status": "SaleInProgress",
-      "price": null,
-      "condition": "Fair",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--PkvJ4axA--/c_fill,h_300,w_300/v1785920915/Live/Appraisals/9398320/033c8dc1-5a8f-424a-a74b-520e69138210.jpg",
-      "droppedAt": "2026-11-06T06:02:34.241Z"
     }
   ]
 }
