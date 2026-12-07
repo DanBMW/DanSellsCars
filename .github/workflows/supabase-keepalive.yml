@@ -6,10 +6,11 @@ name: supabase-keepalive
 #
 # It sends the project's public anon key, read from swipe-drive/config.js (the same
 # key every visitor's browser already gets). Nothing secret is used or stored here.
-# The request is a SELECT on a table the anon role cannot read, so it returns HTTP
-# 401/403 from Postgres itself, which is the proof the database is awake. It reads
-# no customer data. If the project is paused or unreachable, the run FAILS, and
-# GitHub emails the repo owner.
+# The request asks Postgres to COUNT the rows of public.stock_seen (car regs only, no
+# customer data) that the anon role may see. Row level security lets anon see none, so
+# the answer is HTTP 200 with "Content-Range: */0": a real query that ran inside the
+# database, and no data returned. If the project is paused or unreachable, or the
+# answer isn't that, the run FAILS and GitHub emails the repo owner.
 #
 # Cost: about 10 seconds of Actions time a day on a public repo (free).
 
@@ -36,10 +37,11 @@ jobs:
           url=$(grep -o "SUPABASE_URL: '[^']*'" swipe-drive/config.js | cut -d"'" -f2)
           key=$(grep -o "SUPABASE_ANON_KEY: '[^']*'" swipe-drive/config.js | cut -d"'" -f2)
           test -n "$url" && test -n "$key"
-          code=$(curl -sS -m 30 --retry 3 --retry-delay 10 -o /tmp/body.txt -w '%{http_code}' \
-            -H "apikey: $key" -H "Authorization: Bearer $key" \
-            "$url/rest/v1/alert_requests?select=id&limit=1")
-          echo "Supabase answered HTTP $code"
-          # 200 = readable, 401/403 = Postgres refused the anon role. Both prove the database is up.
-          case "$code" in 200|401|403) exit 0 ;; esac
-          echo "Unexpected answer (a paused project returns a 5xx):"; head -c 300 /tmp/body.txt; exit 1
+          code=$(curl -sS -m 30 --retry 3 --retry-delay 10 -o /dev/null -D /tmp/headers.txt -w '%{http_code}' \
+            -H "apikey: $key" -H "Authorization: Bearer $key" -H "Prefer: count=exact" \
+            "$url/rest/v1/stock_seen?select=reg&limit=0")
+          range=$(grep -i '^content-range:' /tmp/headers.txt | tr -d '\r' || true)
+          echo "Supabase answered HTTP $code, $range"
+          # 200 plus a Content-Range count = Postgres ran the count query, so the database is awake.
+          if [ "$code" = 200 ] && echo "$range" | grep -qi 'content-range: .*/[0-9]'; then exit 0; fi
+          echo "Unexpected answer (a paused project returns a 5xx)"; cat /tmp/headers.txt | head -20; exit 1
