@@ -12,6 +12,8 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/*", "!/*.*"]
   },
+  // Keep the workers.dev preview. Wrangler turns it off when routes are set unless this is true.
+  "workers_dev": true,
   // Apex custom domain (already attached in the dashboard). Declared here so
   // wrangler deploys cannot drop it. www is not listed: a Page Rule 301s www to the apex.
   "routes": [
