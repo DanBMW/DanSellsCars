@@ -215,6 +215,7 @@
   function ctaHTML(c, s) {
     return '<a class="c-wa" target="_blank" rel="noopener" data-lead="whatsapp" href="' + waHref(c, s) + '">' + WA_SVG + 'WhatsApp Dan about this car</a>' +
       '<div class="row"><a target="_blank" rel="noopener" data-lead="call" href="' + callHref(c) + '">Book a call</a><button type="button" data-lead="enquiry" data-enq="' + esc(c.id || c.reg) + '">Send an enquiry</button></div>' +
+      '<a class="c-tel" href="tel:+442082958552">Call Dan on 020 8295 8552</a>' +
       '<p class="cta-note">Dan of Dan Sells, Sidcup replies to every message personally, within 3 hours Tuesday to Saturday and within 24 hours otherwise. From purchase to handover, you&rsquo;ll deal with Dan.</p>'; }
 
   /* ---------- car detail ---------- */

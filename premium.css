@@ -534,6 +534,15 @@ button.contact-row{width:100%;background:none;border:none;border-bottom:1px soli
   border:none;border-left:1px solid var(--hairline);cursor:pointer;
   appearance:none;-webkit-appearance:none;
 }
+.ds-sticky-call{
+  flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:#0e1114;color:var(--paper);text-decoration:none;
+  font-family:var(--sans);font-weight:600;font-size:.68rem;line-height:1.15;
+  letter-spacing:.08em;text-transform:uppercase;
+  min-height:48px;padding:8px 12px;border-left:1px solid var(--hairline);
+}
+.ds-sticky-call span{font-weight:500;letter-spacing:.06em;font-size:.62rem;color:var(--dim)}
+.ds-sticky-call:hover{color:#fff;background:#14181e}
 .ds-sticky-cb:hover{color:#fff;background:#14181e}
 @media(max-width:759px){
   .ds-sticky{display:flex}

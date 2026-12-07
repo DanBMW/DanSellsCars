@@ -129,6 +129,8 @@ button.x{position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;
 .revvy-fab{position:static;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:4px;height:44px;border:1px solid rgba(91,138,201,.5);background:rgba(17,21,26,.94);border-radius:999px;padding:0 14px 0 10px;cursor:pointer;font-weight:700;font-size:14.5px;color:var(--paper);transition:width .2s,padding .2s}
 .revvy-fab.ic{width:44px;min-width:44px;padding:0;gap:0}.revvy-fab.ic .fab-t{display:none}.revvy-fab.ic .g-revvy .rvc{margin:0}
 .sticky-go{display:flex;align-items:center;justify-content:center;gap:10px}.sticky-go .go{flex:1 1 auto;min-width:0;margin:0}.sticky-go .revvy-fab{height:52px;box-shadow:0 10px 30px rgba(0,0,0,.45)}.sticky-go .revvy-fab.ic{width:52px;min-width:52px}
+.call-sm{order:3;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 10px 0 8px;border-radius:999px;border:1px solid var(--line);color:var(--paper);flex:0 0 auto;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap}.call-sm svg{width:16px;height:16px;fill:currentColor;flex:0 0 auto}
+.cta .c-tel{background:none;color:var(--paper)}
 .top-act{display:flex;align-items:center;gap:8px}.top-act .revvy-fab{order:2}.top-act .wa-sm{order:3}.top-act #openSaved{order:1}
 
 /* header: keep Dan Sells and WhatsApp Dan on one line once Saved (and Revvy) appear */
@@ -139,7 +141,9 @@ button.x{position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;
   .brand b{font-size:15px}
   .brand small{font-size:10px;letter-spacing:.16em}
   .top-act{gap:6px}
-  .wa-sm{font-size:13px;padding:8px 10px 8px 9px}
+  .wa-sm{font-size:12px;padding:8px 8px 8px 7px}
+  .call-sm{height:34px;padding:0 8px;font-size:12px;gap:0}
+  .call-sm svg{display:none}
   #openSaved{font-size:13px;padding:6px 2px}
   .top-act .revvy-fab.ic{width:40px;min-width:40px;height:40px}
 }
