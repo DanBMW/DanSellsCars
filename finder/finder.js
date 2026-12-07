@@ -191,7 +191,7 @@
   function drawNone(res) { var box = $('#none'); if (res.list.length) { box.hidden = true; return; }
     var outs = Object.keys(res.out).sort(function (a, b) { return res.out[b] - res.out[a]; }).slice(0, 4);
     box.hidden = false; box.innerHTML = '<h3>Close, but not quite</h3><p>These are the things ruling cars out:</p><ul>' + outs.map(function (o) { return '<li>' + esc(o) + ' (' + res.out[o] + ' cars)</li>'; }).join('') + '</ul>' +
-      '<p>Loosen one, or track this search and Dan will tell you when the right car lands. Dan can also source one for you.</p>' +
+      '<p>Loosen one, or track this search and Dan will tell you when the right car lands. Dan can also source one for you. Dan replies within 3 hours, Tuesday to Saturday, and within 24 hours otherwise.</p>' +
       '<a class="wa-sm" target="_blank" rel="noopener" href="' + waHref(null) + '">WhatsApp Dan</a> <button class="back" type="button" id="noneTrack">Track this search</button> <button class="back" type="button" id="noneEdit">Change requirements</button>';
     $('#noneTrack').onclick = openTrack; $('#noneEdit').onclick = backToReq; }
   /* summary chips scroll sideways: a right edge fade and a More cue while there is more to see */
@@ -215,7 +215,7 @@
   function ctaHTML(c, s) {
     return '<a class="c-wa" target="_blank" rel="noopener" data-lead="whatsapp" href="' + waHref(c, s) + '">' + WA_SVG + 'WhatsApp Dan about this car</a>' +
       '<div class="row"><a target="_blank" rel="noopener" data-lead="call" href="' + callHref(c) + '">Book a call</a><button type="button" data-lead="enquiry" data-enq="' + esc(c.id || c.reg) + '">Send an enquiry</button></div>' +
-      '<p class="cta-note">Dan of Dan Sells, Sidcup replies to every message personally. From purchase to handover, you&rsquo;ll deal with Dan.</p>'; }
+      '<p class="cta-note">Dan of Dan Sells, Sidcup replies to every message personally. From purchase to handover, you&rsquo;ll deal with Dan. Dan replies within 3 hours, Tuesday to Saturday, and within 24 hours otherwise.</p>'; }
 
   /* ---------- car detail ---------- */
   function findCar(id) { for (var i = 0; i < S.cars.length; i++) if ((S.cars[i].id || S.cars[i].reg) === id) return S.cars[i]; return null; }
@@ -287,7 +287,7 @@
     var p = leadPayloads('enquiry', ct, c);
     if (CFG.PREVIEW) { $('#enqMsg').innerHTML = 'Preview: nothing was sent. Live, this goes to Dan by email and into his customer list with the car and your requirements.' + previewBox(p); sendLead(p); return; }
     $('#enqMsg').textContent = 'Sending';
-    sendLead(p).then(function (r) { if (!r.ok) throw 0; $('#enqMsg').textContent = 'Sent. Dan will be in touch soon.'; f.reset(); })
+    sendLead(p).then(function (r) { if (!r.ok) throw 0; $('#enqMsg').textContent = 'Sent. Dan replies within 3 hours, Tuesday to Saturday, and within 24 hours otherwise.'; f.reset(); })
       .catch(function () { $('#enqMsg').innerHTML = 'That did not send. Please <a target="_blank" rel="noopener" href="' + waHref(c) + '">WhatsApp Dan</a> instead.'; }); }
 
   /* ---------- tracker: saved searches ----------
