@@ -1,9 +1,39 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-07T10:01:49.771Z",
+  "captured": "2026-12-07T12:01:59.091Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "B5AMM",
+      "appraisedAt": "2026-12-07T11:28:58.494Z",
+      "make": "FORD",
+      "model": "Mondeo",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "LX24HTD",
+      "appraisedAt": "2026-12-07T10:56:45.277Z",
+      "make": "BMW",
+      "model": "3 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--SBH7Gm6s--/c_fill,h_300,w_300/v1796641006/Live/Appraisals/9688183/7c4fae94-622c-427d-8974-edd3c1c25ec4.jpg"
+    },
+    {
+      "registration": "OW67AAE",
+      "appraisedAt": "2026-12-07T10:26:06.756Z",
+      "make": "AUDI",
+      "model": "Q3",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--bKs-Scp1--/c_fill,h_300,w_300/v1796639234/Live/Appraisals/9687963/3b194166-c219-45cc-9287-73f94fb8ba62.jpg"
+    },
     {
       "registration": "LR25KXF",
       "appraisedAt": "2026-12-07T09:35:23.635Z",
@@ -1863,16 +1893,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--hFuzEhsD--/c_fill,h_300,w_300/v1793447274/Live/Appraisals/9614060/758bbad6-134b-4fe0-852c-ae5ce87a7b1a.jpg"
-    },
-    {
-      "registration": "OW67AAE",
-      "appraisedAt": "2026-10-31T10:30:11.938Z",
-      "make": "AUDI",
-      "model": "Q3",
-      "status": "Expired",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--lFSVwN_U--/c_fill,h_300,w_300/v1793442613/Live/Appraisals/9613588/af198672-b7be-4b04-b72d-d7e5f35ee4f8.png"
     },
     {
       "registration": "F7DLB",
