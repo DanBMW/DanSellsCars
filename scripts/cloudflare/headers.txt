@@ -1,0 +1,11 @@
+# What GitHub Pages sends today, so nothing that depends on it breaks:
+#  - Access-Control-Allow-Origin: * (the stock and lookup JSON files are read by other origins and by preview builds).
+# Plus two standard safe headers Cloudflare Pages/Workers would otherwise leave to the browser.
+/*
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Per-car pages are rebuilt on every deploy; let browsers revalidate.
+/cars/*
+  Cache-Control: public, max-age=0, must-revalidate

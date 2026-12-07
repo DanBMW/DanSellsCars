@@ -1,10 +1,12 @@
 /* Finance wording for the per-car pages (One World, Wednesday).
  *
- * Our own wording, written to FCA CONC 3 for a credit broker's promotion that shows a monthly payment:
+ * Our own wording, written to FCA CONC 3.5 (Financial promotions: representative examples) for a credit broker's
+ * promotion that shows a monthly payment:
  *   - CONC 3.5.3R / 3.5.5R: any monthly figure comes with a Representative example showing, together:
  *     the rate of interest and whether it is fixed or variable, other charges in the total charge for credit,
  *     the total amount of credit, the representative APR, the cash price and advance payment (deposit),
  *     the duration, the total amount payable and the amount of each repayment.
+ *   - CONC 3.5.7R: the APR shown is the representative APR (the rate at least 51% of customers get).
  *   - CONC 3.2.3G / 3.5.5R: the example is headed "Representative example", every item has equal prominence,
  *     and nothing in it is repeated in a bigger headline elsewhere. So the page shows the monthly payment ONLY
  *     inside the example (not in the headline, the meta description, the share card or the JSON-LD).
@@ -16,7 +18,8 @@
  * Fail closed: if a quote is expired, missing, or its figures do not agree with each other, no monthly figure is
  * shown and the page says "Ask Dan for a current finance quote".
  *
- * DRAFT for sign-off by Dan and Hedin compliance. Nothing here is a statement that the wording is approved.
+ * Dan owns this wording (no separate Hedin sign-off step, confirmed 3 Dec 2026). It is our reading of CONC 3.5,
+ * not legal advice: re-read CONC 3.5 and the lender's quote whenever a number or sentence changes.
  */
 
 export const SHOW_INTEREST_RATE = true;   // set false to leave the derived interest-rate row out until checked against a BMW FS quote

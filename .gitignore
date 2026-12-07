@@ -7,3 +7,7 @@ __pycache__/
 *.pyc
 automation/.image-cache/
 site-cars/
+dist/
+dist-manifest.txt
+dist-held-back.txt
+.wrangler/
