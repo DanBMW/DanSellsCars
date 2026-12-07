@@ -91,6 +91,12 @@ async function main() {
     const r = await require('./auth-help.js').run(db, { auth: admin.auth(), nowMs, dry: DRY, from: process.env.GMAIL_USER, sendMail: m => transport().sendMail(m) });
     if (r.mailed.length || r.verified.length || r.failed.length) console.log('auth-help', JSON.stringify(r));
   } catch (e) { console.error('auth-help failed', e && e.message); }
+  /* Monday profits reminder to Will (scripts/profits-reminder.js), Mondays 09:00 to 11:00
+     London, once, from Monday 14 December 2026. Only when PROFITS_REMINDER=1. Never stops lockup. */
+  try {
+    const r = await require('./profits-reminder.js').run(db, { nowMs, dry: DRY, repoDir: require('path').join(__dirname, '..'), from: process.env.GMAIL_USER, sendMail: m => transport().sendMail(m) });
+    if (r.sent || r.dry) console.log('profits reminder', JSON.stringify(r));
+  } catch (e) { console.error('profits reminder failed', e && e.message); }
   console.log(TEST ? 'TEST MODE: using lockupTest/, emails to ' + TEST_EXEC + ' and ' + TEST_MGR : 'Real mode');
   let cfg = (await db.ref(ROOT + '/config').get()).val();
   if (TEST && (!cfg || !cfg.seeded)) { cfg = Object.assign(R.defaults(), { seeded: Date.now() }); if (!DRY) await db.ref(ROOT + '/config').set(cfg); console.log('Seeded test config'); }

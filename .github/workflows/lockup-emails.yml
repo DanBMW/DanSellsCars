@@ -60,6 +60,7 @@ jobs:
           MAIL_FROM_NAME: Hedin Used Cars
           GITHUB_TOKEN: ${{ github.token }}
           ROTA_WEEKLY: '1'
+          PROFITS_REMINDER: '1'
           ROTA_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.rota_now && '1' || '' }}
           LAUNCH_EMAIL: ${{ github.event_name == 'workflow_dispatch' && inputs.launch_email && '1' || '' }}
           RECEPTION_RESET: ${{ github.event_name == 'workflow_dispatch' && inputs.reception_reset || '' }}
