@@ -686,6 +686,30 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .wi-lockline{color:#ff9a1f;font-weight:700;font-size:clamp(.6rem,.95vw,.78rem);margin-top:3px}
 .wi-away{color:var(--muted);font-weight:600;font-size:clamp(.6rem,.95vw,.76rem);margin-top:2px}
 .wi-when{margin-top:clamp(7px,1.4vh,13px);color:var(--muted);font-size:clamp(.6rem,1.1vw,.8rem);font-weight:600;text-align:center}
+/* units leaderboard (Dan, 7 December 2026): who has sold the most cars this
+   month, beside the profit board. Same shell as the who's in scene. */
+.unscene{
+  position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(60% 60% at 50% 40%,rgba(224,179,82,.12),rgba(5,8,13,.96) 70%),rgba(5,8,13,.95);
+  opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;
+  pointer-events:none;padding:clamp(10px,2vh,26px);
+}
+.unscene.show{opacity:1;visibility:visible}
+.un-rows{width:100%;display:grid;gap:clamp(4px,.8vh,8px)}
+.un-row{display:grid;grid-template-columns:clamp(24px,3vw,40px) clamp(40px,4.4vw,60px) 1fr auto;gap:clamp(8px,1.2vw,16px);align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(6px,1vh,10px) clamp(10px,1.3vw,16px)}
+.un-row.p1{border-color:var(--gold)}
+.un-row .pos{font-family:var(--display);font-weight:800;color:var(--muted);font-size:clamp(.9rem,1.6vw,1.3rem);text-align:center}
+.un-row.p1 .pos{color:var(--gold)}
+.un-row img,.un-row .ph{width:clamp(40px,4.4vw,60px);height:clamp(40px,4.4vw,60px);border-radius:50%;object-fit:cover;object-position:50% 22%}
+.un-row .ph{display:flex;align-items:center;justify-content:center;background:#22324a;font-weight:800}
+.un-who b{display:block;font-size:clamp(.85rem,1.5vw,1.2rem)}
+.un-who small{display:block;color:var(--muted);font-weight:600;font-size:clamp(.6rem,.95vw,.78rem);margin-top:2px}
+.un-bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+.un-bar i{display:block;height:100%;background:var(--gold);border-radius:3px}
+.un-fig{text-align:right;font-family:var(--display);font-weight:800;font-size:clamp(1.3rem,2.8vw,2.3rem);line-height:1}
+.un-fig span{display:block;font-family:inherit;font-weight:700;color:var(--muted);font-size:clamp(.55rem,.85vw,.7rem);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.un-row.hit .un-fig{color:var(--gold)}
 .fc-new{
   display:inline-block;background:var(--gold);color:#1a1206;border-radius:5px;
   font-weight:800;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;
@@ -1837,6 +1861,11 @@ body.premiere .rcrota{display:none!important}
       <div id="bulk-out"></div>
     </details>
 
+    <h2 style="margin-top:22px;font-size:1rem" id="sales-heading">Used cars sold, profit to add</h2>
+    <p class="hint" style="margin-bottom:8px" id="sales-hint">From the Sales Docs list. Each one already counts as a
+      unit; type the profit and press Add to put it on the profit board.</p>
+    <div class="deals" id="sales-list"></div>
+
     <h2 style="margin-top:22px;font-size:1rem" id="deals-heading">This month's deals</h2>
     <p class="hint" style="margin-bottom:8px">Tap the pencil to correct a figure, or the bin to remove it.</p>
     <div class="deals" id="deal-list"></div>
@@ -2107,6 +2136,15 @@ body.premiere .rcrota{display:none!important}
     <div class="welcome-title">Patryk</div>
     <!-- the running joke (Dan, 1 December 2026): 50 ways to spell it, none of them Patryk -->
     <div class="welcome-alts"><span>Also known as</span>Patrick, Patrik, Patric, Patryck, Patrych, Patrique, Padraig, Pattrick, Patrikk, Patryyk, Pyatrik, Petryk, Patreek, Patreik, Pahtrik, Patryq, Partyk, Paytrick, Pattryk, Patryke, Patryik, Patrigk, P&auml;tryk, Patrek, Petrick, Patrijk, Patriek, Patrycks, Patrock, Patryx, Pateryk, Pratyk, Patryc, Paddyrick, Patterick, Patrikc, Patrykk, Ptaryk, Patyrk, Patreck, Patruk, Patrich, Patrickk, Paatryk, Patreyk, Patryque, Patrikas, Pattryck, Patriyk, Pawtrick</div>
+  </div>
+</div>
+
+<div class="unscene" id="unscene" aria-hidden="true">
+  <div class="wi-inner">
+    <div class="wi-kicker">Cars sold this month</div>
+    <div class="wi-sub" id="un-sub"></div>
+    <div class="un-rows" id="un-rows"></div>
+    <div class="wi-when" id="un-when"></div>
   </div>
 </div>
 
@@ -2466,7 +2504,33 @@ function counts(){
   Object.keys(deals).forEach(function(k){
     var d=deals[k];if(out[d.exec]!==undefined)out[d.exec]++;
   });
+  /* a used car sold on Sales Docs is a unit the moment it is sold, before a
+     manager has put its profit in (Dan, 7 December 2026) */
+  if(viewMonth)salesToProfit(viewMonth).forEach(function(x){ if(x.exec&&out[x.exec]!==undefined)out[x.exec]++ });
   return out;
+}
+/* units waiting on a profit, per exec */
+function pendingCounts(mk){
+  var out={};TEAM.forEach(function(t){out[t.id]=0});
+  salesToProfit(mk).forEach(function(x){ if(x.exec&&out[x.exec]!==undefined)out[x.exec]++ });
+  return out;
+}
+function paintUnits(){
+  var mk=viewMonth||monthKey(), cnt=counts(), tot=totals(), pend=pendingCounts(mk);
+  var ranked=TEAM.slice().sort(function(a,b){ return (cnt[b.id]-cnt[a.id])||(tot[b.id]-tot[a.id]) });
+  var top=ranked.length?cnt[ranked[0].id]:0;
+  var all=TEAM.reduce(function(n,t){ return n+cnt[t.id] },0);
+  $('un-sub').textContent=monthName(mk)+' \u00b7 '+all+' sold \u00b7 target '+UNIT_TARGET+' each';
+  $('un-rows').innerHTML=ranked.map(function(t,i){
+    var n=cnt[t.id], w=Math.max(0,Math.min(100,(n/UNIT_TARGET)*100));
+    var note=n>=UNIT_TARGET?'Target hit':(n?(UNIT_TARGET-n)+' to go':'Off the mark soon');
+    if(pend[t.id])note+=' \u00b7 '+pend[t.id]+' waiting on profit';
+    return '<div class="un-row'+(i===0&&n>0&&n===top?' p1':'')+(n>=UNIT_TARGET?' hit':'')+'">'+
+      '<span class="pos">'+(i+1)+'</span>'+avatar(t)+
+      '<span class="un-who"><b>'+esc(t.name)+'</b><small>'+note+'</small><span class="un-bar"><i style="width:'+w+'%"></i></span></span>'+
+      '<span class="un-fig">'+n+'<span>'+(n===1?'car':'cars')+'</span></span></div>';
+  }).join('');
+  $('un-when').textContent=SALES.length?'Sales Docs and the deals on the board':'Deals on the board';
 }
 /* ceiling unlocks past the target, mirroring the taped-on strip */
 function ceiling(max){
@@ -3399,6 +3463,57 @@ function fcHash(str){
   for(var i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;
   return h;
 }
+/* ---- used cars sold, from the Sales Docs scrape (Dan, 7 December 2026) ----
+   sales-orders/handover.json is written by Dan's own Sales Docs scraper, which
+   lives outside this repo. An order counts here as a USED sale when the scrape
+   marks it so (dealfile_type containing "used"), or when its reg is a car we
+   have had in used stock (lookup/stock.json and lookup/recent.json, the last
+   30 days of leavers). On 7 December the file held new car orders only, so this
+   list is empty until the scraper includes used deal files. A sale belongs to
+   the month of its delivery date (the order date when there is none), which is
+   the rule the board already uses for a car sold at the end of a month and
+   collected in the next. Each one counts as a unit at once; its profit is added
+   by a manager against the reg, as an ordinary deal. */
+var SALES=[], USEDREGS=null;
+function normReg(r){ return String(r||'').toUpperCase().replace(/[^A-Z0-9]/g,'') }
+function loadSales(){
+  var j=function(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null })['catch'](function(){ return null }) };
+  Promise.all([j('sales-orders/handover.json'), j('lookup/stock.json'), j('lookup/recent.json')]).then(function(r){
+    var regs={};
+    [r[1],r[2]].forEach(function(d){ if(d&&d.cars)Object.keys(d.cars).forEach(function(k){ regs[normReg(k)]=1 }) });
+    (STOCK||[]).forEach(function(c){ if(c&&c.reg)regs[normReg(c.reg)]=1 });
+    USEDREGS=regs;
+    SALES=(r[0]&&Array.isArray(r[0].orders))?r[0].orders:[];
+    render(); if(curViewId==='units')paintUnits();
+  });
+}
+function isUsedSale(o){
+  var t=String(o.dealfile_type||'');
+  if(/used/i.test(t))return true;
+  if(/new/i.test(t))return false;
+  var reg=normReg(o.reg_no);
+  return !!(reg&&USEDREGS&&USEDREGS[reg]);
+}
+function saleMonth(o){ return String(o.delivery_date||o.order_date||'').slice(0,7) }
+/* this month's used sales, each with its exec matched to the board (or null) */
+function usedSales(mk){
+  return SALES.filter(function(o){ return isUsedSale(o)&&saleMonth(o)===mk }).map(function(o){
+    return { reg:normReg(o.reg_no), exec:execFromName(String(o.sales_exec||'').split(/\s+/)),
+             who:String(o.sales_exec||''), model:String(o.description||''),
+             date:o.delivery_date||o.order_date||'', status:o.last_live_status||o.status||'' };
+  });
+}
+/* regs that already have a deal on the board this month */
+function dealRegs(){
+  var out={};
+  Object.keys(deals).forEach(function(k){ var r=normReg(deals[k].reg); if(r)out[r]=k });
+  return out;
+}
+/* sold on Sales Docs, on the board's team, no profit entered yet */
+function salesToProfit(mk){
+  var have=dealRegs();
+  return usedSales(mk).filter(function(x){ return x.reg&&!have[x.reg] });
+}
 function loadStock(){
   fetch('automation/hedin-stock-snapshot.json',{cache:'no-cache'})
     .then(function(r){ if(!r.ok)throw new Error(r.status); return r.json() })
@@ -3979,6 +4094,7 @@ function paintWhosIn(){
    up for days, so look again on the hour - which is also what rolls it at 9 */
 function watchStock(){
   loadStock();
+  loadSales();
   loadOffers();
   clearInterval(stockTimer);
   stockTimer=setInterval(loadStock,3600000);
@@ -4110,6 +4226,9 @@ function paintSanta(){
 
 function views(){
   var out=[{id:'board'}];   /* index 0 is always our own board */
+  /* the units leaderboard straight after it, so the two alternate as the
+     profit challenge's own pair (Dan, 7 December 2026) */
+  if(sOn('unitsboard'))out.push({id:'units', kind:'units'});
   /* first extra slot while it is live, so it is seen every round */
   if(sOn('patrykwelcome')&&welcomeLive())out.push({id:'patrykwelcome', kind:'patrykwelcome'});
   if(NEWCAR.img&&sOn('newcar'))out.push({
@@ -4184,6 +4303,7 @@ function showView(i){
   if(v.kind==='forecourt')paintForecourt();
   if(v.kind==='offers')paintOffers();
   if(v.kind==='whosin')paintWhosIn();
+  if(v.kind==='units')paintUnits();
   if(v.kind==='santa')paintSanta();
   $('santaview').classList.toggle('show',v.kind==='santa');
   var welcomeOn=v.kind==='patrykwelcome';
@@ -4195,6 +4315,8 @@ function showView(i){
   $('welcomeview').classList.toggle('show',welcomeOn);
   if($('welcomeview'))$('welcomeview').setAttribute('aria-hidden', welcomeOn?'false':'true');
   $('wiscene').classList.toggle('show',v.kind==='whosin');
+  $('unscene').classList.toggle('show',v.kind==='units');
+  $('unscene').setAttribute('aria-hidden', v.kind==='units'?'false':'true');
   $('ncscene').classList.toggle('show',!!v.img);
   $('bdayview').classList.toggle('show',v.kind==='birthday');
   $('edscene').classList.toggle('show',v.kind==='eventdeals');
@@ -4284,6 +4406,7 @@ document.addEventListener('keydown',function(e){
 var VIEWPINS=[
   {id:'auto',         name:'Rotate through them all', sub:'Fifteen seconds each'},
   {id:'board',        name:'Used car board',          sub:'The Profit Challenge'},
+  {id:'units',        name:'Units leaderboard',       sub:'Cars sold this month'},
   {id:'patrykwelcome',name:'Welcome to the team',     sub:'Patryk, until 8 December'},
   {id:'newcar',       name:'New car board',           sub:'76 Plate leaderboard'},
   {id:'extra-used',   name:'Used car secondary',      sub:'Your own screenshot'},
@@ -4319,7 +4442,7 @@ function armPin(){
 }
 
 function viewAvailable(id){
-  if(id==='auto'||id==='board')return true;
+  if(id==='auto'||id==='board'||id==='units')return true;
   if(id==='newcar')return !!NEWCAR.img;
   if(id==='extra-used')return !!EXTRA.used;
   if(id==='extra-newcar')return !!EXTRA.newcar;
@@ -6708,8 +6831,42 @@ function render(){
 }
 
 /* ---- manager: deal list ---- */
+function renderSales(){
+  var box=$('sales-list'); if(!box)return;
+  var mk=viewMonth||monthKey();
+  var all=usedSales(mk), todo=salesToProfit(mk);
+  $('sales-heading').textContent=(mk===monthKey()?'Used cars sold this month':'Used cars sold in '+monthName(mk))+(todo.length?', '+todo.length+' to add profit to':'');
+  if(!SALES.length){ box.innerHTML='<p class="empty">The Sales Docs list has not loaded.</p>'; return }
+  if(!all.length){ box.innerHTML='<p class="empty">No used car sales from Sales Docs for this month yet. They appear here once the Sales Docs scrape includes used deal files.</p>'; return }
+  if(!todo.length){ box.innerHTML='<p class="empty">Every used sale this month has its profit in.</p>'; return }
+  box.innerHTML=todo.map(function(x,i){
+    var t=x.exec&&BY_ID[x.exec];
+    var when=x.date?new Date(x.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}):'';
+    return '<div class="deal">'+
+      '<span class="in"><b>'+esc(x.reg)+' &middot; '+esc(t?t.name:x.who)+'</b>'+
+        '<span>'+esc(x.model.slice(0,40))+(when?' &middot; '+when:'')+(t?'':' &middot; not on the board')+'</span></span>'+
+      (t?'<input class="sale-profit" type="number" inputmode="decimal" step="any" placeholder="Profit" data-sale="'+i+'" aria-label="Profit for '+esc(x.reg)+'" style="width:96px">'+
+         '<button class="btn primary" data-saleadd="'+i+'" style="padding:6px 10px">Add</button>':'')+
+    '</div>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-saleadd]'),function(b){
+    b.onclick=function(){ addSaleProfit(todo[+b.getAttribute('data-saleadd')], box.querySelector('[data-sale="'+b.getAttribute('data-saleadd')+'"]'), b) };
+  });
+}
+function addSaleProfit(x,input,btn){
+  if(!x||!x.exec||!requireBackend())return;
+  var profit=parseFloat(input&&input.value);
+  if(!isFinite(profit)){ toast('Type the profit for '+x.reg,'err'); return }
+  if(Math.abs(profit)>100000){ toast('That figure is outside the board\u2019s limit','err'); return }
+  if(dealRegs()[x.reg]){ toast(x.reg+' is already on the board','err'); renderSales(); return }
+  btn.disabled=true;
+  backend.add(viewMonth,{exec:x.exec,profit:Math.round(profit),reg:x.reg,ts:Date.now()}).then(function(){
+    toast(money(profit)+' added for '+BY_ID[x.exec].name.split(' ')[0],'ok'); refreshMonthTabs();
+  })['catch'](function(e){ console.error(e); btn.disabled=false; toast(dealErr(e,'Could not save - check connection'),'err') });
+}
 function renderDeals(){
   paintClipControls();
+  renderSales();
   $('deals-heading').textContent=(viewMonth===monthKey()?"This month's deals":monthName(viewMonth)+' deals');
   syncMonthSeg();
   var ids=Object.keys(deals).sort(function(a,b){return (deals[b].ts||0)-(deals[a].ts||0)});
@@ -7408,7 +7565,7 @@ function paintSettingsNote(){
   var off=[];
   ['dance','stats','nathan','fire','relief','paper','champ','bubbles','trailer',
    'premiere',
-   'ncchat','newcar','extras','mugshot','mugask','birthdays','forecourt','offers','whosin','santa','patrykwelcome','ticker',
+   'ncchat','newcar','extras','mugshot','mugask','birthdays','forecourt','offers','whosin','santa','patrykwelcome','unitsboard','ticker',
    'seasons',
    'eventdeals','dealmargin','radio',
    'sound'].forEach(function(k){ if(!sOn(k))off.push(k) });
