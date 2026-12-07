@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-07T16:01:55.488Z",
+  "captured": "2026-12-07T18:01:53.561Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "AO03AKO",
+      "appraisedAt": "2026-12-07T16:27:57.706Z",
+      "make": "BMW",
+      "model": "X5 M",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s---EYIWP1D--/c_fill,h_300,w_300/v1796660883/Live/Appraisals/9689270/4bf6603e-e5d4-4937-8550-86eae38eefa7.jpg"
+    },
     {
       "registration": "FL19OCO",
       "appraisedAt": "2026-12-07T15:48:22.300Z",
@@ -303,16 +313,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "AO03AKO",
-      "appraisedAt": "2026-12-01T15:26:10.654Z",
-      "make": "BMW",
-      "model": "X5 M",
-      "status": "Valued",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--GtnzUe_0--/c_fill,h_300,w_300/v1796138771/Live/Appraisals/9679484/a5d4d356-eb82-4219-a39c-50ce1e296e12.png"
     },
     {
       "registration": "LY73AEP",
