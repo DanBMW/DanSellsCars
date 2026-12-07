@@ -97,6 +97,9 @@ strong{color:var(--paper);font-weight:500}
   min-height:44px;display:inline-flex;align-items:center;
 }
 .ph-contact-link:hover{color:#fff;border-bottom-color:var(--paper)}
+.ph-contact-link:focus-visible,.ph-menu-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ph-menu-btn{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+@media (max-width:520px){.ph-actions{gap:12px}.ph-contact-link{font-size:.7rem;letter-spacing:.1em}.ph-logo{letter-spacing:.2em;font-size:1.05rem}.ph-logo small{letter-spacing:.16em}}
 .ph-menu-btn{
   background:none;border:none;cursor:pointer;color:var(--paper);
   display:flex;flex-direction:column;gap:6px;padding:8px 2px;

@@ -1,37 +1,43 @@
-/* Homepage quick form: five fields, one Formspree submission, then an
-   optional handoff into Find my BMW with the details carried over in
-   sessionStorage (dsQuick), so its contact gate is skipped. */
+/* Homepage contact form: name, phone or email, what they are after, optional
+   part exchange and message. One Formspree email to Dan plus, when the visitor
+   ticked the Finder enquiry consent, Dan's customer record through the
+   funnel-lead function (source dan-sells-finder, the same pair the Finder
+   enquiry form sends). Success shows when either one lands. */
 (function () {
-  var FORM_URL = 'https://formspree.io/f/xqewleog';
   function $(id) { return document.getElementById(id); }
-  function val(n) { var i = document.querySelector('input[name="' + n + '"]:checked'); return i ? i.value : ''; }
   function track(e, p) { try { if (window.gtag) gtag('event', e, Object.assign({ form_name: 'home_quick' }, p || {})); } catch (x) {} }
   function ref() {
     var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
     return 'DSH-' + String(d.getFullYear()).slice(2) + z(d.getMonth() + 1) + z(d.getDate()) + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
   }
-  var WANT = { used: 'Approved used', 'new': 'Brand new', either: 'Not sure yet' };
-  var PX = { yes: 'Yes', no: 'No', maybe: 'Maybe' };
-  /* Same UK mobile rule as SwipeToDrive (chat/onboard-core.js V.phone) */
-  function ukMobile(s) { var t = String(s).replace(/[\s().-]/g, '').replace(/^\+44\(?0?\)?/, '0').replace(/^0044/, '0').replace(/^447/, '07'); return /^07\d{9}$/.test(t); }
+  var FORM_URL = 'https://formspree.io/f/xqewleog';
+  var LEAD_URL = 'https://dexqyqrbelmdjdhxaboq.supabase.co/functions/v1/funnel-lead';
+  var CONSENT = 'Dan of Dan Sells, Sidcup can reply to me about this car by WhatsApp, phone or text.';
+  var WANT = { 'new': 'A new BMW', used: 'An approved used BMW', electric: 'An electric BMW', px: 'Part exchange or a valuation', other: 'Something else' };
+  function want() { return $('hqWant').value; }
+  function digits(p) { var d = String(p).replace(/\D/g, ''); if (d.indexOf('44') === 0) d = '0' + d.slice(2); return d; }
+  /* any UK number (mobile or landline) is fine for the email to Dan; only a 07 mobile can go in the customer record */
+  function ukPhone(s) { return /^0\d{9,10}$/.test(digits(s)); }
+  function ukMobile(s) { return /^07\d{9}$/.test(digits(s)); }
+  function emailOk(e) { return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e); }
   function check() {
-    var name = $('hqName').value.trim(), phone = $('hqPhone').value.trim(), email = $('hqEmail').value.trim(), d = phone.replace(/\D/g, '');
-    if (!name) return ['Please add your first name.', 'hqName'];
-    if (!ukMobile(phone)) return ['Please add a UK mobile starting 07, like 07700 900123.', 'hqPhone'];
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) return ['Please check your email address.', 'hqEmail'];
-    if (!val('hqWant')) return ['Pick what you are looking for.', null];
-    if (!val('hqPx')) return ['Let me know about a part exchange.', null];
-    if (val('hqPx') === 'yes' || val('hqPx') === 'maybe') {
-      var reg = pxReg(), mi = $('hqPxMiles').value.replace(/\D/g, '');
-      if (val('hqPx') === 'yes' && reg.length < 2) return ['Please add your car\u2019s reg.', 'hqPxReg'];
-      if (reg && !/^[A-Z0-9]{2,8}$/.test(reg)) return ['That reg does not look quite right.', 'hqPxReg'];
-      if (val('hqPx') === 'yes' && !mi) return ['Please add a rough mileage.', 'hqPxMiles'];
+    var name = $('hqName').value.trim(), phone = $('hqPhone').value.trim(), email = $('hqEmail').value.trim();
+    if (!name) return ['Please add your name.', 'hqName'];
+    if (/[<>@]/.test(name)) return ['Please use your name only, with no @ or brackets.', 'hqName'];
+    if (!phone && !email) return ['Please add a phone number or an email, so I can reply.', 'hqPhone'];
+    if (phone && !ukPhone(phone)) return ['That phone number does not look quite right. Check it, or use your email instead.', 'hqPhone'];
+    if (email && !emailOk(email)) return ['Please check your email address.', 'hqEmail'];
+    if (!want()) return ['Pick what you are after.', 'hqWant'];
+    if (pxOn()) {
+      var reg = pxReg();
+      if (reg && !/^[A-Z0-9]{2,8}$/.test(reg)) return ['That reg does not look quite right. Check it, or leave it blank.', 'hqPxReg'];
     }
+    if (!$('hqConsent').checked) return ['Please tick the box so I can reply to you.', 'hqConsent'];
     return null;
   }
   function done(q) {
     $('hqForm').hidden = true; $('hqDone').hidden = false;
-    $('hqDoneH').textContent = 'Thanks ' + q.name + ', I\u2019ll be in touch shortly.';
+    $('hqDoneH').textContent = 'Thanks ' + q.name.split(' ')[0] + ', I\u2019ll be in touch shortly.';
     $('hqWa').href = 'https://wa.me/447827138197?text=' + encodeURIComponent('Hi Dan, it\u2019s ' + q.name + '. I\u2019ve just sent my details on your website (ref ' + q.id + ').');
     try { $('hqDone').focus(); } catch (x) {}
   }
@@ -39,7 +45,13 @@
      looked up through the site's vehicleproxy worker (px-lookup.js). */
   var PXV = null, PXOK = false, pxTimer = 0, pxAsked = '';
   function pxReg() { return $('hqPxReg').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); }
-  function pxShow() { var v = val('hqPx'); $('hqPxBox').hidden = !(v === 'yes' || v === 'maybe'); }
+  function pxOn() { return want() === 'px' || $('hqPxTog').checked; }
+  function pxShow() {
+    var isPx = want() === 'px', pick = !!want() && !isPx;
+    $('hqPxTogRow').hidden = !pick;
+    if (!pick && !isPx) $('hqPxTog').checked = false;
+    $('hqPxBox').hidden = !pxOn();
+  }
   function pxNote(t) { $('hqPxNote').hidden = !t; $('hqPxNote').textContent = t || ''; }
   function pxLook(force) {
     var L = window.dsPxLookup, reg = pxReg();
@@ -77,35 +89,46 @@
     var bad = check(), err = $('hqErr');
     err.hidden = !bad; err.textContent = bad ? bad[0] : '';
     if (bad) { if (bad[1]) $(bad[1]).focus(); track('home_quick_invalid'); return; }
-    var q = { id: ref(), name: $('hqName').value.trim(), phone: $('hqPhone').value.trim(), email: $('hqEmail').value.trim(), want: val('hqWant'), px: val('hqPx'), t: Date.now() };
-    var hasPx = q.px === 'yes' || q.px === 'maybe';
-    if (hasPx && pxReg()) {
+    var q = { id: ref(), name: $('hqName').value.trim(), phone: $('hqPhone').value.trim(), email: $('hqEmail').value.trim(), want: want(), t: Date.now() };
+    q.px = pxOn() ? 'yes' : 'no';
+    if (pxOn() && pxReg()) {
       q.pxReg = pxReg(); q.pxMiles = $('hqPxMiles').value.replace(/\D/g, '');
       if (PXV) q.pxCar = { make: PXV.make, model: PXV.model, year: PXV.year, colour: PXV.colour, fuel: PXV.fuel, motExpiry: PXV.motExpiry, motMiles: PXV.motMiles, est: PXV.est, confirmed: PXOK };
-    }
+    } else if (pxOn()) { q.pxMiles = $('hqPxMiles').value.replace(/\D/g, ''); }
+    var msg = $('hqMsg').value.trim(), at = new Date().toISOString();
     var P = {
-      form: 'home-quick', lead_id: q.id,
-      _subject: 'DanSells quick lead: ' + q.name + ' (' + WANT[q.want] + (q.px === 'yes' ? ', part exchange' : '') + ')',
-      _replyto: q.email, _gotcha: $('hqGotcha').value,
-      name: q.name, phone: q.phone, email: q.email,
-      looking_for: WANT[q.want], part_exchange: PX[q.px],
+      form: 'home-contact', lead_id: q.id,
+      _subject: 'DanSells website enquiry: ' + q.name + ' (' + WANT[q.want] + (pxOn() ? ', part exchange' : '') + ')',
+      _replyto: q.email || undefined, _gotcha: $('hqGotcha').value,
+      name: q.name, phone: q.phone || 'not given', email: q.email || 'not given',
+      looking_for: WANT[q.want], part_exchange: pxOn() ? 'Yes' : 'No', message: msg,
       px_reg: q.pxReg || '', px_mileage: q.pxMiles ? Number(q.pxMiles).toLocaleString('en-GB') + ' miles (customer)' : '',
       px_lookup: q.pxCar ? window.dsPxLookup.summary(q.pxCar) + (q.pxCar.confirmed ? ' (customer confirmed)' : ' (not confirmed by customer)') : (q.pxReg ? 'Lookup not available, check the reg' : ''),
-      page_url: location.href.split('#')[0],
-      note: 'If they carry on into Find my BMW, their full brief follows as one more email with same_lead_as ' + q.id + '.'
+      consent: CONSENT, consent_at: at, page_url: location.href.split('#')[0]
     };
+    /* Dan's customer record: a mobile or an email is enough; the Finder enquiry source and consent wording */
+    var mobile = ukMobile(q.phone) ? q.phone : '', lead = null;
+    if (mobile || q.email) {
+      lead = { source: 'dan-sells-finder', name: q.name.slice(0, 40), phone: mobile, email: q.email, alert_consent: true,
+        answers: { interest: q.want === 'new' || q.want === 'electric' ? 'new' : q.want === 'used' ? 'used' : 'both', fuel: q.want === 'electric' ? ['electric'] : [] }, likes: [] };
+      if (q.pxReg || q.pxMiles) lead.px = { reg: q.pxReg || '', miles: q.pxMiles || '' };
+    }
     sending = true; var b = $('hqSend'); b.disabled = true; b.textContent = 'Sending';
-    fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(P) })
-      .then(function (r) { return r.json()['catch'](function () { return {}; }).then(function (j) { if (!r.ok || (j && (j.ok === false || j.error || j.errors))) throw new Error(r.status); }); })
-      .then(function () {
-        try { sessionStorage.setItem('dsQuick', JSON.stringify(q)); } catch (x) {}
-        track('generate_lead', { lead_source: 'home_quick', looking_for: q.want, part_exchange: q.px });
-        done(q);
-      }, function () {
-        sending = false; b.disabled = false; b.textContent = 'Send to Dan';
-        err.hidden = false; err.textContent = 'That did not go through, so nothing has reached me yet. Please try again, or message me on WhatsApp.';
-        track('home_quick_error');
-      });
+    var viaMail = fetch(FORM_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(P) })
+      .then(function (r) { return r.json()['catch'](function () { return {}; }).then(function (j) { return !!(r.ok && !(j && (j.ok === false || j.error || j.errors))); }); })
+      ['catch'](function () { return false; });
+    var viaRecord = lead ? fetch(LEAD_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
+      .then(function (r) { return r.json()['catch'](function () { return {}; }); }).then(function (j) { return !!(j && j.ok); })['catch'](function () { return false; }) : Promise.resolve(false);
+    Promise.all([viaMail, viaRecord]).then(function (x) {
+      if (!x[0] && !x[1]) throw new Error('send');
+      try { sessionStorage.setItem('dsQuick', JSON.stringify(q)); } catch (z) {}
+      track('generate_lead', { lead_source: 'home_quick', looking_for: q.want, part_exchange: q.px });
+      done(q);
+    }, function () { throw new Error('send'); }).then(null, function () {
+      sending = false; b.disabled = false; b.textContent = 'Send to Dan';
+      err.hidden = false; err.textContent = 'That did not go through, so nothing has reached me yet. Please try again, or message me on WhatsApp.';
+      track('home_quick_error');
+    });
   }
   function boot() {
     var f = $('hqForm'); if (!f) return;
@@ -121,7 +144,7 @@
     f.addEventListener('change', recheck);
     f.addEventListener('focusout', recheck);
     f.addEventListener('focusin', function once() { track('home_quick_start'); f.removeEventListener('focusin', once); });
-    f.addEventListener('change', function (e) { if (e.target.name === 'hqPx') pxShow(); });
+    f.addEventListener('change', function (e) { if (e.target.id === 'hqWant' || e.target.id === 'hqPxTog') pxShow(); });
     $('hqPxReg').addEventListener('input', function () {
       var c = this.selectionStart; this.value = this.value.toUpperCase(); try { this.setSelectionRange(c, c); } catch (x) {}
       if (pxReg() !== pxAsked) { $('hqPxCard').innerHTML = ''; PXV = null; PXOK = false; }
@@ -132,7 +155,6 @@
     $('hqPxMiles').addEventListener('input', function () { pxNote(''); });
     pxShow();
     $('hqGo').addEventListener('click', function () { track('home_quick_to_fmb'); });
-    try { var q = JSON.parse(sessionStorage.getItem('dsQuick') || 'null'); if (q && q.id) done(q); } catch (x) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
