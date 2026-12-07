@@ -23,6 +23,8 @@
 .hq-card label.hq-chip:has(input:checked){border-color:var(--accent);background:rgba(91,138,201,.18)}
 .hq-card label.hq-chip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .hq-send{width:100%;justify-content:center;min-height:50px;margin-top:4px}
+.hq-reply{font-size:.88rem;line-height:1.5;color:var(--body-c);margin:10px 0 0;max-width:46ch}
+.hq-card .hq-reply{margin:0 0 8px}
 .hq-small{font-size:.75rem;color:var(--body-c);margin:2px 0 0}
 .hq-small a{color:inherit}
 .hq-err{color:#e8a0a0;margin:0;font-size:.9rem}

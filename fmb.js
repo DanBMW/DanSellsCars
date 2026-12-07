@@ -1229,10 +1229,10 @@
       $('fmbSentH').textContent = n ? 'Thanks, ' + n + '. I\u2019ll be in touch.' : 'Thanks. I\u2019ll be in touch.';
       $('fmbSentP').textContent = any
         ? 'Nothing today is a perfect fit, so these are the closest. I\u2019ll come back to you personally.'
-        : 'Nothing in stock fits closely enough today. I\u2019ll come back to you personally, usually the same day.';
+        : 'Nothing in stock fits closely enough today. I\u2019ll come back to you personally. I reply within 3 hours, Tuesday to Saturday, and within 24 hours otherwise. Dan';
     } else {
       $('fmbSentH').textContent = n ? 'Thanks, ' + n + '. I\u2019ve found your BMW.' : 'Thanks. I\u2019ve found your BMW.';
-      $('fmbSentP').textContent = 'Your answers are with me now. I\u2019ll come back to you personally, usually the same day.';
+      $('fmbSentP').textContent = 'Your answers are with me now. I\u2019ll come back to you personally. I reply within 3 hours, Tuesday to Saturday, and within 24 hours otherwise. Dan';
     }
     $('fmbSentWa').href = WA;
   }
