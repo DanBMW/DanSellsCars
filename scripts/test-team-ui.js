@@ -201,7 +201,7 @@ async function scenarios(browser, base) {
     await p.locator('[data-light="lockup"]').click();
     check('home: tapping a light explains it and stays on the home page', /Lockup: /.test(await txt(p, '#sheet h2')) && /team\.html/.test(p.url()), p.url());
     await p.locator('#light-close').click();
-    check('home: the Secret Santa button is on the home page', /santa\/$/.test(await p.locator('#santa-btn').getAttribute('href')));
+    check('home: the Secret Santa button is archived until November 2027', (await p.locator('#santa-btn').count()) === 0);
     check('home: no admin card for staff', !cards.some(c => c.indexOf('Team admin') === 0));
     check('home: the first sign in saves the link to his person', st.log.some(l => l[0] === 'set' && l[1] === 'shifts/links/tomi1'), JSON.stringify(st.log.slice(-4)));
     check('home: lockup tile says tonight is signed by Carl', (await txt(p, '#cards a[href="lockup.html"] .live')).indexOf('Signed by Carl') >= 0, await txt(p, '#cards a[href="lockup.html"] .live'));
