@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-07T08:02:05.183Z",
+  "captured": "2026-12-07T10:01:49.771Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LR25KXF",
+      "appraisedAt": "2026-12-07T09:35:23.635Z",
+      "make": "BMW",
+      "model": "7 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--kUs-2MXb--/c_fill,h_300,w_300/v1796636125/Live/Appraisals/9687813/0d3a7d6a-5d52-4d2c-9538-6498d5c890e7.jpg"
+    },
     {
       "registration": "AM16DAS",
       "appraisedAt": "2026-12-05T15:50:38.035Z",
