@@ -1,0 +1,6 @@
+# Cloudflare static redirects. Today GitHub Pages has none (the old pages redirect themselves with a meta refresh and a script,
+# and those keep working here). Rules that need the visitor's host, or the shape of the path, live elsewhere:
+#   www -> apex ................... a Cloudflare Redirect Rule (dashboard), see cloudflare-setup-steps.md
+#   http -> https ................. "Always Use HTTPS" (dashboard)
+#   /stock, /finder (no slash) .... scripts/cloudflare/worker.mjs (it runs first for paths with no dot, so it does the rewrites)
+#   /cars/av72yek/ (lower case) ... scripts/cloudflare/worker.mjs

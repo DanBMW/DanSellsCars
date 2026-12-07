@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+/* Builds exactly what Cloudflare serves: the folder `dist/`.   node scripts/cloudflare/build.mjs [--out dist] [--no-cars]
+ *
+ * Cloudflare builds from the repo like GitHub Pages does, but GitHub Pages hides files with Jekyll's exclude rules and
+ * Cloudflare has no such thing: it uploads whatever is in the output folder. So this script makes that folder, and
+ * what goes in it is decided here, in one place:
+ *   1. the same files GitHub Pages publishes today (the _config.yml exclude list, applied the way Jekyll applies it, plus
+ *      Jekyll's rule that names starting with "." "_" "#" "~" are hidden);
+ *   2. minus a few things that must not be on Cloudflare (EXTRA_EXCLUDE below);
+ *   3. plus the per-car pages from scripts/build-car-pages.mjs (cars/<REG>/index.html), their sitemap, and _headers.
+ * It then checks Cloudflare's limits (25 MiB a file, 20,000 files on the Free plan) and fails the build if either is broken.
+ * No network, no secrets.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const argv = process.argv.slice(2);
+const arg = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
+const OUT = path.resolve(ROOT, arg('out', 'dist'));
+const MAX_FILE = 25 * 1024 * 1024, MAX_FILES = 20000;
+
+/* Not published on Cloudflare, on top of the GitHub Pages rules. */
+const EXTRA_EXCLUDE = [
+  'video/premiere.mp4', 'video/sheriff-ep2-tv.mp4',   // 52 MB and 34 MB: over Cloudflare's 25 MiB file limit, kept on GitHub only (Dan, 3 Dec)
+  'prework/', 'notes/',                                // working notes, never part of the site
+  'swipe-drive/backend/',                              // Supabase functions source, SQL and set-up notes: not website files
+  'wrangler.', 'dist/', 'site-cars/', 'out/',          // this build's own files and output
+  'CNAME',                                             // GitHub Pages only; the domain is attached in the Cloudflare dashboard
+];
+const EXTRA_EXCLUDE_GLOBS = ['*.sql', '*.log', '*.patch', '*.mjs', '*.cjs', '*.ts', '*.example'];   // source and dev files; no page loads them (checked)
+
+/* ---- Jekyll's exclude logic (File.fnmatch? on the full path, or a path prefix), so dist matches what Pages serves ---- */
+const cfg = fs.readFileSync(path.join(ROOT, '_config.yml'), 'utf8');
+const jekyllExclude = (() => {
+  const m = /^exclude:\s*\n((?:[ \t]*-[^\n]*\n?|[ \t]*#[^\n]*\n?|\s*\n)*)/m.exec(cfg); if (!m) throw new Error('no exclude: list in _config.yml');
+  return m[1].split('\n').map((l) => l.replace(/\s+#.*$/, '').trim()).filter((l) => l.startsWith('-')).map((l) => l.slice(1).trim().replace(/^["']|["']$/g, ''));
+})();
+const glob = (p) => new RegExp('^' + p.replace(/[.+^${}()|\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$');
+const excluded = (rel, patterns) => patterns.some((p) => glob(p).test(rel) || rel.startsWith(p) || (p.endsWith('/') && rel === p.slice(0, -1)));
+const hiddenByName = (rel) => rel.split('/').some((seg) => /^[._#~]/.test(seg));
+
+function walk(dir, rel = '') {
+  const out = [];
+  for (const e of fs.readdirSync(path.join(dir, rel), { withFileTypes: true })) {
+    const r = rel ? rel + '/' + e.name : e.name;
+    if (e.name === '.git' || e.name === 'node_modules' || hiddenByName(r) || (!rel && (e.name === 'dist' || e.name === 'site-cars' || e.name.startsWith('dist-')))) continue;
+    if (e.isDirectory()) { if (excluded(r + '/', jekyllExclude)) continue; out.push(...walk(dir, r)); }
+    else if (e.isFile()) out.push(r);
+  }
+  return out;
+}
+
+/* 1. per-car pages first (they go to site-cars/, then are copied in) */
+if (!argv.includes('--no-cars')) execFileSync('node', [path.join(ROOT, 'scripts/build-car-pages.mjs'), '--out', path.join(ROOT, 'site-cars')], { stdio: 'inherit' });
+
+/* 2. the published set */
+fs.rmSync(OUT, { recursive: true, force: true });
+const keep = [], dropped = [];
+for (const rel of walk(ROOT)) {
+  if (excluded(rel, jekyllExclude)) continue;                       // what GitHub Pages already hides
+  if (excluded(rel, EXTRA_EXCLUDE) || excluded(rel, EXTRA_EXCLUDE_GLOBS)) { dropped.push(rel); continue; }
+  keep.push(rel);
+}
+for (const rel of keep) { const to = path.join(OUT, rel); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(path.join(ROOT, rel), to); }
+
+/* 3. the car pages, sitemap, headers */
+const cars = path.join(ROOT, 'site-cars');
+if (fs.existsSync(cars)) fs.cpSync(cars, OUT, { recursive: true });
+fs.writeFileSync(path.join(OUT, '_headers'), fs.readFileSync(path.join(ROOT, 'scripts/cloudflare/headers.txt'), 'utf8'));
+fs.writeFileSync(path.join(OUT, '_redirects'), fs.readFileSync(path.join(ROOT, 'scripts/cloudflare/redirects.txt'), 'utf8'));
+
+/* 4. Cloudflare's limits */
+let count = 0, big = [], bytes = 0;
+(function sum(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) sum(p); else { count++; const s = fs.statSync(p).size; bytes += s; if (s > MAX_FILE) big.push([p, s]); } } })(OUT);
+console.log(`cloudflare build: ${count} files, ${(bytes / 1048576).toFixed(0)} MiB in ${path.relative(ROOT, OUT)}/ (${dropped.length} extra files held back: ${dropped.filter((d) => /\.(mp4)$/.test(d)).length} videos, rest source and notes)`);
+if (big.length) { console.error('FILES OVER 25 MiB (Cloudflare would reject the deploy):'); for (const [p, s] of big) console.error('  ' + p + ' ' + (s / 1048576).toFixed(1) + ' MiB'); process.exit(1); }
+if (count > MAX_FILES) { console.error(`${count} files is over Cloudflare Free's ${MAX_FILES} limit`); process.exit(1); }
+fs.writeFileSync(path.join(OUT, '..', 'dist-manifest.txt'), keep.join('\n') + '\n');
+fs.writeFileSync(path.join(OUT, '..', 'dist-held-back.txt'), dropped.join('\n') + '\n');
