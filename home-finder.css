@@ -1,0 +1,68 @@
+/* Homepage in the Dan Sells Finder look (Dan, 7 December 2026): rounded cards, pill buttons,
+   gold numbers and labels, the Finder's ivory primary button and green WhatsApp.
+   Loaded last on index.html only; everything here is an override of premium.css and home-quick.css. */
+:root{--f-line:rgba(236,233,225,.13);--f-line2:rgba(236,233,225,.07);--f-gold:#c9a96b;--f-ink2:#11151a;--f-wa:#25d366;--f-link:#9cbbe6}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(900px 520px at 85% -10%,rgba(91,138,201,.16),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(201,169,107,.07),transparent 60%)}
+.band-raised{background:rgba(255,255,255,.018)}
+
+/* header: the Finder's frosted bar and DS mark */
+.ph-header,.ph-header.scrolled{background:rgba(10,12,15,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--f-line2)}
+.ph-header-inner{height:64px}
+.ph-logo{display:grid;grid-template-columns:auto auto;column-gap:10px;align-items:center;font:500 17px/1.1 var(--serif);letter-spacing:.01em;text-transform:none}
+.ph-logo::before{content:"DS";grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#1d2633,#0c1016);border:1px solid rgba(201,169,107,.45);font:500 13px/1 var(--serif);letter-spacing:.06em;color:var(--f-gold)}
+.ph-logo small{font-size:11px;letter-spacing:.22em;margin-top:2px;text-transform:uppercase}
+.ph-contact-link{min-height:38px;padding:8px 14px;border:1px solid var(--f-line);border-radius:999px;font-size:14px;letter-spacing:0;text-transform:none;font-weight:500}
+.ph-contact-link:hover{border-color:var(--paper)}
+.hq-hero{padding-top:88px}
+
+/* labels and type */
+.plabel,.plabel.accent{font-size:11.5px;letter-spacing:.24em;color:var(--f-gold)}
+.rule{background:var(--f-gold)}
+a{color:var(--f-link)}
+
+/* buttons: ivory pill primary, outlined pill secondary, quiet links in sentence case */
+.btn-fill,.btn-line{border-radius:999px;letter-spacing:.01em;text-transform:none;font-size:16px;font-weight:600;padding:15px 30px}
+.btn-fill{background:linear-gradient(180deg,#f3f0e8,#ddd8cc);border-color:transparent;color:#0a0c0f;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.btn-fill:hover{background:#fff;border-color:transparent;color:#0a0c0f}
+.btn-fill[href*="wa.me"],.btn-line[href*="wa.me"]{background:var(--f-wa);border-color:var(--f-wa);color:#06170c}
+.btn-fill[href*="wa.me"]:hover,.btn-line[href*="wa.me"]:hover{background:#3be07c;border-color:#3be07c;color:#06170c}
+.btn-line{border-color:var(--f-line);color:var(--paper)}
+.btn-line:hover{background:rgba(255,255,255,.06);border-color:var(--paper);color:var(--paper)}
+.btn-quiet{text-transform:none;letter-spacing:0;font-size:15px;color:var(--f-link);border-bottom-color:transparent}
+.btn-quiet:hover{border-bottom-color:var(--f-link)}
+
+/* cards */
+.hq-card,.hq-find,.hq-steps li{border:1px solid var(--f-line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015)),rgba(17,21,26,.86)}
+.hq-card{padding:22px 20px 24px}
+.hq-find{max-width:46ch}
+.hq-who img{border-radius:12px}
+.hq-ticks li::before{color:var(--f-gold)}
+.hq-review{border-left-color:var(--f-gold)}
+.hq-steps b{border-color:rgba(201,169,107,.5);color:var(--f-gold);font-weight:500;font-size:13px;width:28px;height:28px}
+.hq-faq summary::after{color:var(--f-gold)}
+.quote-block blockquote{border-color:var(--f-line)}
+
+/* form fields: the Finder's soft inputs and pill chips */
+.hq-card input[type=text],.hq-card input:not([type]),.hq-card input[type=tel],.hq-card input[type=email],.hq-card select,.hq-card textarea,
+.pfield input,.pfield select,.pfield textarea{background:var(--f-ink2);border:1px solid var(--f-line);border-radius:12px}
+.hq-card input:focus,.hq-card select:focus,.hq-card textarea:focus,.pfield input:focus,.pfield select:focus,.pfield textarea:focus{border-color:var(--f-gold);outline:none}
+.hq-card label.hq-chip,.pxl-btns button{border-radius:999px;border-color:var(--f-line)}
+.hq-card label.hq-chip:has(input:checked){border-color:var(--paper);background:var(--paper);color:#0a0c0f}
+.pmodal{border-radius:20px}
+
+.hq-find .hq-deliv{font-size:.84rem;line-height:1.45;color:var(--body-c);margin:12px 0 0}
+.hq-find .hq-deliv small{display:block;color:var(--dim);font-size:.74rem;margin-top:2px}
+.ph-logo{justify-content:start;width:max-content}
+.practical{gap:12px;background:none;border:0}
+.practical a{border:1px solid var(--f-line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015))}
+.practical a:hover{background:rgba(255,255,255,.06)}
+.split-media img{border-radius:20px}
+/* the phone's bottom bar, as the Finder's: frosted, with pills */
+.ds-sticky{gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,15,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--f-line2);box-shadow:none}
+.ds-sticky-wa{border-radius:999px;background:var(--f-wa);color:#06170c;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;min-height:46px;padding:10px 14px}
+.ds-sticky-wa:hover{background:#3be07c;color:#06170c}
+.ds-sticky-cb,.ds-sticky-call{border:1px solid var(--f-line);border-radius:999px;background:transparent;text-transform:none;letter-spacing:0;min-height:46px}
+.ds-sticky-cb{font-size:14px;min-width:0;padding:10px 14px}
+.ds-sticky-call{font-size:13px;padding:6px 14px}
+.ds-sticky-call span{letter-spacing:0;font-size:11px}
+@media (max-width:520px){.ph-logo{white-space:nowrap}.ph-logo::before{grid-row:auto}.ph-logo small{display:none}.ph-contact-link{padding:7px 11px;font-size:13.5px}.ph-actions{gap:8px}}
