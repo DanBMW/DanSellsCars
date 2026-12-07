@@ -10,15 +10,16 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), p = url.pathname;
+    const ok = (r) => r.status === 200 || r.status === 304;   /* 304 = the browser already has it (If-None-Match): still a hit */
     const asset = (path) => env.ASSETS.fetch(new Request(new URL(path, url).toString(), request));
     const notFound = async () => { const r = await asset('/404.html'); return new Response(r.body, { status: 404, headers: r.headers }); };
 
     const car = /^\/cars\/([A-Za-z0-9]+)\/?$/.exec(p);
     if (car && car[1] !== car[1].toUpperCase()) return Response.redirect(url.origin + '/cars/' + car[1].toUpperCase() + '/' + url.search, 301);
 
-    if (p.endsWith('/')) { const r = await asset(p + 'index.html'); return r.status === 200 ? r : notFound(); }
-    const page = await asset(p + '.html'); if (page.status === 200) return page;
-    const folder = await asset(p + '/index.html'); if (folder.status === 200) return Response.redirect(url.origin + p + '/' + url.search, 301);
+    if (p.endsWith('/')) { const r = await asset(p + 'index.html'); return ok(r) ? r : notFound(); }
+    const page = await asset(p + '.html'); if (ok(page)) return page;
+    const folder = await asset(p + '/index.html'); if (ok(folder)) return Response.redirect(url.origin + p + '/' + url.search, 301);
     return notFound();
   },
 };
