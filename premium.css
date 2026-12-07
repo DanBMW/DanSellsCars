@@ -487,6 +487,7 @@ button.contact-row{width:100%;background:none;border:none;border-bottom:1px soli
 .pmodal-bg.open{display:flex}
 .pmodal{background:var(--ink-2);border:1px solid var(--hairline);padding:34px 30px;width:100%;max-width:440px;position:relative;max-height:92vh;overflow-y:auto}
 .pmodal h3{font-size:1.25rem;margin-bottom:6px}
+.pm-px{margin:0 0 18px;border-top:1px solid var(--line,rgba(255,255,255,.14));padding-top:12px}.pm-px summary{cursor:pointer;font-size:.84rem;color:var(--paper);list-style:none;padding:6px 0}.pm-px summary::-webkit-details-marker{display:none}.pm-px summary::before{content:'+ ';color:var(--accent)}.pm-px[open] summary::before{content:'\2212 '}.pm-px summary span{color:var(--dim);font-size:.74rem;margin-left:4px}.pm-px .pm-px-note{font-size:.78rem;color:var(--dim);line-height:1.6;margin:-6px 0 4px}
 .pmodal .pm-sub{font-size:.84rem;color:var(--dim);line-height:1.65;margin-bottom:22px}
 .pmodal-close{position:absolute;top:16px;right:18px;background:none;border:none;color:var(--dim);cursor:pointer;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;padding:6px}
 .pmodal-close:hover{color:var(--paper)}

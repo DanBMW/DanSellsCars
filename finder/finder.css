@@ -118,6 +118,7 @@ button.x{position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;
 .sub{color:var(--body)}
 #enqForm label,#trackForm label{display:block;margin:12px 0 0;font-size:14px;color:var(--body)}
 #enqForm .go,#trackForm .go{margin-top:18px}
+.px-box{border:0;padding:0;margin:14px 0 0;min-width:0}.px-box legend{padding:0;font-size:14px;color:var(--body)}.px-note{font-size:12.5px;color:var(--dim);margin:8px 0 0}
 .form-msg{min-height:1.2em;font-size:14px;color:var(--gold)}
 .t-sum{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}.t-sum span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--body)}
 .saved-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}

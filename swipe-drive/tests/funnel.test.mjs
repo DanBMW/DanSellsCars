@@ -1,6 +1,6 @@
 /* funnel-lead: validation, the answer mapping onto a SwipeToDrive profile, consent required, no unknown values. */
 import assert from 'assert';
-import { validate, toCustomer, phone07, CONSENT } from '../backend/supabase/functions/_shared/funnel.js';
+import { validate, toCustomer, guestCustomer, phone07, CONSENT, FINDER_SRC } from '../backend/supabase/functions/_shared/funnel.js';
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 const base = { name: 'Alex', phone: '07700 900123', email: 'Alex@Example.com' };
 ok(validate(base) === null, 'valid');
@@ -26,3 +26,16 @@ const cash = toCustomer({ ...base, answers: { pay: 'cash', cash: 45000, mo: 999 
 ok(cash.budget_type === 'cash' && cash.cash_gbp === 45000 && !cash.monthly_gbp && cash.fuel === 'open' && cash.body === 'any' && cash.new_used === 'both', 'cash brief and open defaults');
 ok(!/[\u2013\u2014]|\s-\s/.test(CONSENT), 'no dashes');
 console.log('RESULT funnel ' + n + '/' + n);
+/* Finder enquiry with an optional part exchange: kept on the enquiry note, junk dropped, absent is fine */
+{
+  const fb = { source: FINDER_SRC, name: 'Sam', phone: '07700900123', alert_consent: true, answers: { pay: 'monthly', mo: 450 } };
+  const a = guestCustomer({ ...fb, px: { reg: 'ab12 cde', miles: '32,000' } }, '2026-12-08T09:00:00Z').row;
+  ok(a.desk.enquiry.px.reg === 'AB12CDE' && a.desk.enquiry.px.miles === 32000, 'finder part exchange kept');
+  const b = guestCustomer({ ...fb, px: { reg: '<script>', miles: 'x' } }, '2026-12-08T09:00:00Z').row;
+  ok(b.desk.enquiry.px === undefined, 'junk part exchange dropped');
+  const c = guestCustomer(fb, '2026-12-08T09:00:00Z').row;
+  ok(c.desk.enquiry.px === undefined && c.desk.enquiry.source === FINDER_SRC, 'no part exchange is fine');
+  const d = guestCustomer({ ...fb, source: 'swipetodrive-guest', px: { reg: 'AB12CDE', miles: 5 } }, '2026-12-08T09:00:00Z').row;
+  ok(d.desk.enquiry.px === undefined, 'only the finder source carries it');
+  console.log('funnel part exchange ok');
+}

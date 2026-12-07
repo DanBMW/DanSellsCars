@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://cdne-cdn-prod-polaris-prod.azureedge.net" crossorigin/>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@400,500&f[]=satoshi@400,500,700&display=swap"/>
 <link rel="stylesheet" href="../swipe-drive/revvy-character.css?v=2"/>
-<link rel="stylesheet" href="finder.css?v=6"/>
+<link rel="stylesheet" href="finder.css?v=7"/>
 </head>
 <body>
 <div class="pv-ribbon" id="pvRibbon" hidden>Preview only. Nothing you enter here leaves this device.</div>
@@ -161,6 +161,11 @@
         <label>First name<input name="name" required maxlength="40" autocomplete="given-name"/></label>
         <label>Mobile<input name="phone" type="tel" inputmode="tel" required pattern="(\+44|0)7[0-9 ]{9,12}" autocomplete="tel"/></label>
         <label>Anything else? <span class="opt">optional</span><textarea name="message" rows="3" maxlength="600"></textarea></label>
+        <fieldset class="px-box"><legend>Part exchange? <span class="opt">optional</span></legend>
+          <label>Your car&rsquo;s reg<input name="px_reg" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB12 CDE"/></label>
+          <label>Approx mileage<input name="px_miles" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="e.g. 32000"/></label>
+          <p class="px-note">Dan will text you a realistic range for your car. Photos help: send a few on WhatsApp once he replies.</p>
+        </fieldset>
         <label class="tick sm"><input type="checkbox" name="consent" required/> Dan of Dan Sells, Sidcup can reply to me about this car by WhatsApp, phone or text.</label>
         <button class="go" type="submit">Send enquiry</button>
         <p class="form-msg" id="enqMsg" role="status"></p>
@@ -224,7 +229,7 @@
 <script src="../swipe-drive/std-brand.js?v=2"></script>
 <script src="../swipe-drive/chat/persona.js?v=1"></script>
 <script src="finder-score.js?v=3"></script>
-<script src="finder.js?v=6"></script>
+<script src="finder.js?v=7"></script>
 <script src="finder-revvy.js?v=3"></script>
 <script src="../swipe-drive/revvy-character.js?v=2"></script>
 </body>

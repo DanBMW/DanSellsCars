@@ -264,10 +264,10 @@
     var e = c ? entryFor(c) : null, s = c ? (e ? e.s : FS.score(c, req())) : null;
     var formspree = Object.assign({ _subject: 'Dan Sells Finder: ' + ct.name + (c ? ', ' + carTitle(c) : '') + (s && s.pct != null ? ' (' + s.pct + '% match)' : ''), form_page: 'finder', lead_id: lead, name: ct.name, phone: ct.phone || '', email: ct.email || '',
       reason: { enquiry: 'Sent an enquiry', track: 'Tracked a search', call: 'Asked for a call' }[why] || why, car: c ? carTitle(c) + (c.kind !== 'new_stock' ? ' ' + M.normReg(c.reg) + ' ' + (c.price || '') : ' (new, stock ' + c.order_number + ')') : '',
-      match: s && s.pct != null ? s.pct + '%' : '', requirements: summary().map(function (x) { return x[0] + (x[1] ? ' (must)' : ''); }).join(', '), message: ct.message || '',
+      match: s && s.pct != null ? s.pct + '%' : '', requirements: summary().map(function (x) { return x[0] + (x[1] ? ' (must)' : ''); }).join(', '), message: ct.message || '', px_reg: ct.px ? ct.px.reg : '', px_mileage: ct.px ? ct.px.miles : '',
       consent: ct.consent_text, consent_at: ct.consent_at, owner_staff_name: 'Dan', submitted_by: 'guest', app_mode: CFG.PREVIEW ? 'preview' : 'live' }, extra || {});
     var record = { source: CFG.FINDER_SOURCE_READY ? FINDER_SRC : GUEST_SRC, name: ct.name, phone: ct.phone || '', email: ct.email || '', alert_consent: !!ct.consent_at, answers: answers(r),
-      likes: c && c.kind !== 'new_stock' ? [{ reg: M.normReg(c.reg), shortlisted: true }] : [], finder: extra && extra.tracker ? extra.tracker : undefined };
+      likes: c && c.kind !== 'new_stock' ? [{ reg: M.normReg(c.reg), shortlisted: true }] : [], finder: extra && extra.tracker ? extra.tracker : undefined, px: ct.px || undefined };
     return { formspree: formspree, record: record };
   }
   function sendLead(p) {
@@ -284,10 +284,14 @@
   var ENQ_CONSENT = 'Dan of Dan Sells, Sidcup can reply to me about this car by WhatsApp, phone or text.';
   function sendEnq(e) { e.preventDefault(); var f = e.target, d = new FormData(f), c = S.enqCar;
     var ct = { name: String(d.get('name') || '').trim(), phone: String(d.get('phone') || '').replace(/\s+/g, ''), message: String(d.get('message') || ''), consent_text: ENQ_CONSENT, consent_at: new Date().toISOString() };
+    /* optional part exchange: reg and rough mileage. Photos cannot ride the JSON lead path, so they go by WhatsApp once Dan replies. */
+    var pxReg = String(d.get('px_reg') || '').toUpperCase().replace(/\s/g, ''), pxMi = String(d.get('px_miles') || '').replace(/\D/g, '').slice(0, 7);
+    if (pxReg && !/^[A-Z0-9]{2,8}$/.test(pxReg)) { $('#enqMsg').textContent = 'That reg does not look quite right. Check it, or leave it blank.'; return; }
+    if (pxReg || pxMi) { ct.px = { reg: pxReg, miles: pxMi }; ct.message = (ct.message ? ct.message + '\n' : '') + 'Part exchange: ' + (pxReg || 'reg not given') + (pxMi ? ', about ' + Number(pxMi).toLocaleString('en-GB') + ' miles' : ''); }
     var p = leadPayloads('enquiry', ct, c);
     if (CFG.PREVIEW) { $('#enqMsg').innerHTML = 'Preview: nothing was sent. Live, this goes to Dan by email and into his customer list with the car and your requirements.' + previewBox(p); sendLead(p); return; }
     $('#enqMsg').textContent = 'Sending';
-    sendLead(p).then(function (r) { if (!r.ok) throw 0; $('#enqMsg').textContent = 'Sent. Dan replies within 3 hours, Tuesday to Saturday, and within 24 hours otherwise.'; f.reset(); })
+    sendLead(p).then(function (r) { if (!r.ok) throw 0; $('#enqMsg').textContent = 'Sent. Dan replies within 3 hours, Tuesday to Saturday, and within 24 hours otherwise.' + (ct.px ? ' He will text you a realistic range for your car.' : ''); f.reset(); })
       .catch(function () { $('#enqMsg').innerHTML = 'That did not send. Please <a target="_blank" rel="noopener" href="' + waHref(c) + '">WhatsApp Dan</a> instead.'; }); }
 
   /* ---------- tracker: saved searches ----------
