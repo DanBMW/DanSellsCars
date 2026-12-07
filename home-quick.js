@@ -1,6 +1,6 @@
 /* Homepage contact form: name, phone or email, what they are after, optional
-   part exchange and message. One Formspree email to Dan plus, when the visitor
-   ticked the Finder enquiry consent, Dan's customer record through the
+   part exchange and message. One Formspree email to Dan plus, on every send (the notice
+   above the button says pressing Send agrees to it), Dan's customer record through the
    funnel-lead function (source dan-sells-finder, the same pair the Finder
    enquiry form sends). Success shows when either one lands. */
 (function () {
@@ -12,7 +12,7 @@
   }
   var FORM_URL = 'https://formspree.io/f/xqewleog';
   var LEAD_URL = 'https://dexqyqrbelmdjdhxaboq.supabase.co/functions/v1/funnel-lead';
-  var CONSENT = 'Dan of Dan Sells, Sidcup can message me about cars that match by WhatsApp, phone or text.';
+  var CONSENT = 'By pressing Send, you agree Dan of Dan Sells, Sidcup can contact you by WhatsApp, phone, text or email about your enquiry and cars that match.';
   var WANT = { 'new': 'A new BMW', used: 'An approved used BMW', electric: 'An electric BMW', px: 'Part exchange or a valuation', other: 'Something else' };
   function want() { return $('hqWant').value; }
   function digits(p) { var d = String(p).replace(/\D/g, ''); if (d.indexOf('44') === 0) d = '0' + d.slice(2); return d; }
@@ -103,11 +103,11 @@
       looking_for: WANT[q.want], part_exchange: pxOn() ? 'Yes' : 'No', message: msg,
       px_reg: q.pxReg || '', px_mileage: q.pxMiles ? Number(q.pxMiles).toLocaleString('en-GB') + ' miles (customer)' : '',
       px_lookup: q.pxCar ? window.dsPxLookup.summary(q.pxCar) + (q.pxCar.confirmed ? ' (customer confirmed)' : ' (not confirmed by customer)') : (q.pxReg ? 'Lookup not available, check the reg' : ''),
-      consent: $('hqConsent').checked ? CONSENT : 'Not ticked (reply to this enquiry only)', consent_at: $('hqConsent').checked ? at : '', page_url: location.href.split('#')[0]
+      consent: CONSENT + ' (agreed by pressing Send)', consent_at: at, page_url: location.href.split('#')[0]
     };
     /* Dan's customer record: a mobile or an email is enough; the Finder enquiry source and consent wording */
     var mobile = ukMobile(q.phone) ? q.phone : '', lead = null;
-    if ((mobile || q.email) && $('hqConsent').checked) {
+    if (mobile || q.email) {
       lead = { source: 'dan-sells-finder', name: q.name.slice(0, 40), phone: mobile, email: q.email, alert_consent: true,
         answers: { interest: q.want === 'new' || q.want === 'electric' ? 'new' : q.want === 'used' ? 'used' : 'both', fuel: q.want === 'electric' ? ['electric'] : [] }, likes: [] };
       if (q.pxReg || q.pxMiles) lead.px = { reg: q.pxReg || '', miles: q.pxMiles || '' };
