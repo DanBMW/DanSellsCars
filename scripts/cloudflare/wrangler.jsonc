@@ -11,5 +11,10 @@
     "html_handling": "none",
     "not_found_handling": "404-page",
     "run_worker_first": ["/*", "!/*.*"]
-  }
+  },
+  // Apex custom domain (already attached in the dashboard). Declared here so
+  // wrangler deploys cannot drop it. www is not listed: a Page Rule 301s www to the apex.
+  "routes": [
+    { "pattern": "dan-sells.co.uk", "custom_domain": true }
+  ]
 }
