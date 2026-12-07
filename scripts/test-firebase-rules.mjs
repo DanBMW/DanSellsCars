@@ -116,6 +116,22 @@ await t('unverified Will adds a profit', set(ref(fakeWill, DP), deal), 'deny');
 await t('anonymous adds a profit', set(ref(anon, DP), deal), 'deny');
 await t('nobody adds a profit', set(ref(nobody, DP), deal), 'deny');
 await t('nobody still reads the profits (TV)', get(ref(nobody, 'profitchallenge')), 'allow');
+console.log('--- registrations kept apart from profits (Dan, 7 December 2026)');
+const PP = 'profitprivate/months/2026-11/-dealA';
+await t('Will reads the private regs', get(ref(will, 'profitprivate')), 'allow');
+await t('Dan reads the private regs', get(ref(danHedin, 'profitprivate')), 'allow');
+await t('Will writes a private reg', set(ref(will, PP), { reg: 'AB12CDE' }), 'allow');
+await t('Dan writes a private reg', set(ref(danHedin, PP), { reg: 'AB12CDE' }), 'allow');
+await t('Will deletes a private reg', remove(ref(will, PP)), 'allow');
+await t('nobody reads the private regs', get(ref(nobody, 'profitprivate')), 'deny');
+await t('anonymous reads the private regs', get(ref(anon, 'profitprivate')), 'deny');
+await t('Nathan (manager) reads the private regs', get(ref(nathan, 'profitprivate')), 'deny');
+await t('Sergio (manager) reads the private regs', get(ref(sergio, 'profitprivate')), 'deny');
+await t('team member reads the private regs', get(ref(karis, 'profitprivate')), 'deny');
+await t('staff list account reads the private regs', get(ref(staff, 'profitprivate')), 'deny');
+await t('Nathan writes a private reg', set(ref(nathan, PP), { reg: 'AB12CDE' }), 'deny');
+await t('anonymous writes a private reg', set(ref(anon, PP), { reg: 'AB12CDE' }), 'deny');
+await t('private reg with an extra field refused', set(ref(will, PP), { reg: 'AB12CDE', profit: 5 }), 'deny');
 console.log('--- colleague features (any sign-in, incl. anonymous)');
 const colleague = [
   ['mugshot/entries/e9', { img, ts: 1, by: 'A' }], ['mugshot/votes/e9/anonUid', 3],

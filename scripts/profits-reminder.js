@@ -73,7 +73,12 @@ async function run(db, opts) {
   for (const mk of [cur, prev]) {
     const used = usedSales(opts.repoDir, mk);
     const deals = (await db.ref('profitchallenge/months/' + mk + '/deals').get()).val() || {};
-    const have = {}; Object.values(deals).forEach(d => { if (d && d.reg) have[normReg(d.reg)] = 1; });
+    /* regs are kept apart from profits at profitprivate (Admin SDK reads it); a reg still on a
+       public deal from before the move counts too */
+    const priv = (await db.ref('profitprivate/months/' + mk).get()).val() || {};
+    const have = {};
+    Object.values(priv).forEach(d => { if (d && d.reg) have[normReg(d.reg)] = 1; });
+    Object.values(deals).forEach(d => { if (d && d.reg) have[normReg(d.reg)] = 1; });
     rows.push({ mk, total: used.length, missing: used.filter(r => !have[r]).length });
   }
   const missing = rows.reduce((a, r) => a + r.missing, 0);

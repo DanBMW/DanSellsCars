@@ -9116,15 +9116,69 @@ function paintLock(){
 fetch('https://www.gov.uk/bank-holidays.json').then(r=>r.json()).then(j=>{(j['england-and-wales'].events||[]).forEach(e=>{LK.bank[e.date]=1});paintLock()}).catch(()=>{});
 setInterval(paintLock,30000);
 
+/* ---- registrations live apart from profits (Dan, 7 December 2026) ----
+   The public deals at profitchallenge/months/<m>/deals keep exec, profit and ts
+   only. Each deal's registration is kept at profitprivate/months/<m>/<dealId>,
+   which only Will and Dan can read. The TV and signed out visitors never get
+   it, so nobody can look up the profit on a registration. Deals saved before
+   the move may still carry reg on the public node until the migration; that is
+   used as a fallback, and only shown to Will and Dan. */
+const privPath=m=>'profitprivate/months/'+m;
+let canSeeRegs=false, regsKnown=false;
+const PUB={}, PRIV={};          /* mk -> public deals, mk -> {dealId: {reg}} */
+let shownMonth=null;
+function mergedDeals(m){
+  const pub=PUB[m]||{}, priv=PRIV[m]||{}, out={};
+  Object.keys(pub).forEach(k=>{
+    const d=Object.assign({},pub[k]);
+    const r=(priv[k]&&priv[k].reg)||d.reg||'';
+    if(canSeeRegs&&r) d.reg=r; else delete d.reg;
+    out[k]=d;
+  });
+  return out;
+}
+function emitDeals(){ if(shownMonth) window.dsOnDeals(mergedDeals(shownMonth)) }
+TeamSession.start(makeBackend(app));
+TeamSession.onChange(st=>{
+  const ok=!!st&&st.status==='team'&&(!!st.admin||st.personId==='will');
+  if(ok===canSeeRegs&&regsKnown) return;
+  canSeeRegs=ok; regsKnown=true;
+  if(shownMonth) watchPriv(shownMonth);
+  emitDeals();
+});
+let stopPriv=null, privMonth=null;
+function watchPriv(m){
+  if(!canSeeRegs){ if(stopPriv){stopPriv();stopPriv=null} privMonth=null; return }
+  if(privMonth===m&&stopPriv) return;
+  if(stopPriv) stopPriv();
+  privMonth=m;
+  stopPriv=onValue(ref(db,privPath(m)),
+    s=>{PRIV[m]=s.val()||{};emitDeals()},
+    ()=>{PRIV[m]={};emitDeals()});
+}
+/* one atomic write: public deal without reg, and the reg in the private node */
+function splitWrite(m,id,payload,isNew){
+  const pub=Object.assign({},payload); const hasReg=Object.prototype.hasOwnProperty.call(pub,'reg');
+  const reg=hasReg?String(pub.reg||'').trim():''; delete pub.reg;
+  const ups={};
+  if(isNew) ups[path(m)+'/'+id]=pub;
+  else Object.keys(pub).forEach(k=>{ups[path(m)+'/'+id+'/'+k]=pub[k]});
+  if(hasReg) ups[privPath(m)+'/'+id]=reg?{reg:reg}:null;
+  /* an edit also clears any reg left on the public deal from before the move */
+  if(!isNew&&hasReg) ups[path(m)+'/'+id+'/reg']=null;
+  return update(ref(db),ups);
+}
+
 window.dsBindBackend({
   listen(m){
     const gen=++dealsGen;
     if(stop){stop();stop=null}
+    shownMonth=m; watchPriv(m);
     let tries=0;
     const go=()=>{
       if(gen!==dealsGen)return;         /* the month changed under us */
       stop=onValue(ref(db,path(m)),
-        s=>{tries=0;window.dsOnDeals(s.val()||{})},
+        s=>{tries=0;PUB[m]=s.val()||{};window.dsOnDeals(mergedDeals(m))},
         e=>{
           console.error(e);window.dsOnError();
           setTimeout(go, Math.min(30000, 2000*Math.pow(2,tries++)));
@@ -9133,9 +9187,9 @@ window.dsBindBackend({
     };
     go();
   },
-  add:MANAGER((m,payload)=>push(ref(db,path(m)),payload)),
-  edit:MANAGER((m,id,payload)=>update(ref(db,path(m)+'/'+id),payload)),
-  del:MANAGER((m,id)=>remove(ref(db,path(m)+'/'+id))),
+  add:MANAGER((m,payload)=>splitWrite(m,push(ref(db,path(m))).key,payload,true)),
+  edit:MANAGER((m,id,payload)=>splitWrite(m,id,payload,false)),
+  del:MANAGER((m,id)=>{const ups={};ups[path(m)+'/'+id]=null;ups[privPath(m)+'/'+id]=null;return update(ref(db),ups)}),
   months:()=>get(ref(db,'profitchallenge/months')).then(s=>Object.keys(s.val()||{})),
   read:(m)=>get(ref(db,path(m))).then(s=>s.val()||{}),
   watchNewCar(cb){ watch('newcar/current', cb) },

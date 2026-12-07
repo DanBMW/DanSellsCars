@@ -176,19 +176,29 @@ function loadSales(){
 }
 
 /* ---- the board's deals: profitchallenge/months/<month>/deals, watched for this month and last ---- */
-const DEALS={};           /* mk -> {id: deal} */
+const DEALS={};           /* mk -> {id: deal} public: exec, profit, ts */
+const PRIV={};            /* mk -> {id: {reg}} private, Will and Dan only (Dan, 7 December 2026) */
 const watching={};
 const dealsPath=m=>'profitchallenge/months/'+m+'/deals';
+const privPath=m=>'profitprivate/months/'+m;
 function watchDeals(mk){
   if(watching[mk])return;
   watching[mk]=true;
   onValue(ref(db,dealsPath(mk)),s=>{DEALS[mk]=s.val()||{};paint()});
+  onValue(ref(db,privPath(mk)),s=>{PRIV[mk]=s.val()||{};paint()},()=>{PRIV[mk]={};paint()});
+}
+/* the reg a deal is for: the private node first, then a reg still on the public deal from before the move */
+function regOf(mk,id){
+  const p=(PRIV[mk]||{})[id];
+  if(p&&p.reg)return normReg(p.reg);
+  const d=(DEALS[mk]||{})[id];
+  return d?normReg(d.reg):'';
 }
 /* the deal on the board for this reg in this month (newest if there are several) */
 function dealFor(mk,reg){
   const d=DEALS[mk]||{};
   let best=null;
-  Object.keys(d).forEach(k=>{ if(normReg(d[k].reg)===reg&&(!best||(d[k].ts||0)>=(best.d.ts||0)))best={id:k,d:d[k]} });
+  Object.keys(d).forEach(k=>{ if(regOf(mk,k)===reg&&(!best||(d[k].ts||0)>=(best.d.ts||0)))best={id:k,d:d[k]} });
   return best;
 }
 
@@ -269,8 +279,18 @@ function save(input){
   if(!x||!x.exec)return;
   setState(card,'saving','…','Saving');
   const hit=dealFor(mk,reg);
-  const job=hit?update(ref(db,dealsPath(mk)+'/'+hit.id),{profit:p})
-               :push(ref(db,dealsPath(mk)),{exec:x.exec,profit:p,reg:reg,ts:Date.now()});
+  /* the public deal never carries the reg: it goes to the private node under the same id */
+  let job;
+  if(hit){
+    const ups={}; ups[dealsPath(mk)+'/'+hit.id+'/profit']=p; ups[dealsPath(mk)+'/'+hit.id+'/reg']=null;
+    ups[privPath(mk)+'/'+hit.id]={reg:reg};
+    job=update(ref(db),ups);
+  }else{
+    const id=push(ref(db,dealsPath(mk))).key, ups={};
+    ups[dealsPath(mk)+'/'+id]={exec:x.exec,profit:p,ts:Date.now()};
+    ups[privPath(mk)+'/'+id]={reg:reg};
+    job=update(ref(db),ups);
+  }
   job.then(()=>{
     input.dataset.saved=String(p); input.value=String(p);
     setState(card,'saved','&#10003;','Saved '+money(p)+' on the profit board');
