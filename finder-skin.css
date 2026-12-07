@@ -1,6 +1,6 @@
-/* Homepage in the Dan Sells Finder look (Dan, 7 December 2026): rounded cards, pill buttons,
-   gold numbers and labels, the Finder's ivory primary button and green WhatsApp.
-   Loaded last on index.html only; everything here is an override of premium.css and home-quick.css. */
+/* The Dan Sells Finder look, shared (Dan, 7 December 2026): rounded cards, pill buttons, gold labels and numbers,
+   the Finder's ivory primary button and green WhatsApp. Load it LAST on a page; it overrides premium.css,
+   home-quick.css, style.css and content-premium.css. Pages using it: index.html, purchase-thankyou.html. */
 :root{--f-line:rgba(236,233,225,.13);--f-line2:rgba(236,233,225,.07);--f-gold:#c9a96b;--f-ink2:#11151a;--f-wa:#25d366;--f-link:#9cbbe6}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(900px 520px at 85% -10%,rgba(91,138,201,.16),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(201,169,107,.07),transparent 60%)}
 .band-raised{background:rgba(255,255,255,.018)}
@@ -66,3 +66,33 @@ a{color:var(--f-link)}
 .ds-sticky-call{font-size:13px;padding:6px 14px}
 .ds-sticky-call span{letter-spacing:0;font-size:11px}
 @media (max-width:520px){.ph-logo{white-space:nowrap}.ph-logo::before{grid-row:auto}.ph-logo small{display:none}.ph-contact-link{padding:7px 11px;font-size:13.5px}.ph-actions{gap:8px}}
+
+/* ---- content pages (style.css + content-premium.css), first used on purchase-thankyou.html ---- */
+.section-kicker,.ty-hero .section-kicker,.ty-welcome-kicker,.cine-kicker{color:var(--f-gold) !important}
+.section-kicker::before{background:var(--f-gold) !important}
+.btn,.btn-hero,.ty-check-btn,.ty-sum-close,.ty-gate-btn{border-radius:999px !important;border:1px solid var(--f-line) !important;text-transform:none !important;letter-spacing:0 !important;font-size:15px !important;font-weight:600 !important;padding:11px 22px !important}
+.btn:hover,.btn-hero:hover,.ty-check-btn:hover,.ty-sum-close:hover{background:rgba(255,255,255,.07) !important;border-color:var(--paper) !important;color:var(--paper) !important}
+a.ty-wa-btn,.ty-order-wa-inner .ty-wa-btn,.ty-finance-prompt-inner .ty-wa-btn{border-radius:999px !important;background:var(--f-wa) !important;border-color:var(--f-wa) !important;color:#06170c !important}
+a.ty-wa-btn:hover{background:#3be07c !important;border-color:#3be07c !important}
+.ty-check-btns .ty-check-btn.ty-check-btn-yes{background:var(--paper) !important;border-color:var(--paper) !important;color:#0a0c0f !important}
+.ty-check-btns .ty-check-btn.ty-check-btn-no{background:rgba(224,163,91,.18) !important;border-color:#e0a35b !important;color:#f3d6b0 !important}
+.testimonial-card,.ty-prot-card,.ty-faq,.ty-tab,.ty-panel-intro,.ty-quote-band,.ty-checklist,.ty-more,.ty-itc-notice,.ty-doc-notice,.ty-refer-band,.ty-sum,
+.cta-band,.ty-finance-band,.refer-band,.ty-order-wa-inner,.ty-finance-prompt-inner,.ty-faq-overlay-inner,.card,.guide-card,.why-card,.product-card,.faq details{
+  border-radius:20px !important;border-color:var(--f-line) !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.015)),rgba(17,21,26,.86) !important}
+.ty-faq{overflow:hidden}
+.ty-checklist{border-color:rgba(201,169,107,.35) !important}
+.ty-itc-notice{border-left:1px solid var(--f-line) !important}
+.ty-tab.active{border-color:var(--f-gold) !important;background:rgba(201,169,107,.08) !important}
+.ty-jump{border-radius:999px !important;border:1px solid var(--f-line) !important;color:var(--paper) !important;font-weight:500 !important}
+.ty-jump:hover{border-color:var(--paper) !important}
+.ty-refer-head{color:var(--paper) !important;font-family:var(--serif) !important;font-weight:400 !important}
+.ty-refer-text{color:var(--body-c,#b9b5ab) !important}
+.ty-welcome{background:transparent !important}
+.ty-welcome-frame{border-radius:20px !important}
+.ty-quote-band img{border-radius:50%}
+.ty-checklist-kicker{border-radius:999px !important}
+.field-group input,.field-group textarea,.field-group select{border-radius:12px !important;background:var(--f-ink2) !important;border-color:var(--f-line) !important}
+.field-group input:focus,.field-group textarea:focus,.field-group select:focus{border-color:var(--f-gold) !important}
+.ty-faq summary::after,.ty-more summary::after,.ty-faq-group summary::after,.faq summary::after{color:var(--f-gold) !important}
+.ty-check-btns .ty-check-btn.ty-check-btn-yes:hover{background:#fff !important;color:#0a0c0f !important}.ty-check-btns .ty-check-btn.ty-check-btn-no:hover{background:rgba(224,163,91,.28) !important;color:#f3d6b0 !important}
