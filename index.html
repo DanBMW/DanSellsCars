@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://dan-sells.co.uk/vid-dan-poster.jpg"/>
   <!-- Fetch the font CSS now, in parallel with premium.css, instead of after it (premium.css @imports it). -->
   <link rel="preload" as="style" href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,700&amp;f[]=satoshi@400,500,700&amp;display=swap"/>
-  <link rel="stylesheet" href="premium.css?v=6b7b6e38"/>
+  <link rel="stylesheet" href="premium.css?v=ba8fd3a1"/>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XZL1RF6SV6"></script>
   <script>
@@ -68,8 +68,8 @@
   </script>
 <script src="analytics.js" defer></script>
 <script src="px-lookup.js?v=3" defer></script>
-<script src="home-quick.js?v=5" defer></script>
-  <link rel="stylesheet" href="home-quick.css?v=4"/>
+<script src="home-quick.js?v=6" defer></script>
+  <link rel="stylesheet" href="home-quick.css?v=5"/>
 <link rel="stylesheet" href="motion.css?v=1"/>
 <script src="motion.js?v=1" defer></script>
 </head>
@@ -80,7 +80,8 @@
   <div class="ph-header-inner">
     <a class="ph-logo" href="index.html">Dan Sells<small>BMW &middot; Hedin Ruxley</small></a>
     <div class="ph-actions">
-      <a class="ph-contact-link" href="https://wa.me/447827138197?text=Hi%20Dan%2C%20I%27d%20like%20to%20talk%20about%20a%20BMW" target="_blank" rel="noopener">WhatsApp Dan</a>
+      <a class="ph-contact-link ph-nav-find" href="finder/">Find a car</a>
+      <a class="ph-contact-link ph-nav-contact" href="index.html#contact-form">Contact</a>
       <button class="ph-menu-btn" id="phMenuBtn" aria-label="Open menu" aria-expanded="false" onclick="phOpenDrawer()">
         <span></span><span></span>
       </button>
@@ -94,7 +95,8 @@
   <button class="ph-drawer-close" onclick="phCloseDrawer()" aria-label="Close menu">Close</button>
   <div class="ph-drawer-inner">
     <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
+      <a href="finder/">Find a car</a>
+      <a href="index.html#contact-form">Contact Dan</a>
     </nav>
     <p class="ph-drawer-label">Stock</p>
     <nav class="ph-drawer-stock" aria-label="Stock">
@@ -102,17 +104,9 @@
       <a href="new-cars.html">New Car Stock<span aria-hidden="true">&rarr;</span></a>
       <a href="todays-offers.html">Today&rsquo;s offers<span aria-hidden="true">&rarr;</span></a>
     </nav>
-    <p class="ph-drawer-label">Four ways in</p>
-    <nav aria-label="Doorways">
-      <a href="finder/">Find my BMW</a>
-      <a href="ev.html">Electric Daily</a>
-      <a href="appraisal.html">Value your car</a>
-      <a href="service.html">In for service</a>
-    </nav>
-    <p class="ph-drawer-label">Practical</p>
+    <p class="ph-drawer-label">Also</p>
     <nav aria-label="Practical pages">
       <a href="current-opportunities.html">Current Opportunities</a>
-      <a href="current-opportunities.html#protection">Protect my BMW</a>
       <a href="https://cal.com/danbmwruxley/bmw-ruxley-appointment-with-dan-in-sales" target="_blank" rel="noopener">Book an appointment <small>opens cal.com</small></a>
     </nav>
   </div>
@@ -138,56 +132,62 @@
         </div>
         <h1>Your <em>inside</em><br/>BMW guy.</h1>
         <p class="hq-sub">Friendly, easygoing and genuinely in love with cars. I&rsquo;m your contact inside BMW, and from purchase to handover, you&rsquo;ll deal with me.</p>
+        <div class="hq-find">
+          <h2>Find a car</h2>
+          <p>Search every new and approved used BMW in stock by budget, model and what matters to you.</p>
+          <a class="btn-fill hq-find-btn" id="hqFind" href="finder/">Find a car<span aria-hidden="true"> &rarr;</span></a>
+        </div>
         <ul class="hq-ticks">
           <li>New and approved used</li>
           <li>No pressure, just an honest chat about cars</li>
           <li>I often hear about cars before they&rsquo;re listed</li>
         </ul>
-        <p class="hq-review">&ldquo;Dan and Chloe were extremely helpful and professional. We were given a wide range of options from Dan with regards to buying / keeping our existing vehicle.&rdquo; <cite>Customer review via Hedin Ruxley BMW, September 2026</cite></p>
-        <a class="btn-fill hq-wa" href="https://wa.me/447827138197?text=Hi%20Dan%2C%20I%27d%20like%20to%20talk%20about%20a%20BMW" target="_blank" rel="noopener">Message Dan on WhatsApp</a>
-        <a class="btn-quiet hq-call" href="tel:+442082958552">Or call Dan on 020 8295 8552</a>
-        <p class="hq-reply">I reply within 3 hours, Tuesday to Saturday, and within 24 hours otherwise.</p>
+        <p class="hq-review">&ldquo;The whole process from test drive, to purchase and through handover was amazingly smooth and well executed. Dan and Chloe were extremely supportive and answered any questions I had&hellip;&rdquo; <cite>Customer review via Hedin Ruxley BMW, March 2026</cite></p>
       </div>
 
-      <div class="hq-card" id="quick">
+      <div class="hq-card" id="contact-form"><span id="quick"></span>
         <form id="hqForm" novalidate>
-          <h2>Start here. It takes 30 seconds.</h2>
-          <p class="hq-card-sub">Five quick things and it comes straight to me.</p>
-          <label>First name<input id="hqName" name="name" autocomplete="given-name" required/></label>
-          <label>Mobile<input id="hqPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required/></label>
-          <label>Email<input id="hqEmail" name="email" type="email" autocomplete="email" required/></label>
-          <fieldset><legend>What are you looking for?</legend>
-            <div class="hq-chips">
-              <label class="hq-chip"><input type="radio" name="hqWant" value="used" required/><span>Approved used</span></label>
-              <label class="hq-chip"><input type="radio" name="hqWant" value="new"/><span>Brand new</span></label>
-              <label class="hq-chip"><input type="radio" name="hqWant" value="either"/><span>Not sure yet</span></label>
-            </div>
-          </fieldset>
-          <fieldset><legend>A car to part exchange?</legend>
-            <div class="hq-chips">
-              <label class="hq-chip"><input type="radio" name="hqPx" value="yes" required/><span>Yes</span></label>
-              <label class="hq-chip"><input type="radio" name="hqPx" value="no"/><span>No</span></label>
-              <label class="hq-chip"><input type="radio" name="hqPx" value="maybe"/><span>Maybe</span></label>
-            </div>
-          </fieldset>
+          <h2>Message Dan at Ruxley BMW</h2>
+          <p class="hq-card-sub">Tell me what you&rsquo;re after and it comes straight to me. Phone or email, whichever you prefer.</p>
+          <label>Name<input id="hqName" name="name" autocomplete="name" maxlength="40" required/></label>
+          <label>Phone<input id="hqPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"/></label>
+          <label>Email<input id="hqEmail" name="email" type="email" autocomplete="email"/></label>
+          <label>What are you after?
+            <select id="hqWant" name="want" required>
+              <option value="" selected disabled>Choose one</option>
+              <option value="new">A new BMW</option>
+              <option value="used">An approved used BMW</option>
+              <option value="electric">An electric BMW</option>
+              <option value="px">Part exchange or a valuation</option>
+              <option value="other">Something else</option>
+            </select>
+          </label>
+          <label class="hq-check" id="hqPxTogRow" hidden><input type="checkbox" id="hqPxTog"/><span>I have a car to part exchange</span></label>
           <div class="hq-px" id="hqPxBox" hidden>
-            <label>Your car&rsquo;s reg<input id="hqPxReg" name="px_reg" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB12 CDE"/></label>
+            <label>Your car&rsquo;s reg (optional)<input id="hqPxReg" name="px_reg" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB12 CDE"/></label>
             <div id="hqPxCard" aria-live="polite"></div>
-            <label>Approx mileage<input id="hqPxMiles" name="px_mileage" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="e.g. 32000"/></label>
+            <label>Approx mileage (optional)<input id="hqPxMiles" name="px_mileage" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="e.g. 32000"/></label>
             <p class="hq-px-note" id="hqPxNote" hidden></p>
+            <p class="hq-px-note">I&rsquo;ll text you a realistic range for your car.</p>
           </div>
+          <label>Message (optional)<textarea id="hqMsg" name="message" rows="3" maxlength="1000"></textarea></label>
+          <label class="hq-check"><input type="checkbox" id="hqConsent" name="consent" required/><span>Dan of Dan Sells, Sidcup can reply to me about this car by WhatsApp, phone or text.</span></label>
           <input type="text" id="hqGotcha" name="_gotcha" tabindex="-1" autocomplete="off" class="hq-hp" aria-hidden="true"/>
           <p class="hq-err" id="hqErr" role="alert" hidden></p>
           <button class="btn-fill hq-send" type="submit" id="hqSend">Send to Dan</button>
           <p class="hq-reply">I reply within 3 hours, Tuesday to Saturday, and within 24 hours otherwise.</p>
           <p class="hq-small">Only I see this, and I only use it to help with your car. <a href="privacy.html">Privacy</a>.</p>
+          <div class="hq-alt" aria-label="Other ways to reach Dan">
+            <a class="btn-quiet hq-wa" href="https://wa.me/447827138197?text=Hi%20Dan%2C%20I%27d%20like%20to%20talk%20about%20a%20BMW" target="_blank" rel="noopener">WhatsApp Dan</a>
+            <a class="btn-quiet hq-call" href="tel:+442082958552">Call Dan on 020 8295 8552</a>
+          </div>
         </form>
         <div class="hq-done" id="hqDone" hidden tabindex="-1">
           <p class="hq-tick" aria-hidden="true">&#10003;</p>
           <h2 id="hqDoneH">Thanks. I&rsquo;ll be in touch shortly.</h2>
           <p class="hq-reply" id="hqDoneReply">I reply within 3 hours, Tuesday to Saturday, and within 24 hours otherwise. Dan</p>
-          <p>Want to find a car that suits you while you wait? Tell me a little more and I&rsquo;ll match you to real cars in our stock. About two minutes, one tap at a time.</p>
-          <a class="btn-fill hq-go" id="hqGo" href="find-my-bmw.html?from=home">Find a car that suits me</a>
+          <p>Want to look at cars while you wait?</p>
+          <a class="btn-fill hq-go" id="hqGo" href="finder/">Find a car</a>
           <a class="btn-quiet" id="hqWa" href="https://wa.me/447827138197" target="_blank" rel="noopener">Or message me on WhatsApp</a>
         </div>
       </div>
@@ -211,87 +211,24 @@
       <span class="plabel accent reveal">In their words</span>
       <div class="quote-list mt-40">
         <div class="quote-block reveal">
-          <blockquote>&ldquo;Dan and Chloe were extremely helpful and professional. We were given a wide range of options from Dan with regards to buying / keeping our existing vehicle.&rdquo;</blockquote>
-          <cite>Customer review via Hedin Ruxley BMW, September 2026</cite>
+          <blockquote>&ldquo;The whole process from test drive, to purchase and through handover was amazingly smooth and well executed. Dan and Chloe were extremely supportive and answered any questions I had&hellip;&rdquo;</blockquote>
+          <cite>Customer review via Hedin Ruxley BMW, March 2026</cite>
         </div>
         <div class="quote-block reveal">
           <blockquote>&ldquo;The service was efficient, friendly and helpful. Dan and Chloe were great to deal with. The transition from old car to new was exceptionally easy&hellip;&rdquo;</blockquote>
           <cite>Customer review via Hedin Ruxley BMW, July 2026</cite>
         </div>
         <div class="quote-block reveal">
-          <blockquote>&ldquo;The whole process from test drive, to purchase and through handover was amazingly smooth and well executed. Dan and Chloe were extremely supportive and answered any questions I had&hellip;&rdquo;</blockquote>
-          <cite>Customer review via Hedin Ruxley BMW, March 2026</cite>
-        </div>
-        <div class="quote-block reveal">
           <blockquote>&ldquo;An excellent experience when purchasing my BMW at Hedin Ruxley. Dan Cane was very professional, knowledgeable and helpful when placing the order for my vehicle&hellip;&rdquo;</blockquote>
           <cite>Customer review via Hedin Ruxley BMW, January 2026</cite>
+        </div>
+        <div class="quote-block reveal">
+          <blockquote>&ldquo;Dan and Chloe were extremely helpful and professional. We were given a wide range of options from Dan with regards to buying / keeping our existing vehicle.&rdquo;</blockquote>
+          <cite>Customer review via Hedin Ruxley BMW, September 2026</cite>
         </div>
       </div>
       <p class="ph-chloe reveal">I do your handover myself, start to finish, so you are never left guessing who to ask.</p>
       <p class="prose-note mt-40 reveal"><a href="https://www.hedinautomotiveruxleybmw.co.uk/about-us/customer-reviews/" target="_blank" rel="noopener" style="color:var(--accent)">See more reviews</a></p>
-    </div>
-  </section>
-
-  <!-- PRACTICAL MATTERS -->
-  <section class="band" id="doorways" aria-label="Where to start">
-    <div class="wrap">
-      <div class="reveal">
-        <span class="plabel accent">Where would you like to start?</span>
-        <h2>Five doorways. No wrong one.</h2>
-        <p class="measure" style="margin-bottom:clamp(36px,6vw,56px)">Each one takes a few unhurried minutes, and everything you tell me comes straight to me, no one else. And nothing gets sent until you decide it should.</p>
-      </div>
-      <div class="doorways reveal">
-        <a class="doorway" href="finder/">
-          <div class="doorway-row">
-            <span class="doorway-num">01</span>
-            <div class="doorway-body">
-              <h3>Find my BMW</h3>
-              <p>Tell me a bit about how you live and what you need from a car, and I will do the hunting for you. Just a short brief, entirely at your own pace.</p>
-            </div>
-            <span class="doorway-go">Match me to real cars</span>
-          </div>
-        </a>
-        <a class="doorway" href="ev.html">
-          <div class="doorway-row">
-            <span class="doorway-num">02</span>
-            <div class="doorway-body">
-              <h3>Electric Daily</h3>
-              <p>I do serious miles in electric and it just works. The honest picture on running costs, charging and living with an electric BMW day to day.</p>
-            </div>
-            <span class="doorway-go">See what switching saves you</span>
-          </div>
-        </a>
-        <a class="doorway" href="appraisal.html">
-          <div class="doorway-row">
-            <span class="doorway-num">03</span>
-            <div class="doorway-body">
-              <h3>Value your car</h3>
-              <p>Let's start a proper conversation about the car you have now. A realistic figure from someone who will actually stand behind it.</p>
-            </div>
-            <span class="doorway-go">Get my free valuation</span>
-          </div>
-        </a>
-        <a class="doorway" href="alerts.html?from=home">
-          <div class="doorway-row">
-            <span class="doorway-num">04</span>
-            <div class="doorway-body">
-              <h3>Tell me when it arrives</h3>
-              <p>Waiting for a particular BMW, or a spec you will not do without? Set an alert and I will let you know when one comes into stock.</p>
-            </div>
-            <span class="doorway-go">Set my alert</span>
-          </div>
-        </a>
-        <a class="doorway" href="service.html">
-          <div class="doorway-row">
-            <span class="doorway-num">05</span>
-            <div class="doorway-body">
-              <h3>In for service?</h3>
-              <p>Car booked in with us? It is a natural moment for a relaxed chat about what might come next. Only if you fancy one.</p>
-            </div>
-            <span class="doorway-go">Book a word with Dan</span>
-          </div>
-        </a>
-      </div>
     </div>
   </section>
 
