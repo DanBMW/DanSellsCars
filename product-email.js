@@ -48,7 +48,7 @@
     var missing = PRODUCTS.filter(function (p) { return bought.indexOf(p.id) < 0; });
     var dl = deadline(d.orderDate);
     var h = '<p>Hi ' + name + ',</p><p>Hope you\'re keeping well!</p>\n<p>' + (stage === "point_of_sale"
-      ? 'Thank you so much for your order of your new ' + carH + ', it was lovely speaking with you today. I have handed your details to our handover team, who will be in touch very shortly to arrange your handover (if you haven\'t already booked it in!).'
+      ? 'Thank you so much for your order of your new ' + carH + ', it was lovely speaking with you today. I will be in touch very shortly to arrange your handover (if you haven\'t already booked it in!). I will do the handover myself, walking you through the car, setting up the My BMW app and connectivity, and pairing your phone.'
       : 'It was lovely speaking with you earlier today. I hope you\'re enjoying your new ' + carH + ' and getting settled in with everything! If you need a second handover, please do let me know and I will be happy to assist.') + '</p>\n';
     var subject;
     if (!missing.length) {

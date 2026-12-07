@@ -6,6 +6,8 @@ const base = { email: "james@example.com", firstName: "James", car: "BMW 1 Serie
 const ref0 = fs.readFileSync("/workspace/hedin-products/test-email-sergio.html", "utf8").match(/<tr><td>\n([\s\S]*)<\/td><\/tr><\/table><\/td><\/tr><\/table>/)[1];
 // 2 Nov 2026: product copy reworded without hyphens (site rule: no dashes in visible copy)
 const DEHY = [["three-year","three year"],["5-star","5 star"],["high-gloss","high gloss"],["in-house","in house"],["no-claims","no claims"],["new-for-old","new for old"],["manufacturer-specification","manufacturer specification"]];
+// 7 Dec 2026: Dan does every handover himself, so the email no longer mentions a handover team
+DEHY.push(["I have handed your details to our handover team, who will be in touch very shortly to arrange your handover (if you haven't already booked it in!).", "I will be in touch very shortly to arrange your handover (if you haven't already booked it in!). I will do the handover myself, walking you through the car, setting up the My BMW app and connectivity, and pairing your phone."]);
 const ref = DEHY.reduce((t, [a, b]) => t.split(a).join(b), ref0).replace(/<p>Kind regards,[\s\S]*$/, "<p>Kind regards,</p>");
 const r0 = PE.build({ ...base, bought: [] });
 assert.strictEqual(r0.html.replace(NOTE + "\n", "").match(/<tr><td>\n([\s\S]*)<\/td><\/tr><\/table><\/td><\/tr><\/table>/)[1], ref, "matches test email");
