@@ -110,7 +110,7 @@
     if (r.max_miles > 0) { avail += W.mileage; var mi = ns ? 0 : miles(car);
       if (mi == null) { got += W.mileage * 0.5; }
       else if (mi > r.max_miles) no('Over your mileage limit');
-      else { got += W.mileage * (0.6 + 0.4 * (1 - mi / r.max_miles)); why.push(ns ? 'Brand new' : mi < 1000 ? 'Delivery miles' : 'Under ' + Math.ceil(r.max_miles / 1000) + 'k miles'); } }
+      else { got += W.mileage * (0.6 + 0.4 * (1 - mi / r.max_miles)); why.push(ns ? 'Brand new' : mi < 1000 ? 'Under 1,000 miles' : 'Under ' + Math.ceil(r.max_miles / 1000) + 'k miles'); } }
 
     done('Mileage');
     snap();

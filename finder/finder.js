@@ -13,7 +13,7 @@
 
   /* ---------- requirements ---------- */
   var DEF = { budget_type: 'monthly', monthly_gbp: 450, cash_gbp: 30000, flexible: false, body: [], body_must: false, fuel: [], fuel_must: false,
-    models: [], models_must: false, specs: [], specs_must: [], year_from: 0, max_miles: 0, new_used: 'either', postcode: '', radius: 25 };
+    models: [], models_must: false, specs: [], specs_must: [], year_from: 0, max_miles: 0, new_used: 'either', deposit_gbp: null };
   var R = Object.assign({}, DEF, store('dsf_req_v1') || {});
   function fromQuery() { try { var q = new URLSearchParams(location.search).get('s'); if (q) { R = Object.assign({}, DEF, JSON.parse(decodeURIComponent(escape(atob(q))))); return true; } } catch (e) {} return false; }
   var fromLink = fromQuery();
@@ -40,7 +40,8 @@
     var det = getJSON('automation/car-details.json').then(function (d) { window.ctDetails = d; }).catch(function () { window.ctDetails = null; });
     var arr = getJSON('automation/stock-arrivals.json').catch(function () { return null; });
     getJSON('automation/car-descriptions.json').then(function (d) { window.ctDesc = d; }).catch(function () {});
-    return Promise.all([used, ns, det, arr]).then(function (a) { S.cars = a[0].concat(a[1]); if (a[3] && M.stampArrivals) M.stampArrivals(a[0], a[3]); M.stampEstimates(S.cars); S.ready = true; });
+    var lad = getJSON('automation/stock-finance-ladder.json').then(function (d) { LAD = d || {}; }).catch(function () { LAD = {}; });
+    return Promise.all([used, ns, det, arr, lad]).then(function (a) { a[0].forEach(function (c) { c._fin0 = c.finance; }); S.cars = a[0].concat(a[1]); applyDeposit(true); if (a[3] && M.stampArrivals) M.stampArrivals(a[0], a[3]); M.stampEstimates(S.cars); S.ready = true; });
   }
 
   /* ---------- requirement UI ---------- */
@@ -79,7 +80,7 @@
     caps();
     $('#bodyMust').checked = !!R.body_must; $('#fuelMust').checked = !!R.fuel_must; $('#modelMust').checked = !!R.models_must;
     var ys = $('#yearFrom'); if (ys.options.length < 3) { var y0 = new Date().getFullYear(); for (var y = y0; y >= y0 - 9; y--) ys.insertAdjacentHTML('beforeend', '<option value="' + y + '">' + y + ' or newer</option>'); }
-    ys.value = R.year_from || ''; $('#maxMiles').value = R.max_miles || ''; $('#postcode').value = R.postcode || ''; $('#radius').value = R.radius || 25;
+    ys.value = R.year_from || ''; $('#maxMiles').value = R.max_miles || ''; $('#deposit').value = R.deposit_gbp != null ? R.deposit_gbp : '';
     liveCount();
   }
   function liveCount() {
@@ -105,8 +106,7 @@
     [['#bodyMust', 'body_must'], ['#fuelMust', 'fuel_must'], ['#modelMust', 'models_must']].forEach(function (p) { $(p[0]).addEventListener('change', function () { R[p[1]] = this.checked; saveR(); liveCount(); }); });
     $('#yearFrom').addEventListener('change', function () { R.year_from = +this.value || 0; saveR(); liveCount(); });
     $('#maxMiles').addEventListener('change', function () { R.max_miles = +this.value || 0; saveR(); liveCount(); });
-    $('#radius').addEventListener('change', function () { R.radius = +this.value; saveR(); distance(); });
-    $('#postcode').addEventListener('change', function () { R.postcode = this.value.trim().toUpperCase(); saveR(); distance(); });
+    $('#deposit').addEventListener('input', function () { var d = this.value.replace(/[^\d]/g, ''); if (this.value !== d) this.value = d; R.deposit_gbp = d === '' ? null : Math.min(+d, 9999999); saveR(); applyDeposit(); liveCount(); });
     $('#moreSpecs').addEventListener('click', function () { showAll.specs = !showAll.specs; caps(); });
     $('#moreModels').addEventListener('click', function () { showAll.models = !showAll.models; caps(); });
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { caps(); placeFab(); }, 120); });
@@ -127,21 +127,18 @@
     return a.top >= b.top && a.bottom <= b.bottom && a.right <= g.left && g.height <= 70; }
   window.addEventListener('scroll', function () { placeFab(); }, { passive: true });
   function barSpace() { var b = $('.sticky-go'); if (b) document.documentElement.style.setProperty('--bar-h', b.offsetHeight + 'px'); }
-  /* distance to Sidcup from a postcode (postcodes.io, public, no key). It never filters cars: Dan hands every car over in Sidcup. */
-  var DIST = null;
-  function distance() {
-    var pc = (R.postcode || '').replace(/\s+/g, ''), h = CFG.HOME || { name: 'Sidcup', lat: 51.4263, lon: 0.1037 };
-    if (pc.length < 2) { DIST = null; $('#distHint').textContent = 'Every car is handed over by Dan in Sidcup, and delivery can be arranged.'; return; }
-    var u = pc.length >= 5 ? 'https://api.postcodes.io/postcodes/' + encodeURIComponent(pc) : 'https://api.postcodes.io/outcodes/' + encodeURIComponent(pc);
-    fetch(u).then(function (r) { return r.json(); }).then(function (d) { var x = d && d.result; if (!x || x.latitude == null) throw 0;
-      var R2 = 3958.8, t = Math.PI / 180, dl = (x.latitude - h.lat) * t, dn = (x.longitude - h.lon) * t;
-      var a = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(h.lat * t) * Math.cos(x.latitude * t) * Math.sin(dn / 2) * Math.sin(dn / 2);
-      DIST = Math.round(2 * R2 * Math.asin(Math.sqrt(a)));
-      $('#distHint').textContent = DIST <= (R.radius || 25) ? 'Sidcup is about ' + DIST + ' miles from you, inside your range. Every car is handed over there.' : 'Sidcup is about ' + DIST + ' miles from you, further than you would like to travel. Dan can arrange delivery to your door.';
-    }).catch(function () { DIST = null; $('#distHint').textContent = 'We could not find that postcode. Every car is handed over by Dan in Sidcup, and delivery can be arranged.'; });
-  }
-
-  /* ---------- results ---------- */
+  /* The deposit box. A used car's monthly is the lender's own at that deposit: an exact rung from
+     stock-finance-ladder.json verbatim, or between rungs the lender's own line (dsfinance.js, the
+     same rule stock.html keeps). Past the most the lender will take, or with no ladder for the car,
+     it keeps its standard example, whose own deposit is stated in it. Blank = the standard example.
+     Brand new cars keep BMW's own quote, which is on BMW's fixed deposit. */
+  var LAD = {};
+  function applyDeposit(quiet) { var d = R.deposit_gbp, F = window.dsFin;
+    S.cars.forEach(function (c) { if (c.kind !== 'used') return; var f0 = c._fin0;
+      if (d == null || !f0 || !F) { c.finance = f0; return; }
+      var f = F.at(f0, LAD[c.listing_id], d);
+      c.finance = f ? Object.assign({}, f0, f, { representative_example: F.repExample(f), at_deposit: true }) : f0; });
+    S.rankKey = null; if (!quiet && !$('#viewRes').hidden && S.ready) showResults({ keep: true }); }
   function monthlyOf(c) { var f = M.finance(c); return f ? c.finance.monthly : null; }
   function carTitle(c) { return c.kind === 'new_stock' ? (c.description ? 'BMW ' + String(c.description).replace(/^BMW\s+/i, '') : c.model) : c.model; }
   function carMeta(c) { if (c.kind === 'new_stock') return ['Brand new', c.colour, c.fuel, c.lead_min != null ? 'Ready in ' + (c.lead_min === c.lead_max ? c.lead_min : c.lead_min + ' to ' + c.lead_max) + ' weeks' : ''].filter(Boolean).join(' \u00b7 ');
@@ -159,13 +156,14 @@
     if (by) a.sort(function (p, q) { return by(p) - by(q); }); return a; }
   function summary() { var r = req(), o = [];
     if (FS.hasBudget(r)) o.push(['Up to ' + (r.budget_type === 'cash' ? gbp(r.cash_gbp) : gbp(r.monthly_gbp) + ' a month'), 0]); else o.push(['Any budget', 0]);
+    if (r.budget_type === 'monthly' && R.deposit_gbp != null) o.push([gbp(R.deposit_gbp) + ' deposit', 0]);
     r.body.forEach(function (b) { o.push([FS.BODY_LABEL[b], r.body_must]); }); r.fuel.forEach(function (f) { o.push([FS.FUEL_LABEL[f], r.fuel_must]); });
     r.models.forEach(function (m) { o.push([m, r.models_must]); }); r.specs.forEach(function (k) { o.push([FS.specLabel(k), r.specs_must.indexOf(k) !== -1]); });
     if (r.year_from) o.push([r.year_from + ' or newer', 1]); if (r.max_miles) o.push(['Under ' + Number(r.max_miles).toLocaleString('en-GB') + ' miles', 1]);
     if (r.new_used !== 'either') o.push([r.new_used === 'new' ? 'Brand new' : 'Used', 1]); return o; }
   /* ONE ranking for the page and Revvy: the results, the go button, the car sheet and Revvy all read this, so a car
      shows the same match % everywhere. It is recomputed only when the search or the stock changes. */
-  function rankNow() { var r = req(), k = FS.searchKey(r) + '|' + S.cars.length;
+  function rankNow() { var r = req(), k = FS.searchKey(r) + '|' + S.cars.length + '|' + (R.deposit_gbp != null ? R.deposit_gbp : '');
     if (S.rankKey !== k) { S.rankRes = FS.rank(S.cars, r); S.rankKey = k; } return S.rankRes; }
   function entryFor(c) { var l = rankNow().list; for (var i = 0; i < l.length; i++) if (l[i].car === c) return l[i]; return null; }
   function showResults(opts) {
@@ -185,9 +183,13 @@
   function cardHTML(x, i) { var c = x.car, s = x.s, ph = img(c);
     var chips = s.why.slice(0, 4).map(function (w) { return '<span>' + esc(w) + '</span>'; }).concat(s.miss.slice(0, 2).map(function (w) { return '<span class="miss">' + esc(w) + '</span>'; }), s.notes.slice(0, 1).map(function (w) { return '<span class="u">' + esc(w) + '</span>'; })).join('');
     var badge = c.kind === 'new_stock' ? '<span class="badge new">Brand new</span>' : (M.justArrived && M.justArrived(c) ? '<span class="badge">Just arrived</span>' : '');
-    return '<li class="car" data-id="' + esc(c.id || c.reg) + '" tabindex="0"><div class="ph' + (ph ? '' : ' noimg') + '"' + (ph ? ' style="background-image:url(\'' + esc(ph) + '\')"' : '') + '>' + (ph ? '' : 'Photos coming soon') + badge + ringHTML(s.pct) + '<span class="rank">#' + (i + 1) + '</span></div>' +
+    return '<li class="car" data-id="' + esc(c.id || c.reg) + '" tabindex="0"><div class="ph' + (ph ? '' : ' noimg') + '"' + (ph ? ' style="background-image:url(\'' + esc(ph) + '\')"' : '') + '>' + (ph ? '' : '<span class="nophoto">Photos coming soon</span>') + badge + ringHTML(s.pct) + '<span class="rank">#' + (i + 1) + '</span></div>' +
       '<div class="cb"><h3>' + nb(carTitle(c)) + '</h3><p class="meta">' + esc(carMeta(c)) + '</p>' + priceHTML(c, s) + '<div class="why">' + chips + '</div></div></li>'; }
-  function drawCards() { var l = sorted(S.list); $('#cards').innerHTML = l.slice(0, S.shown).map(cardHTML).join(''); $('#moreCars').hidden = l.length <= S.shown; }
+  function drawCards() { var l = sorted(S.list); $('#cards').innerHTML = l.slice(0, S.shown).map(cardHTML).join(''); $('#moreCars').hidden = l.length <= S.shown; checkPhotos($('#cards')); }
+  // A photo address can be dead (Hedin re-process pictures) or the car not photographed yet: show words, never a blank box.
+  window.dsGalCheck = function () { var g = $('#dGal'); if (g && !g.querySelector('img')) g.innerHTML = '<div class="nophoto gal">Photos coming soon</div>'; };
+  function noPhoto(el) { el.classList.add('noimg'); el.style.backgroundImage = ''; if (!el.querySelector('.nophoto')) el.insertAdjacentHTML('afterbegin', '<span class="nophoto">Photos coming soon</span>'); }
+  function checkPhotos(root) { root.querySelectorAll('.ph').forEach(function (el) { var m = /url\(['"]?(.*?)['"]?\)/.exec(el.style.backgroundImage || ''); if (!m) { noPhoto(el); return; } var i = new Image(); i.onerror = function () { noPhoto(el); }; i.onload = function () { if (!i.naturalWidth) noPhoto(el); }; i.src = m[1]; }); }
   function drawNone(res) { var box = $('#none'); if (res.list.length) { box.hidden = true; return; }
     var outs = Object.keys(res.out).sort(function (a, b) { return res.out[b] - res.out[a]; }).slice(0, 4);
     box.hidden = false; box.innerHTML = '<h3>Close, but not quite</h3><p>These are the things ruling cars out:</p><ul>' + outs.map(function (o) { return '<li>' + esc(o) + ' (' + res.out[o] + ' cars)</li>'; }).join('') + '</ul>' +
@@ -216,14 +218,14 @@
     return '<a class="c-wa" target="_blank" rel="noopener" data-lead="whatsapp" href="' + waHref(c, s) + '">' + WA_SVG + 'WhatsApp Dan about this car</a>' +
       '<div class="row"><a target="_blank" rel="noopener" data-lead="call" href="' + callHref(c) + '">Book a call</a><button type="button" data-lead="enquiry" data-enq="' + esc(c.id || c.reg) + '">Send an enquiry</button></div>' +
       '<a class="c-tel" href="tel:+442082958552">Call Dan on 020 8295 8552</a>' +
-      '<p class="cta-note">Dan of Dan Sells, Sidcup replies to every message personally, within 3 hours Tuesday to Saturday and within 24 hours otherwise. From purchase to handover, you&rsquo;ll deal with Dan.</p>'; }
+      '<p class="cta-note">Dan at Hedin Ruxley BMW replies to every message personally, within 3 hours Tuesday to Saturday and within 24 hours otherwise. From purchase to handover, you&rsquo;ll deal with Dan.</p>'; }
 
   /* ---------- car detail ---------- */
   function findCar(id) { for (var i = 0; i < S.cars.length; i++) if ((S.cars[i].id || S.cars[i].reg) === id) return S.cars[i]; return null; }
   function openCar(id) {
     var c = findCar(id); if (!c) return; var e = entryFor(c), s = e ? e.s : FS.score(c, req()); S.open = { car: c, s: s };
     var pics = (c.images && c.images.length ? c.images : [img(c)]).filter(Boolean);
-    $('#dGal').innerHTML = pics.length ? pics.slice(0, 12).map(function (u, i) { return '<img src="' + esc(u) + '" alt="' + esc(carTitle(c)) + ' photo ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + '/>'; }).join('') : '';
+    $('#dGal').innerHTML = pics.length ? pics.slice(0, 12).map(function (u, i) { return '<img src="' + esc(u) + '" alt="' + esc(carTitle(c)) + ' photo ' + (i + 1) + '"' + (i ? ' loading="lazy"' : '') + ' onerror="this.remove();dsGalCheck()"/>'; }).join('') : ''; dsGalCheck();
     $('#dGal').hidden = !pics.length;
     $('#dTitle').innerHTML = nb(carTitle(c)); $('#dMeta').textContent = carMeta(c); $('#dRing').outerHTML = '<div id="dRing">' + ringHTML(s.pct, 'big') + '</div>';
     var m = monthlyOf(c);
@@ -233,7 +235,7 @@
       return '<tr><td><b>' + esc(p.label) + '</b>' + (p.text ? ' \u00b7 ' + esc(p.text) : '') + '<span class="bar"><i style="width:' + w + '%"></i></span></td><td>' + (Math.round(p.got * 10) / 10) + ' of ' + p.max + '</td></tr>'; });
     $('#dBreak').innerHTML = rows.length ? rows.join('') + '<tr class="tot"><td>Match</td><td>' + s.pct + '%</td></tr>' : '<tr><td>Set a budget or a must have and we will score this car against it.</td><td></td></tr>';
     $('#dNotes').innerHTML = s.notes.map(function (n) { return '<p class="note">' + esc(n) + '. Dan will check this for you.</p>'; }).join('');
-    var f = [['Year', c.kind === 'new_stock' ? 'Brand new' : c.year], ['Mileage', c.kind === 'new_stock' ? 'Delivery miles' : (c.mileage_miles != null ? Number(c.mileage_miles).toLocaleString('en-GB') + ' miles' : c.mileage)], ['Fuel', c.fuel], ['Gearbox', c.gearbox || c.transmission], ['Body', window.dsStock.stockBodyLabel(c)], ['Colour', c.colour], ['Power', c.power], ['Seats', c.seats], ['Drive', c.drive ? String(c.drive).replace(/([a-z])([A-Z])/g, '$1 $2') : ''], ['Trim', c.trim]];
+    var f = [['Year', c.kind === 'new_stock' ? 'Brand new' : c.year], ['Mileage', c.kind === 'new_stock' ? 'Brand new' : (c.mileage_miles != null ? Number(c.mileage_miles).toLocaleString('en-GB') + ' miles' : c.mileage)], ['Fuel', c.fuel], ['Gearbox', c.gearbox || c.transmission], ['Body', window.dsStock.stockBodyLabel(c)], ['Colour', c.colour], ['Power', c.power], ['Seats', c.seats], ['Drive', c.drive ? String(c.drive).replace(/([a-z])([A-Z])/g, '$1 $2') : ''], ['Trim', c.trim]];
     $('#dFacts').innerHTML = f.filter(function (x) { return x[1]; }).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('');
     var det = c.kind === 'new_stock' ? { equipment: (c.standard || []).concat(c.options || []) } : (window.ctDetails || {})[c.listing_id];
     var kit = det && det.equipment ? det.equipment.filter(function (x) { return !window.ctBrand || !window.ctBrand.BANNED.test(x); }) : [];
@@ -259,7 +261,7 @@
   function answers(r) { return { pay: r.flexible ? 'monthly' : r.budget_type, mo: !r.flexible && r.budget_type === 'monthly' ? r.monthly_gbp : undefined, cash: !r.flexible && r.budget_type === 'cash' ? r.cash_gbp : undefined,
     fuel: r.fuel.slice(), body: r.body.map(function (b) { return G_BODY[b]; }).filter(Boolean).slice(0, 1), body_must: !!r.body_must && r.body.length === 1, interest: r.new_used === 'either' ? 'both' : r.new_used,
     /* finder extras: ignored by today's funnel-lead, stored once the backend change is in */
-    models: r.models.slice(), models_must: r.models_must ? r.models.slice() : [], specs: r.specs.slice(), specs_must: r.specs_must.slice(), year_from: r.year_from || undefined, max_miles: r.max_miles || undefined, fuel_must: r.fuel_must ? r.fuel.slice() : [] }; }
+    models: r.models.slice(), models_must: r.models_must ? r.models.slice() : [], specs: r.specs.slice(), specs_must: r.specs_must.slice(), year_from: r.year_from || undefined, max_miles: r.max_miles || undefined, fuel_must: r.fuel_must ? r.fuel.slice() : [], deposit: r.budget_type === 'monthly' && R.deposit_gbp != null ? R.deposit_gbp : undefined }; }
   function leadPayloads(why, ct, c, extra) {
     var r = R, lead = 'DSF-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     var e = c ? entryFor(c) : null, s = c ? (e ? e.s : FS.score(c, req())) : null;
@@ -282,7 +284,7 @@
 
   /* ---------- enquiry form (Formspree, as SwipeToDrive). PREVIEW: never posted ---------- */
   function openEnq(id) { var c = findCar(id); S.enqCar = c; $('#eCar').textContent = c ? carTitle(c) + (c.kind !== 'new_stock' ? ', ' + M.normReg(c.reg) : '') : 'General enquiry'; $('#enqMsg').textContent = ''; openSheet('#enq'); }
-  var ENQ_CONSENT = 'Dan of Dan Sells, Sidcup can reply to me about this car by WhatsApp, phone or text.';
+  var ENQ_CONSENT = 'Dan at Hedin Ruxley BMW can reply to me about this car by WhatsApp, phone or text.';
   function sendEnq(e) { e.preventDefault(); var f = e.target, d = new FormData(f), c = S.enqCar;
     var ct = { name: String(d.get('name') || '').trim(), phone: String(d.get('phone') || '').replace(/\s+/g, ''), message: String(d.get('message') || ''), consent_text: ENQ_CONSENT, consent_at: new Date().toISOString() };
     /* optional part exchange: reg and rough mileage. Photos cannot ride the JSON lead path, so they go by WhatsApp once Dan replies. */
@@ -301,7 +303,7 @@
   var SKEY = 'dsf_saved_v1';
   function savedAll() { return store(SKEY) || []; }
   function savedPut(a) { store(SKEY, a); trackState(); }
-  var CONSENT = 'I agree that Dan of Dan Sells, Sidcup can contact me by WhatsApp or phone when a car that matches this search comes into stock. I can stop at any time by replying STOP on WhatsApp.';
+  var CONSENT = 'I agree that Dan at Hedin Ruxley BMW can contact me by WhatsApp or phone when a car that matches this search comes into stock. I can stop at any time by replying STOP on WhatsApp.';
   function matchIds(r, min) { return (FS.searchKey(r) === FS.searchKey(req()) ? rankNow() : FS.rank(S.cars, r)).list.filter(function (x) { return x.s.pct == null || x.s.pct >= min; }).map(function (x) { return x.car.id || x.car.reg; }); }
   function defaultLabel() { return FS.searchLabel(req()); }
   function openTrack() { $('#tLabel').value = defaultLabel(); $('#tSum').innerHTML = summary().map(function (x) { return '<span>' + esc(x[0]) + '</span>'; }).join('');
@@ -340,7 +342,7 @@
     if (CFG.PREVIEW) $('#pvRibbon').hidden = false;
     $('#topWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Dan, I am using Dan Sells Finder and would like some help.');
     $('#brokerLine').textContent = M.STD_BROKER;
-    bindReq(); drawReq(); placeFab(); if (R.postcode) distance();
+    bindReq(); drawReq(); placeFab();
     $('#cards').addEventListener('click', function (e) { var li = e.target.closest('.car'); if (li) openCar(li.dataset.id); });
     $('#cards').addEventListener('keydown', function (e) { if (e.key === 'Enter') { var li = e.target.closest('.car'); if (li) openCar(li.dataset.id); } });
     $('#moreCars').addEventListener('click', function () { S.shown += 12; drawCards(); });

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://cdne-cdn-prod-polaris-prod.azureedge.net" crossorigin/>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=sentient@400,500&f[]=satoshi@400,500,700&display=swap"/>
 <link rel="stylesheet" href="../swipe-drive/revvy-character.css?v=2"/>
-<link rel="stylesheet" href="finder.css?v=9"/>
+<link rel="stylesheet" href="finder.css?v=11"/>
 </head>
 <body>
 <div class="pv-ribbon" id="pvRibbon" hidden>Preview only. Nothing you enter here leaves this device.</div>
@@ -33,7 +33,7 @@
       <p class="eyebrow">BMW stock, matched to you</p>
       <h1>Tell us what matters.<br/><em>We rank every car for&nbsp;you.</em></h1>
       <p class="lede">Set your budget and must haves. Every car in Dan's live stock gets a match score, with the reasons shown. No sign up needed to look.</p>
-      <div class="hero-meta"><span id="stockCount" class="meta-n">Loading stock</span><span class="dot"></span><span>Updated daily</span><span class="dot"></span><span>Dan of Dan Sells, Sidcup</span></div>
+      <div class="hero-meta"><span id="stockCount" class="meta-n">Loading stock</span><span class="dot"></span><span>Updated daily</span><span class="dot"></span><span>Dan at Hedin Ruxley BMW</span></div>
       <button class="ask-revvy" id="heroRevvy" type="button"><span class="g-revvy" aria-hidden="true"></span>Rather chat? Ask Revvy to set it up for&nbsp;you</button>
     </div>
 
@@ -47,6 +47,9 @@
         <div class="range-row" id="budgetMonthly">
           <label for="monthly">Up to <output id="monthlyOut">£450</output> a month</label>
           <input type="range" id="monthly" min="150" max="2000" step="25" value="450"/>
+          <label class="dep" for="deposit">Deposit <span class="opt">optional</span>
+            <span class="dep-in"><span aria-hidden="true">&pound;</span><input id="deposit" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 3000" maxlength="7"/></span></label>
+          <p class="hint" id="depHint">Monthly figures are the lender&rsquo;s own at your deposit wherever they have quoted it. Other cars show their standard example, with its deposit.</p>
         </div>
         <div class="range-row" id="budgetCash" hidden>
           <label for="cash">Up to <output id="cashOut">£30,000</output></label>
@@ -95,12 +98,6 @@
         </div>
       </fieldset>
 
-      <fieldset class="card two">
-        <legend><span class="n">8</span>Where are you? <span class="opt">optional</span></legend>
-        <label>Postcode<input id="postcode" inputmode="text" autocapitalize="characters" placeholder="e.g. DA14 6"/></label>
-        <label>Happy to travel<select id="radius"><option value="10">Up to 10 miles</option><option value="25" selected>Up to 25 miles</option><option value="50">Up to 50 miles</option><option value="100">Up to 100 miles</option><option value="999">Any distance</option></select></label>
-        <p class="hint" id="distHint">Every car is handed over by Dan in Sidcup, and delivery can be arranged.</p>
-      </fieldset>
     </form>
 
     <div class="sticky-go">
@@ -167,7 +164,7 @@
           <label>Approx mileage<input name="px_miles" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="e.g. 32000"/></label>
           <p class="px-note">Dan will text you a realistic range for your car. Photos help: send a few on WhatsApp once he replies.</p>
         </fieldset>
-        <label class="tick sm"><input type="checkbox" name="consent" required/> Dan of Dan Sells, Sidcup can reply to me about this car by WhatsApp, phone or text.</label>
+        <label class="tick sm"><input type="checkbox" name="consent" required/> Dan at Hedin Ruxley BMW can reply to me about this car by WhatsApp, phone or text.</label>
         <button class="go" type="submit">Send enquiry</button>
         <p class="form-msg" id="enqMsg" role="status"></p>
       </form>
@@ -216,7 +213,7 @@
 
 <footer class="foot">
   <div class="foot-in">
-    <p><b>Dan Sells Finder</b> is run by Dan of Dan Sells, Sidcup, a BMW sales executive. Stock, prices and availability change daily and are confirmed by Dan before you buy.</p>
+    <p><b>Dan Sells Finder</b> is run by Dan, a BMW sales executive at Hedin Ruxley BMW. Stock, prices and availability change daily and are confirmed by Dan before you buy.</p>
     <p class="legal" id="brokerLine"></p>
     <p class="legal">Monthly figures are shown only with the lender's full representative example. Where there is no full example we say Ask for a quote. Finance subject to status, 18+, UK residents.</p>
     <p class="legal"><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></p>
@@ -230,7 +227,7 @@
 <script src="../swipe-drive/std-brand.js?v=2"></script>
 <script src="../swipe-drive/chat/persona.js?v=1"></script>
 <script src="finder-score.js?v=3"></script>
-<script src="finder.js?v=9"></script>
+<script src="finder.js?v=11"></script>
 <script src="finder-revvy.js?v=3"></script>
 <script src="../swipe-drive/revvy-character.js?v=2"></script>
 </body>

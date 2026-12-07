@@ -12,7 +12,7 @@
   }
   var FORM_URL = 'https://formspree.io/f/xqewleog';
   var LEAD_URL = 'https://dexqyqrbelmdjdhxaboq.supabase.co/functions/v1/funnel-lead';
-  var CONSENT = 'By pressing Send, you agree Dan of Dan Sells, Sidcup can contact you by WhatsApp, phone, text or email about your enquiry and cars that match.';
+  var CONSENT = 'By pressing Send, you agree Dan at Hedin Ruxley BMW can contact you by WhatsApp, phone, text or email about your enquiry and cars that match.';
   var WANT = { 'new': 'A new BMW', used: 'An approved used BMW', electric: 'An electric BMW', px: 'Part exchange or a valuation', other: 'Something else' };
   function want() { return $('hqWant').value; }
   function digits(p) { var d = String(p).replace(/\D/g, ''); if (d.indexOf('44') === 0) d = '0' + d.slice(2); return d; }

@@ -577,7 +577,6 @@
     L.push([c.colour, c.upholstery, c.transmission].filter(Boolean).join(', '));
     L.push('');
     L.push(o.price + ', ' + o.priceKind + '.');
-    if (o.weeks) L.push('Delivery ' + o.weeks + '.');
     L.push('');
     if (o.nq) {
       /* A payment in a caption carries the whole representative example, the

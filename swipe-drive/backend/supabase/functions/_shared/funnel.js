@@ -10,14 +10,14 @@ const SPEC = { heated: 'feat:heated', pano: 'feat:pano', hud: 'feat:hud', sound:
 const MILES = { u6: 5000, '6to10': 8000, '10to15': 12500, '15plus': 18000 };
 const WHEN = { now: 'now', month: 'month', quarter: 'quarter', browsing: 'browsing' };
 const COLOURS = ['Black', 'White', 'Grey', 'Silver', 'Blue', 'Red', 'Green'];
-export const CONSENT = "I agree that Dan of Dan Sells, Sidcup can contact me by WhatsApp, phone call or app notification when a car that matches my answers comes into stock. I can stop at any time by replying STOP on WhatsApp, or in SwipeToDrive under Me, Stock alerts.";
+export const CONSENT = "I agree that Dan at Hedin Ruxley BMW can contact me by WhatsApp, phone call or app notification when a car that matches my answers comes into stock. I can stop at any time by replying STOP on WhatsApp, or in SwipeToDrive under Me, Stock alerts.";
 /* SwipeToDrive guest (browse first, no account): the wording the guest ticked in the app, word for word (app.js CONSENT_GUEST) */
 export const CONSENT_GUEST = 'I agree that SwipeToDrive can contact me by WhatsApp, phone call, email or app notification about the cars I like, and when a car that matches my answers comes into stock. I can stop at any time by replying STOP on WhatsApp, or in SwipeToDrive under Me.';
 export const GUEST_SRC = 'swipetodrive-guest';
 /* Dan Sells Finder (finder/): the same guest lead, with the finder's own wording, word for word (finder/finder.js CONSENT and ENQ_CONSENT) */
 export const FINDER_SRC = 'dan-sells-finder';
-export const CONSENT_FINDER_ALERT = 'I agree that Dan of Dan Sells, Sidcup can contact me by WhatsApp or phone when a car that matches this search comes into stock. I can stop at any time by replying STOP on WhatsApp.';
-export const CONSENT_FINDER_ENQ = 'Dan of Dan Sells, Sidcup can reply to me about this car by WhatsApp, phone or text.';
+export const CONSENT_FINDER_ALERT = 'I agree that Dan at Hedin Ruxley BMW can contact me by WhatsApp or phone when a car that matches this search comes into stock. I can stop at any time by replying STOP on WhatsApp.';
+export const CONSENT_FINDER_ENQ = 'Dan at Hedin Ruxley BMW can reply to me about this car by WhatsApp, phone or text.';
 export function isGuestSrc(s) { return s === GUEST_SRC || s === FINDER_SRC; }
 const G_BODY = ['small', 'hatchback', 'saloon', 'estate', 'suv', 'family', 'coupe'];
 const G_FUEL = ['petrol', 'diesel', 'hybrid', 'phev', 'electric'];

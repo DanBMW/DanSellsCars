@@ -61,7 +61,7 @@
     say('Here is how ' + esc(F().carTitle(x.car)) + ' scores ' + x.s.pct + '%: ' + parts.join(', ') + '. Match % is the points it earns out of the points available for what you set.' + (x.s.notes.length ? ' ' + esc(x.s.notes.join('. ')) + ', so Dan will double check that.' : ''), function () {
       buttons([{ t: 'WhatsApp Dan about it', cls: 'wa', href: F().waHref(x.car, x.s) }, { t: 'Open the car', go: function () { F().openCar(x.car.id || x.car.reg); close(); } }, { t: 'Speak to Dan', go: handoff }]); }); }
   function handoff() { var o = F().state.open, c = o && o.car, s = o && o.s;
-    say('Dan of Dan Sells, Sidcup is the real person behind this. He is quickest on WhatsApp, or you can book a call or send an enquiry.' + (c ? ' I will mention the ' + esc(F().carTitle(c)) + ' so he knows what you are looking at.' : ' I will pass on what you are after.'), function () {
+    say('Dan at Hedin Ruxley BMW is the real person behind this. He is quickest on WhatsApp, or you can book a call or send an enquiry.' + (c ? ' I will mention the ' + esc(F().carTitle(c)) + ' so he knows what you are looking at.' : ' I will pass on what you are after.'), function () {
       buttons([{ t: 'WhatsApp Dan', cls: 'wa', href: F().waHref(c, s) }, { t: 'Book a call', href: F().callHref(c) }, { t: 'Send an enquiry', go: function () { F().openEnq(c ? (c.id || c.reg) : ''); } }]); }); }
 
   /* ---------- typed messages ---------- */

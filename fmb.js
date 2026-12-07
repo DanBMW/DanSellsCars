@@ -644,7 +644,7 @@
       + '<ul class="fmb-subs"><li>Unregistered BMWs available through Hedin Ruxley that match what you told me.'
       + (NEWRES.count > list.length ? ' I have ' + NEWRES.count + ' that fit, so I\u2019ll send you the rest.' : '') + '</li></ul></div>'
       + '<div class="fmb-cards">' + list.map(newCard).join('') + '</div>'
-      + '<p class="fmb-print">Pictures are configurator renders of that specification. Prices and delivery times come from BMW and can change. Finance subject to status.</p>';
+      + '<p class="fmb-print">Pictures are configurator renders of that specification. Prices come from BMW and can change. Finance subject to status.</p>';
     box.hidden = false;
     box.querySelectorAll('img').forEach(function (img) {
       img.addEventListener('error', function () {

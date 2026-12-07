@@ -72,7 +72,9 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .ph .badge{position:absolute;left:10px;top:10px;background:rgba(10,12,15,.78);backdrop-filter:blur(6px);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500}
 .ph .badge.new{background:var(--gold);color:#17120a}
 .ph .rank{position:absolute;left:10px;bottom:10px;font:500 13px/1 var(--serif);background:rgba(10,12,15,.7);padding:5px 9px;border-radius:8px}
-.ph.noimg{display:grid;place-items:center;color:var(--dim);font-size:13px}
+.ph.noimg{display:grid;place-items:center;background:linear-gradient(135deg,#1a2028,#11151a)}
+.nophoto{color:var(--dim);font-size:14px;letter-spacing:.02em;text-align:center;padding:0 16px}
+.nophoto.gal{display:grid;place-items:center;aspect-ratio:16/10;width:100%;background:linear-gradient(135deg,#1a2028,#11151a);border-radius:12px}
 .ring{--p:0;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--rc,var(--good)) calc(var(--p)*1%),rgba(255,255,255,.12) 0);box-shadow:0 4px 18px rgba(0,0,0,.5)}
 .ring::before{content:"";position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(10,12,15,.92)}
 .ring span{position:relative;font:700 15px/1 var(--sans)}.ring span small{display:block;font-size:9px;font-weight:500;letter-spacing:.08em;color:var(--dim);text-align:center;margin-top:2px}
@@ -194,3 +196,8 @@ p,.lede,.hint,.g-m,.tick,.foot p,.cta-note{text-wrap:pretty}
 .sticky-go .revvy-fab:not(.ic){padding:0 12px 0 8px;font-size:14px}
 .sticky-go:has(.revvy-fab:not(.ic)) .go{padding:13px 12px;font-size:15.5px;white-space:nowrap}
 .sticky-go:has(.revvy-fab:not(.ic)) .go .sub2{font-size:12px}
+.range-row .dep{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:16px 0 0}
+.range-row .dep .opt{margin-left:0}
+.dep-in{position:relative;display:block;width:100%}
+.dep-in>span{position:absolute;left:13px;top:50%;transform:translateY(calc(-50% + 3px));color:var(--dim);pointer-events:none}
+.dep-in input{padding-left:28px}
