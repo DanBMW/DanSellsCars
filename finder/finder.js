@@ -131,14 +131,14 @@
   var DIST = null;
   function distance() {
     var pc = (R.postcode || '').replace(/\s+/g, ''), h = CFG.HOME || { name: 'Sidcup', lat: 51.4263, lon: 0.1037 };
-    if (pc.length < 2) { DIST = null; $('#distHint').textContent = 'Every car is handed over by Dan in Sidcup, and delivery can be arranged.'; return; }
+    if (pc.length < 2) { DIST = null; $('#distHint').textContent = 'Every car is handed over by Dan in Sidcup. Delivery is available on certain approved used cars, depending on distance, so ask Dan for details.'; return; }
     var u = pc.length >= 5 ? 'https://api.postcodes.io/postcodes/' + encodeURIComponent(pc) : 'https://api.postcodes.io/outcodes/' + encodeURIComponent(pc);
     fetch(u).then(function (r) { return r.json(); }).then(function (d) { var x = d && d.result; if (!x || x.latitude == null) throw 0;
       var R2 = 3958.8, t = Math.PI / 180, dl = (x.latitude - h.lat) * t, dn = (x.longitude - h.lon) * t;
       var a = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(h.lat * t) * Math.cos(x.latitude * t) * Math.sin(dn / 2) * Math.sin(dn / 2);
       DIST = Math.round(2 * R2 * Math.asin(Math.sqrt(a)));
-      $('#distHint').textContent = DIST <= (R.radius || 25) ? 'Sidcup is about ' + DIST + ' miles from you, inside your range. Every car is handed over there.' : 'Sidcup is about ' + DIST + ' miles from you, further than you would like to travel. Dan can arrange delivery to your door.';
-    }).catch(function () { DIST = null; $('#distHint').textContent = 'We could not find that postcode. Every car is handed over by Dan in Sidcup, and delivery can be arranged.'; });
+      $('#distHint').textContent = DIST <= (R.radius || 25) ? 'Sidcup is about ' + DIST + ' miles from you, inside your range. Every car is handed over there.' : 'Sidcup is about ' + DIST + ' miles from you, further than you would like to travel. Delivery is available on certain approved used cars, depending on distance, so ask Dan for details.';
+    }).catch(function () { DIST = null; $('#distHint').textContent = 'We could not find that postcode. Every car is handed over by Dan in Sidcup. Delivery is available on certain approved used cars, depending on distance, so ask Dan for details.'; });
   }
 
   /* ---------- results ---------- */
