@@ -1,0 +1,27 @@
+/* WhatsApp figures sheet (wa-figures.js). Mobile first: a bottom sheet; centred card from 720px up. */
+.was-bg{position:fixed;inset:0;z-index:500;background:rgba(5,8,12,.72);display:flex;align-items:flex-end;justify-content:center}
+.was-bg[hidden]{display:none}
+.was{position:relative;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:#11161d;border:1px solid var(--hairline);border-bottom:0;border-radius:16px 16px 0 0;padding:14px 20px calc(22px + env(safe-area-inset-bottom));color:var(--paper);transform:translateY(24px);opacity:0;transition:transform .22s ease,opacity .22s ease;box-sizing:border-box}
+.was-bg.open .was{transform:none;opacity:1}
+.was:focus{outline:none}
+.was-grab{width:44px;height:4px;border-radius:2px;background:var(--hairline);margin:0 auto 10px}
+.was-close{position:absolute;top:8px;right:10px;min-width:44px;min-height:44px;background:none;border:0;color:var(--body-c);font:inherit;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.was h2{font-size:1.35rem;margin:6px 44px 4px 0}
+.was-sub{margin:0 0 12px;color:var(--body-c);font-size:.92rem;line-height:1.45}
+.was-g{border:0;padding:0;margin:0 0 14px;min-width:0}
+.was-g legend{font-size:.95rem;margin-bottom:8px;padding:0}
+.was-g legend b{display:inline-flex;width:24px;height:24px;border:1px solid var(--accent);color:var(--accent);border-radius:50%;align-items:center;justify-content:center;font-size:.8rem;margin-right:8px}
+.was-chips{display:flex;flex-wrap:wrap;gap:8px}
+.was-chip{min-height:44px;padding:8px 14px;border:1px solid var(--hairline);background:transparent;color:var(--paper);font:inherit;font-size:.95rem;cursor:pointer}
+.was-chip[aria-pressed=true]{border-color:var(--accent);background:rgba(91,138,201,.2)}
+.was-chip:focus-visible,.was-close:focus-visible,.was-go:focus-visible,.was-skip:focus-visible,.was input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.was-f{display:grid;gap:4px;margin-top:10px;font-size:.85rem;color:var(--body-c)}
+.was-f[hidden]{display:none}
+.was-f input{background:#0b0f14;color:var(--paper);border:1px solid var(--hairline);padding:10px 12px;font:inherit;font-size:1rem;min-height:46px;box-sizing:border-box;width:100%}
+.was-prev-l{margin:0 0 4px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.was-prev{margin:0 0 10px;padding:8px 12px;border-left:2px solid var(--accent);background:rgba(255,255,255,.04);font-size:.95rem;line-height:1.5}
+.was-foot{position:sticky;bottom:calc(-22px - env(safe-area-inset-bottom));margin:0 -20px calc(-22px - env(safe-area-inset-bottom));padding:10px 20px calc(14px + env(safe-area-inset-bottom));background:#11161d;border-top:1px solid var(--hairline)}
+.was-go{display:flex;width:100%;justify-content:center;align-items:center;min-height:52px;box-sizing:border-box}
+.was-skip{display:flex;justify-content:center;align-items:center;min-height:44px;margin-top:6px;color:var(--body-c);font-size:.9rem}
+@media (min-width:720px){.was-bg{align-items:center}.was{border-radius:12px;border-bottom:1px solid var(--hairline);max-height:90vh}}
+@media (prefers-reduced-motion:reduce){.was{transition:none}}
