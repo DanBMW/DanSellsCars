@@ -22,7 +22,7 @@
     'Maidstone Road',
     'DA14 5BG Sidcup',
     '',
-    'Phone: +442 083 026 431',
+    'Phone: 020 8269 8119 (Ruxley BMW)',
     'Mail: Daniel.Cane@hedinautomotive.co.uk',
     'www.hedinautomotive.co.uk'
   ].join('\n');
@@ -36,7 +36,7 @@
     + '<p style="' + P + '"><strong>Daniel Cane</strong><br>BMW Sales Executive</p><br>'
     + '<p style="' + P + '">Hedin Automotive<br>BMW<br>Ruxley</p><br>'
     + '<p style="' + P + '">Visiting Address:<br>Maidstone Road<br>DA14 5BG Sidcup</p><br>'
-    + '<p style="' + P + '">Phone: <a href="tel:+442083026431" style="' + LINK + '">+442 083 026 431</a><br>'
+    + '<p style="' + P + '">Phone: <a href="tel:+442082698119" style="' + LINK + '">020 8269 8119</a> (Ruxley BMW)<br>'
     + 'Mail: <a href="mailto:Daniel.Cane@hedinautomotive.co.uk" style="' + LINK + '">Daniel.Cane@hedinautomotive.co.uk</a><br>'
     + '<a href="https://www.hedinautomotive.co.uk" style="' + LINK + '">www.hedinautomotive.co.uk</a></p><br>'
     + '<img src="' + LOGO + '" alt="Hedin Automotive" width="180" height="18" style="display:block;border:0;width:180px;height:18px">'
