@@ -90,6 +90,30 @@ fs.writeFileSync(path.join(OUT, '_redirects'), fs.readFileSync(path.join(ROOT, '
   }
 }
 
+/* 3c. the car pages are found (Dan, 7 Dec): their URLs go into sitemap.xml, and stock.html and the Finder link each car
+ * that has a page to it (scripts/cloudflare/car-links.js, inlined with the list). Cloudflare build only: GitHub Pages
+ * has no car pages, so its sitemap and pages stay as they are. Markers must be found, or the build fails. */
+{
+  const live = fs.existsSync(path.join(cars, 'cars')) ? fs.readdirSync(path.join(cars, 'cars')).filter((r) => /^[A-Z0-9]+$/.test(r)
+    && !/location\.replace\('\/finder\/'\)/.test(fs.readFileSync(path.join(cars, 'cars', r, 'index.html'), 'utf8'))).sort() : [];
+  if (live.length) {
+    const sm = path.join(OUT, 'sitemap.xml'); let x = fs.readFileSync(sm, 'utf8');
+    if (!x.includes('</urlset>')) { console.error('sitemap.xml: no </urlset>'); process.exit(1); }
+    const have = new Set([...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+    const add = live.map((r) => `https://dan-sells.co.uk/cars/${r}/`).filter((u) => !have.has(u));
+    x = x.replace('</urlset>', add.map((u) => `  <url>\n    <loc>${u}</loc>\n    <changefreq>daily</changefreq>\n  </url>\n`).join('') + '</urlset>');
+    fs.writeFileSync(sm, x);
+    const js = fs.readFileSync(path.join(ROOT, 'scripts/cloudflare/car-links.js'), 'utf8');
+    const tag = `<script>window.DS_CAR_PAGES=${JSON.stringify(live)};\n${js}</script>\n</body>`;
+    for (const f of ['stock.html', 'finder/index.html']) {
+      const p = path.join(OUT, f); let h = fs.readFileSync(p, 'utf8');
+      if (!/<\/body>/i.test(h)) { console.error(f + ': no </body>'); process.exit(1); }
+      const at = h.toLowerCase().lastIndexOf('</body>'); h = h.slice(0, at) + tag + h.slice(at + 7); fs.writeFileSync(p, h);
+    }
+    console.log(`car pages: ${live.length} in sitemap.xml (+${add.length}), linked from stock.html and the Finder`);
+  }
+}
+
 /* 4. Cloudflare's limits */
 let count = 0, big = [], bytes = 0;
 (function sum(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) sum(p); else { count++; const s = fs.statSync(p).size; bytes += s; if (s > MAX_FILE) big.push([p, s]); } } })(OUT);
