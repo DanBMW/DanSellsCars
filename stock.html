@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
@@ -116,6 +116,8 @@
   .sl-rep[open] summary::after{content:' \25b4'}
   .sl-rep p{margin:6px 0 0}
   .sl-body{padding:clamp(14px,2vw,18px);display:flex;flex-direction:column;flex:1}
+  /* a11y: captions on the card background need 4.5:1; --dim gives 4.47:1 there, this gives 5.2:1 */
+  .sl-card{--dim:#8f8a80}
   .sl-meta{font-family:var(--sans);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;
     color:var(--dim);margin-bottom:7px}
   .sl-card h3{font-family:var(--serif);font-size:clamp(1.02rem,2vw,1.16rem);font-weight:400;
@@ -184,8 +186,8 @@
      would give you before you tap it, so nobody filters their way into an
      empty list. An option that would empty it is shown and disabled rather
      than removed, which would make the rows jump about as you tap. */
-  .sl-chip .n{opacity:.5;font-variant-numeric:tabular-nums;margin-left:6px}
-  .sl-chip[aria-pressed="true"] .n{opacity:.55}
+  .sl-chip .n{opacity:.7;font-variant-numeric:tabular-nums;margin-left:6px}
+  .sl-chip[aria-pressed="true"] .n{opacity:.75}
   .sl-chip[disabled]{opacity:.3;cursor:not-allowed}
   .sl-chip[disabled]:hover{color:var(--body-c);border-color:var(--hairline)}
   .sl-filter-toggle .n{opacity:.65;margin-left:5px}
@@ -234,14 +236,14 @@
      the photo counter is top right and the payment sits along the bottom. */
   .sl-fresh{position:absolute;top:9px;left:10px;z-index:2;font-family:var(--sans);
     font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-    color:#fff;background:#1f8f4e;padding:4px 10px;border-radius:999px;
+    color:#fff;background:#1b8045;padding:4px 10px;border-radius:999px;
     box-shadow:0 2px 10px rgba(0,0,0,.35)}
   .sl-arr{color:#4fbf7f;font-weight:600}
   /* Equipment, filled the first time it is opened rather than for every card
      on load: forty-odd lines across three hundred cars is fourteen thousand
      list items nobody has asked to see. */
   .sl-kit{margin-top:10px;font-family:var(--sans);font-size:.76rem;color:var(--dim)}
-  .sl-kit summary{cursor:pointer;list-style:none;padding:2px 0;color:var(--body-c)}
+  .sl-kit summary{cursor:pointer;list-style:none;padding:4px 0;min-height:24px;color:var(--body-c)}
   .sl-kit summary::-webkit-details-marker{display:none}
   .sl-kit summary::after{content:' \25be';opacity:.6}
   .sl-kit[open] summary::after{content:' \25b4'}
@@ -418,6 +420,7 @@
       <p class="sl-watch" id="slWatch">Not here yet? Tell me what you want and I'll watch incoming stock for you. <a href="https://wa.me/447827138197?text=Hi%20Dan%2C%20I%27m%20after%20a%20specific%20BMW.%20Can%20you%20keep%20an%20eye%20out%3F" target="_blank" rel="noopener">WhatsApp me what you want</a></p>
       <!-- One quiet announcement once the list settles, not one per keystroke -->
       <p class="sl-sr" id="slLive" role="status" aria-live="polite"></p>
+      <h2 class="sl-sr">Cars in stock</h2>
       <div class="sl-list" id="slList"></div>
 
       <!-- Sits under Dan's own cars until it is tapped, then the rest of the
@@ -472,7 +475,7 @@
         <p class="ph-footer-blurb">Based at Hedin Ruxley on Maidstone Road, Sidcup, serving Sidcup, Bexley, Chislehurst, Orpington, Swanley, Otford and Sevenoaks.</p>
       </div>
       <div class="ph-footer-col">
-        <h4>Find your way</h4>
+        <h3 class="ph-footer-h" style="font-family:var(--sans);font-weight:500;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-bottom:16px;line-height:inherit">Find your way</h3>
         <a href="find-my-bmw.html">Find my BMW</a>
         <a href="ev.html">Electric Daily</a>
         <a href="appraisal.html">Value your car</a>
@@ -483,7 +486,7 @@
         <a href="todays-offers.html">Today&rsquo;s offers</a>
       </div>
       <div class="ph-footer-col">
-        <h4>More</h4>
+        <h3 class="ph-footer-h" style="font-family:var(--sans);font-weight:500;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-bottom:16px;line-height:inherit">More</h3>
         <a href="guides.html">Guides</a>
         <a href="refer.html">Refer a friend</a>
         <a href="accessories.html">BMW Accessories</a>
