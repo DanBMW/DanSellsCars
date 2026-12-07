@@ -95,7 +95,8 @@ function carPage(c, det, desc) {
   <section class="fin-off" id="financeOff" hidden><h2>Finance</h2><p>This finance quote has ended. <a href="${esc(waFin)}" rel="noopener">${esc(FALLBACK_TEXT)}</a></p><p class="fin-small"><strong>${esc(BROKER_SHORT)}</strong> ${esc(BROKER)}</p></section>`;
   })() : `<section class="fin-off" id="financeOff"><h2>Finance</h2><p><a href="${esc(waFin)}" rel="noopener">${esc(FALLBACK_TEXT)}</a> Finance is available on most cars here, subject to status.</p><p class="fin-small"><strong>${esc(BROKER_SHORT)}</strong> ${esc(BROKER)}</p></section>`;
 
-  const gallery = imgs.length ? imgs.map((u, i) => `<img src="${esc(u)}" alt="${esc(`${name}, ${c.colour}, photo ${i + 1} of ${imgs.length}`)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} width="1280" height="960" decoding="async">`).join('\n      ')
+  const small = (u) => u.replace(/-enlarged\.jpg$/, '-preview.jpg');   // 700px wide; the full-size file stays the fallback and the large-screen choice
+  const gallery = imgs.length ? imgs.map((u, i) => `<img src="${esc(small(u))}" srcset="${esc(small(u))} 700w, ${esc(u)} 1920w" sizes="(max-width:760px) 88vw, 640px" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${esc(u)}'" alt="${esc(`${name}, ${c.colour}, photo ${i + 1} of ${imgs.length}`)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} width="700" height="393" decoding="async">`).join('\n      ')
     : `<p class="muted">Photos coming soon. Ask Dan for pictures.</p>`;
   const og = imgs[0] || `${SITE}/dan.jpg`;
   const description2 = desc && desc.text ? `<p>${esc(desc.text)}</p>` : `<p>This ${esc(name)} in ${esc(c.colour)} is at Hedin BMW Ruxley in Sidcup. Ask Dan for a personal quote, a viewing or a part-exchange valuation.</p>`;
@@ -117,20 +118,20 @@ function carPage(c, det, desc) {
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(og)}">
 <script type="application/ld+json">${jsonLd(ld)}</script>
 <script type="application/ld+json">${jsonLd(crumbs)}</script>
-${imgs[0] ? `<link rel="preload" as="image" href="${esc(imgs[0])}" fetchpriority="high">` : ''}
+${imgs[0] ? `<link rel="preload" as="image" href="${esc(small(imgs[0]))}" imagesrcset="${esc(small(imgs[0]))} 700w, ${esc(imgs[0])} 1920w" imagesizes="(max-width:760px) 88vw, 640px" fetchpriority="high">` : ''}
 <style>
 .car-wrap{max-width:980px;margin:0 auto;padding:72px 24px 0}
 .crumb{font-size:.82rem;color:var(--muted);padding:22px 0 0}.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{text-decoration:underline}
 .car-h1{font-family:var(--display);font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:18px 0 6px;color:var(--text)}
 .car-sub{color:var(--body);margin:0 0 18px}
 .car-gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 24px;padding-bottom:6px}
-.car-gal img{flex:0 0 88%;max-width:640px;height:auto;aspect-ratio:4/3;object-fit:contain;background:#111418;border-radius:10px;scroll-snap-align:start}
+.car-gal img{flex:0 0 88%;max-width:640px;height:auto;aspect-ratio:16/9;object-fit:contain;background:#111418;border-radius:10px;scroll-snap-align:start}
 @media(min-width:760px){.car-gal img{flex-basis:640px}}
 .car-price{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:6px 0 16px}
 .car-price b{font-size:2rem;color:var(--text)}.car-price span{color:var(--body)}
 .car-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
 .car-cta a{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--text)}
-.car-cta a.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.car-cta a.pri{background:#1559cf;border-color:#1559cf;color:#fff}
 .facts{width:100%;border-collapse:collapse;margin:8px 0 24px}.facts th,.facts td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);font-weight:500}.facts th{color:var(--muted);width:38%}
 .car-sec h2{font-family:var(--display);font-size:1.4rem;margin:34px 0 12px;color:var(--text)}.car-sec p{color:var(--body);line-height:1.7}
 .eq{columns:2 260px;margin:0;padding-left:18px;color:var(--body)}.eq li{margin-bottom:6px}
