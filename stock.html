@@ -18,7 +18,7 @@
   <meta name="twitter:description" content="Browse every approved used BMW in stock at Hedin Ruxley. Filter by price, monthly payment, body style, fuel and model. Message Dan on WhatsApp about any car."/>
   <meta name="twitter:image" content="https://dan-sells.co.uk/vid-dan-poster.jpg"/>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin/>
-  <link rel="stylesheet" href="premium.css?v=39c9651f"/>
+  <link rel="stylesheet" href="premium.css?v=73f947da"/>
   <script src="dsfinance.js"></script>
   <script src="stock-core.js"></script>
   <script src="aos-media.js?v=2" defer></script>
@@ -524,6 +524,11 @@ function dsStockToFinder(e,t){var o=new URLSearchParams(e||""),r={budget_type:"c
       <div class="pfield"><label for="phcEmail">Your email</label><input id="phcEmail" type="email" autocomplete="email"/></div>
       <div class="pfield"><label for="phcPhone">Phone (optional)</label><input id="phcPhone" type="tel" autocomplete="tel"/></div>
       <div class="pfield"><label for="phcMsg">Your message</label><textarea id="phcMsg" rows="4"></textarea></div>
+      <details class="pm-px"><summary>Part exchange? <span>optional</span></summary>
+        <div class="pfield"><label for="phcPxReg">Your car&rsquo;s reg</label><input id="phcPxReg" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB12 CDE"/></div>
+        <div class="pfield"><label for="phcPxMi">Approx mileage</label><input id="phcPxMi" type="text" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="e.g. 32000"/></div>
+        <p class="pm-px-note">I&rsquo;ll text you a realistic range for your car. Photos help: send a few on WhatsApp once I reply.</p>
+      </details>
       <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="phcGotcha">Leave this empty</label><input id="phcGotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"/></div>
       <button class="btn-line" id="phcBtn" type="button" onclick="phSubmitContact()" style="width:100%;margin-top:6px">Send to Dan</button>
       <div id="phcErr" role="alert" hidden style="margin-top:14px;padding:12px 14px;border:1px solid #c9785b;font-size:.84rem;line-height:1.6;color:var(--paper)">That did not go through, so nothing has reached me yet. Please try again, or <a id="phcErrWa" href="https://wa.me/447827138197" target="_blank" rel="noopener" style="color:var(--accent)">send it to me on WhatsApp</a> instead.</div>
@@ -653,6 +658,9 @@ function dsStockToFinder(e,t){var o=new URLSearchParams(e||""),r={budget_type:"c
     var btn=document.getElementById('phcBtn'),err=document.getElementById('phcErr');
     if(!n||!e||!msg){alert('Please add your name, email and a short message.');return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){alert('Please check the email address.');return;}
+    var pxReg=(document.getElementById('phcPxReg').value||'').toUpperCase().replace(/\s/g,''),pxMi=(document.getElementById('phcPxMi').value||'').replace(/\D/g,'').slice(0,7);
+    if(pxReg&&!/^[A-Z0-9]{2,8}$/.test(pxReg)){alert('That part-exchange reg does not look right. Check it, or leave it blank.');return;}
+    if(pxReg||pxMi)msg+='\n\nPart exchange: '+(pxReg||'reg not given')+(pxMi?', about '+Number(pxMi).toLocaleString('en-GB')+' miles':'');
     document.getElementById('phcErrWa').href='https://wa.me/447827138197?text='+encodeURIComponent('Hi Dan, it\'s '+n+'. '+msg);
     phcSending=true;err.hidden=true;btn.disabled=true;btn.textContent='Sending';
     fetch('https://formspree.io/f/xqewleog',{
@@ -660,7 +668,7 @@ function dsStockToFinder(e,t){var o=new URLSearchParams(e||""),r={budget_type:"c
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({
         _subject:'Website enquiry: '+n,
-        name:n, email:e, phone:p||'not given', message:msg,
+        name:n, email:e, phone:p||'not given', message:msg, px_reg:pxReg, px_mileage:pxMi,
         source:(location&&location.pathname)||'website',
         _replyto:e,
         _gotcha:document.getElementById('phcGotcha').value
