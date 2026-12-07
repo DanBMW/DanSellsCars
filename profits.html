@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="theme-color" content="#0b1220">
+<title>Used car profits | Ruxley Team</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="stylesheet" href="team.css">
+<script src="team-identity.js"></script>
+<script src="team-session.js"></script>
+<style>
+/* profits.html - Will's quick profit entry for used cars (Dan, 7 December 2026).
+   Own page, so nothing here touches team-board.html. Same team.css look. */
+.wrap{max-width:620px}
+body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.hero{padding:16px 18px}
+.hero h1{font-size:23px}
+.prog{margin-top:12px}
+.prog .row{justify-content:space-between;font-weight:800}
+.prog .big-n{font-size:26px;color:var(--gold)}
+.bar{height:10px;border-radius:99px;background:#0e1626;border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#5fe0a0);transition:width .3s}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 8px}
+.mhead h2{font-size:17px}
+.mhead span{color:var(--muted);font-size:13px;font-weight:700}
+.car{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.car.done{border-color:#1f5a3c}
+.car .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.plate{display:inline-block;background:#f7c948;color:#111;font-weight:900;font-size:20px;letter-spacing:.06em;padding:5px 12px;border-radius:7px;border:2px solid #111;font-family:ui-monospace,Menlo,Consolas,monospace}
+.car .who{text-align:right;font-size:14px;line-height:1.35}
+.car .who b{display:block;font-size:15px}
+.car .who span{color:var(--muted)}
+.car .model{color:var(--muted);font-size:13px;margin-top:6px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;align-items:center;margin-top:12px}
+.money{flex:1;display:flex;align-items:center;background:#0e1626;border:2px solid var(--line);border-radius:14px;padding:0 14px;min-height:60px}
+.money:focus-within{border-color:var(--gold)}
+.money b{font-size:26px;color:var(--muted);margin-right:6px}
+.money input{flex:1;width:100%;min-width:0;border:0;background:transparent;font-size:28px;font-weight:800;padding:10px 0;outline:none}
+.money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tick{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;flex:none;background:var(--card2);color:transparent;border:1px solid var(--line)}
+.tick.saved{background:#11281e;color:var(--green);border-color:#1f5a3c}
+.tick.saving{color:var(--muted);font-size:13px}
+.tick.err{background:#2c1414;color:var(--red);border-color:#5a2222}
+.state{font-size:13px;font-weight:700;margin-top:6px;min-height:18px;color:var(--muted)}
+.state.ok{color:var(--green)}.state.bad{color:var(--red)}
+.note{color:var(--muted);font-size:13px;line-height:1.45;margin-top:18px}
+.center{text-align:center}
+.center .big{margin-top:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="team.html"><div class="key">&#128176;</div><div>Used car profits<small>Ruxley Team</small></div></a>
+  <div class="hdr-r"><span id="who"></span><a class="ghost" href="team-board.html">Team board</a></div>
+</header>
+
+<main class="wrap">
+  <section id="v-loading"><div class="card"><p class="muted">Loading&hellip;</p></div></section>
+
+  <section id="v-signedout" hidden>
+    <div class="hero center">
+      <div class="kick">Ruxley Team</div>
+      <h1>Used car profits</h1>
+      <p class="muted">Sign in with your team login to enter profits.</p>
+      <a class="big" id="go-signin" href="team.html?next=profits.html">Sign in</a>
+    </div>
+  </section>
+
+  <section id="v-denied" hidden>
+    <div class="hero center">
+      <div class="kick">Ruxley Team</div>
+      <h1>Used car profits</h1>
+      <p class="muted" id="denied-msg">This page is for Will and Dan only.</p>
+      <a class="big alt" href="team.html">Back to the team home</a>
+    </div>
+  </section>
+
+  <section id="v-main" hidden>
+    <div class="hero">
+      <div class="kick">Profit entry</div>
+      <h1>Used car profits</h1>
+      <p class="muted small">Used cars from Sales Docs. Type the profit and tap away, or press Enter. It saves straight to the profit board.</p>
+      <div class="prog">
+        <div class="row"><span id="prog-text" class="big-n">&nbsp;</span><span class="muted small" id="prog-sub"></span></div>
+        <div class="bar"><i id="prog-bar"></i></div>
+      </div>
+    </div>
+    <div id="lists"></div>
+    <p class="note">Profits are saved in the team board's own deals, the same place as the manager panel on the board. Nothing is written to the Sales Docs files.</p>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue, push, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { makeBackend } from "./team-backend.js";
+
+const firebaseConfig={apiKey:"AIzaSyB3OT3aCyLYlQ3STi94HrgSHUZzf6v8T3E",authDomain:"forecourt-1b6bc.firebaseapp.com",databaseURL:"https://forecourt-1b6bc-default-rtdb.europe-west1.firebasedatabase.app",projectId:"forecourt-1b6bc",storageBucket:"forecourt-1b6bc.firebasestorage.app",messagingSenderId:"1073459223252",appId:"1:1073459223252:web:d65abed953fc641fc7b941"};
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+TeamSession.start(makeBackend(app));
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const show=v=>['loading','signedout','denied','main'].forEach(x=>$('v-'+x).hidden=x!==v);
+
+/* ---- who may use this page: Will (the used car sales manager) and the admins (Dan) ---- */
+function allowed(s){
+  if(!s||s.status!=='team')return false;
+  return !!s.admin||s.personId==='will';
+}
+
+/* ---- the board's team, same ids as team-board.html (the rules allow these exec ids) ---- */
+const TEAM=[
+  {id:'dw',name:'Danny Willis'},{id:'ca',name:'Clive Ankomah'},{id:'ms',name:'Mon Singh'},{id:'kj',name:'Karis Johnson'},
+  {id:'ch',name:'Carl Hadwin'},{id:'ta',name:'Tomi Adelaja'},{id:'dc',name:'Dan Cane'},{id:'ps',name:'Patryk Sygiet'}
+];
+const BY_ID={};TEAM.forEach(t=>BY_ID[t.id]=t);
+/* copied from team-board.html execFromName: one exec, or nothing */
+function execFromName(words){
+  const full=words.join(' ').toLowerCase().replace(/[^a-z ]/g,'').trim();
+  if(!full)return null;
+  const parts=full.split(/\s+/), last=parts[parts.length-1], first=parts[0], hits=[];
+  TEAM.forEach(t=>{
+    const tp=t.name.toLowerCase().split(/\s+/), tlast=tp[tp.length-1], tfirst=tp[0];
+    if(full===t.name.toLowerCase()){hits.push(t.id);return}
+    if(parts.length>1&&last===tlast&&(first===tfirst||first.indexOf(tfirst)===0||tfirst.indexOf(first)===0)){hits.push(t.id);return}
+    if(parts.length===1&&full===tfirst)hits.push(t.id);
+  });
+  return hits.length===1?hits[0]:null;
+}
+
+/* ---- months in London time ---- */
+function londonYM(d){
+  const p={};
+  new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit'}).formatToParts(d||new Date()).forEach(x=>p[x.type]=x.value);
+  return p.year+'-'+p.month;
+}
+function prevMonth(mk){let y=+mk.slice(0,4),m=+mk.slice(5,7)-1;if(m<1){m=12;y--}return y+'-'+String(m).padStart(2,'0')}
+function monthName(mk){return new Date(mk+'-15T12:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'Europe/London'})}
+function shortDate(d){return d?new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Europe/London'}):''}
+
+/* ---- used sales, the board's rule: dealfile_type Used, or an unlabelled order whose reg is in used stock ---- */
+/* "5-door" reads "5 door", so no dashes show on the cards */
+const tidyModel=m=>String(m||'').replace(/(\w)-(\w)/g,'$1 $2');
+const normReg=r=>String(r||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+let SALES=[], USEDREGS={};
+function isUsedSale(o){
+  const t=String(o.dealfile_type||'');
+  if(/used/i.test(t))return true;
+  if(/new/i.test(t))return false;
+  const reg=normReg(o.reg_no);
+  return !!(reg&&USEDREGS[reg]);
+}
+const saleMonth=o=>String(o.delivery_date||o.order_date||'').slice(0,7);
+function usedSales(mk){
+  const seen={};
+  return SALES.filter(o=>isUsedSale(o)&&saleMonth(o)===mk).map(o=>({
+    mk, reg:normReg(o.reg_no), exec:execFromName(String(o.sales_exec||'').split(/\s+/)),
+    who:String(o.sales_exec||''), model:String(o.description||''), date:o.delivery_date||o.order_date||'',
+    delivered:!!o.delivery_date
+  })).filter(x=>{ if(!x.reg||seen[x.reg])return false; seen[x.reg]=1; return true })
+    .sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+}
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+function loadSales(){
+  return Promise.all([getJSON('sales-orders/handover.json'),getJSON('lookup/stock.json'),getJSON('lookup/recent.json')]).then(r=>{
+    const regs={};
+    [r[1],r[2]].forEach(d=>{ if(d&&d.cars)Object.keys(d.cars).forEach(k=>{regs[normReg(k)]=1}) });
+    USEDREGS=regs;
+    SALES=(r[0]&&Array.isArray(r[0].orders))?r[0].orders:[];
+  });
+}
+
+/* ---- the board's deals: profitchallenge/months/<month>/deals, watched for this month and last ---- */
+const DEALS={};           /* mk -> {id: deal} */
+const watching={};
+const dealsPath=m=>'profitchallenge/months/'+m+'/deals';
+function watchDeals(mk){
+  if(watching[mk])return;
+  watching[mk]=true;
+  onValue(ref(db,dealsPath(mk)),s=>{DEALS[mk]=s.val()||{};paint()});
+}
+/* the deal on the board for this reg in this month (newest if there are several) */
+function dealFor(mk,reg){
+  const d=DEALS[mk]||{};
+  let best=null;
+  Object.keys(d).forEach(k=>{ if(normReg(d[k].reg)===reg&&(!best||(d[k].ts||0)>=(best.d.ts||0)))best={id:k,d:d[k]} });
+  return best;
+}
+
+/* ---- drawing ---- */
+const CUR=londonYM(), PREV=prevMonth(CUR);
+let drawn=false;
+const inputVal=v=>v==null?'':String(Math.round(v));
+
+function carHTML(x){
+  const t=x.exec&&BY_ID[x.exec];
+  const hit=dealFor(x.mk,x.reg);
+  const key=x.mk+'|'+x.reg;
+  const val=hit?inputVal(hit.d.profit):'';
+  return '<div class="car'+(hit?' done':'')+'" data-key="'+key+'">'+
+    '<div class="top"><span class="plate">'+esc(x.reg)+'</span>'+
+      '<span class="who"><b>'+esc(t?t.name:(x.who||'No exec'))+'</b><span>'+(x.delivered?'Delivery ':'Ordered ')+esc(shortDate(x.date))+'</span></span></div>'+
+    (x.model?'<div class="model">'+esc(tidyModel(x.model))+'</div>':'')+
+    (t?'<div class="entry"><label class="money"><b>£</b><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Profit" value="'+esc(val)+'" data-saved="'+esc(val)+'" aria-label="Profit for '+esc(x.reg)+'"></label>'+
+        '<span class="tick'+(hit?' saved':'')+'" aria-hidden="true">'+(hit?'&#10003;':'')+'</span></div>'+
+        '<div class="state'+(hit?' ok':'')+'">'+(hit?'Saved on the profit board':'')+'</div>'
+      :'<div class="state">This exec is not on the profit board, so it cannot be added here.</div>')+
+  '</div>';
+}
+
+function paint(){
+  if(!drawn)return;
+  /* never redraw while Will is typing in a field */
+  const a=document.activeElement;
+  if(a&&a.matches&&a.matches('.car input'))return;
+  const cur=usedSales(CUR), prevAll=usedSales(PREV);
+  const prevMissing=prevAll.filter(x=>!dealFor(PREV,x.reg));
+  const prev=prevMissing.length?prevAll:[];
+  let html='<div class="mhead"><h2>'+esc(monthName(CUR))+'</h2><span>'+countTxt(cur)+'</span></div>';
+  html+=cur.length?cur.map(carHTML).join(''):'<div class="card"><p class="muted">No used car sales from Sales Docs for '+esc(monthName(CUR))+' yet.</p></div>';
+  if(prev.length){
+    html+='<div class="mhead"><h2>'+esc(monthName(PREV))+'</h2><span>'+prevMissing.length+' still to enter</span></div>'+prev.map(carHTML).join('');
+  }
+  /* keep what is typed but not yet saved, and any error message, across a redraw */
+  const typed={}, errs={};
+  document.querySelectorAll('.car input').forEach(i=>{ if(i.value!==i.dataset.saved)typed[i.closest('.car').dataset.key]=i.value });
+  document.querySelectorAll('.car').forEach(c=>{ const tk=c.querySelector('.tick'); if(tk&&tk.classList.contains('err'))errs[c.dataset.key]=c.querySelector('.state').textContent });
+  $('lists').innerHTML=html;
+  document.querySelectorAll('.car input').forEach(i=>{ const k=i.closest('.car').dataset.key; if(k in typed)i.value=typed[k] });
+  Object.keys(errs).forEach(k=>{ const c=document.querySelector('.car[data-key="'+k+'"]'); if(c)setState(c,'err','!',errs[k]) });
+  const all=cur.concat(prev);
+  const done=all.filter(x=>dealFor(x.mk,x.reg)).length;
+  $('prog-text').textContent=done+' of '+all.length+' entered';
+  $('prog-sub').textContent=prev.length?monthName(CUR).split(' ')[0]+' and '+monthName(PREV).split(' ')[0]:monthName(CUR).split(' ')[0];
+  $('prog-bar').style.width=(all.length?Math.round(done/all.length*100):0)+'%';
+  bind();
+}
+function countTxt(list){
+  const done=list.filter(x=>dealFor(x.mk,x.reg)).length;
+  return list.length?done+' of '+list.length+' entered':'';
+}
+
+/* ---- saving: on blur or Enter ---- */
+function parseProfit(s){
+  const t=String(s||'').replace(/[£,\s]/g,'');
+  if(!/^-?\d+(\.\d+)?$/.test(t))return null;
+  return Math.round(parseFloat(t));
+}
+function setState(card,cls,tick,msg){
+  const tk=card.querySelector('.tick'), st=card.querySelector('.state');
+  tk.className='tick'+(cls?' '+cls:''); tk.innerHTML=tick;
+  st.className='state'+(cls==='saved'?' ok':cls==='err'?' bad':''); st.textContent=msg;
+  card.classList.toggle('done',cls==='saved');
+}
+function save(input){
+  const card=input.closest('.car'), [mk,reg]=card.dataset.key.split('|');
+  const raw=input.value.trim();
+  if(raw===String(input.dataset.saved||''))return;            /* nothing changed */
+  if(raw===''){ input.value=input.dataset.saved||''; return }   /* cleared: leave the saved figure alone */
+  const p=parseProfit(raw);
+  if(p==null){ setState(card,'err','!','Type the profit in pounds, numbers only'); return }
+  if(Math.abs(p)>100000){ setState(card,'err','!','That figure is outside the board’s limit'); return }
+  const x=usedSales(mk).find(s=>s.reg===reg);
+  if(!x||!x.exec)return;
+  setState(card,'saving','…','Saving');
+  const hit=dealFor(mk,reg);
+  const job=hit?update(ref(db,dealsPath(mk)+'/'+hit.id),{profit:p})
+               :push(ref(db,dealsPath(mk)),{exec:x.exec,profit:p,reg:reg,ts:Date.now()});
+  job.then(()=>{
+    input.dataset.saved=String(p); input.value=String(p);
+    setState(card,'saved','&#10003;','Saved '+money(p)+' on the profit board');
+    updateProgress();
+  }).catch(e=>{
+    const denied=/permission[_ ]denied/i.test(String((e&&(e.code||e.message))||e));
+    setState(card,'err','!',denied?'The database refused this save. Check you are signed in as Will or Dan':'Could not save, check your connection and try again');
+  });
+}
+function updateProgress(){
+  const cur=usedSales(CUR), prevAll=usedSales(PREV);
+  const prev=prevAll.some(x=>!dealFor(PREV,x.reg))?prevAll:[];
+  const all=cur.concat(prev), done=all.filter(x=>dealFor(x.mk,x.reg)).length;
+  $('prog-text').textContent=done+' of '+all.length+' entered';
+  $('prog-bar').style.width=(all.length?Math.round(done/all.length*100):0)+'%';
+  document.querySelectorAll('.mhead').forEach((h,i)=>{
+    const list=i===0?cur:prev; const s=h.querySelector('span');
+    if(i===0)s.textContent=countTxt(cur); else s.textContent=list.filter(x=>!dealFor(PREV,x.reg)).length+' still to enter';
+  });
+}
+function bind(){
+  document.querySelectorAll('.car input').forEach(i=>{
+    if(i.dataset.bound)return;
+    i.dataset.bound='1';
+    i.addEventListener('blur',()=>{ save(i); setTimeout(paint,0) });
+    i.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); i.blur() } });
+  });
+}
+
+/* ---- start: wait for the team session, then gate ---- */
+let started=false;
+function gate(s){
+  if(!s||s.status==='loading'){ show('loading'); return }
+  if(s.status==='signedout'||s.status==='unverified'){ show('signedout'); return }
+  if(!allowed(s)){
+    $('denied-msg').textContent=s.status==='team'?'This page is for Will and Dan only.':'Sign in with your Hedin team login. This page is for Will and Dan only.';
+    show('denied'); return;
+  }
+  $('who').textContent=s.name||'';
+  show('main');
+  if(started)return;
+  started=true;
+  loadSales().then(()=>{ drawn=true; watchDeals(CUR); watchDeals(PREV); paint() });
+}
+TeamSession.onChange(gate);
+TeamSession.ready().then(gate);
+</script>
+</body>
+</html>
