@@ -57,7 +57,7 @@ const assert = require("assert"); const F = require("../swipe-drive/crm/followup
       const visible = (m.subject + " " + m.text.replace(SIG.TEXT, "")).replace(/https:\/\/[^\s]+/g, "");
       assert.ok(!/[-\u2010-\u2015]/.test(visible), "dash in " + st.id + i + ": " + visible);
       assert.ok(m.text.includes("Kind regards,\n\n" + SIG.TEXT) && m.text.endsWith(SIG.TEXT)); assert.ok(m.text.includes("https://wa.me/447827138197"));
-      assert.ok(m.html.includes("<strong>Daniel Cane</strong>") && m.html.includes(SIG.LOGO) && m.html.includes("tel:+442083026431") && m.html.includes("mailto:Daniel.Cane@hedinautomotive.co.uk"));
+      assert.ok(m.html.includes("<strong>Daniel Cane</strong>") && m.html.includes(SIG.LOGO) && m.html.includes("tel:+442082698119") && m.html.includes("020 8269 8119") && m.html.includes("Ruxley BMW") && m.html.includes("mailto:Daniel.Cane@hedinautomotive.co.uk"));
       assert.ok(!/[?&]body=/.test(F.mailto(m)) && !/[?&]body=/.test(F.compose(m)));
       assert.ok(SIG.composeUrl({ to: m.to, cc: m.cc, subject: m.subject, mobile: true }).startsWith("ms-outlook://compose?to=jo%40example.com"));
       assert.ok(!/£|\$|per month|monthly|%|Dan Cane/i.test(visible)); assert.ok(!/\{\w+\}/.test(m.text + m.subject));
