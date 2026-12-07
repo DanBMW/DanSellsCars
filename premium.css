@@ -342,7 +342,7 @@ strong{color:var(--paper);font-weight:500}
 
 /* ---------- practical strip ---------- */
 .practical{display:grid;gap:1px;background:var(--hairline-soft);border:1px solid var(--hairline-soft)}
-@media(min-width:700px){.practical{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.practical{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
 .practical a{
   display:block;background:var(--ink);padding:clamp(24px,4vw,36px);
   text-decoration:none;transition:background .25s;
