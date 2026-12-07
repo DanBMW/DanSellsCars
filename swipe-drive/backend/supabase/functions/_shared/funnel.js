@@ -70,6 +70,12 @@ export function guestCustomer(b, now) {
   const src = b.source === FINDER_SRC ? FINDER_SRC : GUEST_SRC;
   row.desk = { lead_source: src, body_must: (body !== 'any' && a.body_must === true) || undefined,
     enquiry: { source: src, at, first_name: row.name.split(' ')[0], actioned_at: null, likes: likes.map((l) => l.reg) } };
+  /* a Finder enquiry may carry an optional part exchange (reg and rough mileage): kept on the enquiry note, desk is jsonb so no schema change */
+  if (b.source === FINDER_SRC && b.px && typeof b.px === 'object') {
+    const preg = String(b.px.reg || '').toUpperCase().replace(/\s/g, ''), pmi = num(String(b.px.miles == null ? '' : b.px.miles).replace(/\D/g, ''), 1, 999999);
+    const px = {}; if (/^[A-Z0-9]{2,8}$/.test(preg)) px.reg = preg; if (pmi) px.miles = pmi;
+    if (px.reg || px.miles) row.desk.enquiry.px = px;
+  }
   /* a tracked finder search: becomes an alert_requests row (checked by match-alerts against every new arrival) */
   let alert = null;
   if (b.source === FINDER_SRC && b.finder && typeof b.finder === 'object') {
