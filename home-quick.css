@@ -105,3 +105,4 @@
 .hq-alt a{flex:1 1 150px;justify-content:center;text-align:center;min-height:44px;display:inline-flex;align-items:center;margin:0}
 .hq-card input[type=text],.hq-card input[type=tel],.hq-card input[type=email],.hq-card select{min-height:48px}
 #contact-form{scroll-margin-top:96px}
+.hq-opt{color:var(--dim)}

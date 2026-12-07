@@ -12,7 +12,7 @@
   }
   var FORM_URL = 'https://formspree.io/f/xqewleog';
   var LEAD_URL = 'https://dexqyqrbelmdjdhxaboq.supabase.co/functions/v1/funnel-lead';
-  var CONSENT = 'Dan of Dan Sells, Sidcup can reply to me about this car by WhatsApp, phone or text.';
+  var CONSENT = 'Dan of Dan Sells, Sidcup can message me about cars that match by WhatsApp, phone or text.';
   var WANT = { 'new': 'A new BMW', used: 'An approved used BMW', electric: 'An electric BMW', px: 'Part exchange or a valuation', other: 'Something else' };
   function want() { return $('hqWant').value; }
   function digits(p) { var d = String(p).replace(/\D/g, ''); if (d.indexOf('44') === 0) d = '0' + d.slice(2); return d; }
@@ -32,7 +32,6 @@
       var reg = pxReg();
       if (reg && !/^[A-Z0-9]{2,8}$/.test(reg)) return ['That reg does not look quite right. Check it, or leave it blank.', 'hqPxReg'];
     }
-    if (!$('hqConsent').checked) return ['Please tick the box so I can reply to you.', 'hqConsent'];
     return null;
   }
   function done(q) {
@@ -104,11 +103,11 @@
       looking_for: WANT[q.want], part_exchange: pxOn() ? 'Yes' : 'No', message: msg,
       px_reg: q.pxReg || '', px_mileage: q.pxMiles ? Number(q.pxMiles).toLocaleString('en-GB') + ' miles (customer)' : '',
       px_lookup: q.pxCar ? window.dsPxLookup.summary(q.pxCar) + (q.pxCar.confirmed ? ' (customer confirmed)' : ' (not confirmed by customer)') : (q.pxReg ? 'Lookup not available, check the reg' : ''),
-      consent: CONSENT, consent_at: at, page_url: location.href.split('#')[0]
+      consent: $('hqConsent').checked ? CONSENT : 'Not ticked (reply to this enquiry only)', consent_at: $('hqConsent').checked ? at : '', page_url: location.href.split('#')[0]
     };
     /* Dan's customer record: a mobile or an email is enough; the Finder enquiry source and consent wording */
     var mobile = ukMobile(q.phone) ? q.phone : '', lead = null;
-    if (mobile || q.email) {
+    if ((mobile || q.email) && $('hqConsent').checked) {
       lead = { source: 'dan-sells-finder', name: q.name.slice(0, 40), phone: mobile, email: q.email, alert_consent: true,
         answers: { interest: q.want === 'new' || q.want === 'electric' ? 'new' : q.want === 'used' ? 'used' : 'both', fuel: q.want === 'electric' ? ['electric'] : [] }, likes: [] };
       if (q.pxReg || q.pxMiles) lead.px = { reg: q.pxReg || '', miles: q.pxMiles || '' };
