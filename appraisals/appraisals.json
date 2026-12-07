@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-07T12:01:59.091Z",
+  "captured": "2026-12-07T16:01:55.488Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "FL19OCO",
+      "appraisedAt": "2026-12-07T15:48:22.300Z",
+      "make": "FORD",
+      "model": "Fiesta",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--rP2LhyVP--/c_fill,h_300,w_300/v1796658512/Live/Appraisals/9689150/6cf0243f-9747-4121-b705-530ca4499735.jpg"
+    },
+    {
+      "registration": "A1APC",
+      "appraisedAt": "2026-12-07T15:17:00.594Z",
+      "make": "MERCEDES-BENZ",
+      "model": "E Class",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "B5AMM",
       "appraisedAt": "2026-12-07T11:28:58.494Z",
@@ -29,7 +49,7 @@
       "appraisedAt": "2026-12-07T10:26:06.756Z",
       "make": "AUDI",
       "model": "Q3",
-      "status": "SaleInProgress",
+      "status": "Returned",
       "price": null,
       "condition": "Good",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--bKs-Scp1--/c_fill,h_300,w_300/v1796639234/Live/Appraisals/9687963/3b194166-c219-45cc-9287-73f94fb8ba62.jpg"
@@ -189,7 +209,7 @@
       "appraisedAt": "2026-12-04T09:17:19.862Z",
       "make": "TOYOTA",
       "model": "RAV4",
-      "status": "SaleInProgress",
+      "status": "Returned",
       "price": null,
       "condition": "Good",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--UcaICGzR--/c_fill,h_300,w_300/v1796375871/Live/Appraisals/9683163/2e21aa7d-2726-46e9-b8d7-4afa1d106813.jpg"
@@ -309,7 +329,7 @@
       "appraisedAt": "2026-12-01T12:41:09.437Z",
       "make": "BMW",
       "model": "X1",
-      "status": "SaleInProgress",
+      "status": "Returned",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--BAlCQHNh--/c_fill,h_300,w_300/v1796128874/Live/Appraisals/9678943/ce2b0160-163a-44e2-bacb-437c1633bf97.jpg"
@@ -339,7 +359,7 @@
       "appraisedAt": "2026-11-30T16:35:16.165Z",
       "make": "BMW",
       "model": "3 Series",
-      "status": "SaleInProgress",
+      "status": "Returned",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--ZTcV97lW--/c_fill,h_300,w_300/v1796056553/Live/Appraisals/9677807/3df7a9df-c158-46f7-8384-a51a727677f1.jpg"
@@ -409,7 +429,7 @@
       "appraisedAt": "2026-11-28T11:37:45.655Z",
       "make": "BMW",
       "model": "1 Series",
-      "status": "SaleInProgress",
+      "status": "Returned",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--OfVMkAVQ--/c_fill,h_300,w_300/v1795865876/Live/Appraisals/9673336/4fb98d32-cda8-4447-9732-06ec450c7d79.jpg"
@@ -419,7 +439,7 @@
       "appraisedAt": "2026-11-28T09:29:08.631Z",
       "make": "BMW",
       "model": "3 Series",
-      "status": "SaleInProgress",
+      "status": "Returned",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--Nzf_QnmO--/c_fill,h_300,w_300/v1795858160/Live/Appraisals/9672725/9e7bc414-726e-4458-8bb2-ed701f725d9d.jpg"
@@ -449,7 +469,7 @@
       "appraisedAt": "2026-11-27T10:33:52.411Z",
       "make": "BMW",
       "model": "X3",
-      "status": "SaleInProgress",
+      "status": "Physical",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--LhWrg0oW--/c_fill,h_300,w_300/v1795775655/Live/Appraisals/9670870/5b58d982-54dd-466a-b1ad-9b6d3b347e21.jpg"
@@ -459,7 +479,7 @@
       "appraisedAt": "2026-11-27T10:28:19.648Z",
       "make": "BMW",
       "model": "4 Series",
-      "status": "SaleInProgress",
+      "status": "Physical",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--ZBx75VWg--/c_fill,h_300,w_300/v1795775353/Live/Appraisals/9670856/75dc5e71-0a4b-488d-af02-3f11bfbac562.jpg"
@@ -1949,7 +1969,7 @@
       "appraisedAt": "2026-10-30T14:10:29.607Z",
       "make": "TOYOTA",
       "model": "Yaris Cross",
-      "status": "SaleInProgress",
+      "status": "SaleCompleted",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--0M4fToWj--/c_fill,h_300,w_300/v1793369442/Live/Appraisals/9612095/5d1b4046-a172-4853-899f-2b2d3fbf1f87.jpg"
