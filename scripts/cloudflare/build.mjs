@@ -72,6 +72,24 @@ if (fs.existsSync(cars)) fs.cpSync(cars, OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, '_headers'), fs.readFileSync(path.join(ROOT, 'scripts/cloudflare/headers.txt'), 'utf8'));
 fs.writeFileSync(path.join(OUT, '_redirects'), fs.readFileSync(path.join(ROOT, 'scripts/cloudflare/redirects.txt'), 'utf8'));
 
+/* 3b. team-board.html without the two held-back episodes (Dan, 7 Dec: "just drop the long videos for now").
+ * On GitHub Pages the board keeps its premiere and Episode 2 controls; here the films are not uploaded, so the two control
+ * blocks are hidden and the three scene functions stand down (a phone still on the old site can send "premiere"/"episode"
+ * to every screen). Every edit must find its marker, or the build fails rather than shipping half-patched controls. */
+{
+  const tb = path.join(OUT, 'team-board.html');
+  if (fs.existsSync(tb)) {
+    let h = fs.readFileSync(tb, 'utf8');
+    const edit = (re, to, what) => { if (!re.test(h)) { console.error('team-board.html: marker not found for ' + what); process.exit(1); } h = h.replace(re, to); };
+    edit(/(\n[ \t]*)(<h2[^>]*>The premiere<\/h2>[\s\S]*?id="prem-stream"[\s\S]*?<\/div>)/, '$1<div hidden data-cf-held="premiere">$2</div>', 'premiere controls');
+    edit(/(\n[ \t]*)(<h2[^>]*>The Showroom Sheriff &mdash; Episode 2<\/h2>[\s\S]*?id="feat-play"[\s\S]*?<\/div>)/, '$1<div hidden data-cf-held="episode">$2</div>', 'episode controls');
+    for (const fn of ['armPremiere', 'premiereScene', 'episodeScene']) edit(new RegExp('function ' + fn + '\\(\\)\\{'), 'function ' + fn + '(){ if(window.DS_EPISODES_OFF)return false;', fn);
+    edit(/<\/head>/i, '<script>window.DS_EPISODES_OFF=true;/* Cloudflare build: premiere and Episode 2 are not on this host */</script>\n</head>', '</head>');
+    edit(/fetch\(EPISODE\.src\+'\?_='\+Date\.now\(\), \{method:'HEAD'\}\)/, "(window.DS_EPISODES_OFF?Promise.reject(new Error('held back')):fetch(EPISODE.src+'?_='+Date.now(), {method:'HEAD'}))", 'episode HEAD check');
+    fs.writeFileSync(tb, h);
+  }
+}
+
 /* 4. Cloudflare's limits */
 let count = 0, big = [], bytes = 0;
 (function sum(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) sum(p); else { count++; const s = fs.statSync(p).size; bytes += s; if (s > MAX_FILE) big.push([p, s]); } } })(OUT);
