@@ -161,6 +161,7 @@ ${stamp('drawer2', { base: '/' })}
   <div class="car-cta">
     <a class="pri" href="${esc(waCar)}" target="_blank" rel="noopener">WhatsApp Dan about this car</a>
     <a href="${esc(waCall)}" target="_blank" rel="noopener">Book a call</a>
+    <a href="tel:+442082958552">Call Dan on 020 8295 8552</a>
     <a href="${esc(finderUrl(c))}">Send an enquiry</a>
   </div>
   <p class="muted car-deal">From purchase to handover, you&rsquo;ll deal with Dan. Dan replies within 3 hours, Tuesday to Saturday, and within 24 hours otherwise.</p>
