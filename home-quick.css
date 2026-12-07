@@ -42,7 +42,10 @@
 .hq-steps h3{font-size:1.12rem;margin:10px 0 6px}
 .hq-steps p{margin:0;color:var(--body-c)}
 .hq-faq details{border-bottom:1px solid var(--hairline);padding:14px 0}
-.hq-faq summary{cursor:pointer;color:var(--paper);font-size:1.05rem;list-style-position:outside}
+.hq-faq summary{cursor:pointer;color:var(--paper);font-size:1.05rem;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+.hq-faq summary::-webkit-details-marker{display:none}
+.hq-faq summary::after{content:'+';flex:none;color:var(--accent,#2f7bf0);font-size:1.3rem;line-height:1}
+.hq-faq details[open] summary::after{content:'\2212'}
 .hq-faq details p{margin:10px 0 0;color:var(--body-c)}
 .hq-faq a{color:var(--paper)}
 @media (max-width:900px){
