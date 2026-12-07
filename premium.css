@@ -554,3 +554,9 @@ button.contact-row{width:100%;background:none;border:none;border-bottom:1px soli
 @media(min-width:760px){
   .ds-sticky{display:none !important}
 }
+.legal-more summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+.legal-more summary::-webkit-details-marker{display:none}
+.legal-more summary h3{margin:0}
+.legal-more summary::after{content:'+';flex:none;color:var(--accent,#2f7bf0);font-size:1.2rem;line-height:1}
+.legal-more[open] summary::after{content:'\2212'}
+.legal-more[open] summary{margin-bottom:18px}
