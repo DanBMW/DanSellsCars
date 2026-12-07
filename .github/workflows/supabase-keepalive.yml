@@ -1,0 +1,45 @@
+name: supabase-keepalive
+
+# Supabase's free plan pauses a project after 7 days with no activity. Customers
+# and the team use SwipeToDrive and the Finder every day, so this is only a safety
+# net: once a day it makes ONE read-only request that reaches the database.
+#
+# It sends the project's public anon key, read from swipe-drive/config.js (the same
+# key every visitor's browser already gets). Nothing secret is used or stored here.
+# The request is a SELECT on a table the anon role cannot read, so it returns HTTP
+# 401/403 from Postgres itself, which is the proof the database is awake. It reads
+# no customer data. If the project is paused or unreachable, the run FAILS, and
+# GitHub emails the repo owner.
+#
+# Cost: about 10 seconds of Actions time a day on a public repo (free).
+
+on:
+  schedule:
+    - cron: '27 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: swipe-drive/config.js
+          sparse-checkout-cache: false
+      - name: One read-only request to Supabase
+        run: |
+          set -euo pipefail
+          url=$(grep -o "SUPABASE_URL: '[^']*'" swipe-drive/config.js | cut -d"'" -f2)
+          key=$(grep -o "SUPABASE_ANON_KEY: '[^']*'" swipe-drive/config.js | cut -d"'" -f2)
+          test -n "$url" && test -n "$key"
+          code=$(curl -sS -m 30 --retry 3 --retry-delay 10 -o /tmp/body.txt -w '%{http_code}' \
+            -H "apikey: $key" -H "Authorization: Bearer $key" \
+            "$url/rest/v1/alert_requests?select=id&limit=1")
+          echo "Supabase answered HTTP $code"
+          # 200 = readable, 401/403 = Postgres refused the anon role. Both prove the database is up.
+          case "$code" in 200|401|403) exit 0 ;; esac
+          echo "Unexpected answer (a paused project returns a 5xx):"; head -c 300 /tmp/body.txt; exit 1
