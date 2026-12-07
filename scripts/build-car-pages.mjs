@@ -163,6 +163,7 @@ ${stamp('drawer2', { base: '/' })}
     <a href="${esc(waCall)}" target="_blank" rel="noopener">Book a call</a>
     <a href="${esc(finderUrl(c))}">Send an enquiry</a>
   </div>
+  <p class="muted car-deal">From purchase to handover, you&rsquo;ll deal with Dan.</p>
   <section class="car-sec"><h2>About this car</h2>${description2}</section>
   <section class="car-sec"><h2>Key facts</h2><table class="facts"><tbody>${facts.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></section>
   ${eq.length ? `<section class="car-sec"><h2>Standard equipment and options</h2><ul class="eq">${eq.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></section>` : ''}
