@@ -364,6 +364,7 @@ a{color:inherit;text-decoration:none}
       <input class="widget-input" id="rr-name" type="text" placeholder="Customer first name (optional)" autocomplete="off">
       <input class="widget-input" id="rr-date" type="text" placeholder="Service day (optional) e.g. Friday or 18 July" autocomplete="off">
       <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0 10px;cursor:pointer"><input type="checkbox" id="rr-today" style="width:18px;height:18px;accent-color:#c9a96b"> They're in for a service today (asks for a brief chat while they're here)</label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 10px;cursor:pointer"><input type="checkbox" id="sig-on" checked onchange="sigSet(this.checked)" style="width:18px;height:18px;accent-color:#c9a96b"> Add my email signature (every email from this page, remembered)</label>
       <div class="btn-row" style="margin-bottom:8px">
         <button class="btn-open" onclick="openRampLink()">Open</button>
         <button class="btn-copy" onclick="copyRampLink(this)">Copy</button>
@@ -1415,10 +1416,31 @@ function emailToast(ok) {
   (window.axSnack || alert)(ok ? EmailSignature.TOAST : EmailSignature.TOAST_FAIL, 5500);
 }
 
+function sigOn() {
+  try { return localStorage.getItem('dsSigOn') !== '0'; } catch (e) { return true; }
+}
+function sigSet(on) {
+  try { localStorage.setItem('dsSigOn', on ? '1' : '0'); } catch (e) {}
+  (window.axSnack || function(){})(on ? 'Signature on' : 'Signature off', 2500);
+}
+function plainHtml(text) {
+  var esc = function(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  return '<div style="' + EmailSignature.FONT + 'max-width:600px">' + text.split(/\n\n+/).map(function(p){
+    return '<p style="margin:0 0 12px">' + esc(p).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1">$1</a>').replace(/\n/g,'<br>') + '</p>';
+  }).join('') + '</div>';
+}
+document.addEventListener('DOMContentLoaded', function(){ var c = document.getElementById('sig-on'); if (c) c.checked = sigOn(); });
+
 function openSignedEmail(opts) {
   opts = opts || {};
-  opts.text = EmailSignature.withSignature(opts.text || opts.body || '');
-  opts.html = opts.html || EmailSignature.toHtml(opts.text);
+  var raw = opts.text || opts.body || '';
+  if (sigOn()) {
+    opts.text = EmailSignature.withSignature(raw);
+    opts.html = opts.html || EmailSignature.toHtml(opts.text);
+  } else {
+    opts.text = EmailSignature.tidy(raw);
+    opts.html = opts.html || plainHtml(opts.text);
+  }
   EmailSignature.openEmail(opts).then(emailToast);
 }
 
