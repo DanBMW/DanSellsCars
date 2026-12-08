@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-08T12:01:50.156Z",
+  "captured": "2026-12-08T16:01:58.842Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LD19PZF",
+      "appraisedAt": "2026-12-08T15:13:56.716Z",
+      "make": "BMW",
+      "model": "i3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--tIyEQQ4m--/c_fill,h_300,w_300/v1796742975/Live/Appraisals/9690753/30dd0bac-3f15-4c13-9b51-f1e6d51df4e6.jpg"
+    },
     {
       "registration": "R23CNR",
       "appraisedAt": "2026-12-08T11:44:25.020Z",
