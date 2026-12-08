@@ -22,7 +22,7 @@
   function saveR() { store('dsf_req_v1', R); }
 
   var BODIES = [['suv', 'SUV'], ['hatchback', 'Hatchback'], ['saloon', 'Saloon'], ['estate', 'Estate'], ['coupe', 'Coup\u00e9 or convertible'], ['mpv', 'MPV']];
-  var FUELS = [['electric', 'Electric'], ['hybrid', 'Hybrid'], ['petrol', 'Petrol'], ['diesel', 'Diesel']];
+  var FUELS = [['electric', 'Electric'], ['phev', 'Plug in hybrid'], ['hybrid', 'Hybrid'], ['petrol', 'Petrol'], ['diesel', 'Diesel']];
   var TOP_SPECS = ['feat:heated', 'sp:carplay', 'feat:revcam', 'feat:pano', 'feat:hud', 'feat:acc', 'sp:leather', 'feat:sound', 'trim:M Sport', 'feat:xdrive', 'feat:towbar', 'sp:wireless'];
 
   /* ---------- data: the same files SwipeToDrive reads ---------- */

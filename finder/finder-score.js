@@ -15,8 +15,8 @@
 (function (root) {
   'use strict';
   var W = { budget: 25, model: 20, body: 15, fuel: 15, specs: 20, mileage: 10, age: 10 };
-  var FUEL_OK = { petrol: ['petrol', 'mhev-petrol'], diesel: ['diesel', 'mhev-diesel'], hybrid: ['phev', 'mhev-petrol', 'mhev-diesel'], electric: ['electric'] };
-  var FUEL_LABEL = { petrol: 'Petrol', diesel: 'Diesel', hybrid: 'Hybrid', electric: 'Electric' };
+  var FUEL_OK = { petrol: ['petrol', 'mhev-petrol'], diesel: ['diesel', 'mhev-diesel'], hybrid: ['phev', 'mhev-petrol', 'mhev-diesel'], phev: ['phev'], electric: ['electric'] };
+  var FUEL_LABEL = { petrol: 'Petrol', diesel: 'Diesel', hybrid: 'Hybrid', phev: 'Plug in hybrid', electric: 'Electric' };
   var BODY_OK = { suv: ['suv'], hatchback: ['hatchback'], saloon: ['saloon', 'gran_coupe'], estate: ['touring'], coupe: ['coupe', 'gran_coupe', 'convertible'], mpv: ['mpv'] };
   var BODY_LABEL = { suv: 'SUV', hatchback: 'Hatchback', saloon: 'Saloon', estate: 'Estate', coupe: 'Coup\u00e9 or convertible', mpv: 'MPV' };
   var LEEWAY = 1.10;
