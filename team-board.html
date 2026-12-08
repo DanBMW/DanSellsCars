@@ -2649,15 +2649,16 @@ function counts(){
   Object.keys(deals).forEach(function(k){
     var d=deals[k];if(out[d.exec]!==undefined)out[d.exec]++;
   });
-  /* a used car sold on Sales Docs is a unit the moment it is sold, before a
-     manager has put its profit in (Dan, 7 December 2026) */
-  if(viewMonth)salesToProfit(viewMonth).forEach(function(x){ if(x.exec&&out[x.exec]!==undefined)out[x.exec]++ });
-  return out;
-}
-/* units waiting on a profit, per exec */
-function pendingCounts(mk){
-  var out={};TEAM.forEach(function(t){out[t.id]=0});
-  salesToProfit(mk).forEach(function(x){ if(x.exec&&out[x.exec]!==undefined)out[x.exec]++ });
+  /* A deal is an order form created that month, new or used, the way the paper
+     board counted them (Dan, 8 December 2026). The forms come from the Sales
+     Docs scrape by order date. The board's own deals are the floor: a used car
+     with its profit in is a form too, so each exec reads whichever is higher,
+     never the two added, which would count that car twice (and on the wall
+     the registrations are private, so the two cannot be matched up). */
+  if(viewMonth&&SALES.length){
+    var c=scrapeCounts(viewMonth);
+    TEAM.forEach(function(t){ out[t.id]=Math.max(out[t.id], (c.neu[t.id]||0)+(c.used[t.id]||0)) });
+  }
   return out;
 }
 /* ---- cars sold this month: new, used and overall (Dan, 7 December 2026) ----
@@ -2667,8 +2668,9 @@ function pendingCounts(mk){
               containing "used", or an unlabelled order whose reg is in used stock)
      New      every other order
      Overall  the two added together
-   The month is the board's rule: delivery date, or the order date when there is
-   no delivery date (saleMonth). Every status counts, and retained orders
+   The month is the month the order form was created, its order date (saleMonth,
+   Dan, 8 December 2026: "the number of deals should be number of order forms
+   created that month"), not the delivery date. Every status counts, and retained orders
    (Assigned to Auditor) count, exactly as the used list for Will does. Only
    execs on the board's team appear; a sale by anyone else is left out. */
 var LB_CROWN='<svg class="lb-crown" viewBox="0 0 64 40" aria-hidden="true"><path fill="#f5cf6b" stroke="#b8862c" stroke-width="2" stroke-linejoin="round" d="M6 32 L4 10 L20 22 L32 4 L44 22 L60 10 L58 32 Z"/><rect x="6" y="31" width="52" height="6" rx="2" fill="#e0b352"/><circle cx="4" cy="9" r="3.5" fill="#f5cf6b"/><circle cx="32" cy="4" r="3.5" fill="#f5cf6b"/><circle cx="60" cy="9" r="3.5" fill="#f5cf6b"/></svg>';
@@ -2734,7 +2736,7 @@ function paintUnits(){
   TEAM.forEach(function(t){ all[t.id]=(c.neu[t.id]||0)+(c.used[t.id]||0) });
   var rn=lbRank(c.neu), ru=lbRank(c.used), ro=lbRank(all);
   var tot=ro.reduce(function(n,r){ return n+r.n },0);
-  $('un-sub').textContent=monthName(mk)+' \u00b7 '+tot+' sold \u00b7 new, used and overall';
+  $('un-sub').textContent=monthName(mk)+' \u00b7 '+tot+' order '+(tot===1?'form':'forms')+' \u00b7 new, used and overall';
   $('un-rows').innerHTML=
     lbColumn('new','New cars',rn)+
     lbColumn('used','Used cars',ru)+
@@ -3679,9 +3681,8 @@ function fcHash(str){
    have had in used stock (lookup/stock.json and lookup/recent.json, the last
    30 days of leavers). On 7 December the file held new car orders only, so this
    list is empty until the scraper includes used deal files. A sale belongs to
-   the month of its delivery date (the order date when there is none), which is
-   the rule the board already uses for a car sold at the end of a month and
-   collected in the next. Each one counts as a unit at once; its profit is added
+   the month its order form was created (order_date, Dan, 8 December 2026), the
+   way the paper board counted deals. Each one counts as a unit at once; its profit is added
    by a manager against the reg, as an ordinary deal. */
 var SALES=[], USEDREGS=null;
 function normReg(r){ return String(r||'').toUpperCase().replace(/[^A-Z0-9]/g,'') }
@@ -3703,13 +3704,13 @@ function isUsedSale(o){
   var reg=normReg(o.reg_no);
   return !!(reg&&USEDREGS&&USEDREGS[reg]);
 }
-function saleMonth(o){ return String(o.delivery_date||o.order_date||'').slice(0,7) }
+function saleMonth(o){ return String(o.order_date||'').slice(0,7) }
 /* this month's used sales, each with its exec matched to the board (or null) */
 function usedSales(mk){
   return SALES.filter(function(o){ return isUsedSale(o)&&saleMonth(o)===mk }).map(function(o){
     return { reg:normReg(o.reg_no), exec:execFromName(String(o.sales_exec||'').split(/\s+/)),
              who:String(o.sales_exec||''), model:String(o.description||''),
-             date:o.delivery_date||o.order_date||'', status:o.last_live_status||o.status||'' };
+             date:o.order_date||'', status:o.last_live_status||o.status||'' };
   });
 }
 /* regs that already have a deal on the board this month */
