@@ -670,7 +670,7 @@ input[type="range"]{width:100%;accent-color:var(--blue);height:5px;cursor:pointe
 .ty-stick-txt strong{display:block;color:#fff;font-weight:700;font-size:.88rem;}
 .ty-stick-go{background:#d97706;color:#fff;font-family:var(--font);font-weight:700;font-size:.82rem;padding:9px 16px;border-radius:8px;border:none;cursor:pointer;white-space:nowrap;}
 .ty-stick-go:hover{background:#b45309;}
-.ty-stick-x{background:none;border:none;color:#8a7660;font-size:1.05rem;cursor:pointer;padding:0 2px;line-height:1;}
+.ty-stick-x{background:none;border:none;color:#8a7660;font-size:1.05rem;cursor:pointer;padding:0;line-height:1;width:40px;height:40px;margin:-6px -10px -6px -4px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;}
 @media(max-width:520px){.ty-stick-txt{font-size:.78rem;}.ty-stick-go{padding:8px 12px;font-size:.78rem;}}
 
 /* £60k in-person signing notice */
