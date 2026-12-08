@@ -167,7 +167,7 @@
     if (S.rankKey !== k) { S.rankRes = FS.rank(S.cars, r); S.rankKey = k; } return S.rankRes; }
   function entryFor(c) { var l = rankNow().list; for (var i = 0; i < l.length; i++) if (l[i].car === c) return l[i]; return null; }
   function showResults(opts) {
-    opts = opts || {}; var y0 = window.scrollY; if (!S.ready) { $('#goText').textContent = 'Loading stock, one moment'; return loading.then(function () { showResults(opts); }); }
+    opts = opts || {}; var y0 = window.scrollY, wasReq = !$('#viewReq').hidden; if (!S.ready) { $('#goText').textContent = 'Loading stock, one moment'; return loading.then(function () { showResults(opts); }); }
     var res = rankNow(); S.last = res; S.list = res.list; S.shown = 12;
     $('#viewReq').hidden = true; $('#viewRes').hidden = false; document.body.classList.add('res'); window.scrollTo(0, opts.keep ? y0 : 0); placeFab();
     var n = res.list.length, top = n && res.list[0].s.pct;
@@ -177,7 +177,8 @@
     $('#sumChips').innerHTML = summary().map(function (x) { return '<span' + (x[1] ? ' class="m"' : '') + '>' + esc(x[0]) + '</span>'; }).join('');
     $('#sumChips').scrollLeft = 0; sumCue();
     drawCards(); drawNone(res); trackState(); newBanner();
-    if (history.replaceState) history.replaceState(null, '', '#matches');
+    /* a real history entry for the results, so the phone's Back returns to the requirements rather than leaving */
+    if (history.pushState) { if (wasReq && location.hash !== '#matches') history.pushState({ dsf: 'res' }, '', '#matches'); else history.replaceState(history.state, '', '#matches'); }
     window.dispatchEvent(new CustomEvent('dsf:results', { detail: res }));
   }
   function cardHTML(x, i) { var c = x.car, s = x.s, ph = img(c);
@@ -194,14 +195,15 @@
     var outs = Object.keys(res.out).sort(function (a, b) { return res.out[b] - res.out[a]; }).slice(0, 4);
     box.hidden = false; box.innerHTML = '<h3>Close, but not quite</h3><p>These are the things ruling cars out:</p><ul>' + outs.map(function (o) { return '<li>' + esc(o) + ' (' + res.out[o] + ' cars)</li>'; }).join('') + '</ul>' +
       '<p>Loosen one, or track this search and Dan will tell you when the right car lands. Dan can also source one for you. Dan replies within 3 hours, Tuesday to Saturday, and within 24 hours otherwise.</p>' +
-      '<a class="wa-sm" target="_blank" rel="noopener" href="' + waHref(null) + '">WhatsApp Dan</a> <button class="back" type="button" id="noneTrack">Track this search</button> <button class="back" type="button" id="noneEdit">Change requirements</button>';
+      '<div class="none-act"><a class="wa-sm" target="_blank" rel="noopener" href="' + waHref(null) + '">WhatsApp Dan</a><button class="back" type="button" id="noneTrack">Track this search</button><button class="back" type="button" id="noneEdit">Change requirements</button></div>';
     $('#noneTrack').onclick = openTrack; $('#noneEdit').onclick = backToReq; }
   /* summary chips scroll sideways: a right edge fade and a More cue while there is more to see */
   function sumCue() { var el = $('#sumChips'), w = $('#sumWrap'), more = el.scrollWidth - el.clientWidth - el.scrollLeft > 4;
     w.classList.toggle('more', more); $('#sumMore').hidden = !more;
     var hidden = $$('span', el).filter(function (s) { return s.offsetLeft + s.offsetWidth > el.scrollLeft + el.clientWidth + 2; }).length;
     $('#sumMore').textContent = hidden ? '+' + hidden + ' more' : 'More'; }
-  function backToReq() { $('#viewRes').hidden = true; $('#viewReq').hidden = false; document.body.classList.remove('res'); drawReq(); placeFab(); if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); }
+  function backToReq() { if (history.state && history.state.dsf === 'res') { history.back(); return; } reqView(); if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); }
+  function reqView() { $('#viewRes').hidden = true; $('#viewReq').hidden = false; document.body.classList.remove('res'); drawReq(); placeFab(); }
 
   /* ---------- lead hand off: WhatsApp first, then a call request on WhatsApp, then the enquiry form ---------- */
   function waText(c, s) {
@@ -245,10 +247,12 @@
     var fin = M.finance(c);
     $('#dFin').innerHTML = (fin ? '<p><b>Representative example.</b> ' + esc(fin.example) + '</p>' : '<p><b>Finance.</b> We do not have a full representative example for this car yet, so we do not show a monthly figure. Ask Dan for a personal quote.</p>') + '<p>' + esc(M.STD_BROKER) + '</p>';
     openSheet('#detail');
+    /* and one for the car itself, so Back closes it rather than leaving the Finder */
+    if (history.pushState && !(history.state && history.state.dsf === 'car')) history.pushState({ dsf: 'car' }, '', location.href);
     window.dispatchEvent(new CustomEvent('dsf:car', { detail: S.open }));
   }
   function openSheet(sel) { var el = $(sel); el.hidden = false; el.scrollTop = 0; var inn = $('.sheet-in', el); if (inn) inn.scrollTop = 0; document.body.style.overflow = 'hidden'; }
-  function closeSheet(el) { el.hidden = true; if (!$$('.sheet').some(function (s) { return !s.hidden; })) document.body.style.overflow = ''; }
+  function closeSheet(el, popped) { if (!popped && el.id === 'detail' && !el.hidden && history.state && history.state.dsf === 'car') { history.back(); return; } el.hidden = true; if (!$$('.sheet').some(function (s) { return !s.hidden; })) document.body.style.overflow = ''; }
 
   /* ---------- the SwipeToDrive lead flow, reused ----------
      Live, a lead goes two ways at once, exactly as SwipeToDrive's guest lead (swipe-drive/app.js guestLead):
@@ -358,6 +362,10 @@
     document.addEventListener('click', function (e) { var c = e.target.closest('[data-close]'); if (c) closeSheet(c.closest('.sheet'));
       var q = e.target.closest('[data-enq]'); if (q) openEnq(q.dataset.enq);
       var sh = e.target.classList && e.target.classList.contains('sheet') ? e.target : null; if (sh) closeSheet(sh); });
+    window.addEventListener('popstate', function () { var st = history.state;
+      if (!$('#detail').hidden && !(st && st.dsf === 'car')) closeSheet($('#detail'), true);
+      if (location.hash === '#matches') { if ($('#viewRes').hidden && S.ready) showResults(); }
+      else if (!$('#viewRes').hidden) reqView(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $$('.sheet').forEach(function (s) { if (!s.hidden) closeSheet(s); }); });
     loading = loadStock().then(function () {
       $('#stockCount').textContent = S.cars.length + ' cars in stock';
