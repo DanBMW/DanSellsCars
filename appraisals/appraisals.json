@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-08T06:01:47.236Z",
+  "captured": "2026-12-08T08:01:57.249Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -6579,39 +6579,6 @@
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
       "droppedAt": "2026-11-09T06:02:00.528Z"
-    },
-    {
-      "registration": "BD21OBN",
-      "appraisedAt": "2026-08-07T14:42:29.349Z",
-      "make": "MERCEDES-BENZ",
-      "model": "GLE",
-      "status": "Returned",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--X-yl8oNp--/c_fill,h_300,w_300/v1786111303/Live/Appraisals/9404561/77ebe698-2d66-442d-a486-7c1715e63847.jpg",
-      "droppedAt": "2026-11-08T06:02:40.163Z"
-    },
-    {
-      "registration": "GJ18LUL",
-      "appraisedAt": "2026-08-07T14:00:02.146Z",
-      "make": "MINI",
-      "model": "Countryman",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-08T06:02:40.163Z"
-    },
-    {
-      "registration": "JC62UCE",
-      "appraisedAt": "2026-08-07T11:54:22.509Z",
-      "make": "BMW",
-      "model": "M4",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--85NkGUD0--/c_fill,h_300,w_300/v1786103669/Live/Appraisals/9403978/62da891d-0315-429d-9a88-c396e36ba768.jpg",
-      "droppedAt": "2026-11-08T06:02:40.163Z"
     }
   ]
 }
