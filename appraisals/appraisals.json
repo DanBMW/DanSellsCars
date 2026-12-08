@@ -1,9 +1,39 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-08T08:01:57.249Z",
+  "captured": "2026-12-08T12:01:50.156Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "R23CNR",
+      "appraisedAt": "2026-12-08T11:44:25.020Z",
+      "make": "BMW",
+      "model": "3 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--NRFzsoYK--/c_fill,h_300,w_300/v1796730298/Live/Appraisals/9690172/39ce2fdb-6f38-4723-9390-095382aa853b.jpg"
+    },
+    {
+      "registration": "L30SGR",
+      "appraisedAt": "2026-12-08T11:27:41.234Z",
+      "make": "BMW",
+      "model": "X3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--6JPPqgFK--/c_fill,h_300,w_300/v1796729262/Live/Appraisals/9690106/9e5c66e2-f52f-4ce0-872d-077bf31f0677.png"
+    },
+    {
+      "registration": "LV71CJO",
+      "appraisedAt": "2026-12-08T10:22:57.369Z",
+      "make": "BMW",
+      "model": "iX3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--E_mT7bKD--/c_fill,h_300,w_300/v1796725378/Live/Appraisals/9689812/c108d365-8c06-4ecd-a1e9-705c18739424.jpg"
+    },
     {
       "registration": "AO03AKO",
       "appraisedAt": "2026-12-07T16:27:57.706Z",
