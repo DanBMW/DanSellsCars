@@ -174,7 +174,9 @@
   if(linkName || linkDay){
     const who = linkName ? linkName + ", your" : "Your";
     const when = linkDay ? "on " + linkDay : "soon";
-    document.getElementById("s1Heading").textContent = who + " BMW is booked in with us " + when + ". Perfect timing.";
+    document.getElementById("s1Heading").textContent = /^today$/i.test(linkDay)
+      ? who + " BMW is in with us today. Perfect timing."
+      : who + " BMW is booked in with us " + when + ". Perfect timing.";
   }
   if(linkName){
     document.getElementById("s2Heading").textContent = "Lovely, " + linkName + ". Now book ten minutes with me.";
