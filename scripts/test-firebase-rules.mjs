@@ -60,7 +60,6 @@ const control = [
   ['boardsettings/slotX', false], ['ticker/items/t1', { text: 'hi', ts: 1 }],
   ['birthdays/b1', { name: 'A', ts: 1 }], ['extra/used', { img, ts: 1 }],
   ['mugshot/blocked/e1', true], ['eventdeals', { enc: 'a', salt: 'b', iv: 'c', ts: 1 }],
-  ['profitchallenge/months/2026-10/deals/d1', { exec: 'dc', profit: 100 }],
 ];
 for (const [p, v] of control) {
   await t('nobody write ' + p, set(ref(nobody, p), v), 'deny');
@@ -84,6 +83,55 @@ await t('manager still bound by the deal shape', set(ref(will, D + '/w2'), { exe
 await t('team member who is not a manager adds a deal', set(ref(karis, D + '/k1'), { exec: 'kj', profit: 1 }), 'deny');
 await t('unverified account with a manager email adds a deal', set(ref(fakeWill, D + '/f1'), { exec: 'ca', profit: 1 }), 'deny');
 await t('manager still cannot reload the TVs (staff only)', set(ref(will, 'boardcontrol/reload'), Date.now()), 'deny');
+console.log('--- profit deals: only Will and Dan (Dan, 7 December 2026)');
+/* Nathan and Sergio are managers too, but only Will and Dan may write profits now.
+   The staff list (Dan's old Google account) no longer writes deals either. */
+await env.withSecurityRulesDisabled(async (c) => {
+  const db = c.database();
+  await set(ref(db, 'lockup/config/managers/nathan'), { email: 'nathan.jobson@hedinautomotive.co.uk', name: 'Nathan' });
+  await set(ref(db, 'lockup/config/managers/sergio'), { email: 'sergio.garaguso@hedinautomotive.co.uk', name: 'Sergio' });
+  await set(ref(db, 'shifts/links/nathanUid'), 'nathan');
+  await set(ref(db, 'shifts/links/sergioUid'), 'sergio');
+  await set(ref(db, 'shifts/links/danUid'), 'dan');
+  await set(ref(db, 'shifts/links/willLinkedUid'), 'will');
+});
+const deal = { exec: 'ca', profit: 1500, reg: 'AB12CDE', ts: 1 };
+const danHedin = env.authenticatedContext('danUid', { email: 'daniel.cane@hedinautomotive.co.uk', email_verified: true, firebase: pin }).database();
+const nathan = env.authenticatedContext('nathanUid', { email: 'nathan.jobson@hedinautomotive.co.uk', email_verified: true, firebase: pin }).database();
+const sergio = env.authenticatedContext('sergioUid', { email: 'sergio.garaguso@hedinautomotive.co.uk', email_verified: true, firebase: pin }).database();
+const linkedWill = env.authenticatedContext('willLinkedUid', { email: 'w.potter.alias@hedinautomotive.co.uk', email_verified: true, firebase: pin }).database();
+const DP = D + '/p1';
+await t('Will (verified work login) adds a profit', set(ref(will, DP), deal), 'allow');
+await t('Will edits a profit', set(ref(will, DP + '/profit'), 1600), 'allow');
+await t('Will deletes a profit', remove(ref(will, DP)), 'allow');
+await t('Dan (verified Hedin login) adds a profit', set(ref(danHedin, DP), deal), 'allow');
+await t('Dan edits a profit', set(ref(danHedin, DP + '/profit'), 1700), 'allow');
+await t('Dan deletes a profit', remove(ref(danHedin, DP)), 'allow');
+await t('account linked to Will adds a profit', set(ref(linkedWill, DP), deal), 'allow');
+await t('staff list account (old Google) adds a profit', set(ref(staff, DP), deal), 'deny');
+await t('Nathan (manager) adds a profit', set(ref(nathan, DP), deal), 'deny');
+await t('Sergio (manager) adds a profit', set(ref(sergio, DP), deal), 'deny');
+await t('team member adds a profit', set(ref(karis, DP), deal), 'deny');
+await t('unverified Will adds a profit', set(ref(fakeWill, DP), deal), 'deny');
+await t('anonymous adds a profit', set(ref(anon, DP), deal), 'deny');
+await t('nobody adds a profit', set(ref(nobody, DP), deal), 'deny');
+await t('nobody still reads the profits (TV)', get(ref(nobody, 'profitchallenge')), 'allow');
+console.log('--- registrations kept apart from profits (Dan, 7 December 2026)');
+const PP = 'profitprivate/months/2026-11/-dealA';
+await t('Will reads the private regs', get(ref(will, 'profitprivate')), 'allow');
+await t('Dan reads the private regs', get(ref(danHedin, 'profitprivate')), 'allow');
+await t('Will writes a private reg', set(ref(will, PP), { reg: 'AB12CDE' }), 'allow');
+await t('Dan writes a private reg', set(ref(danHedin, PP), { reg: 'AB12CDE' }), 'allow');
+await t('Will deletes a private reg', remove(ref(will, PP)), 'allow');
+await t('nobody reads the private regs', get(ref(nobody, 'profitprivate')), 'deny');
+await t('anonymous reads the private regs', get(ref(anon, 'profitprivate')), 'deny');
+await t('Nathan (manager) reads the private regs', get(ref(nathan, 'profitprivate')), 'deny');
+await t('Sergio (manager) reads the private regs', get(ref(sergio, 'profitprivate')), 'deny');
+await t('team member reads the private regs', get(ref(karis, 'profitprivate')), 'deny');
+await t('staff list account reads the private regs', get(ref(staff, 'profitprivate')), 'deny');
+await t('Nathan writes a private reg', set(ref(nathan, PP), { reg: 'AB12CDE' }), 'deny');
+await t('anonymous writes a private reg', set(ref(anon, PP), { reg: 'AB12CDE' }), 'deny');
+await t('private reg with an extra field refused', set(ref(will, PP), { reg: 'AB12CDE', profit: 5 }), 'deny');
 console.log('--- colleague features (any sign-in, incl. anonymous)');
 const colleague = [
   ['mugshot/entries/e9', { img, ts: 1, by: 'A' }], ['mugshot/votes/e9/anonUid', 3],
