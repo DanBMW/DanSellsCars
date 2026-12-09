@@ -2293,7 +2293,7 @@ body.premiere .rcrota{display:none!important}
 
 <div class="unscene" id="unscene" aria-hidden="true">
   <div class="lb-inner">
-    <div class="wi-kicker">Order forms created this month</div>
+    <div class="wi-kicker">Orders taken this month</div>
     <div class="wi-sub" id="un-sub"></div>
     <div class="lb-cols" id="un-rows"></div>
     <div class="wi-when" id="un-when"></div>
@@ -2662,8 +2662,8 @@ function counts(){
      with its profit in is a form too, so each exec reads whichever is higher,
      never the two added, which would count that car twice (and on the wall
      the registrations are private, so the two cannot be matched up). */
-  if(viewMonth&&SALES.length){
-    var c=scrapeCounts(viewMonth);
+  if(viewMonth&&(SALES.length||soldCovers(viewMonth))){
+    var c=orderCounts(viewMonth);
     TEAM.forEach(function(t){ out[t.id]=Math.max(out[t.id], (c.neu[t.id]||0)+(c.used[t.id]||0)) });
   }
   return out;
@@ -2682,6 +2682,26 @@ function counts(){
    (Assigned to Auditor) count, exactly as the used list for Will does. Only
    execs on the board's team appear; a sale by anyone else is left out. */
 var LB_CROWN='<svg class="lb-crown" viewBox="0 0 64 40" aria-hidden="true"><path fill="#f5cf6b" stroke="#b8862c" stroke-width="2" stroke-linejoin="round" d="M6 32 L4 10 L20 22 L32 4 L44 22 L60 10 L58 32 Z"/><rect x="6" y="31" width="52" height="6" rx="2" fill="#e0b352"/><circle cx="4" cy="9" r="3.5" fill="#f5cf6b"/><circle cx="32" cy="4" r="3.5" fill="#f5cf6b"/><circle cx="60" cy="9" r="3.5" fill="#f5cf6b"/></svg>';
+/* ---- orders taken (Dan, 10 December 2026: "Use this information to create the order taken
+   leader board, but keep the ideal scrape to highlight descrepencies") ----
+   An order taken is a sold email sent from Ruxley Appointments (Nathan's feed, through our
+   Worker), dated by when it was sold, new or used as the email says, exec by initials. Cancelled
+   deals are already left out of the feed. The feed only goes back 30 days, so a month that
+   starts before it falls back to the Sales Docs order forms (scrapeCounts). The Sales Docs scrape
+   itself stays: the 5pm email on Dan's PC uses it to flag deals that are in one system only. */
+function soldCovers(mk){ return SOLD.length>0 && SOLD_FROM && (mk+'-01')>=SOLD_FROM }
+function soldCounts(mk){
+  var neu={}, used={}, ids={};
+  TEAM.forEach(function(t){ neu[t.id]=0; used[t.id]=0; ids[t.ini]=t.id });
+  SOLD.forEach(function(s){
+    if(!s||String(s.soldAtLondon||'').slice(0,7)!==mk)return;
+    var id=ids[String(s.salesExecInitials||'').toUpperCase()];
+    if(!id)return;
+    if(s.type==='new')neu[id]++; else used[id]++;
+  });
+  return {neu:neu, used:used};
+}
+function orderCounts(mk){ return soldCovers(mk)?soldCounts(mk):scrapeCounts(mk) }
 function scrapeCounts(mk){
   var neu={}, used={};
   TEAM.forEach(function(t){ neu[t.id]=0; used[t.id]=0 });
@@ -2705,7 +2725,7 @@ function lbName(t){
   return '<span class="full">'+esc(t.name)+'</span><span class="first">'+esc(first)+'</span>';
 }
 function lbOrdinal(n){ var s=n===1?'st':n===2?'nd':n===3?'rd':'th'; return n+'<small>'+s+'</small>' }
-function lbCars(n){ return n===1?'form':'forms' }
+function lbCars(n){ return n===1?'order':'orders' }
 function lbPodium(rows){
   var h='';
   for(var k=0;k<3;k++){
@@ -2740,16 +2760,16 @@ function lbColumn(kind,title,rows){
   '</div>';
 }
 function paintUnits(){
-  var mk=viewMonth||monthKey(), c=scrapeCounts(mk), all={};
+  var mk=viewMonth||monthKey(), fromSold=soldCovers(mk), c=orderCounts(mk), all={};
   TEAM.forEach(function(t){ all[t.id]=(c.neu[t.id]||0)+(c.used[t.id]||0) });
   var rn=lbRank(c.neu), ru=lbRank(c.used), ro=lbRank(all);
   var tot=ro.reduce(function(n,r){ return n+r.n },0);
-  $('un-sub').textContent=monthName(mk)+' \u00b7 '+tot+' order '+(tot===1?'form':'forms')+' by name \u00b7 new, used and both';
+  $('un-sub').textContent=monthName(mk)+' · '+tot+' '+lbCars(tot)+' taken by name · new, used and both';
   $('un-rows').innerHTML=
     lbColumn('new','New',rn)+
     lbColumn('used','Used',ru)+
     lbColumn('overall','Both',ro);
-  $('un-when').textContent=SALES.length?'From Sales Docs':'The Sales Docs list has not loaded';
+  $('un-when').textContent=fromSold?'From the sold emails in Ruxley Appointments':(SALES.length?'From Sales Docs order forms (the sold emails only go back 30 days)':'Waiting for the sales to load');
 }
 /* ceiling unlocks past the target, mirroring the taped-on strip */
 function ceiling(max){
@@ -3696,9 +3716,12 @@ var SALES=[], USEDREGS=null;
 /* the product leaderboards slot only goes in once Nathan's sold feed answers with sales; the
    Worker keeps one copy for ten minutes, so this check never reaches Nathan's app itself */
 var PR_FEED='https://dansells-office-alerts.danielcane1992.workers.dev/sold-emails', PR_OK=false;
+/* the same answer also counts the orders taken (SOLD, SOLD_FROM: the feed covers 30 days) */
+var SOLD=[], SOLD_FROM='';
 function prCheck(){
   fetch(PR_FEED,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(d){
     PR_OK=!!(d&&Array.isArray(d.sales)&&d.sales.length);
+    if(PR_OK){ SOLD=d.sales; SOLD_FROM=String(d.from||'').slice(0,10); render(); if(curViewId==='units')paintUnits(); }
   })['catch'](function(){ PR_OK=false });
 }
 prCheck(); setInterval(prCheck,600000);
@@ -4637,7 +4660,7 @@ document.addEventListener('keydown',function(e){
 var VIEWPINS=[
   {id:'auto',         name:'Rotate through them all', sub:'Fifteen seconds each'},
   {id:'board',        name:'Used car board',          sub:'The Profit Challenge'},
-  {id:'units',        name:'Units leaderboard',       sub:'Order forms created this month by name: new, used and both'},
+  {id:'units',        name:'Units leaderboard',       sub:'Orders taken this month by name: new, used and both'},
   {id:'products',     name:'Product leaderboards',    sub:'Who sells the most of each product this month'},
   {id:'patrykwelcome',name:'Welcome to the team',     sub:'Patryk, until 8 December'},
   {id:'newcar',       name:'New car board',           sub:'76 Plate leaderboard'},
