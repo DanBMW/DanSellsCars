@@ -1,9 +1,39 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-09T12:02:06.736Z",
+  "captured": "2026-12-09T14:02:07.782Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LY21OGO",
+      "appraisedAt": "2026-12-09T13:50:15.394Z",
+      "make": "BMW",
+      "model": "X3",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--cKYPEnjK--/c_fill,h_300,w_300/v1796824233/Live/Appraisals/9692194/548bdfef-100b-42a6-927b-51c3ca02ef7c.jpg"
+    },
+    {
+      "registration": "SL24XXW",
+      "appraisedAt": "2026-12-09T13:38:37.949Z",
+      "make": "LAND ROVER",
+      "model": "Discovery",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "YO17EFA",
+      "appraisedAt": "2026-12-09T12:19:55.762Z",
+      "make": "PORSCHE",
+      "model": "911",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--S6tU51GO--/c_fill,h_300,w_300/v1796818309/Live/Appraisals/9691889/262eaec2-6ca0-4e36-b1e8-0c40a3b82876.jpg"
+    },
     {
       "registration": "LV23VXM",
       "appraisedAt": "2026-12-09T10:58:50.880Z",
@@ -193,16 +223,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--SgeJADHT--/c_fill,h_300,w_300/v1796471856/Live/Appraisals/9685582/36b5d095-5a84-44d9-8642-3a34e475142c.jpg"
-    },
-    {
-      "registration": "LY21OGO",
-      "appraisedAt": "2026-12-05T11:44:15.728Z",
-      "make": "BMW",
-      "model": "X3",
-      "status": "Valued",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--7vQcHUaQ--/c_fill,h_300,w_300/v1796471111/Live/Appraisals/9685516/6cea01ef-b006-4fe8-b84c-ced37cbc0639.jpg"
     },
     {
       "registration": "LK24HYT",
@@ -4502,8 +4522,7 @@
       "status": "Returned",
       "price": null,
       "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--D1ts-3Rv--/c_fill,h_300,w_300/v1789378866/Live/Appraisals/9503510/83b0abb5-1562-45b9-a6fb-0cd535857aa6.jpg",
-      "droppedAt": "2026-12-09T06:01:53.835Z"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--D1ts-3Rv--/c_fill,h_300,w_300/v1789378866/Live/Appraisals/9503510/83b0abb5-1562-45b9-a6fb-0cd535857aa6.jpg"
     },
     {
       "registration": "S333DLT",
