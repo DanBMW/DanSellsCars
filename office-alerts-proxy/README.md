@@ -14,3 +14,15 @@ Holds `OFFICE_DISPLAY_SECRET` and forwards `GET /alerts` to the Hedin office-dis
 ```bash
 curl -sS "https://<this-worker>.workers.dev/alerts" | jq .
 ```
+
+## Sold emails (10 December 2026)
+
+`GET /sold-emails` forwards Nathan's `GET /v1/sold-emails` (same host, same secret) for
+products.html and the team board's product leaderboards. Nathan's app is on a free plan, so the
+Worker keeps one copy for 10 minutes and asks him again only after that, however many screens
+are open; on a 429 or an error it serves the last good copy and waits 5 minutes. No customer
+details are in the feed.
+
+```bash
+curl -sSI "https://dansells-office-alerts.danielcane1992.workers.dev/sold-emails"   # x-fetched-at
+```

@@ -695,6 +695,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
   pointer-events:none;padding:clamp(10px,2vh,26px);
 }
 .unscene.show{opacity:1;visibility:visible}
+/* product leaderboards (Dan, 10 December 2026): products.html in its wall mode, from Nathan's
+   sold emails through our Worker. The frame is only loaded the first time the slot comes round. */
+.prscene{position:fixed;inset:0;z-index:50;background:#05080d;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;pointer-events:none}
+.prscene.show{opacity:1;visibility:visible}
+.prscene iframe{width:100%;height:100%;border:0;display:block}
 .un-rows{width:100%;display:grid;gap:clamp(4px,.8vh,8px)}
 .un-row{display:grid;grid-template-columns:clamp(24px,3vw,40px) clamp(40px,4.4vw,60px) 1fr auto;gap:clamp(8px,1.2vw,16px);align-items:center;
   background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(6px,1vh,10px) clamp(10px,1.3vw,16px)}
@@ -2284,6 +2289,8 @@ body.premiere .rcrota{display:none!important}
   </div>
 </div>
 
+<div class="prscene" id="prscene" aria-hidden="true"><iframe id="pr-frame" title="Product leaderboards" loading="lazy"></iframe></div>
+
 <div class="unscene" id="unscene" aria-hidden="true">
   <div class="lb-inner">
     <div class="wi-kicker">Order forms created this month</div>
@@ -3686,6 +3693,15 @@ function fcHash(str){
    way the paper board counted deals. Each one counts as a unit at once; its profit is added
    by a manager against the reg, as an ordinary deal. */
 var SALES=[], USEDREGS=null;
+/* the product leaderboards slot only goes in once Nathan's sold feed answers with sales; the
+   Worker keeps one copy for ten minutes, so this check never reaches Nathan's app itself */
+var PR_FEED='https://dansells-office-alerts.danielcane1992.workers.dev/sold-emails', PR_OK=false;
+function prCheck(){
+  fetch(PR_FEED,{cache:'no-store'}).then(function(r){ return r.ok?r.json():null }).then(function(d){
+    PR_OK=!!(d&&Array.isArray(d.sales)&&d.sales.length);
+  })['catch'](function(){ PR_OK=false });
+}
+prCheck(); setInterval(prCheck,600000);
 function normReg(r){ return String(r||'').toUpperCase().replace(/[^A-Z0-9]/g,'') }
 function loadSales(){
   var j=function(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null })['catch'](function(){ return null }) };
@@ -4440,6 +4456,7 @@ function views(){
   /* the units leaderboard straight after it, so the two alternate as the
      profit challenge's own pair (Dan, 7 December 2026) */
   if(sOn('unitsboard'))out.push({id:'units', kind:'units'});
+  if(sOn('productsboard')&&PR_OK)out.push({id:'products', kind:'products'});
   /* first extra slot while it is live, so it is seen every round */
   if(sOn('patrykwelcome')&&welcomeLive())out.push({id:'patrykwelcome', kind:'patrykwelcome'});
   if(NEWCAR.img&&sOn('newcar'))out.push({
@@ -4527,6 +4544,9 @@ function showView(i){
   if($('welcomeview'))$('welcomeview').setAttribute('aria-hidden', welcomeOn?'false':'true');
   $('wiscene').classList.toggle('show',v.kind==='whosin');
   $('unscene').classList.toggle('show',v.kind==='units');
+  if(v.kind==='products'&&!$('pr-frame').getAttribute('src'))$('pr-frame').setAttribute('src','products.html?wall=1');
+  $('prscene').classList.toggle('show',v.kind==='products');
+  $('prscene').setAttribute('aria-hidden', v.kind==='products'?'false':'true');
   $('unscene').setAttribute('aria-hidden', v.kind==='units'?'false':'true');
   $('ncscene').classList.toggle('show',!!v.img);
   $('bdayview').classList.toggle('show',v.kind==='birthday');
@@ -4618,6 +4638,7 @@ var VIEWPINS=[
   {id:'auto',         name:'Rotate through them all', sub:'Fifteen seconds each'},
   {id:'board',        name:'Used car board',          sub:'The Profit Challenge'},
   {id:'units',        name:'Units leaderboard',       sub:'Order forms created this month by name: new, used and both'},
+  {id:'products',     name:'Product leaderboards',    sub:'Who sells the most of each product this month'},
   {id:'patrykwelcome',name:'Welcome to the team',     sub:'Patryk, until 8 December'},
   {id:'newcar',       name:'New car board',           sub:'76 Plate leaderboard'},
   {id:'extra-used',   name:'Used car secondary',      sub:'Your own screenshot'},
@@ -7776,7 +7797,7 @@ function paintSettingsNote(){
   var off=[];
   ['dance','stats','nathan','fire','relief','paper','champ','bubbles','trailer',
    'premiere',
-   'ncchat','newcar','extras','mugshot','mugask','birthdays','forecourt','offers','whosin','santa','patrykwelcome','unitsboard','ticker',
+   'ncchat','newcar','extras','mugshot','mugask','birthdays','forecourt','offers','whosin','santa','patrykwelcome','unitsboard','productsboard','ticker',
    'seasons',
    'eventdeals','dealmargin','radio',
    'sound'].forEach(function(k){ if(!sOn(k))off.push(k) });
