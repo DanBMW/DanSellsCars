@@ -4474,6 +4474,14 @@ function paintSanta(){
   if(lights)lights.innerHTML=L;
 }
 
+/* ---- dead weight off the wall (Dan, 10 December 2026: "Remove any dead weight or non beneficial
+   screens from the team board for now ... profit challenge is showing all 0 currently, don't show
+   it until data is input") ----
+   Both come back by themselves: the profit board as soon as any profit is entered this month,
+   the new car screenshot as soon as a fresh one is uploaded. A manager can still pin either. */
+var STALE_SHOT_MS=21*86400000;
+function profitIn(){ var t=totals(); return Object.keys(t).some(function(k){ return t[k]>0 }) }
+function boardIdle(v){ return v&&v.id==='board'&&!profitIn() }
 function views(){
   var out=[{id:'board'}];   /* index 0 is always our own board */
   /* the units leaderboard straight after it, so the two alternate as the
@@ -4482,7 +4490,7 @@ function views(){
   if(sOn('productsboard')&&PR_OK)out.push({id:'products', kind:'products'});
   /* first extra slot while it is live, so it is seen every round */
   if(sOn('patrykwelcome')&&welcomeLive())out.push({id:'patrykwelcome', kind:'patrykwelcome'});
-  if(NEWCAR.img&&sOn('newcar'))out.push({
+  if(NEWCAR.img&&sOn('newcar')&&!(NEWCAR.ts&&Date.now()-NEWCAR.ts>STALE_SHOT_MS))out.push({
     id:'newcar', kind:'newcar',
     img:NEWCAR.img,
     cap:NEWCAR.note?esc(NEWCAR.note):'New car &mdash; 76 plate leaderboard',
@@ -4597,7 +4605,9 @@ function rotateView(){
      from under a cut scene */
   if(document.querySelector('.modal-bg.open')){showView(0);return}
   if(busy){armRotation();return}
-  var list=views(), next=(viewIdx+1)%list.length, v=list[next];
+  var list=views(), next=(viewIdx+1)%list.length;
+  if(boardIdle(list[next])&&list.length>1)next=(next+1)%list.length;
+  var v=list[next];
   /* their own clip rides along with the card, but not every time it comes
      round - the same ten seconds every couple of minutes all day is not a
      present, it is a punishment */
@@ -4618,8 +4628,10 @@ function armRotation(){
   clearTimeout(rotTimer); rotTimer=null;
   if(premiereLock)return;
   if(pinnedView&&pinnedView!=='auto')return;
-  var list=views();
-  rotTimer=setTimeout(rotateView, viewMs(list[viewIdx]||list[0]));
+  var list=views(), cur=list[viewIdx]||list[0];
+  /* sitting on an empty profit board (on load, or after a manager closes a panel): move on now */
+  var idle=boardIdle(cur)&&list.length>1&&!document.querySelector('.modal-bg.open');
+  rotTimer=setTimeout(rotateView, idle?400:viewMs(cur));
 }
 function startRotation(){ armRotation() }
 
@@ -4636,6 +4648,7 @@ function nudgeView(dir){
   var list=views();
   if(list.length<2)return false;
   var i=(viewIdx+dir+list.length)%list.length;
+  if(boardIdle(list[i])&&list.length>2)i=(i+dir+list.length)%list.length;
   showView(i);
   return true;
 }
