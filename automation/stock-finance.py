@@ -134,10 +134,28 @@ def get_quote(lid, dep):
     return v, _try(lambda: fq.quote(v, dep, TERM, MILEAGE, 'PCP'))
 
 
+def split_deposit(Q):
+    """The customer's own deposit and any contribution towards it.
+
+    TotalDeposit is the customer's cash PLUS any lender, manufacturer or
+    retailer contribution. From 1 December 2026 BMW's used campaign adds £800
+    of its own to every deposit, so asking for £0 came back as £800 and asking
+    for £1,000 as £1,800. Read as a clamp, that emptied the deposit ladder for
+    every car on the campaign, and printed "Customer deposit £1,800" on cards
+    where the customer puts down £1,000. The cash is what the customer pays;
+    the rest is shown as a deposit contribution."""
+    total = float(Q['TotalDeposit'])
+    D = Q.get('Deposit') or {}
+    cash = D.get('Cash')
+    cash = total if cash is None else float(cash)
+    return round(cash, 2), round(max(0.0, total - cash), 2)
+
+
 def step_of(Q, price):
     """One rung, as the page reads it. Short keys: this is 300-odd cars times
     seven deposits and it is fetched by a phone."""
-    return {'d': Q['TotalDeposit'], 'm': Q['RegularPayment'],
+    cash, dc = split_deposit(Q)
+    st = {'d': cash, 'm': Q['RegularPayment'],
             'apr': Q['Apr'], 't': Q['Term'],
             # the count of regular payments is carried per rung rather than
             # taken off the default quote: the term came back the same at every
@@ -148,6 +166,9 @@ def step_of(Q, price):
             'f': Q['Residual'],
             'c': round(price - Q['TotalDeposit'], 2),
             'tp': Q['TotalAmountPayable'], 'ch': Q['ChargesForCredit']}
+    if dc:
+        st['dc'] = dc
+    return st
 
 
 def ladder_for(v, price, default_dep, default_Q):
@@ -174,8 +195,9 @@ def ladder_for(v, price, default_dep, default_Q):
                 Q = _try(lambda: fq.quote(v, float(d), TERM, MILEAGE, 'PCP'))['Finance']['Quote']
             except SystemExit:
                 continue          # the lender declining this deposit is an answer
-        if abs(float(Q['TotalDeposit']) - float(d)) > 1:
-            cap = float(Q['TotalDeposit'])
+        cash = split_deposit(Q)[0]
+        if abs(cash - float(d)) > 1:
+            cap = cash
             break
         steps.append(step_of(Q, price))
     return steps, cap
@@ -253,7 +275,8 @@ def main():
                 # exactly the field names finance-quote.py uses - guessing at
                 # these silently emptied the optional final payment first time
                 'monthly': Q['RegularPayment'], 'payments': Q['TotalNumberOfRegularPayments'],
-                'term': Q['Term'], 'deposit': Q['TotalDeposit'], 'apr': Q['Apr'],
+                'term': Q['Term'], 'deposit': split_deposit(Q)[0],
+                'deposit_contribution': split_deposit(Q)[1], 'apr': Q['Apr'],
                 'final_payment': Q['Residual'], 'total_payable': Q['TotalAmountPayable'],
                 'credit': round(v['retail_price'] - Q['TotalDeposit'], 2),
                 'charges': Q['ChargesForCredit'],

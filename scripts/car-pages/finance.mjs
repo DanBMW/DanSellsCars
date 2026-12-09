@@ -50,8 +50,9 @@ export function checkQuote(f, now) {
   if (!f.lender) return { ok: false, reason: 'missing lender' };
   if (f.valid_to) { const v = new Date(f.valid_to); if (!(v > now)) return { ok: false, reason: 'quote expired' }; } else return { ok: false, reason: 'no valid_to' };
   if (f.quoted_at && (now - new Date(f.quoted_at)) > 30 * 864e5) return { ok: false, reason: 'quote older than 30 days' };
-  if (Math.abs(f.price - f.deposit - f.credit) > 0.02) return { ok: false, reason: 'credit is not price minus deposit' };
-  if (Math.abs(f.deposit + f.payments * f.monthly + f.final_payment - f.total_payable) > 0.05) return { ok: false, reason: 'total payable does not add up' };
+  const dc = isNum(f.deposit_contribution) ? f.deposit_contribution : 0;
+  if (Math.abs(f.price - f.deposit - dc - f.credit) > 0.02) return { ok: false, reason: 'credit is not price minus deposit' };
+  if (Math.abs(f.deposit + dc + f.payments * f.monthly + f.final_payment - f.total_payable) > 0.05) return { ok: false, reason: 'total payable does not add up' };
   if (Math.abs(f.total_payable - f.price - f.charges) > 0.05) return { ok: false, reason: 'charge for credit does not add up' };
   if (Math.abs(impliedApr(f) - f.apr) > 0.05) return { ok: false, reason: 'APR does not match the payments' };
   return { ok: true };
@@ -62,6 +63,7 @@ export function exampleRows(f) {
   const rows = [
     ['Cash price', gbp(f.price)],
     ['Customer deposit (advance payment)', gbp(f.deposit)],
+    ...(f.deposit_contribution > 0 ? [['Deposit contribution', gbp(f.deposit_contribution)]] : []),
     ['Total amount of credit', gbp(f.credit)],
     ['Representative APR', f.apr + '% APR representative'],
   ];

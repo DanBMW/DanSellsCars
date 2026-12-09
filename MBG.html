@@ -1079,6 +1079,7 @@
         ['Monthly payment (' + f.payments + ' payments)', money2(f.monthly)],
         ['Cash price', money(f.price)],
         ['Customer deposit', money2(f.deposit)],
+      ].concat(f.deposit_contribution > 0 ? [['Deposit contribution', money2(f.deposit_contribution)]] : []).concat([
         ['Total amount of credit', money2(f.credit)],
         ['Optional final payment', money2(f.final_payment)],
         ['Total amount payable', money2(f.total_payable)],
@@ -1086,7 +1087,7 @@
         ['Annual mileage', Number(f.annual_mileage).toLocaleString('en-GB') + ' miles'],
         ['Excess mileage', f.excess_pence + 'p per mile'],
         ['APR representative', f.apr + '%']
-      ] : [];
+      ]) : [];
       var monthlyLine = f
         ? '<div class="mbg-fin" aria-label="Representative example">'
           + '<div class="mbg-fin-h">Representative example &middot; ' + esc(f.product || 'PCP') + '</div>'

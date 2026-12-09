@@ -71,13 +71,15 @@ window.dsFin = (function () {
       }
     }
     var b = s[n - 1];
+    /* A contribution (BMW's £800 on the December 2026 used campaign) is the
+       same at every rung, so it rides on the line. */
     /* The top rung is as far as we asked, but where the lender told us its own
        ceiling the line holds to there too: checked at £6,100 on a car whose top
        rung is £5,000 and whose ceiling is £6,433.05, matching to a penny. */
     e._line = {
       m0: at0, rate: rate,
       top: e.maxdep ? Math.max(Number(e.maxdep), b.d) : b.d,
-      apr: b.apr, term: b.t, payments: b.p, final: b.f
+      apr: b.apr, term: b.t, payments: b.p, final: b.f, dc: Number(b.dc) || 0
     };
     return e._line;
   }
@@ -92,9 +94,11 @@ window.dsFin = (function () {
     if (!L || d < 0 || d > L.top) return null;
     var m = p2(L.m0 - L.rate * d);
     if (m <= 0) return null;
-    var tp = p2(d + L.payments * m + L.final);
-    return { d: d, m: m, apr: L.apr, t: L.term, p: L.payments, f: L.final,
-             c: p2(e.price - d), tp: tp, ch: p2(tp - e.price) };
+    var tp = p2(d + L.dc + L.payments * m + L.final);
+    var s1 = { d: d, m: m, apr: L.apr, t: L.term, p: L.payments, f: L.final,
+             c: p2(e.price - d - L.dc), tp: tp, ch: p2(tp - e.price) };
+    if (L.dc) s1.dc = L.dc;
+    return s1;
   }
 
   /* The display shape: the standard example, or that example with the figures
@@ -111,7 +115,8 @@ window.dsFin = (function () {
              annual_mileage: base.annual_mileage,
              contract_mileage: base.contract_mileage,
              excess_pence: base.excess_pence,
-             monthly: s.m, deposit: s.d, apr: s.apr, term: s.t, payments: s.p,
+             monthly: s.m, deposit: s.d, deposit_contribution: Number(s.dc) || 0,
+             apr: s.apr, term: s.t, payments: s.p,
              final_payment: s.f, credit: s.c, total_payable: s.tp,
              charges: s.ch };
   }
@@ -153,6 +158,7 @@ window.dsFin = (function () {
   function repExample(f) {
     return f.payments + ' monthly payments of ' + money2(f.monthly) + '. '
       + 'Cash price ' + money(f.price) + '. Customer deposit ' + money2(f.deposit) + '. '
+      + (f.deposit_contribution > 0 ? 'Deposit contribution ' + money2(f.deposit_contribution) + '. ' : '')
       + 'Total amount of credit ' + money2(f.credit) + '. '
       + 'Optional final payment ' + money2(f.final_payment) + '. '
       + 'Total amount payable ' + money2(f.total_payable) + '. '

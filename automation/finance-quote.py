@@ -136,7 +136,10 @@ def main():
             'monthly': Q['RegularPayment'],
             'payments': Q['TotalNumberOfRegularPayments'],
             'term_months': Q['Term'],
-            'deposit': Q['TotalDeposit'],
+            # the customer's own cash; a lender or maker contribution is
+            # its own figure (stock-finance.py split_deposit says why)
+            'deposit': round(float((Q.get('Deposit') or {}).get('Cash', Q['TotalDeposit'])), 2),
+            'deposit_contribution': round(float(Q['TotalDeposit']) - float((Q.get('Deposit') or {}).get('Cash', Q['TotalDeposit'])), 2),
             'deposit_pct': dep_pct,
             'apr': Q['Apr'],
             'rate_of_interest': Q['RateOfInterest'],

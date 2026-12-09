@@ -100,6 +100,7 @@ const gbp2 = (n) => '£' + Number(n).toLocaleString('en-GB', { minimumFractionDi
 function repExample(f) {
   return f.payments + ' monthly payments of ' + gbp2(f.monthly) + '. '
     + 'Cash price ' + gbp0(f.price) + '. Customer deposit ' + gbp2(f.deposit) + '. '
+    + (f.deposit_contribution > 0 ? 'Deposit contribution ' + gbp2(f.deposit_contribution) + '. ' : '')
     + 'Total amount of credit ' + gbp2(f.credit) + '. '
     + 'Optional final payment ' + gbp2(f.final_payment) + '. '
     + 'Total amount payable ' + gbp2(f.total_payable) + '. '

@@ -159,14 +159,16 @@ def card_html(car, q, photo):
     f = q['finance']
     rep = (
         '{payments} monthly payments of {monthly}. Cash price {price}. '
-        'Customer deposit {dep}. Total amount of credit {credit}. '
+        'Customer deposit {dep}. {contrib}Total amount of credit {credit}. '
         'Optional final payment {gfv}. Total amount payable {total}. '
         'Duration {term} months. {mileage:,} miles a year, {excess}p per excess mile. '
         '{apr}% APR representative. Lender {lender}.'
     ).format(
         payments=f['payments'], monthly=money(f['monthly'], 2), price=money(car['price_n']),
         dep=money(f['deposit'], 2),
-        credit=money(car['price_n'] - f['deposit'], 2), gfv=money(f['final_payment'], 2),
+        contrib=('Deposit contribution %s. ' % money(f['deposit_contribution'], 2)
+                 if f.get('deposit_contribution') else ''),
+        credit=money(car['price_n'] - f['deposit'] - (f.get('deposit_contribution') or 0), 2), gfv=money(f['final_payment'], 2),
         total=money(f['total_payable'], 2), term=f['term_months'],
         mileage=f['annual_mileage'], excess=f['excess_mileage_pence'],
         apr=f['apr'], lender=f['lender'])
