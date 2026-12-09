@@ -81,6 +81,22 @@ async function main() {
 
   TEST = (await db.ref('lockup/config/testMode').get()).val() !== false;
   ROOT = TEST ? 'lockupTest' : 'lockup';
+  /* Time off taken back out from here, once (Dan, 9 December 2026: "Tomi is shown as away this week,
+     but he is here"). Managers now do this themselves with Not away on the calendar; this list is for
+     a record that has to go before anyone can tap it. Real mode only; a record already cancelled is
+     left alone, so an entry here does nothing after its first run. */
+  const NOT_AWAY = ['sh_-P8KYh9TGQl6PxJq8VHr_a'];   /* Tomi, holiday 8 to 27 December 2026, entered by mistake */
+  if (!TEST) for (const key of NOT_AWAY) {
+    try {
+      const a = (await db.ref('lockup/absences/' + key).get()).val();
+      if (!a || a.status === 'cancelled') continue;
+      if (DRY) { console.log('[dry] would cancel absence', key, a.personId, a.from, a.to); continue; }
+      await db.ref('lockup/absences/' + key + '/status').set('cancelled');
+      if (a.req) { const q = (await db.ref('shifts/requests/' + a.req).get()).val(); if (q && q.status === 'approved') await db.ref('shifts/requests/' + a.req + '/status').set('cancelled'); }
+      await db.ref('shifts/audit').push({ what: a.personId + ' not away: removed ' + (a.note || a.kind) + ' ' + a.from + ' to ' + a.to + ' (entered by mistake, Dan)', ts: Date.now() });
+      console.log('Not away: cancelled', key, a.personId, a.from, 'to', a.to);
+    } catch (e) { console.error('not away failed', key, e && e.message); }
+  }
   /* Secret Santa: the draw, the launch and its emails, done here server side so no
      browser ever holds the whole list (scripts/santa-draw.js). Anything it queues goes
      out below in this same run. Never stops lockup. */

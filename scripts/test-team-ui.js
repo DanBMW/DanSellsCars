@@ -110,7 +110,7 @@ async function open(browser, base, page0, url, user, opts) {
     window.__STORE = { data, user, popupUser: popup, accounts, log: [] };
   }, { data, user: user || null, popup: popup || null, accounts });
   if (opts.clock) await page.clock.setFixedTime(opts.clock);
-  await page.goto(base + url);
+  await page.goto(base + url, { waitUntil: 'domcontentloaded' });
   page.__errors = errors;
   page.__ctx = ctx;
   return page;
@@ -561,6 +561,46 @@ async function scenarios(browser, base) {
     check('calendar: Tomi reaches the calendar with the shared login', (await p.locator('#cal .dc').count()) > 20, 'cells ' + (await p.locator('#cal .dc').count()));
     check('calendar: no page errors', p.__errors.length === 0, p.__errors.join(' | '));
     await p.close();
+  }
+
+  /* 4b. "Not away": a manager takes time off back out from the day panel or the Requests tab (Dan, 9 December 2026:
+     Tomi had been booked off for three weeks by mistake and there was no way to undo it) */
+  {
+    const d = JSON.parse(JSON.stringify(FIX));
+    d.lockup.absences.sh_q1_a = { personId: 'tomi', from: '2026-12-07', to: '2026-12-24', kind: 'holiday', status: 'approved', note: 'Holiday', req: 'q1' };
+    d.lockup.absences.b2 = { personId: 'danny', from: '2026-12-10', to: '2026-12-10', kind: 'absent', status: 'approved', note: 'Away' };
+    d.shifts.requests.q1 = { personId: 'tomi', kind: 'holiday', from: '2026-12-07', to: '2026-12-24', status: 'approved', ts: 3000, ciphrConfirmed: true };
+    const p = await open(browser, base, null, '/shifts.html', U.will, { data: d });
+    await p.waitForSelector('#cal .dc', { timeout: 8000 }).catch(() => {});
+    await setNow(p, '2026-12-09');
+    await p.locator('[data-day="2026-12-09"]').filter({ visible: true }).first().click();
+    const btn = p.locator('#m-sheet [data-notaway="sh_q1_a"]');
+    check('not away: the day panel offers Not away for Tomi', await btn.count() === 1);
+    await btn.click();
+    check('not away: both choices are offered once it has started', (await p.locator('[data-notaway-go="all"]').count()) === 1 && (await p.locator('[data-notaway-go="from"]').count()) === 1);
+    await p.locator('[data-notaway-go="from"]').click();
+    await p.waitForTimeout(400);
+    let s = (await store(p)).data;
+    check('not away: Back from ends the leave the day before', at(s, 'lockup/absences/sh_q1_a/to') === '2026-12-08' && at(s, 'lockup/absences/sh_q1_a/status') === 'approved', JSON.stringify(at(s, 'lockup/absences/sh_q1_a')));
+    check('not away: and the request with it', at(s, 'shifts/requests/q1/to') === '2026-12-08' && at(s, 'shifts/requests/q1/status') === 'approved');
+    check('not away: the audit and the managers hear about it', Object.values(at(s, 'shifts/audit') || {}).some(x => /Tomi not away/.test(x.what)) && Object.values(at(s, 'lockup/notify') || {}).some(x => /Tomi is not away/.test(x.subject)));
+    await p.locator('[data-tab="requests"]').click();
+    const nb = p.locator('#p-requests [data-notaway="b2"]');
+    check('not away: Requests tab lists everyone away, with the button', await nb.count() === 1, await txt(p, '#p-requests'));
+    await nb.click();
+    check('not away: a one day absence offers only Remove', (await p.locator('[data-notaway-go="from"]').count()) === 0);
+    await p.locator('[data-notaway-go="all"]').click();
+    await p.waitForTimeout(400);
+    s = (await store(p)).data;
+    check('not away: Remove completely cancels the record', at(s, 'lockup/absences/b2/status') === 'cancelled');
+    check('not away: no page errors', p.__errors.length === 0, p.__errors.join(' | '));
+    await p.close();
+    const q = await open(browser, base, null, '/shifts.html', U.tomi, { data: d });
+    await q.waitForSelector('#cal .dc', { timeout: 8000 }).catch(() => {});
+    await setNow(q, '2026-12-09');
+    await q.locator('[data-day="2026-12-09"]').filter({ visible: true }).first().click();
+    check('not away: someone who is not a manager does not see it', (await q.locator('#m-sheet [data-notaway], #p-requests [data-notaway]').count()) === 0);
+    await q.close();
   }
 
   /* 5. phones: nothing runs off the side of the screen on the team pages */

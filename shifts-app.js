@@ -143,6 +143,46 @@
     return Promise.all(writes).then(function () { return ch; });
   }
 
+  /* ---------- "Not away": a manager takes time off back out (Dan, 9 December 2026) ----------
+     Time off entered by mistake, or somebody back early. Works on any absence record that keeps a person
+     away (calendar leave, absence, training, lieu, one added on the lockup page or by showroom cover),
+     for anyone, including time off that has already started. Either it goes completely, or it ends the
+     day before the chosen date. Lockup cover is re-paired and the showroom job sees the change on its next run. */
+  var NOT_AWAY_KINDS = { holiday: 1, absent: 1 };
+  function awayKeysOn(id, date) {
+    return Object.keys(st.D.absences || {}).filter(function (k) { var x = st.D.absences[k];
+      return x && x.personId === id && x.status !== 'cancelled' && NOT_AWAY_KINDS[x.kind] && x.from <= date && date <= x.to; });
+  }
+  function siblingsOf(key) { var x = st.D.absences[key];
+    return x && x.req ? Object.keys(st.D.absences).filter(function (k) { var y = st.D.absences[k]; return y && y.req === x.req && y.status !== 'cancelled' && NOT_AWAY_KINDS[y.kind]; }) : [key]; }
+  function openNotAway(key, date) {
+    var x = st.D.absences[key]; if (!x) return;
+    var who = nameOf(x.personId), span = x.from === x.to ? fmt(x.from, true) : fmt(x.from, true) + ' to ' + fmt(x.to, true);
+    var canEnd = x.from < date;
+    sheet('<h2>' + esc(who) + ' is not away?</h2>' +
+      '<p class="sub">' + esc((x.note || (x.kind === 'holiday' ? 'Holiday' : 'Away')) + ', ' + span) + '</p>' +
+      '<p class="small muted">Lockup cover is re-paired straight away and showroom cover picks it up within a few minutes.</p>' +
+      '<div class="stack">' +
+      '<button class="big" type="button" data-notaway-go="all" data-k="' + esc(key) + '" data-on="' + esc(date) + '">Remove it completely<br><span class="small">Entered by mistake, ' + esc(who) + ' was never away</span></button>' +
+      (canEnd ? '<button class="ghost" type="button" data-notaway-go="from" data-k="' + esc(key) + '" data-on="' + esc(date) + '">Back from ' + esc(fmt(date, true)) + '<br><span class="small muted">Keep the days before as away</span></button>' : '') +
+      '<button class="ghost" type="button" data-close>Keep it</button></div>');
+  }
+  function notAway(key, date, mode) {
+    var x = st.D.absences[key]; if (!x) return Promise.resolve();
+    var keys = siblingsOf(key), req = x.req && st.D.requests ? st.D.requests[x.req] : null;
+    var end = R.addDays(date, -1), all = mode === 'all' || x.from > end, writes = [];
+    keys.forEach(function (k) {
+      if (all) { st.D.absences[k].status = 'cancelled'; writes.push(B.update(st.RL + '/absences/' + k, { status: 'cancelled' })); }
+      else { st.D.absences[k].to = end; writes.push(B.update(st.RL + '/absences/' + k, { to: end })); }
+    });
+    if (req && req.status === 'approved') writes.push(B.update(st.RS + '/requests/' + x.req, all ? { status: 'cancelled' } : { to: end }));
+    var what = nameOf(x.personId) + ' not away: ' + (all ? 'removed ' : 'back from ' + date + ', ') + (x.note || x.kind) + ' ' + x.from + ' to ' + x.to;
+    return Promise.all(writes).then(function () { auditLine(what + ' (by ' + nameOf(st.me) + ')'); return arrangeCover(); }).then(function (ch) {
+      notify(nameOf(x.personId) + ' is not away' + (all ? '' : ' from ' + fmt(date, true)), [what + '. Changed by ' + nameOf(st.me) + '.'].concat(coverLines(ch || [])));
+      return all;
+    });
+  }
+
   /* ---------- requests: create, approve, decline, accept, cancel ---------- */
   function createRequest(r) {
     var id = B.key(st.RS + '/requests');
@@ -310,8 +350,10 @@
     var rows = ids.map(function (id) {
       var p = S.personDay(c, id, date), a = awayNote[id];
       var cls = p.on ? 'ok' : (p.why === 'holiday' || p.why === 'absent' ? 'warn' : 'muted');
+      var ak = isMgr() && !p.on ? awayKeysOn(id, date) : [];
       return '<li><span>' + esc(nameOf(id)) + (a && a.note ? '<br><span class="muted small">' + esc(a.note) + '</span>' : '') +
-        '</span><span class="' + cls + '">' + esc(WHY[p.why] || p.why) + '</span></li>';
+        '</span><span class="' + cls + '">' + esc(WHY[p.why] || p.why) +
+        (ak.length ? ' <button class="ghost small-btn" type="button" data-notaway="' + esc(ak[0]) + '" data-on="' + esc(date) + '">Not away</button>' : '') + '</span></li>';
     }).join('');
     var warns = [];
     if (k.reasons && k.reasons.indexOf('staff') >= 0) warns.push('Below the minimum: ' + k.count + ' on, minimum ' + k.min + '.');
@@ -347,6 +389,16 @@
     var out = '';
     if (incoming.length) out += section('Shifts asked of you', incoming.map(function (r) { return row(r, 'incoming'); }).join(''));
     if (needs.length) out += section('Waiting for a manager (' + needs.length + ')', needs.map(function (r) { return row(r, 'mgr'); }).join(''));
+    if (isMgr()) {
+      var seenReq = {}, offs = Object.keys(st.D.absences || {}).filter(function (k) { var x = st.D.absences[k];
+        if (!x || x.status === 'cancelled' || !NOT_AWAY_KINDS[x.kind] || x.to < NOW.date) return false;
+        if (x.req) { if (seenReq[x.req]) return false; seenReq[x.req] = 1; } return true; })
+        .sort(function (p, q) { var a = st.D.absences[p], b = st.D.absences[q]; return a.from < b.from ? -1 : a.from > b.from ? 1 : 0; }).slice(0, 40);
+      if (offs.length) out += section('Everyone away, now and coming up', offs.map(function (k) { var x = st.D.absences[k], on = x.from > NOW.date ? x.from : NOW.date;
+        return '<li><div><b>' + esc(nameOf(x.personId)) + '</b> <span class="muted small">' + esc(x.note || (x.kind === 'holiday' ? 'Holiday' : 'Away')) + '</span><br>' +
+          esc(x.from === x.to ? fmt(x.from, true) : fmt(x.from, true) + ' to ' + fmt(x.to, true)) + '</div>' +
+          '<div class="rq-r"><div class="acts"><button class="ghost" type="button" data-notaway="' + esc(k) + '" data-on="' + esc(on) + '">Not away</button></div></div></li>'; }).join(''));
+    }
     out += section('Yours', mine.length ? mine.map(function (r) { return row(r, 'mine'); }).join('') : '<p class="muted">Nothing yet. Use the buttons on the calendar.</p>');
     $('p-requests').innerHTML = out;
     var badge = $('tab-requests-n');
@@ -698,6 +750,13 @@
     if (t.hasAttribute('data-close')) { closeSheet(); return; }
     if (t.id === 'fab') { openNew(); return; }
     if ((d = t.getAttribute('data-review'))) { openReview(d); return; }
+    if ((d = t.getAttribute('data-notaway'))) { openNotAway(d, t.getAttribute('data-on') || NOW.date); return; }
+    if ((d = t.getAttribute('data-notaway-go'))) {
+      t.disabled = true;
+      notAway(t.getAttribute('data-k'), t.getAttribute('data-on') || NOW.date, d).then(function (all) { closeSheet(); toast(all ? 'Removed. They show as in.' : 'Done. They show as in from then.'); render(); })
+        .catch(function (e) { console.error(e); t.disabled = false; toast('That did not save. Try again.'); });
+      return;
+    }
     if ((d = t.getAttribute('data-cancel'))) {
       var rc = st.D.requests[d]; if (!rc) return;
       if (!window.confirm('Cancel this?')) return;
