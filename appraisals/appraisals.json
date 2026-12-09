@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-09T08:02:12.700Z",
+  "captured": "2026-12-09T12:02:06.736Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LV23VXM",
+      "appraisedAt": "2026-12-09T10:58:50.880Z",
+      "make": "AUDI",
+      "model": "Q3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--lVCBZAuy--/c_fill,h_300,w_300/v1796813931/Live/Appraisals/9691665/2ed94016-cee0-4af4-9207-2bd566774203.jpg"
+    },
+    {
+      "registration": "LX73JOJ",
+      "appraisedAt": "2026-12-09T10:14:15.575Z",
+      "make": "BMW",
+      "model": "X4",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--kBaz5gtG--/c_fill,h_300,w_300/v1796811341/Live/Appraisals/9691503/d99ba038-7557-4d70-9749-3cb2674944b3.jpg"
+    },
     {
       "registration": "11TXS",
       "appraisedAt": "2026-12-08T16:03:29.740Z",
@@ -3103,16 +3123,6 @@
       "price": null,
       "condition": "Average",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--hqwr4S8j--/c_fill,h_300,w_300/v1791637522/Live/Appraisals/9569336/d440cbcc-d6c3-4ec3-8d95-db0200dbb410.jpg"
-    },
-    {
-      "registration": "LX73JOJ",
-      "appraisedAt": "2026-10-10T16:15:31.097Z",
-      "make": "BMW",
-      "model": "X4",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--3oAKcvH8--/c_fill,h_300,w_300/v1791648942/Live/Appraisals/9570152/1d321adf-c94b-474f-b9c5-a797fbf01fde.jpg"
     },
     {
       "registration": "EY69ZPG",
