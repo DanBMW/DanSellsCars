@@ -27,7 +27,7 @@ The Ruxley snapshot is left completely alone: same file, same fields, same
 daily job. This is a second file beside it, so a failure here cannot cost the
 list Dan actually sends.
 """
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SNAP  = os.path.join(HERE, 'hedin-stock-snapshot.json')
@@ -38,10 +38,13 @@ BRAND = 'BMW'   # the only marque this list carries - see the filter in main()
 UA    = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
          '(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36')
 
-# The list page paginates at 48. Asking for a page well past the end returns
-# the lot, so the whole group comes back in one request and no car needs a
-# visit of its own - the payload already carries its photo.
-PAGE = 40
+# The list page shows 48 cars. Until December 2026 asking for a page well past
+# the end returned the lot in one request; on 5 December Hedin changed it so
+# ?page=N is only ever page N, and a page past the end is an empty shell. Every
+# job reading `?page=40` then failed quietly and the stock files sat still.
+# `list_all()` is the replacement: no paging at all, see its docstring.
+PAGE_SIZE = 48
+SPLIT = ('car_website_city', 'car_body', 'car_fuel', 'car_gearbox', 'car_color')
 
 
 def fetch(url, minimum=50000):
@@ -97,6 +100,82 @@ def car_objects(html):
         except ValueError:
             pass
         i = j
+
+
+def page_data(html):
+    """(cars, total, facets) from the list page's own embedded data.
+
+    The page is a Next.js page and its __NEXT_DATA__ carries the first 48 cars
+    of the query it was asked for, the query's total and a count per filter
+    value. Reading that rather than scanning the HTML for `{"car_` matters:
+    Hedin's key order varies, and on 9 December 2026 a third of the cars on
+    one page started with a key that is not `car_` and were silently missed.
+    """
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+    if not m:
+        raise SystemExit('list page carried no __NEXT_DATA__ - the markup has '
+                         'changed; leaving the files alone')
+    found = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if 'content' in o and 'total_items' in o and 'facet' in o:
+                found.append(o)
+                return
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(json.loads(m.group(1)))
+    if not found:
+        raise SystemExit('list page data had no car list in it - the markup '
+                         'has changed; leaving the files alone')
+    # The page carries a facets-only query (limit 0, every car on the site)
+    # ahead of the list itself; the list is the one that asked for cars.
+    pg = max(found, key=lambda o: (int(o.get('limit') or 0), len(o.get('content') or [])))
+    facets = {}
+    for f in pg.get('facet') or []:
+        for v in f.get('value') or []:
+            if v.get('key') and v.get('text') and isinstance(v.get('count'), int):
+                facets.setdefault(v['key'], []).append((v['text'], v['count']))
+    cars = [c for c in pg.get('content') or [] if isinstance(c, dict) and c.get('car_id')]
+    return cars, int(pg.get('total_items') or 0), facets
+
+
+def list_all(query, split=SPLIT):
+    """Every car matching `query` (for example 'car_brand=BMW'), no paging.
+
+    One request answers any query of up to 48 cars in full. A bigger one is
+    split on a filter whose counts add up to the query's own total (branch,
+    then body style, then fuel...), and each part fetched the same way, so
+    every car comes from a page that held all of its slice. Returns
+    (cars, total) and refuses outright, rather than hand back a short list, if
+    the parts do not account for every car the site says there is.
+    """
+    html = fetch('%s?%s' % (LIST, query))
+    cars, total, facets = page_data(html)
+    if len(cars) >= total:
+        return cars, total
+    for n, key in enumerate(split):
+        if ('&%s=' % key) in '&' + query:
+            continue
+        vals = facets.get(key) or []
+        if len(vals) < 2 or sum(c for _, c in vals) != total:
+            continue
+        got = {}
+        for text, _ in vals:
+            part, _ = list_all('%s&%s=%s' % (query, key, urllib.parse.quote(text)),
+                               split[n + 1:])
+            for c in part:
+                got[str(c['car_id'])] = c
+        if len(got) < total:
+            raise SystemExit('only %d of the %d cars for %s came back when split '
+                             'by %s - refusing to write a short list'
+                             % (len(got), total, query, key))
+        return list(got.values()), total
+    raise SystemExit('%s has %d cars and no filter splits it into pages of %d '
+                     '- refusing to write a short list' % (query, total, PAGE_SIZE))
 
 
 def stated_total(html, shown):
@@ -268,18 +347,11 @@ def main():
                          'because with nothing to exclude the group file would '
                          'duplicate the whole of the main list')
 
-    # One short page purely to read the site's own total, then the whole list.
-    # Asking the full page for its total does not work: once every car fits,
-    # the "x of y" counter stops being printed.
-    probe = fetch('%s?page=2' % LIST)
-    pshown = len({c['car_id'] for c in car_objects(probe) if c.get('car_id')})
-    total = stated_total(probe, pshown)
-    if not total:
-        raise SystemExit('could not read the site total from the first page - '
-                         'the list markup has changed; leaving the file alone')
-
-    html = fetch('%s?page=%d' % (LIST, PAGE))
-    cars = {c['car_id']: c for c in car_objects(html) if c.get('car_id')}
+    # BMW only is asked for, rather than everything and filtered: the site's
+    # own total for that query is the check, and list_all() refuses a list
+    # short of it. The brand test further down stays as the second guard.
+    found, total = list_all('car_brand=%s' % BRAND)
+    cars = {str(c['car_id']): c for c in found}
     print('parsed %d distinct cars (site says %d)' % (len(cars), total))
     if len(cars) < total:
         raise SystemExit('only %d of the site\'s %d cars parsed - refusing to '

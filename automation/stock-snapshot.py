@@ -27,8 +27,7 @@ import importlib.util, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'hedin-stock-snapshot.json')
-LIST = ('https://hedinautomotive.co.uk/buy-car/used-cars/all-used-cars'
-        '?car_brand=BMW&car_website_city=Ruxley&page=2')
+QUERY = 'car_brand=BMW&car_website_city=Ruxley'
 CAR = 'https://hedinautomotive.co.uk/buy-car/used-cars'
 
 # group-stock.py already has the fetcher, the brace-matching parser and the
@@ -160,8 +159,12 @@ def load_old():
 
 def main():
     check_only = '--check' in sys.argv
-    html = gs.fetch(LIST, minimum=50000)
-    objs = gs.car_objects(html)
+    # list_all() reads the page's own data and checks it against the site's
+    # total, splitting by body style if Ruxley ever holds more than 48 cars.
+    # The old `&page=2` URL returned the lot until 5 December 2026, when Hedin
+    # made ?page=N mean page N only and it came back empty (46 cars fit on
+    # page 1), which is what froze this file.
+    objs, total = gs.list_all(QUERY)
     by_id = {}
     for c in objs:
         if c.get('car_id') is not None:
@@ -173,9 +176,6 @@ def main():
         raise SystemExit('REFUSED: %d records are not Ruxley BMW (e.g. %s)'
                          % (len(bad), bad[0].get('car_id')))
 
-    total = gs.stated_total(html, len(cars))
-    if total is None:
-        raise SystemExit('REFUSED: could not find the site\'s stated total to check %d cars against' % len(cars))
     if total != len(cars):
         raise SystemExit('REFUSED: parsed %d distinct cars but the site says %d' % (len(cars), total))
 

@@ -83,15 +83,15 @@ TIMEOUT = 25
 
 
 def live_images():
-    """id -> hero url, for every car the group lists, from one request."""
-    html = gs.fetch('%s?page=%d' % (gs.LIST, gs.PAGE), minimum=500000)
+    """id -> hero url, for every BMW the group lists, from the list pages."""
+    cars, total = gs.list_all('car_brand=%s' % gs.BRAND)
     out = {}
-    for o in gs.car_objects(html):
+    for o in cars:
         img = (o.get('car_primary_image') or {})
         url = img.get('thumbnail_url') or img.get('url') or ''
         if url:
             out[str(o.get('car_id'))] = url
-    if len(out) < 200:
+    if len(out) < 0.8 * total:
         raise SystemExit('only %d cars carried a photo in the list payload, '
                          'which is too few to be right; leaving both files '
                          'alone' % len(out))
