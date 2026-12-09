@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-08T18:01:50.834Z",
+  "captured": "2026-12-09T06:01:53.836Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -369,7 +369,7 @@
       "appraisedAt": "2026-12-01T14:18:02.458Z",
       "make": "BMW",
       "model": "1 Series",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Good",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
@@ -389,7 +389,7 @@
       "appraisedAt": "2026-12-01T10:21:00.377Z",
       "make": "BMW",
       "model": "4 Series",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
@@ -399,7 +399,7 @@
       "appraisedAt": "2026-12-01T09:03:19.857Z",
       "make": "TESLA",
       "model": "Model 3",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
@@ -4492,7 +4492,8 @@
       "status": "Returned",
       "price": null,
       "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--D1ts-3Rv--/c_fill,h_300,w_300/v1789378866/Live/Appraisals/9503510/83b0abb5-1562-45b9-a6fb-0cd535857aa6.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--D1ts-3Rv--/c_fill,h_300,w_300/v1789378866/Live/Appraisals/9503510/83b0abb5-1562-45b9-a6fb-0cd535857aa6.jpg",
+      "droppedAt": "2026-12-09T06:01:53.835Z"
     },
     {
       "registration": "S333DLT",
@@ -4962,7 +4963,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-09T06:01:53.835Z"
     },
     {
       "registration": "LX72JVG",
@@ -4972,7 +4974,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--vG2VpPKB--/c_fill,h_300,w_300/v1788882027/Live/Appraisals/9488555/d4fda5e4-6792-41d8-85b0-f85ed9cda630.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--vG2VpPKB--/c_fill,h_300,w_300/v1788882027/Live/Appraisals/9488555/d4fda5e4-6792-41d8-85b0-f85ed9cda630.jpg",
+      "droppedAt": "2026-12-09T06:01:53.835Z"
     },
     {
       "registration": "P666FAR",
@@ -4982,7 +4985,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--WeDFk8WS--/c_fill,h_300,w_300/v1788875740/Live/Appraisals/9488106/9516b501-6ab7-47fe-bf3d-c467c53561d0.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--WeDFk8WS--/c_fill,h_300,w_300/v1788875740/Live/Appraisals/9488106/9516b501-6ab7-47fe-bf3d-c467c53561d0.jpg",
+      "droppedAt": "2026-12-09T06:01:53.835Z"
     },
     {
       "registration": "MD21YZP",
@@ -4992,7 +4996,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--cotE_qUP--/c_fill,h_300,w_300/v1788875318/Live/Appraisals/9488080/ab5e7e51-cd16-488d-a3a9-b6efa1e3784b.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--cotE_qUP--/c_fill,h_300,w_300/v1788875318/Live/Appraisals/9488080/ab5e7e51-cd16-488d-a3a9-b6efa1e3784b.jpg",
+      "droppedAt": "2026-12-09T06:01:53.835Z"
     },
     {
       "registration": "PJ17TFA",
@@ -5002,7 +5007,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-09T06:01:53.835Z"
     },
     {
       "registration": "LX73JUC",
@@ -5012,7 +5018,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-09T06:01:53.835Z"
     },
     {
       "registration": "WO16YML",
@@ -5022,7 +5029,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-09T06:01:53.835Z"
     },
     {
       "registration": "F11KLD",
