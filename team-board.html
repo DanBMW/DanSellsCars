@@ -2286,7 +2286,7 @@ body.premiere .rcrota{display:none!important}
 
 <div class="unscene" id="unscene" aria-hidden="true">
   <div class="lb-inner">
-    <div class="wi-kicker">Cars sold this month</div>
+    <div class="wi-kicker">Order forms created this month</div>
     <div class="wi-sub" id="un-sub"></div>
     <div class="lb-cols" id="un-rows"></div>
     <div class="wi-when" id="un-when"></div>
@@ -2661,13 +2661,14 @@ function counts(){
   }
   return out;
 }
-/* ---- cars sold this month: new, used and overall (Dan, 7 December 2026) ----
+/* ---- order forms created this month by name: new, used and both (Dan, 7 December 2026;
+   relabelled 9 December: "order forms created this month by name, new, used, both, to be clear") ----
    The units view now shows three leaderboards side by side, all counted from
    the Sales Docs scrape (sales-orders/handover.json) and nothing else:
      Used     an order the board's own test calls used (isUsedSale: dealfile_type
               containing "used", or an unlabelled order whose reg is in used stock)
      New      every other order
-     Overall  the two added together
+     Both     the two added together
    The month is the month the order form was created, its order date (saleMonth,
    Dan, 8 December 2026: "the number of deals should be number of order forms
    created that month"), not the delivery date. Every status counts, and retained orders
@@ -2697,7 +2698,7 @@ function lbName(t){
   return '<span class="full">'+esc(t.name)+'</span><span class="first">'+esc(first)+'</span>';
 }
 function lbOrdinal(n){ var s=n===1?'st':n===2?'nd':n===3?'rd':'th'; return n+'<small>'+s+'</small>' }
-function lbCars(n){ return n===1?'car':'cars' }
+function lbCars(n){ return n===1?'form':'forms' }
 function lbPodium(rows){
   var h='';
   for(var k=0;k<3;k++){
@@ -2736,11 +2737,11 @@ function paintUnits(){
   TEAM.forEach(function(t){ all[t.id]=(c.neu[t.id]||0)+(c.used[t.id]||0) });
   var rn=lbRank(c.neu), ru=lbRank(c.used), ro=lbRank(all);
   var tot=ro.reduce(function(n,r){ return n+r.n },0);
-  $('un-sub').textContent=monthName(mk)+' \u00b7 '+tot+' order '+(tot===1?'form':'forms')+' \u00b7 new, used and overall';
+  $('un-sub').textContent=monthName(mk)+' \u00b7 '+tot+' order '+(tot===1?'form':'forms')+' by name \u00b7 new, used and both';
   $('un-rows').innerHTML=
-    lbColumn('new','New cars',rn)+
-    lbColumn('used','Used cars',ru)+
-    lbColumn('overall','Overall',ro);
+    lbColumn('new','New',rn)+
+    lbColumn('used','Used',ru)+
+    lbColumn('overall','Both',ro);
   $('un-when').textContent=SALES.length?'From Sales Docs':'The Sales Docs list has not loaded';
 }
 /* ceiling unlocks past the target, mirroring the taped-on strip */
@@ -4616,7 +4617,7 @@ document.addEventListener('keydown',function(e){
 var VIEWPINS=[
   {id:'auto',         name:'Rotate through them all', sub:'Fifteen seconds each'},
   {id:'board',        name:'Used car board',          sub:'The Profit Challenge'},
-  {id:'units',        name:'Units leaderboard',       sub:'New, used and overall, cars sold this month'},
+  {id:'units',        name:'Units leaderboard',       sub:'Order forms created this month by name: new, used and both'},
   {id:'patrykwelcome',name:'Welcome to the team',     sub:'Patryk, until 8 December'},
   {id:'newcar',       name:'New car board',           sub:'76 Plate leaderboard'},
   {id:'extra-used',   name:'Used car secondary',      sub:'Your own screenshot'},
