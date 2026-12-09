@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-09T06:01:53.836Z",
+  "captured": "2026-12-09T08:02:12.700Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -6593,50 +6593,6 @@
       "condition": "Average",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--AJb6XpoF--/c_fill,h_300,w_300/v1785586782/Live/Appraisals/9390759/e3171305-fda5-455a-ab78-a348ca5fca18.jpg",
       "droppedAt": "2026-11-11T06:02:49.451Z"
-    },
-    {
-      "registration": "F17GLD",
-      "appraisedAt": "2026-08-08T13:24:41.716Z",
-      "make": "BMW",
-      "model": "5 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Xk3OjBHc--/c_fill,h_300,w_300/v1786195574/Live/Appraisals/9407482/32e553fb-a541-41bc-96f3-c6104ead4a44.jpg",
-      "droppedAt": "2026-11-09T06:02:00.528Z"
-    },
-    {
-      "registration": "LV73NSY",
-      "appraisedAt": "2026-08-08T12:46:41.687Z",
-      "make": "FORD",
-      "model": "Focus",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-09T06:02:00.528Z"
-    },
-    {
-      "registration": "CK69XOT",
-      "appraisedAt": "2026-08-08T11:14:56.712Z",
-      "make": "MINI",
-      "model": "Hatch",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-09T06:02:00.528Z"
-    },
-    {
-      "registration": "LJ75EUD",
-      "appraisedAt": "2026-08-08T07:38:56.197Z",
-      "make": "BMW",
-      "model": "X5 M",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-09T06:02:00.528Z"
     }
   ]
 }
