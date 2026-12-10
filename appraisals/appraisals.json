@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-10T14:01:59.754Z",
+  "captured": "2026-12-10T16:01:45.632Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "DD24REW",
+      "appraisedAt": "2026-12-10T14:48:17.884Z",
+      "make": "VOLKSWAGEN",
+      "model": "Tiguan",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "RV65FPN",
       "appraisedAt": "2026-12-10T13:48:58.016Z",
