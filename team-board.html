@@ -9,6 +9,8 @@
 <!-- non-blocking: the board must paint instantly even if the font CDN is slow or unreachable -->
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700,900&display=swap"
       media="print" onload="this.media='all';this.onload=null">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap"
+      media="print" onload="this.media='all';this.onload=null">
 <style>
 :root{
   --ink:#0b0f16;
@@ -697,6 +699,52 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .unscene.show{opacity:1;visibility:visible}
 /* product leaderboards (Dan, 10 December 2026): products.html in its wall mode, from Nathan's
    sold emails through our Worker. The frame is only loaded the first time the slot comes round. */
+/* The Ruxley Way (Dan, 10 December 2026): the sales process, its own screen, drawn here rather
+   than a screenshot so it stays sharp and nothing expires it. Adapted from the picture on the new
+   car slot, with Product Introduction at the PX review and Product Presentation before the deal is presented. */
+.rwscene{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  background:#f4f8fc;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;pointer-events:none;padding:2vh 2vw}
+.rwscene.show{opacity:1;visibility:visible}
+.rwscene svg{width:100%;height:100%;max-width:calc(100vw - 2*(var(--qrbox,0px) + 20px))}
+.rwscene text{font-family:'Kalam','Comic Sans MS',cursive;fill:#1e1e1e;text-anchor:middle;dominant-baseline:middle}
+.rwscene .bx{fill:#a5d8ff;stroke:#1e1e1e;stroke-width:4}
+.rwscene .pd{fill:#ffd8a8;stroke:#1e1e1e;stroke-width:4}
+.rwscene .tc{fill:#b2f2bb;stroke:#1e1e1e;stroke-width:4}
+.rwscene .dm{fill:#f08c00;stroke:#1e1e1e;stroke-width:4}
+.rwscene .ar{stroke:#1e1e1e;stroke-width:4;fill:none;marker-end:url(#rw-head)}
+.rwscene .t{font-size:40px}
+.rwscene .sm{font-size:26px;fill:#7a4a00}
+.rwscene.show .pd{animation:rwPulse 2.4s ease-in-out 1s infinite}
+@keyframes rwPulse{0%,100%{fill:#ffd8a8}50%{fill:#ffc078}}
+@media(prefers-reduced-motion:reduce){.rwscene.show .pd{animation:none}}
+/* CitNOW leaderboard (Dan, 10 December 2026): "Let's get a CitNow leader board on the screen too, with
+   the intention of including test drive stats on their too, create this in principle, with Under
+   construction across it". Videos and watched % come from citnow/feed.json (last 7 days, already
+   published by staff-stats); the test drive column waits for the Fullpower demo log. */
+.ctscene{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at top,#16233a,#05080d 70%);color:#fff;
+  opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;pointer-events:none;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;padding:4vh 4vw;font-family:inherit}
+.ctscene.show{opacity:1;visibility:visible}
+.ctscene .ct-k{font-size:2.2vh;letter-spacing:.35em;text-transform:uppercase;color:#7fb4ff;font-weight:700}
+.ctscene h2{font-size:7vh;margin:.6vh 0 .4vh;font-weight:800}
+.ctscene .ct-when{font-size:2vh;color:#9aa7b8;margin-bottom:3vh}
+.ctscene table{border-collapse:collapse;width:min(1300px,100%);max-width:calc(100vw - 2*(var(--qrbox,0px) + 40px));font-size:3.4vh}
+.ctscene th{font-size:1.9vh;letter-spacing:.2em;text-transform:uppercase;color:#9aa7b8;text-align:left;padding:0 1vw 1vh;font-weight:600}
+.ctscene td{padding:1.1vh 1vw;border-top:1px solid #ffffff14}
+.ctscene .ct-r{width:5vw;color:#7fb4ff;font-weight:800}
+.ctscene .ct-n{font-weight:700}
+.ctscene .ct-v{width:34%}
+.ctscene .ct-bar{display:flex;align-items:center;gap:1vw}
+.ctscene .ct-bar i{display:block;height:2.4vh;border-radius:99px;background:linear-gradient(90deg,#1c69d4,#4fa3ff)}
+.ctscene .ct-bar b{min-width:3ch}
+.ctscene .ct-w{width:16%}
+.ctscene .ct-td{width:18%;color:#5c6878;font-style:italic;white-space:nowrap;font-size:2.4vh}
+.ctscene tr.ct-top td{background:#1c69d41f}
+.ctscene .ct-tape{position:absolute;left:-10%;right:-10%;top:79%;transform:rotate(-6deg);opacity:.92;
+  background:repeating-linear-gradient(45deg,#ffcc00 0 30px,#111 30px 60px);padding:.7vh 0;box-shadow:0 1vh 4vh #000a}
+.ctscene .ct-tape span{display:block;background:#ffcc00;color:#111;text-align:center;font-weight:900;font-size:4vh;
+  letter-spacing:.3em;text-transform:uppercase;padding:.3vh 0}
+.ctscene .ct-empty{font-size:3vh;color:#9aa7b8;margin-top:6vh}
 .prscene{position:fixed;inset:0;z-index:50;background:#05080d;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;pointer-events:none}
 .prscene.show{opacity:1;visibility:visible}
 .prscene iframe{width:100%;height:100%;border:0;display:block}
@@ -2287,6 +2335,66 @@ body.premiere .rcrota{display:none!important}
     <!-- the running joke (Dan, 1 December 2026): 50 ways to spell it, none of them Patryk -->
     <div class="welcome-alts"><span>Also known as</span>Patrick, Patrik, Patric, Patryck, Patrych, Patrique, Padraig, Pattrick, Patrikk, Patryyk, Pyatrik, Petryk, Patreek, Patreik, Pahtrik, Patryq, Partyk, Paytrick, Pattryk, Patryke, Patryik, Patrigk, P&auml;tryk, Patrek, Petrick, Patrijk, Patriek, Patrycks, Patrock, Patryx, Pateryk, Pratyk, Patryc, Paddyrick, Patterick, Patrikc, Patrykk, Ptaryk, Patyrk, Patreck, Patruk, Patrich, Patrickk, Paatryk, Patreyk, Patryque, Patrikas, Pattryck, Patriyk, Pawtrick</div>
   </div>
+</div>
+
+<div class="ctscene" id="ctscene" aria-hidden="true">
+  <div class="ct-k">CitNOW leaderboard</div>
+  <h2>Who's filming?</h2>
+  <div class="ct-when" id="ct-when">Videos sent, last 7 days</div>
+  <table><thead><tr><th></th><th>Exec</th><th>Videos</th><th>Watched</th><th>Test drives</th></tr></thead>
+  <tbody id="ct-body"></tbody></table>
+  <div class="ct-empty" id="ct-empty" hidden>Waiting for the CitNOW figures</div>
+  <div class="ct-tape" aria-hidden="true"><span>Under construction</span></div>
+</div>
+<div class="rwscene" id="rwscene" aria-hidden="true">
+<svg viewBox="0 0 1800 1160" role="img" aria-label="The Ruxley Way: Meet and Greet, Qualification, 5 Point Presentation, Trade-In Appraisal, Product Introduction, Demonstration Drive, Trial Close, Product Presentation, Present the Deal, Negotiate and Close, Introduce Handover Team, with manager check-ins between stages">
+  <defs><marker id="rw-head" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round"/></marker></defs>
+  <text x="820" y="95" style="font-size:112px;font-weight:700">The Ruxley Way</text>
+  <g transform="translate(1340,42)" fill="#1971c2"><path d="M18 52 L40 14 Q46 6 58 6 L120 6 Q132 6 140 16 L162 52 Q190 54 190 80 L190 100 Q190 108 182 108 L8 108 Q0 108 0 100 L0 74 Q0 54 18 52Z"/><rect x="50" y="18" width="38" height="30" rx="4" fill="#f4f8fc"/><rect x="98" y="18" width="38" height="30" rx="4" fill="#f4f8fc"/><circle cx="46" cy="108" r="22" stroke="#f4f8fc" stroke-width="10"/><circle cx="146" cy="108" r="22" stroke="#f4f8fc" stroke-width="10"/></g>
+
+  <!-- row 1, left to right -->
+  <rect class="bx" x="30" y="265" width="340" height="170" rx="30"/><text class="t" x="200" y="350">Meet &amp; Greet</text>
+  <path class="ar" d="M370 350 H476"/>
+  <rect class="dm" x="497" y="307" width="86" height="86" rx="10" transform="rotate(45 540 350)"/>
+  <path class="ar" d="M601 350 H706"/>
+  <rect class="bx" x="710" y="265" width="360" height="170" rx="30"/><text class="t" x="890" y="350">Qualification</text>
+  <path class="ar" d="M1070 350 H1176"/>
+  <rect class="dm" x="1197" y="307" width="86" height="86" rx="10" transform="rotate(45 1240 350)"/>
+  <path class="ar" d="M1301 350 H1406"/>
+  <rect class="bx" x="1410" y="265" width="360" height="170" rx="30"/><text class="t" x="1590" y="326">5 Point</text><text class="t" x="1590" y="376">Presentation</text>
+  <path class="ar" d="M1610 435 V520"/>
+
+  <!-- row 2, right to left -->
+  <rect class="bx" x="1450" y="525" width="320" height="170" rx="30"/><text class="t" x="1610" y="586">Trade-In</text><text class="t" x="1610" y="636">Appraisal</text>
+  <path class="ar" d="M1450 610 H1384"/>
+  <rect class="pd" x="1080" y="525" width="300" height="170" rx="30"/><text class="t" x="1230" y="575">Product</text><text class="t" x="1230" y="620">Introduction</text><text class="sm" x="1230" y="664">at the PX review</text>
+  <path class="ar" d="M1080 610 H1024"/>
+  <rect class="dm" x="917" y="567" width="86" height="86" rx="10" transform="rotate(45 960 610)"/>
+  <path class="ar" d="M899 610 H844"/>
+  <rect class="bx" x="560" y="525" width="280" height="170" rx="30"/><text class="t" x="700" y="586">Demonstration</text><text class="t" x="700" y="636">Drive</text>
+  <path class="ar" d="M560 610 H504"/>
+  <circle class="tc" cx="400" cy="610" r="100"/><text class="t" x="400" y="586">Trial</text><text class="t" x="400" y="636">Close</text>
+  <path class="ar" d="M300 610 H254"/>
+  <rect class="dm" x="147" y="567" width="86" height="86" rx="10" transform="rotate(45 190 610)"/>
+  <path class="ar" d="M190 671 V780"/>
+
+  <!-- row 3, left to right -->
+  <rect class="pd" x="30" y="785" width="320" height="170" rx="30"/><text class="t" x="190" y="835">Product</text><text class="t" x="190" y="880">Presentation</text><text class="sm" x="190" y="924">before the numbers</text>
+  <path class="ar" d="M350 870 H426"/>
+  <rect class="bx" x="430" y="785" width="320" height="170" rx="30"/><text class="t" x="590" y="846">Present</text><text class="t" x="590" y="896">the Deal</text>
+  <path class="ar" d="M750 870 H826"/>
+  <rect class="bx" x="830" y="785" width="320" height="170" rx="30"/><text class="t" x="990" y="846">Negotiate &amp;</text><text class="t" x="990" y="896">Close</text>
+  <path class="ar" d="M1150 870 H1226"/>
+  <rect class="bx" x="1230" y="785" width="380" height="170" rx="30"/><text class="t" x="1420" y="846">Introduce</text><text class="t" x="1420" y="896">Handover Team</text>
+
+  <!-- key -->
+  <rect x="560" y="1000" width="1210" height="140" rx="8" fill="none" stroke="#1e1e1e" stroke-width="3"/>
+  <text x="660" y="1070" style="font-size:44px;font-weight:700;text-decoration:underline">Key:</text>
+  <rect class="dm" x="777" y="1036" width="68" height="68" rx="8" transform="rotate(45 811 1070)"/>
+  <text x="868" y="1072" style="font-size:44px;text-anchor:start">= Manager Check-In</text>
+  <rect class="pd" x="1290" y="1035" width="110" height="70" rx="16"/>
+  <text x="1420" y="1072" style="font-size:44px;text-anchor:start">= Product step</text>
+</svg>
 </div>
 
 <div class="prscene" id="prscene" aria-hidden="true"><iframe id="pr-frame" title="Product leaderboards" loading="lazy"></iframe></div>
@@ -4482,12 +4590,36 @@ function paintSanta(){
 var STALE_SHOT_MS=21*86400000;
 function profitIn(){ var t=totals(); return Object.keys(t).some(function(k){ return t[k]>0 }) }
 function boardIdle(v){ return v&&v.id==='board'&&!profitIn() }
+/* CitNOW leaderboard: the published feed is a static file on this site, read every 10 minutes. */
+var CT_OK=false;
+function ctFirst(n){ return String(n||'').split(' ')[0] }
+function ctPaint(d){
+  var snaps=(d&&d.snapshots)||[], s=snaps[snaps.length-1], body=$('ct-body');
+  var rows=((s&&s.presenters)||[]).filter(function(p){ return p.uploaded>0 })
+    .sort(function(a,b){ return b.uploaded-a.uploaded||(b.watchedPct||0)-(a.watchedPct||0) });
+  CT_OK=rows.length>0; $('ct-empty').hidden=CT_OK;
+  var max=rows.length?rows[0].uploaded:1;
+  body.innerHTML=rows.map(function(p,i){
+    var w=Math.max(4,Math.round(p.uploaded/max*100));
+    return '<tr'+(i===0?' class="ct-top"':'')+'><td class="ct-r">'+(i+1)+'</td><td class="ct-n">'+esc(ctFirst(p.name))+
+      '</td><td class="ct-v"><div class="ct-bar"><i style="width:'+w+'%"></i><b>'+p.uploaded+'</b></div></td><td class="ct-w">'+
+      (p.watchedPct==null?'-':p.watchedPct+'%')+'</td><td class="ct-td">coming soon</td></tr>';
+  }).join('');
+  if(s&&s.range&&s.range.label)$('ct-when').textContent='Videos sent, '+s.range.label;
+}
+function ctCheck(){
+  fetch('citnow/feed.json?t='+Math.floor(Date.now()/600000),{cache:'no-cache'})
+    .then(function(r){ return r.ok?r.json():null }).then(function(d){ if(d)ctPaint(d) }).catch(function(){});
+}
+ctCheck(); setInterval(ctCheck,600000);
 function views(){
   var out=[{id:'board'}];   /* index 0 is always our own board */
   /* the units leaderboard straight after it, so the two alternate as the
      profit challenge's own pair (Dan, 7 December 2026) */
   if(sOn('unitsboard'))out.push({id:'units', kind:'units'});
   if(sOn('productsboard')&&PR_OK)out.push({id:'products', kind:'products'});
+  if(sOn('ruxleyway'))out.push({id:'ruxleyway', kind:'ruxleyway'});
+  if(sOn('citnowboard')&&CT_OK)out.push({id:'citnow', kind:'citnow'});
   /* first extra slot while it is live, so it is seen every round */
   if(sOn('patrykwelcome')&&welcomeLive())out.push({id:'patrykwelcome', kind:'patrykwelcome'});
   if(NEWCAR.img&&sOn('newcar')&&!(NEWCAR.ts&&Date.now()-NEWCAR.ts>STALE_SHOT_MS))out.push({
@@ -4577,6 +4709,10 @@ function showView(i){
   $('unscene').classList.toggle('show',v.kind==='units');
   if(v.kind==='products'&&!$('pr-frame').getAttribute('src'))$('pr-frame').setAttribute('src','products.html?wall=1');
   $('prscene').classList.toggle('show',v.kind==='products');
+  $('rwscene').classList.toggle('show',v.kind==='ruxleyway');
+  $('ctscene').classList.toggle('show',v.kind==='citnow');
+  $('ctscene').setAttribute('aria-hidden', v.kind==='citnow'?'false':'true');
+  $('rwscene').setAttribute('aria-hidden', v.kind==='ruxleyway'?'false':'true');
   $('prscene').setAttribute('aria-hidden', v.kind==='products'?'false':'true');
   $('unscene').setAttribute('aria-hidden', v.kind==='units'?'false':'true');
   $('ncscene').classList.toggle('show',!!v.img);
@@ -4675,6 +4811,8 @@ var VIEWPINS=[
   {id:'board',        name:'Used car board',          sub:'The Profit Challenge'},
   {id:'units',        name:'Units leaderboard',       sub:'Orders taken this month by name: new, used and both'},
   {id:'products',     name:'Product leaderboards',    sub:'Who sells the most of each product this month'},
+  {id:'ruxleyway',    name:'The Ruxley Way',          sub:'The sales process, with the two product steps'},
+  {id:'citnow',       name:'CitNOW leaderboard',      sub:'Videos sent, last 7 days (under construction)'},
   {id:'patrykwelcome',name:'Welcome to the team',     sub:'Patryk, until 8 December'},
   {id:'newcar',       name:'New car board',           sub:'76 Plate leaderboard'},
   {id:'extra-used',   name:'Used car secondary',      sub:'Your own screenshot'},
@@ -4720,6 +4858,9 @@ function viewAvailable(id){
   if(id==='whosin')return !!whosinWeek();
   if(id==='santa')return santaLive();
   if(id==='patrykwelcome')return welcomeLive();
+  if(id==='products')return PR_OK;
+  if(id==='ruxleyway')return true;
+  if(id==='citnow')return CT_OK;
   return false;
 }
 
@@ -7833,7 +7974,7 @@ function paintSettingsNote(){
   var off=[];
   ['dance','stats','nathan','fire','relief','paper','champ','bubbles','trailer',
    'premiere',
-   'ncchat','newcar','extras','mugshot','mugask','birthdays','forecourt','offers','whosin','santa','patrykwelcome','unitsboard','productsboard','ticker',
+   'ncchat','newcar','extras','mugshot','mugask','birthdays','forecourt','offers','whosin','santa','patrykwelcome','unitsboard','productsboard','ruxleyway','citnowboard','ticker',
    'seasons',
    'eventdeals','dealmargin','radio',
    'sound'].forEach(function(k){ if(!sOn(k))off.push(k) });
