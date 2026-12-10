@@ -2347,7 +2347,7 @@ body.premiere .rcrota{display:none!important}
   <div class="ct-tape" aria-hidden="true"><span>Under construction</span></div>
 </div>
 <div class="rwscene" id="rwscene" aria-hidden="true">
-<svg viewBox="0 0 1800 1160" role="img" aria-label="The Ruxley Way: Meet and Greet, Qualification, 5 Point Presentation, Trade-In Appraisal, Product Introduction, Demonstration Drive, Trial Close, Product Presentation, Present the Deal, Negotiate and Close, Introduce Handover Team, with manager check-ins between stages">
+<svg viewBox="0 0 1800 1160" role="img" aria-label="The Ruxley Way: Meet and Greet, Qualification, 5 Point Presentation, Trade-In Appraisal, Product Introduction, Demonstration Drive, Trial Close, Product Presentation, Present the Deal, Negotiate and Close, with manager check-ins between stages">
   <defs><marker id="rw-head" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18" fill="none" stroke="#1e1e1e" stroke-width="3" stroke-linecap="round"/></marker></defs>
   <text x="820" y="95" style="font-size:112px;font-weight:700">The Ruxley Way</text>
   <g transform="translate(1340,42)" fill="#1971c2"><path d="M18 52 L40 14 Q46 6 58 6 L120 6 Q132 6 140 16 L162 52 Q190 54 190 80 L190 100 Q190 108 182 108 L8 108 Q0 108 0 100 L0 74 Q0 54 18 52Z"/><rect x="50" y="18" width="38" height="30" rx="4" fill="#f4f8fc"/><rect x="98" y="18" width="38" height="30" rx="4" fill="#f4f8fc"/><circle cx="46" cy="108" r="22" stroke="#f4f8fc" stroke-width="10"/><circle cx="146" cy="108" r="22" stroke="#f4f8fc" stroke-width="10"/></g>
@@ -2384,8 +2384,6 @@ body.premiere .rcrota{display:none!important}
   <rect class="bx" x="430" y="785" width="320" height="170" rx="30"/><text class="t" x="590" y="846">Present</text><text class="t" x="590" y="896">the Deal</text>
   <path class="ar" d="M750 870 H826"/>
   <rect class="bx" x="830" y="785" width="320" height="170" rx="30"/><text class="t" x="990" y="846">Negotiate &amp;</text><text class="t" x="990" y="896">Close</text>
-  <path class="ar" d="M1150 870 H1226"/>
-  <rect class="bx" x="1230" y="785" width="380" height="170" rx="30"/><text class="t" x="1420" y="846">Introduce</text><text class="t" x="1420" y="896">Handover Team</text>
 
   <!-- key -->
   <rect x="560" y="1000" width="1210" height="140" rx="8" fill="none" stroke="#1e1e1e" stroke-width="3"/>
@@ -2600,7 +2598,10 @@ var TARGET=15000, UNIT_TARGET=8;   /* manager PIN: the 'manager' gate in staff-g
    thing back to normal rather than a second "default" value to keep in step.
    Read it through sOn()/sNum(), never SET[...] directly. */
 var SET={};
-function sOn(k){ return SET[k]!==false }
+/* Off on the board itself, whatever the admin setting says (Dan, 10 December 2026: "Can you remove
+   mugshots and qr code", while he could not get into board admin). Delete a line to bring it back. */
+var FORCED_OFF={mugshot:1, mugask:1};
+function sOn(k){ return !FORCED_OFF[k]&&SET[k]!==false }
 function sNum(k,d){ var v=SET[k]; return (typeof v==='number'&&v>0)?v:d }
 /* A volume is the one setting where **0 is a real value**, not "unset".
    sNum's `v>0` is right for everything else it serves - scenemins 0 or
