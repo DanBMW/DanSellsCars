@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-10T06:01:44.805Z",
+  "captured": "2026-12-10T12:01:47.918Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LY73KMM",
+      "appraisedAt": "2026-12-10T10:54:09.143Z",
+      "make": "BMW",
+      "model": "X1",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--eegNEZsH--/c_fill,h_300,w_300/v1796900069/Live/Appraisals/9693249/2652071c-c3b2-47e9-bdf7-5a4938029e71.jpg"
+    },
     {
       "registration": "LY21OGO",
       "appraisedAt": "2026-12-09T13:50:15.394Z",
