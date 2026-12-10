@@ -273,6 +273,16 @@ function rank(rows,fn){
 function pct(a,b){ return b?Math.round(a/b*100):0 }
 function ppu(e){ return e.cars?Math.round(e.products/e.cars*100):0 }   /* products per unit, x100 */
 function two(n){ return (n/100).toFixed(2) }
+/* Products per unit only ranks people with MIN_UNITS or more, so one car with one product can't top
+   someone with ten (10 December 2026). The rest are listed below, unranked. If nobody has reached it
+   yet (early in a period), everyone ranks as before. */
+var MIN_UNITS=3;
+function rankPpu(rows){
+  var min=rows.some(function(e){ return e.cars>=MIN_UNITS })?MIN_UNITS:1;
+  var rest=rank(rows.filter(function(e){ return e.cars<min }),ppu);
+  rest.forEach(function(x){ x.rank='–'; x.low=min });
+  return rank(rows.filter(function(e){ return e.cars>=min }),ppu).concat(rest);
+}
 function plural(n,w){ return n+' '+w+(n===1?'':'s') }
 
 /* ---- painting ---- */
@@ -280,7 +290,7 @@ function podium(rows,unit,show){
   var h='';
   for(var k=0;k<3;k++){
     var x=rows[k], slot='s'+(k+1);
-    if(!x||x.n<=0){ h+='<div class="p '+slot+' empty"></div>'; continue }
+    if(!x||x.n<=0||x.low){ h+='<div class="p '+slot+' empty"></div>'; continue }
     h+='<div class="p '+slot+' m'+Math.min(x.rank,3)+'" data-ini="'+esc(x.r.t.ini)+'">'+
       '<span class="ava">'+(x.rank===1?CROWN:'')+avatar(x.r.t)+'</span>'+
       '<span class="nm">'+esc(first(x.r.t))+'</span>'+
@@ -315,7 +325,7 @@ function paint(){
     return '<button class="chip'+(p.k===state.period?' on':'')+'" data-period="'+p.k+'">'+p.t+'</button>' }).join('');
   if(!state.sales.length&&state.error){ $('his').innerHTML=''; $('grid').innerHTML='<div class="msg">'+esc(state.error)+'</div>'; return }
 
-  var byPpu=rank(rows,ppu), byProducts=rank(rows,function(e){ return e.products }), byFin=rank(rows,function(e){ return e.fin });
+  var byPpu=rankPpu(rows), byProducts=rank(rows,function(e){ return e.products }), byFin=rank(rows,function(e){ return e.fin });
   var hi=[];
   if(byPpu[0]&&byPpu[0].n>0)hi.push(hiCard('Best products per unit',tops(byPpu)+' · '+two(byPpu[0].n),plural(byPpu[0].r.products,'product')+' from '+plural(byPpu[0].r.cars,'unit'),byPpu[0].r.t.ini));
   if(byProducts[0]&&byProducts[0].n>0)hi.push(hiCard('Most products',tops(byProducts)+' · '+byProducts[0].n,'Ceramic, warranty, GAP, SMART, tyre & alloy',byProducts[0].r.t.ini));
@@ -327,9 +337,9 @@ function paint(){
   var h='<div class="card champ" data-champ="1"><div class="head"><span class="title"><span class="ic">🏆</span>Products per unit</span>'+
     '<span class="tot"><b>'+(units?two(Math.round(totalProducts/units*100)):'0.00')+'</b>team</span></div>'+
     podium(byPpu,function(x){ return plural(x.r.products,'product')+' · '+plural(x.r.cars,'unit') },function(x){ return two(x.n) })+
-    '<div class="rows">'+byPpu.slice(3).map(function(x){
+    '<div class="rows">'+byPpu.filter(function(x,i){ return i>=3||x.low }).map(function(x){
       return '<div class="row'+(x.r.cars?'':' zero')+'" data-ini="'+esc(x.r.t.ini)+'"><span class="pos">'+x.rank+'</span>'+avatar(x.r.t)+
-        '<span><b>'+esc(x.r.t.name)+'</b><small>'+plural(x.r.products,'product')+' · '+plural(x.r.cars,'unit')+'</small><span class="bar"><i style="width:'+pct(x.n,top)+'%"></i></span></span>'+
+        '<span><b>'+esc(x.r.t.name)+'</b><small>'+plural(x.r.products,'product')+' · '+plural(x.r.cars,'unit')+(x.low&&x.r.cars?' · ranks from '+x.low+' units':'')+'</small><span class="bar"><i style="width:'+Math.min(100,pct(x.n,top))+'%"></i></span></span>'+
         '<span class="fig">'+two(x.n)+'<span>per unit</span></span></div>';
     }).join('')+'</div></div>';
   /* 2. one card per product */
