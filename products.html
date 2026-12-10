@@ -276,7 +276,7 @@ function two(n){ return (n/100).toFixed(2) }
 /* Products per unit only ranks people with MIN_UNITS or more, so one car with one product can't top
    someone with ten (10 December 2026). The rest are listed below, unranked. If nobody has reached it
    yet (early in a period), everyone ranks as before. */
-var MIN_UNITS=3;
+var MIN_UNITS=1;   /* Dan, 10 December 2026: "It's simply no of products/no of units to figure" - no minimum */
 function rankPpu(rows){
   var min=rows.some(function(e){ return e.cars>=MIN_UNITS })?MIN_UNITS:1;
   var rest=rank(rows.filter(function(e){ return e.cars<min }),ppu);
