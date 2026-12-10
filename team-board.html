@@ -726,25 +726,27 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
   display:flex;flex-direction:column;align-items:center;padding:4vh 4vw;font-family:inherit}
 .ctscene.show{opacity:1;visibility:visible}
 .ctscene .ct-k{font-size:2.2vh;letter-spacing:.35em;text-transform:uppercase;color:#7fb4ff;font-weight:700}
-.ctscene h2{font-size:7vh;margin:.6vh 0 .4vh;font-weight:800}
-.ctscene .ct-when{font-size:2vh;color:#9aa7b8;margin-bottom:3vh}
-.ctscene table{border-collapse:collapse;width:min(1300px,100%);max-width:calc(100vw - 2*(var(--qrbox,0px) + 40px));font-size:3.4vh}
-.ctscene th{font-size:1.9vh;letter-spacing:.2em;text-transform:uppercase;color:#9aa7b8;text-align:left;padding:0 1vw 1vh;font-weight:600}
-.ctscene td{padding:1.1vh 1vw;border-top:1px solid #ffffff14}
-.ctscene .ct-r{width:5vw;color:#7fb4ff;font-weight:800}
-.ctscene .ct-n{font-weight:700}
-.ctscene .ct-v{width:34%}
-.ctscene .ct-bar{display:flex;align-items:center;gap:1vw}
-.ctscene .ct-bar i{display:block;height:2.4vh;border-radius:99px;background:linear-gradient(90deg,#1c69d4,#4fa3ff)}
-.ctscene .ct-bar b{min-width:3ch}
-.ctscene .ct-w{width:16%}
-.ctscene .ct-td{width:18%;color:#5c6878;font-style:italic;white-space:nowrap;font-size:2.4vh}
+.ctscene h2{font-size:6vh;margin:.4vh 0 2.4vh;font-weight:800}
+.ctscene .ct-cols{display:grid;grid-template-columns:1fr 1fr;gap:3vw;width:100%;max-width:calc(100vw - 2*(var(--qrbox,0px) + 40px));flex:1;min-height:0}
+.ctscene .ct-col{background:#ffffff08;border:1px solid #ffffff14;border-radius:2vh;padding:2.4vh 1.6vw;display:flex;flex-direction:column;min-height:0}
+.ctscene h3{margin:0 0 .4vh;font-size:3.6vh;font-weight:800}
+.ctscene .ct-sub{font-size:1.8vh;color:#9aa7b8;margin-bottom:1.6vh}
+.ctscene table{border-collapse:collapse;width:100%;font-size:3vh}
+.ctscene th{white-space:nowrap;font-size:1.7vh;letter-spacing:.2em;text-transform:uppercase;color:#9aa7b8;text-align:left;padding:0 .8vw 1vh;font-weight:600}
+.ctscene td{padding:1vh .8vw;border-top:1px solid #ffffff14}
+.ctscene .ct-r{width:3vw;color:#7fb4ff;font-weight:800}
+.ctscene .ct-n{font-weight:700;white-space:nowrap}
+.ctscene .ct-v{width:42%}
+.ctscene .ct-bar{display:flex;align-items:center;gap:.8vw}
+.ctscene .ct-bar i{display:block;height:2.2vh;border-radius:99px;background:linear-gradient(90deg,#1c69d4,#4fa3ff)}
+.ctscene .td .ct-bar i{background:linear-gradient(90deg,#1f9d55,#5be38f)}
+.ctscene .td .ct-r{color:#5be38f}
+.ctscene .ct-bar b{min-width:2.5ch}
+.ctscene .ct-w{width:22%;white-space:nowrap}
+.ctscene .ct-w small{color:#9aa7b8;font-size:2vh}
 .ctscene tr.ct-top td{background:#1c69d41f}
-.ctscene .ct-tape{position:absolute;left:-10%;right:-10%;top:79%;transform:rotate(-6deg);opacity:.92;
-  background:repeating-linear-gradient(45deg,#ffcc00 0 30px,#111 30px 60px);padding:.7vh 0;box-shadow:0 1vh 4vh #000a}
-.ctscene .ct-tape span{display:block;background:#ffcc00;color:#111;text-align:center;font-weight:900;font-size:4vh;
-  letter-spacing:.3em;text-transform:uppercase;padding:.3vh 0}
-.ctscene .ct-empty{font-size:3vh;color:#9aa7b8;margin-top:6vh}
+.ctscene .td tr.ct-top td{background:#1f9d551f}
+.ctscene .ct-empty{font-size:2.6vh;color:#9aa7b8;margin-top:4vh;text-align:center}
 .prscene{position:fixed;inset:0;z-index:50;background:#05080d;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;pointer-events:none}
 .prscene.show{opacity:1;visibility:visible}
 .prscene iframe{width:100%;height:100%;border:0;display:block}
@@ -2338,13 +2340,20 @@ body.premiere .rcrota{display:none!important}
 </div>
 
 <div class="ctscene" id="ctscene" aria-hidden="true">
-  <div class="ct-k">CitNOW leaderboard</div>
-  <h2>Who's filming?</h2>
-  <div class="ct-when" id="ct-when">Videos sent, last 7 days</div>
-  <table><thead><tr><th></th><th>Exec</th><th>Videos</th><th>Watched</th><th>Test drives</th></tr></thead>
-  <tbody id="ct-body"></tbody></table>
-  <div class="ct-empty" id="ct-empty" hidden>Waiting for the CitNOW figures</div>
-  <div class="ct-tape" aria-hidden="true"><span>Under construction</span></div>
+  <div class="ct-k">Last 7 days</div>
+  <h2>Filming &amp; driving</h2>
+  <div class="ct-cols">
+    <section class="ct-col">
+      <h3>&#127916; CitNOW videos</h3><div class="ct-sub" id="ct-when">Videos sent</div>
+      <table><thead><tr><th></th><th>Exec</th><th>Videos</th><th>Watched</th></tr></thead><tbody id="ct-body"></tbody></table>
+      <div class="ct-empty" id="ct-empty" hidden>Waiting for the CitNOW figures</div>
+    </section>
+    <section class="ct-col td">
+      <h3>&#128663; Test drives</h3><div class="ct-sub" id="td-when">From the Fullpower demo log</div>
+      <table><thead><tr><th></th><th>Exec</th><th>Drives</th><th>New / used</th></tr></thead><tbody id="td-body"></tbody></table>
+      <div class="ct-empty" id="td-empty" hidden>Waiting for the test drive figures</div>
+    </section>
+  </div>
 </div>
 <div class="rwscene" id="rwscene" aria-hidden="true">
 <svg viewBox="0 0 1800 1160" role="img" aria-label="The Ruxley Way: Meet and Greet, Qualification, 5 Point Presentation, Trade-In Appraisal, Product Introduction, Demonstration Drive, Trial Close, Product Presentation, Present the Deal, Negotiate and Close, with manager check-ins between stages">
@@ -4612,19 +4621,57 @@ function ctPaint(d){
     .sort(function(a,b){ return b.uploaded-a.uploaded||(b.watchedPct||0)-(a.watchedPct||0) });
   CT_OK=rows.length>0; $('ct-empty').hidden=CT_OK;
   var max=rows.length?rows[0].uploaded:1;
+  var rk=0;
   body.innerHTML=rows.map(function(p,i){
     var w=Math.max(4,Math.round(p.uploaded/max*100));
-    return '<tr'+(i===0?' class="ct-top"':'')+'><td class="ct-r">'+(i+1)+'</td><td class="ct-n">'+esc(ctFirst(p.name))+
+    if(!i||p.uploaded!==rows[i-1].uploaded||p.watchedPct!==rows[i-1].watchedPct)rk=i+1;
+    return '<tr'+(rk===1?' class="ct-top"':'')+'><td class="ct-r">'+rk+'</td><td class="ct-n">'+esc(ctFirst(p.name))+
       '</td><td class="ct-v"><div class="ct-bar"><i style="width:'+w+'%"></i><b>'+p.uploaded+'</b></div></td><td class="ct-w">'+
-      (p.watchedPct==null?'-':p.watchedPct+'%')+'</td><td class="ct-td">coming soon</td></tr>';
+      (p.watchedPct==null?'-':p.watchedPct+'%')+'</td></tr>';
   }).join('');
   if(last)$('ct-when').textContent='Videos sent, '+ctDay(from)+' to '+ctDay(last);
+  ctShow();
 }
 function ctCheck(){
   fetch('citnow/daily.json?t='+Math.floor(Date.now()/600000),{cache:'no-cache'})
     .then(function(r){ return r.ok?r.json():null }).then(function(d){ if(d)ctPaint(d) }).catch(function(){});
 }
+/* Test drives, the right-hand side (Dan, 10 December 2026: "have two charts, citnow on one side and
+   test drives on the other side"). citnow/testdrives.json is published by staff-stats/demolog.py
+   --publish: per day, per exec initials, new and used counts only - no regs. Last 7 days it holds. */
+var TD_OK=false;
+function tdPaint(d){
+  var days=(d&&d.days)||{}, keys=Object.keys(days).sort(), last=keys[keys.length-1], from='';
+  if(last){ var f=new Date(last+'T12:00:00Z'); f.setUTCDate(f.getUTCDate()-6); from=f.toISOString().slice(0,10) }
+  var by={};
+  keys.filter(function(k){ return k>=from }).forEach(function(k){
+    Object.keys(days[k]).forEach(function(ini){
+      var t=TEAM.filter(function(x){ return x.ini===ini })[0]; if(!t)return;
+      var e=by[ini]||(by[ini]={name:t.name,n:0,u:0}); e.n+=+days[k][ini].new||0; e.u+=+days[k][ini].used||0;
+    });
+  });
+  var rows=Object.keys(by).map(function(k){ var e=by[k]; e.all=e.n+e.u; return e }).filter(function(e){ return e.all>0 })
+    .sort(function(a,b){ return b.all-a.all||b.n-a.n });
+  TD_OK=rows.length>0; $('td-empty').hidden=TD_OK;
+  var max=rows.length?rows[0].all:1;
+  var rk=0;
+  $('td-body').innerHTML=rows.map(function(e,i){
+    if(!i||e.all!==rows[i-1].all)rk=i+1;
+    return '<tr'+(rk===1?' class="ct-top"':'')+'><td class="ct-r">'+rk+'</td><td class="ct-n">'+esc(ctFirst(e.name))+
+      '</td><td class="ct-v"><div class="ct-bar"><i style="width:'+Math.max(4,Math.round(e.all/max*100))+'%"></i><b>'+e.all+'</b></div></td>'+
+      '<td class="ct-w">'+e.n+' <small>/</small> '+e.u+'</td></tr>';
+  }).join('');
+  if(last)$('td-when').textContent='Demo log, '+ctDay(from)+' to '+ctDay(last);
+  ctShow();
+}
+function ctShow(){ CT_ANY=CT_OK||TD_OK }
+var CT_ANY=false;
+function tdCheck(){
+  fetch('citnow/testdrives.json?t='+Math.floor(Date.now()/600000),{cache:'no-cache'})
+    .then(function(r){ return r.ok?r.json():null }).then(function(d){ if(d)tdPaint(d) }).catch(function(){});
+}
 ctCheck(); setInterval(ctCheck,600000);
+tdCheck(); setInterval(tdCheck,600000);
 function views(){
   var out=[{id:'board'}];   /* index 0 is always our own board */
   /* the units leaderboard straight after it, so the two alternate as the
@@ -4632,7 +4679,7 @@ function views(){
   if(sOn('unitsboard'))out.push({id:'units', kind:'units'});
   if(sOn('productsboard')&&PR_OK)out.push({id:'products', kind:'products'});
   if(sOn('ruxleyway'))out.push({id:'ruxleyway', kind:'ruxleyway'});
-  if(sOn('citnowboard')&&CT_OK)out.push({id:'citnow', kind:'citnow'});
+  if(sOn('citnowboard')&&(CT_OK||TD_OK))out.push({id:'citnow', kind:'citnow'});
   /* first extra slot while it is live, so it is seen every round */
   if(sOn('patrykwelcome')&&welcomeLive())out.push({id:'patrykwelcome', kind:'patrykwelcome'});
   if(NEWCAR.img&&sOn('newcar')&&!(NEWCAR.ts&&Date.now()-NEWCAR.ts>STALE_SHOT_MS))out.push({
@@ -4825,7 +4872,7 @@ var VIEWPINS=[
   {id:'units',        name:'Units leaderboard',       sub:'Orders taken this month by name: new, used and both'},
   {id:'products',     name:'Product leaderboards',    sub:'Who sells the most of each product this month'},
   {id:'ruxleyway',    name:'The Ruxley Way',          sub:'The sales process, with the two product steps'},
-  {id:'citnow',       name:'CitNOW leaderboard',      sub:'Videos sent, last 7 days (under construction)'},
+  {id:'citnow',       name:'CitNOW and test drives',  sub:'Videos and test drives, last 7 days'},
   {id:'patrykwelcome',name:'Welcome to the team',     sub:'Patryk, until 8 December'},
   {id:'newcar',       name:'New car board',           sub:'76 Plate leaderboard'},
   {id:'extra-used',   name:'Used car secondary',      sub:'Your own screenshot'},
@@ -4873,7 +4920,7 @@ function viewAvailable(id){
   if(id==='patrykwelcome')return welcomeLive();
   if(id==='products')return PR_OK;
   if(id==='ruxleyway')return true;
-  if(id==='citnow')return CT_OK;
+  if(id==='citnow')return CT_OK||TD_OK;
   return false;
 }
 
