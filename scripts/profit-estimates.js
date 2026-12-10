@@ -56,7 +56,9 @@ function plan(est, enteredRegs, key) {
       const exec = EXEC[String(c.exec || '').toUpperCase()] || null;
       if (!exec) { unassigned.push({ reg, estimate: v, sold: String(c.sold_date || '') }); return; }
       const id = carId(key, reg);
-      pub[id] = { exec, profit: v };
+      /* ts (midday on the sold date) puts the car on the right day of the month-on-month chart */
+      const ts = Date.parse(String(c.sold_date || '') + 'T12:00:00Z');
+      pub[id] = isFinite(ts) ? { exec, profit: v, ts } : { exec, profit: v };
       priv[id] = { reg, exec, estimate: v, sold: String(c.sold_date || ''), vatq: !!c.vat_qualifying };
     });
     /* sold used cars with no estimate yet (est.unpriced, from 11 December 2026): Will enters these */

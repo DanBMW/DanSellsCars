@@ -22,7 +22,7 @@ assert.throws(() => E.decrypt(env, crypto.randomBytes(32)));
 const p = E.plan(est, { WI11ENT: 1 }, key);
 const dec = p['2026-12'];
 const idA = E.carId(key, 'AB12CDE');
-assert.deepStrictEqual(dec.pub[idA], { exec: 'dc', profit: 2500 });
+assert.deepStrictEqual(dec.pub[idA], { exec: 'dc', profit: 2500, ts: 1796299200000 });
 assert.strictEqual(Object.keys(dec.pub).length, 2, 'Will-entered and no-exec cars are not on the board');
 assert.ok(!JSON.stringify(dec.pub).includes('AB12'), 'no reg on the public node');
 assert.strictEqual(dec.priv[idA].reg, 'AB12CDE');

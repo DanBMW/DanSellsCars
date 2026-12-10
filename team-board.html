@@ -9514,7 +9514,13 @@ window.dsBindBackend({
   edit:MANAGER((m,id,payload)=>splitWrite(m,id,payload,false)),
   del:MANAGER((m,id)=>{const ups={};ups[path(m)+'/'+id]=null;ups[privPath(m)+'/'+id]=null;return update(ref(db),ups)}),
   months:()=>get(ref(db,'profitchallenge/months')).then(s=>Object.keys(s.val()||{})),
-  read:(m)=>get(ref(db,path(m))).then(s=>s.val()||{}),
+  /* the month-on-month scene: Will's deals plus the estimates for the cars he has not entered
+     (as allDeals does for the live board); losses still count as 0 there via boardProfit */
+  read:(m)=>Promise.all([get(ref(db,path(m))),get(ref(db,'profitchallenge/months/'+m+'/estimates'))]).then(([s,e])=>{
+    const out=Object.assign({},s.val()||{}), est=e.val()||{};
+    Object.keys(est).forEach(k=>{ const x=est[k]; if(x&&x.exec) out['est:'+k]={exec:x.exec,profit:x.profit,ts:x.ts,est:true} });
+    return out;
+  }),
   watchNewCar(cb){ watch('newcar/current', cb) },
   watchExtra(who,cb){ watch('extra/'+who, cb) },
   watchMug(cb){ watch('mugshot/current', cb) },
