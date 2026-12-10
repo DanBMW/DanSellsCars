@@ -12,7 +12,8 @@
  * is not bound by them, the public node is already readable by all, the private one by Will and Dan):
  *   profitchallenge/months/<m>/estimates/<id> = { exec, profit }        public: no reg, no date
  *   profitprivate/estimates/<m>/<id>         = { reg, exec, estimate, sold, vatq }
- *   profitprivate/estimates/<m>/_meta        = { generated, unassigned: [{reg, estimate, sold}] }
+ *   profitprivate/estimates/<m>/_meta        = { generated, unassigned: [{reg, estimate, sold}],
+ *                                                unpriced: [{reg, exec, sold, reason}] }  (sold, no estimate yet)
  * <id> is an HMAC of the reg under the key, so it cannot be turned back into a registration.
  * A car Will has entered (its reg in profitprivate/months/<this or last month>, or on a public deal
  * from before the move) is left out: Will's figure always wins. A car with no exec is private only.
@@ -39,15 +40,17 @@ function decrypt(envelope, key) {
   d.setAuthTag(all.subarray(all.length - 16));
   return JSON.parse(Buffer.concat([d.update(all.subarray(0, all.length - 16)), d.final()]).toString('utf8'));
 }
+/* the months the file covers: priced cars and, since 11 December 2026, unpriced ones */
+const monthsOf = est => Object.keys(Object.assign({}, (est && est.months) || {}, (est && est.unpriced) || {})).filter(mk => /^\d{4}-\d{2}$/.test(mk)).sort();
 const carId = (key, reg) => crypto.createHmac('sha256', key).update('est|' + normReg(reg)).digest('hex').slice(0, 16);
 
 /* plan(est, entered, key) -> { <m>: { pub, priv } } ; pure, so the tests need no database */
 function plan(est, enteredRegs, key) {
   const out = {};
-  Object.keys((est && est.months) || {}).forEach(mk => {
+  monthsOf(est).forEach(mk => {
     if (!/^\d{4}-\d{2}$/.test(mk)) return;
     const pub = {}, priv = {}, unassigned = [];
-    (est.months[mk] || []).forEach(c => {
+    ((est.months || {})[mk] || []).forEach(c => {
       const reg = normReg(c && c.reg), v = Math.round(Number(c && c.estimate));
       if (!reg || !isFinite(v) || Math.abs(v) > 100000 || enteredRegs[reg]) return;
       const exec = EXEC[String(c.exec || '').toUpperCase()] || null;
@@ -56,7 +59,10 @@ function plan(est, enteredRegs, key) {
       pub[id] = { exec, profit: v };
       priv[id] = { reg, exec, estimate: v, sold: String(c.sold_date || ''), vatq: !!c.vat_qualifying };
     });
-    priv._meta = { generated: String(est.generated_at || ''), unassigned };
+    /* sold used cars with no estimate yet (est.unpriced, from 11 December 2026): Will enters these */
+    const unpriced = (((est.unpriced || {})[mk]) || []).filter(c => c && !enteredRegs[normReg(c.reg)])
+      .map(c => ({ reg: normReg(c.reg), exec: EXEC[String(c.exec || '').toUpperCase()] || null, sold: String(c.sold_date || ''), reason: String(c.reason || '') }));
+    priv._meta = { generated: String(est.generated_at || ''), unassigned, unpriced };
     out[mk] = { pub, priv };
   });
   return out;
@@ -80,7 +86,7 @@ async function sync(db, opts) {
   let env;
   try { env = JSON.parse(fs.readFileSync(path.join(opts.repoDir, FILE), 'utf8')); } catch (e) { return { skipped: 'no ' + FILE }; }
   const key = keyFrom(opts.keyB64), est = decrypt(env, key);
-  const months = Object.keys(est.months || {});
+  const months = monthsOf(est);
   /* Will may file a car under the month before or after the sale date, so look either side */
   const look = {}; months.forEach(mk => { look[mk] = 1; look[prevMonth(mk)] = 1; look[nextMonth(mk)] = 1; });
   const p = plan(est, await enteredRegs(db, Object.keys(look)), key);

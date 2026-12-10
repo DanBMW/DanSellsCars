@@ -8,7 +8,10 @@ const est = { generated_at: '2026-12-10T21:00:00Z', months: {
                { reg: 'XY34ZZZ', exec: 'CA', sold_date: '2026-12-04', estimate: -800 },
                { reg: 'NO55EXC', exec: null, sold_date: '2026-12-05', estimate: 900 },
                { reg: 'WI11ENT', exec: 'KJ', sold_date: '2026-12-06', estimate: 1200 } ],
-  '2026-11': [ { reg: 'OL99DER', exec: 'TA', sold_date: '2026-11-20', estimate: 1500 } ] } };
+  '2026-11': [ { reg: 'OL99DER', exec: 'TA', sold_date: '2026-11-20', estimate: 1500 } ] },
+  unpriced: { '2026-12': [ { reg: 'UN11PRC', exec: 'MS', sold_date: '2026-12-08', reason: 'waiting for the stock record' },
+                           { reg: 'WI11ENT', exec: 'KJ', sold_date: '2026-12-06', reason: 'x' } ],
+              '2026-10': [ { reg: 'OC10OLD', exec: 'DW', sold_date: '2026-10-30', reason: 'no stock record found within 7 days' } ] } };
 /* the same envelope Python's AESGCM writes: ciphertext then 16-byte tag */
 const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', key, iv);
 const ct = Buffer.concat([c.update(JSON.stringify(est)), c.final(), c.getAuthTag()]);
@@ -25,6 +28,8 @@ assert.ok(!JSON.stringify(dec.pub).includes('AB12'), 'no reg on the public node'
 assert.strictEqual(dec.priv[idA].reg, 'AB12CDE');
 assert.deepStrictEqual(dec.priv._meta.unassigned, [{ reg: 'NO55EXC', estimate: 900, sold: '2026-12-05' }]);
 assert.strictEqual(Object.values(dec.pub).find(x => x.exec === 'ca').profit, -800, 'a loss is stored as it is');
+assert.deepStrictEqual(dec.priv._meta.unpriced, [{ reg: 'UN11PRC', exec: 'ms', sold: '2026-12-08', reason: 'waiting for the stock record' }], 'unpriced kept, Will-entered dropped');
+assert.ok(p['2026-10'] && !Object.keys(p['2026-10'].pub).length && p['2026-10'].priv._meta.unpriced.length === 1, 'a month with only unpriced cars');
 
 /* sync against a fake database */
 const store = { 'profitprivate/months/2026-12': { d1: { reg: 'WI11ENT' } } }, wrote = {};

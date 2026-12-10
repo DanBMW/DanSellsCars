@@ -210,6 +210,11 @@ function carsFor(mk){
     const reg=normReg(e.reg); if(have[reg])return; have[reg]=1;
     list.push({mk,reg,exec:EST_INI[e.exec]?e.exec:'',who:'',model:'',date:e.sold||'',delivered:true});
   });
+  /* sold used cars with no estimate yet (11 December 2026) */
+  (((ESTP[mk]||{})._meta||{}).unpriced||[]).forEach(c=>{
+    const reg=normReg(c&&c.reg); if(!reg||have[reg])return; have[reg]=1;
+    list.push({mk,reg,exec:EST_INI[c.exec]?c.exec:'',who:'',model:'',date:c.sold||'',delivered:true});
+  });
   return list.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
 }
 /* the reg a deal is for: the private node first, then a reg still on the public deal from before the move */
