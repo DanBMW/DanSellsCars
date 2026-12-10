@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-10T12:01:47.918Z",
+  "captured": "2026-12-10T14:01:59.754Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "RV65FPN",
+      "appraisedAt": "2026-12-10T13:48:58.016Z",
+      "make": "BMW",
+      "model": "5 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Average",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--ywXKqAMm--/c_fill,h_300,w_300/v1796910540/Live/Appraisals/9693845/d969f4a7-1e26-4361-b553-fa53d1a3531f.png"
+    },
+    {
+      "registration": "MH60MEL",
+      "appraisedAt": "2026-12-10T13:29:40.652Z",
+      "make": "MERCEDES-BENZ",
+      "model": "GLC",
+      "status": "Appraised",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--iMAM1Gd1--/c_fill,h_300,w_300/v1790594146/Live/Appraisals/9538488/bc4a4d5e-a014-4e0a-b4d4-3cff22570d68.jpg"
+    },
     {
       "registration": "LY73KMM",
       "appraisedAt": "2026-12-10T10:54:09.143Z",
@@ -3803,16 +3823,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "MH60MEL",
-      "appraisedAt": "2026-09-28T11:15:45.246Z",
-      "make": "MERCEDES-BENZ",
-      "model": "GLC",
-      "status": "SaleInProgress",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--iMAM1Gd1--/c_fill,h_300,w_300/v1790594146/Live/Appraisals/9538488/bc4a4d5e-a014-4e0a-b4d4-3cff22570d68.jpg"
     },
     {
       "registration": "LV72CNC",
