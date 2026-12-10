@@ -4590,12 +4590,24 @@ function paintSanta(){
 var STALE_SHOT_MS=21*86400000;
 function profitIn(){ var t=totals(); return Object.keys(t).some(function(k){ return t[k]>0 }) }
 function boardIdle(v){ return v&&v.id==='board'&&!profitIn() }
-/* CitNOW leaderboard: the published feed is a static file on this site, read every 10 minutes. */
+/* CitNOW leaderboard: citnow/daily.json (published by staff-stats/citnow_daily.py --publish), read
+   every 10 minutes and added up over the last 7 days it holds. Watched % = videos the customer watched. */
 var CT_OK=false;
 function ctFirst(n){ return String(n||'').split(' ')[0] }
+function ctDay(k){ var p=k.split('-'); return +p[2]+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1] }
 function ctPaint(d){
-  var snaps=(d&&d.snapshots)||[], s=snaps[snaps.length-1], body=$('ct-body');
-  var rows=((s&&s.presenters)||[]).filter(function(p){ return p.uploaded>0 })
+  var body=$('ct-body'), keys=Object.keys(d||{}).filter(function(k){ return /^\d{4}-\d\d-\d\d$/.test(k) }).sort();
+  var last=keys[keys.length-1], from='';
+  if(last){ var f=new Date(last+'T12:00:00Z'); f.setUTCDate(f.getUTCDate()-6); from=f.toISOString().slice(0,10) }
+  var by={};
+  keys.filter(function(k){ return k>=from }).forEach(function(k){
+    ((d[k]&&d[k].presenters)||[]).forEach(function(p){
+      var e=by[p.name]||(by[p.name]={name:p.name,uploaded:0,watched:0});
+      e.uploaded+=+p.videos||0; e.watched+=+((p.statuses||{}).Watched)||0;
+    });
+  });
+  var rows=Object.keys(by).map(function(n){ var e=by[n]; e.watchedPct=e.uploaded?Math.round(e.watched/e.uploaded*100):null; return e })
+    .filter(function(p){ return p.uploaded>0 })
     .sort(function(a,b){ return b.uploaded-a.uploaded||(b.watchedPct||0)-(a.watchedPct||0) });
   CT_OK=rows.length>0; $('ct-empty').hidden=CT_OK;
   var max=rows.length?rows[0].uploaded:1;
@@ -4605,10 +4617,10 @@ function ctPaint(d){
       '</td><td class="ct-v"><div class="ct-bar"><i style="width:'+w+'%"></i><b>'+p.uploaded+'</b></div></td><td class="ct-w">'+
       (p.watchedPct==null?'-':p.watchedPct+'%')+'</td><td class="ct-td">coming soon</td></tr>';
   }).join('');
-  if(s&&s.range&&s.range.label)$('ct-when').textContent='Videos sent, '+s.range.label;
+  if(last)$('ct-when').textContent='Videos sent, '+ctDay(from)+' to '+ctDay(last);
 }
 function ctCheck(){
-  fetch('citnow/feed.json?t='+Math.floor(Date.now()/600000),{cache:'no-cache'})
+  fetch('citnow/daily.json?t='+Math.floor(Date.now()/600000),{cache:'no-cache'})
     .then(function(r){ return r.ok?r.json():null }).then(function(d){ if(d)ctPaint(d) }).catch(function(){});
 }
 ctCheck(); setInterval(ctCheck,600000);
