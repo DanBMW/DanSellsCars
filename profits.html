@@ -44,6 +44,11 @@ body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .tick.saving{color:var(--muted);font-size:13px}
 .tick.err{background:#2c1414;color:var(--red);border-color:#5a2222}
 .state{font-size:13px;font-weight:700;margin-top:6px;min-height:18px;color:var(--muted)}
+/* estimated profits (Dan, 10 December 2026): shown until Will confirms or corrects them */
+.est{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;font-weight:700;color:#b42318}
+.est .pill{background:#fde8e8;border:1px solid #f5b5b5;border-radius:999px;padding:3px 10px}
+.est.loss .pill{background:#b42318;color:#fff;border-color:#b42318}
+.est button{border:0;border-radius:999px;padding:6px 12px;font-weight:800;background:#4d94d8;color:#fff;cursor:pointer}
 .state.ok{color:var(--green)}.state.bad{color:var(--red)}
 .note{color:var(--muted);font-size:13px;line-height:1.45;margin-top:18px}
 .center{text-align:center}
@@ -104,7 +109,7 @@ TeamSession.start(makeBackend(app));
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const money=n=>(n<0?'−':'')+'£'+Math.abs(Math.round(n)).toLocaleString('en-GB');
 const show=v=>['loading','signedout','denied','main'].forEach(x=>$('v-'+x).hidden=x!==v);
 
 /* ---- who may use this page: Will (the used car sales manager) and the admins (Dan) ---- */
@@ -186,6 +191,26 @@ function watchDeals(mk){
   watching[mk]=true;
   onValue(ref(db,dealsPath(mk)),s=>{DEALS[mk]=s.val()||{};paint()});
   onValue(ref(db,privPath(mk)),s=>{PRIV[mk]=s.val()||{};paint()},()=>{PRIV[mk]={};paint()});
+  onValue(ref(db,'profitprivate/estimates/'+mk),s=>{ESTP[mk]=s.val()||{};paint()},()=>{ESTP[mk]={};paint()});
+}
+/* the estimate for a car Will has not entered yet: profitprivate/estimates/<m>/<id> = {reg, exec, estimate, sold} */
+const ESTP={};
+const EST_INI={dw:1,ca:1,ms:1,kj:1,ch:1,ta:1,dc:1,ps:1};
+function estFor(mk,reg){
+  const e=ESTP[mk]||{};
+  for(const k of Object.keys(e)){ if(k!=='_meta'&&e[k]&&normReg(e[k].reg)===reg)return e[k] }
+  return null;
+}
+/* Sales Docs' used cars, plus any car with an estimate that Sales Docs has not listed */
+function carsFor(mk){
+  const list=usedSales(mk), have={};
+  list.forEach(x=>{have[x.reg]=1});
+  Object.keys(ESTP[mk]||{}).forEach(k=>{
+    const e=ESTP[mk][k]; if(k==='_meta'||!e||!e.reg)return;
+    const reg=normReg(e.reg); if(have[reg])return; have[reg]=1;
+    list.push({mk,reg,exec:EST_INI[e.exec]?e.exec:'',who:'',model:'',date:e.sold||'',delivered:true});
+  });
+  return list.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
 }
 /* the reg a deal is for: the private node first, then a reg still on the public deal from before the move */
 function regOf(mk,id){
@@ -212,12 +237,15 @@ function carHTML(x){
   const hit=dealFor(x.mk,x.reg);
   const key=x.mk+'|'+x.reg;
   const val=hit?inputVal(hit.d.profit):'';
+  const est=hit?null:estFor(x.mk,x.reg);
   return '<div class="car'+(hit?' done':'')+'" data-key="'+key+'">'+
     '<div class="top"><span class="plate">'+esc(x.reg)+'</span>'+
       '<span class="who"><b>'+esc(t?t.name:(x.who||'No exec'))+'</b><span>'+(x.delivered?'Delivery ':'Ordered ')+esc(shortDate(x.date))+'</span></span></div>'+
     (x.model?'<div class="model">'+esc(tidyModel(x.model))+'</div>':'')+
     (t?'<div class="entry"><label class="money"><b>£</b><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Profit" value="'+esc(val)+'" data-saved="'+esc(val)+'" aria-label="Profit for '+esc(x.reg)+'"></label>'+
         '<span class="tick'+(hit?' saved':'')+'" aria-hidden="true">'+(hit?'&#10003;':'')+'</span></div>'+
+        (!hit&&est?'<div class="est'+(est.estimate<0?' loss':'')+'"><span class="pill">Estimated '+esc(money(est.estimate))+(est.estimate<0?' (a loss)':'')+'</span>'+
+          '<button type="button" data-confirm="'+esc(String(est.estimate))+'">Confirm '+esc(money(est.estimate))+'</button><span>or type the real figure</span></div>':'')+
         '<div class="state'+(hit?' ok':'')+'">'+(hit?'Saved on the profit board':'')+'</div>'
       :'<div class="state">This exec is not on the profit board, so it cannot be added here.</div>')+
   '</div>';
@@ -228,7 +256,7 @@ function paint(){
   /* never redraw while Will is typing in a field */
   const a=document.activeElement;
   if(a&&a.matches&&a.matches('.car input'))return;
-  const cur=usedSales(CUR), prevAll=usedSales(PREV);
+  const cur=carsFor(CUR), prevAll=carsFor(PREV);
   const prevMissing=prevAll.filter(x=>!dealFor(PREV,x.reg));
   const prev=prevMissing.length?prevAll:[];
   let html='<div class="mhead"><h2>'+esc(monthName(CUR))+'</h2><span>'+countTxt(cur)+'</span></div>';
@@ -275,7 +303,7 @@ function save(input){
   const p=parseProfit(raw);
   if(p==null){ setState(card,'err','!','Type the profit in pounds, numbers only'); return }
   if(Math.abs(p)>100000){ setState(card,'err','!','That figure is outside the board’s limit'); return }
-  const x=usedSales(mk).find(s=>s.reg===reg);
+  const x=carsFor(mk).find(s=>s.reg===reg);
   if(!x||!x.exec)return;
   setState(card,'saving','…','Saving');
   const hit=dealFor(mk,reg);
@@ -301,7 +329,7 @@ function save(input){
   });
 }
 function updateProgress(){
-  const cur=usedSales(CUR), prevAll=usedSales(PREV);
+  const cur=carsFor(CUR), prevAll=carsFor(PREV);
   const prev=prevAll.some(x=>!dealFor(PREV,x.reg))?prevAll:[];
   const all=cur.concat(prev), done=all.filter(x=>dealFor(x.mk,x.reg)).length;
   $('prog-text').textContent=done+' of '+all.length+' entered';
@@ -312,6 +340,10 @@ function updateProgress(){
   });
 }
 function bind(){
+  document.querySelectorAll('.car [data-confirm]').forEach(b=>{
+    if(b.dataset.bound)return; b.dataset.bound='1';
+    b.addEventListener('click',()=>{ const i=b.closest('.car').querySelector('input'); i.value=b.dataset.confirm; save(i); setTimeout(paint,0) });
+  });
   document.querySelectorAll('.car input').forEach(i=>{
     if(i.dataset.bound)return;
     i.dataset.bound='1';

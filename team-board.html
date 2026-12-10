@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>The £15,000 Profit Challenge</title>
+<title>Used Car Profit Challenge £15k</title>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <!-- non-blocking: the board must paint instantly even if the font CDN is slow or unreachable -->
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700,900&display=swap"
@@ -89,6 +89,16 @@ body.hasseason .mascot .rl{text-shadow:0 2px 16px rgba(0,0,0,.72)}
 
 /* ---------- header ---------- */
 .hero{position:relative;text-align:center;padding:6px 0 14px}
+/* Estimated profits (Dan, 10 December 2026): a red banner while any figure on the board is an
+   estimate rather than one Will entered. Never names where the estimates come from. */
+.est-banner{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:6px auto 4px;padding:8px 22px;
+  background:#c8102e;color:#fff;border-radius:10px;box-shadow:0 6px 24px rgba(200,16,46,.45);animation:estPulse 2.6s ease-in-out infinite}
+.est-banner[hidden]{display:none}
+.est-banner b{font-size:clamp(1rem,1.7vw,1.5rem);letter-spacing:.12em;font-weight:900}
+.est-banner span{font-size:clamp(.75rem,1vw,.95rem);font-weight:600;opacity:.92}
+@keyframes estPulse{0%,100%{box-shadow:0 6px 24px rgba(200,16,46,.35)}50%{box-shadow:0 6px 34px rgba(200,16,46,.75)}}
+@media(prefers-reduced-motion:reduce){.est-banner{animation:none}}
+.puck .val i,.row .fig i{display:block;font-style:normal;font-size:.62em;font-weight:700;color:#ff8a8a;letter-spacing:.06em}
 .hero h1{
   font-family:var(--display);font-weight:700;line-height:.95;
   font-size:clamp(2rem,7.5vw,4.4rem);letter-spacing:-.02em;
@@ -245,6 +255,15 @@ body.hasseason .mascot .rl{text-shadow:0 2px 16px rgba(0,0,0,.72)}
 .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .8s cubic-bezier(.22,1,.36,1)}
 .row.p1 .bar i{background:linear-gradient(90deg,var(--gold),#ffd98a)}
+/* checked by Will (green) then estimated (striped amber), as Dan's approved mock-up, 10 December 2026 */
+.bar.two{display:flex}
+.bar.two i{border-radius:0;flex:none}
+.bar.two i.chk,.row.p1 .bar.two i.chk{background:#3fa34d}
+.bar.two i.est,.row.p1 .bar.two i.est{background:repeating-linear-gradient(135deg,#f0a531 0 8px,#f6c26b 8px 16px)}
+.est-sum{margin:2px 0 4px;font-size:clamp(.8rem,1.1vw,1rem);font-weight:700;color:#9aa7b8}
+.est-sum .g{color:#5be38f}.est-sum .a{color:#f6c26b}
+.est-key{display:flex;justify-content:center;gap:14px;font-size:.8rem;color:#9aa7b8;margin-top:6px}
+.est-key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 
 /* ---------- totals strip ---------- */
 .totals{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
@@ -1908,7 +1927,9 @@ body.premiere .rcrota{display:none!important}
   </div>
 
   <header class="hero">
-    <h1>THE <span class="amt">£15,000</span> Profit Challenge</h1>
+    <h1>USED CAR PROFIT CHALLENGE <span class="amt">£15k</span></h1>
+    <div class="est-banner" id="est-banner" hidden><b>&#9888; PROFITS TO BE VALIDATED</b><span>Estimated &mdash; for fun, not fact</span></div>
+    <div class="est-sum" id="est-sum" hidden></div>
     <p class="sub">Who will be champion</p>
     <div class="month"><span class="live-dot" id="dot"></span><span id="month-label">Loading…</span></div>
     <div class="mtabs" id="month-tabs"></div>
@@ -2622,7 +2643,7 @@ function sVol(k,d){
   return Math.max(0, Math.min(100, v));
 }
 
-var deals={}, viewMonth=null, isManager=false, editingId=null, pickExec=null, backend=null;
+var deals={}, ESTS={}, viewMonth=null, isManager=false, editingId=null, pickExec=null, backend=null;
 
 /* This block sits up here with the other top-level data on purpose. The boot
    sequence at the bottom of this script calls seasonPaint(), and a `var` is
@@ -2760,19 +2781,43 @@ function avatar(t,cls){
          'onerror="this.outerHTML=\'<span class=&quot;ph '+(cls||'')+'&quot;>'+t.ini+'</span>\'">';
 }
 
+/* A deal's real profit is stored and listed as entered, losses included, but the leaderboard
+   only adds positive figures: a loss is a £0 deal, never taken off the exec's total (Dan,
+   10 December 2026: "if a car loses £2000, dont reduce that sales execs profits by £2k, just
+   treat it as a £0 profit deal"). The deal still counts as a unit. */
+function boardProfit(d){ return Math.max(0, Number(d&&d.profit)||0) }
+/* Will's deals plus the estimated ones for the cars he has not entered yet. The estimates are
+   kept apart (ESTS, from profitchallenge/months/<m>/estimates) and never shown as deals in the
+   manager's list; scripts/profit-estimates.js drops a car's estimate once Will enters it. */
+function allDeals(){
+  var out={};
+  Object.keys(deals).forEach(function(k){ out[k]=deals[k] });
+  Object.keys(ESTS).forEach(function(k){ var e=ESTS[k]; if(e&&e.exec)out['est:'+k]={exec:e.exec,profit:e.profit,est:true} });
+  return out;
+}
+function estFor(id){ return Object.keys(ESTS).some(function(k){ return ESTS[k]&&ESTS[k].exec===id }) }
+/* per exec: checked (Will's figures) and estimated, each with losses as £0, and how many estimated cars */
+function splitTotals(){
+  var out={};TEAM.forEach(function(t){out[t.id]={chk:0,est:0,n:0}});
+  Object.keys(deals).forEach(function(k){ var d=deals[k]; if(out[d.exec])out[d.exec].chk+=boardProfit(d) });
+  Object.keys(ESTS).forEach(function(k){ var e=ESTS[k]; if(e&&out[e.exec]){ out[e.exec].est+=boardProfit(e); out[e.exec].n++ } });
+  return out;
+}
 function totals(){
   var out={};TEAM.forEach(function(t){out[t.id]=0});
-  Object.keys(deals).forEach(function(k){
-    var d=deals[k];
+  var all=allDeals();
+  Object.keys(all).forEach(function(k){
+    var d=all[k];
     if(out[d.exec]===undefined)return;
-    out[d.exec]+=Number(d.profit)||0;
+    out[d.exec]+=boardProfit(d);
   });
   return out;
 }
 function counts(){
   var out={};TEAM.forEach(function(t){out[t.id]=0});
-  Object.keys(deals).forEach(function(k){
-    var d=deals[k];if(out[d.exec]!==undefined)out[d.exec]++;
+  var all=allDeals();
+  Object.keys(all).forEach(function(k){
+    var d=all[k];if(out[d.exec]!==undefined)out[d.exec]++;
   });
   /* A deal is an order form created that month, new or used, the way the paper
      board counted them (Dan, 8 December 2026). The forms come from the Sales
@@ -3540,7 +3585,7 @@ function cumulative(obj,mk){
   var n=daysInMonth(mk), out=[];
   for(var i=0;i<=n;i++)out.push(0);
   Object.keys(obj||{}).forEach(function(k){
-    out[dealDay(obj[k],mk)]+=Number(obj[k].profit)||0;
+    out[dealDay(obj[k],mk)]+=boardProfit(obj[k]);
   });
   for(var j=1;j<=n;j++)out[j]+=out[j-1];
   return out;
@@ -7250,7 +7295,7 @@ function render(){
     return '<div class="lane"><div class="puck'+(lead?' lead':'')+(champ?' champ':'')+(pct<18?' low':'')+'" style="bottom:'+pct+'%">'+
       (lead?'<span class="crown">👑</span>':'')+
       avatar(t)+
-      '<span class="val">'+money(v)+'</span>'+
+      '<span class="val">'+money(v)+(estFor(t.id)?'<i>EST.</i>':'')+'</span>'+
     '</div></div>';
   }).join('');
 
@@ -7259,6 +7304,7 @@ function render(){
   }).join('');
 
   var ranked=TEAM.slice().sort(function(a,b){return tot[b.id]-tot[a.id]});
+  var split=splitTotals();
   $('standings').innerHTML=ranked.map(function(t,i){
     var v=tot[t.id];
     var pct=Math.max(0,Math.min(100,(v/TARGET)*100));
@@ -7268,20 +7314,28 @@ function render(){
            : pn        ? ' &middot; '+pn.txt
            : (v>0?' &middot; '+money(toGo)+' to go':'');
     var noteCls=v>=TARGET?'ok':(pn&&pn.ok?'ok':'');
-    var units=cnt[t.id]+' / '+UNIT_TARGET+' deal'+(UNIT_TARGET===1?'':'s');
+    var units=cnt[t.id]+' / '+UNIT_TARGET+' deal'+(UNIT_TARGET===1?'':'s')+(split[t.id].n?' &middot; '+split[t.id].n+' est.':'');
+    var sp=split[t.id], cw=Math.min(100,sp.chk/TARGET*100), ew=Math.max(0,Math.min(100-cw,sp.est/TARGET*100));
     return '<div class="row'+(i===0&&v>0?' p1':'')+'">'+
       '<span class="pos">'+(i+1)+'</span>'+
       avatar(t)+
       '<span class="who"><b>'+esc(t.name)+'</b>'+
         '<span'+(noteCls?' class="'+noteCls+'"':'')+'>'+units+note+'</span>'+
-        '<span class="bar"><i style="width:'+pct+'%"></i></span>'+
+        (sp.n?'<span class="bar two"><i class="chk" style="width:'+cw+'%"></i><i class="est" style="width:'+ew+'%"></i></span>'
+             :'<span class="bar"><i style="width:'+pct+'%"></i></span>')+
       '</span>'+
-      '<span class="fig"><b>'+money(v)+'</b><span>profit</span></span>'+
+      '<span class="fig"><b>'+money(v)+'</b><span>'+(estFor(t.id)?'incl. estimates':'profit')+'</span></span>'+
     '</div>';
   }).join('');
 
   var grand=vals.reduce(function(a,b){return a+b},0);
-  var dealCount=Object.keys(deals).length;
+  var dealCount=Object.keys(allDeals()).length;
+  var anyEst=Object.keys(ESTS).some(function(k){ return ESTS[k]&&ESTS[k].exec });
+  $('est-banner').hidden=!anyEst;
+  var sumC=0,sumE=0; TEAM.forEach(function(t){ sumC+=split[t.id].chk; sumE+=split[t.id].est });
+  $('est-sum').hidden=!anyEst;
+  if(anyEst)$('est-sum').innerHTML=money(sumC+sumE)+' total &middot; <span class="g">'+money(sumC)+' checked</span> &middot; <span class="a">'+money(sumE)+' estimated</span>'+
+    '<div class="est-key"><span><i style="background:#3fa34d"></i>checked by Will</span><span><i style="background:#f0a531"></i>estimated</span><span>losses count as £0</span></div>';
   var avg=dealCount?grand/dealCount:0;
   var hit=vals.filter(function(v){return v>=TARGET}).length;
   var teamPace=paceOf(grand,viewMonth,TARGET*TEAM.length);
@@ -7347,7 +7401,7 @@ function renderDeals(){
     return '<div class="deal">'+
       '<span class="in"><b>'+esc(t?t.name:d.exec)+'</b>'+
         '<span>'+(d.reg?esc(d.reg)+' · ':'')+when+'</span></span>'+
-      '<span class="amt'+(p<0?' neg':'')+'">'+money(p)+'</span>'+
+      '<span class="amt'+(p<0?' neg':'')+'"'+(p<0?' title="Counts as £0 on the leaderboard"':'')+'>'+money(p)+(p<0?' <small>(£0 on the board)</small>':'')+'</span>'+
       '<button class="icon" data-edit="'+id+'" title="Edit">&#9998;</button>'+
       '<button class="icon del" data-del="'+id+'" title="Delete">&#128465;</button>'+
     '</div>';
@@ -7683,7 +7737,7 @@ function monthState(mk){
 function showMonth(mk){
   viewMonth=mk;
   setMonthLabel(mk, monthState(mk));
-  deals={};render();
+  deals={};ESTS={};render();
   syncMonthSeg();
   renderMonthTabs();
   armIdleReturn();
@@ -8071,6 +8125,10 @@ window.dsBindBackend=function(api){
   if(backend.watchEvPair)backend.watchEvPair(window.dsOnEvPair);
   evPairOffer();
   checkPairHash();
+};
+window.dsOnEstimates=function(obj){
+  ESTS=obj||{};
+  render();
 };
 window.dsOnDeals=function(obj){
   deals=obj||{};
@@ -9384,6 +9442,7 @@ setInterval(paintLock,30000);
    the move may still carry reg on the public node until the migration; that is
    used as a fallback, and only shown to Will and Dan. */
 const privPath=m=>'profitprivate/months/'+m;
+let stopEst=null;   /* the estimates for the month on show (see allDeals) */
 let canSeeRegs=false, regsKnown=false;
 const PUB={}, PRIV={};          /* mk -> public deals, mk -> {dealId: {reg}} */
 let shownMonth=null;
@@ -9434,6 +9493,10 @@ window.dsBindBackend({
     const gen=++dealsGen;
     if(stop){stop();stop=null}
     shownMonth=m; watchPriv(m);
+    if(stopEst){stopEst();stopEst=null}
+    stopEst=onValue(ref(db,'profitchallenge/months/'+m+'/estimates'),
+      s=>{ if(gen===dealsGen&&window.dsOnEstimates)window.dsOnEstimates(s.val()||{}) },
+      ()=>{ if(window.dsOnEstimates)window.dsOnEstimates({}) });
     let tries=0;
     const go=()=>{
       if(gen!==dealsGen)return;         /* the month changed under us */

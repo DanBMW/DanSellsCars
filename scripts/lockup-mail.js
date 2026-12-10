@@ -107,6 +107,12 @@ async function main() {
     const r = await require('./auth-help.js').run(db, { auth: admin.auth(), nowMs, dry: DRY, from: process.env.GMAIL_USER, sendMail: m => transport().sendMail(m) });
     if (r.mailed.length || r.verified.length || r.failed.length) console.log('auth-help', JSON.stringify(r));
   } catch (e) { console.error('auth-help failed', e && e.message); }
+  /* Estimated used car profits (scripts/profit-estimates.js): fill the board for the cars Will
+     has not entered yet, before the reminder reads them. Only with PROFIT_EST_KEY. Never stops lockup. */
+  try {
+    const r = await require('./profit-estimates.js').sync(db, { dry: DRY, repoDir: require('path').join(__dirname, '..'), keyB64: process.env.PROFIT_EST_KEY });
+    if (r.skipped) console.log('profit estimates skipped:', r.skipped);
+  } catch (e) { console.error('profit estimates failed', e && e.message); }
   /* Monday profits reminder to Will (scripts/profits-reminder.js), Mondays 09:00 to 11:00
      London, once, from Monday 14 December 2026. Only when PROFITS_REMINDER=1. Never stops lockup. */
   try {

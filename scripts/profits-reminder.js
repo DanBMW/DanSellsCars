@@ -1,4 +1,5 @@
-/* profits-reminder.js - Monday reminder to Will to enter used car profits.
+/* profits-reminder.js - Monday email to Will: check and correct the estimated used car profits
+ * (10 December 2026), and enter any car with no estimate. Was: enter the used car profits.
  * Approved by Dan, 7 December 2026.
  *
  * Where it would run: inside scripts/lockup-mail.js, which the lockup-emails
@@ -10,7 +11,7 @@
  *
  * Due: Monday, London time 09:00 to 11:00, once, marked at
  * profitsReminder/sent/<YYYY-MM-DD> (written by the Admin SDK, so no rules change).
- * Skipped: when no used car in this month or last month is missing a profit.
+ * Skipped: when there is no estimate to check and no used car in this month or last is missing a profit.
  * Switched on by env PROFITS_REMINDER=1 in the lockup-emails workflow.
  * Never before FIRST_MONDAY (14 December 2026), so the Monday 7 December runs send nothing.
  * Only to WILL_EMAIL. DRY_RUN on the workflow prints what would be sent and marks nothing.
@@ -41,25 +42,47 @@ function usedSales(repoDir, mk) {
   }).map(o => normReg(o.reg_no)).filter(r => r && !seen[r] && (seen[r] = 1));
 }
 
+const NAMES = { dw: 'Danny Willis', ca: 'Clive Ankomah', ms: 'Mon Singh', kj: 'Karis Johnson', ch: 'Carl Hadwin', ta: 'Tomi Adelaja', dc: 'Dan Cane', ps: 'Patryk Sygiet' };
+const gbp = n => (n < 0 ? '\u2212' : '') + '\u00a3' + Math.abs(Math.round(n)).toLocaleString('en-GB');
+const short = d => d ? new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/London' }) : '';
+
+/* Estimated profits (Dan, 10 December 2026): "in wills weekly email invite him the opportunity to
+   update/correct the figures". rows: [{ mk, cars: [{reg, exec, estimate, sold}], unassigned: [...], noEst: n }]
+   The board calls them estimated, never where they come from; this email is Will's own. */
 function mail(rows) {
-  const total = rows.reduce((a, r) => a + r.missing, 0);
-  const subject = 'Monday profits: ' + total + ' used car' + (total === 1 ? '' : 's') + ' still need' + (total === 1 ? 's' : '') + ' a profit';
-  const lines = rows.filter(r => r.total).map(r => monthName(r.mk) + ': ' + r.missing + ' of ' + r.total + ' still to enter');
-  const text = ['Hi Will,', '', 'Here is your Monday reminder to enter the profits for the used cars sold.', '',
-    total + ' used car' + (total === 1 ? '' : 's') + ' still need' + (total === 1 ? 's' : '') + ' a profit', ...lines.map(l => '  * ' + l), '',
-    'Enter the profits: ' + LINK, '',
-    'The page lists each used car with its registration, exec and date, with a box for the profit. It saves as soon as you tap away or press Enter.', '',
-    'Sent every Monday morning from the Ruxley Team app. If every used car already has its profit, no email is sent.', 'Ruxley Team'].join('\n');
-  const html = '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:520px;margin:auto;color:#12263a">' +
-    '<div style="background:#0b1220;color:#fff;border-radius:14px 14px 0 0;padding:18px 20px;font-size:18px;font-weight:800">&#128176; Monday profits reminder</div>' +
+  const cars = rows.reduce((a, r) => a + r.cars.length, 0), un = rows.reduce((a, r) => a + r.unassigned.length, 0);
+  const noEst = rows.reduce((a, r) => a + r.noEst, 0), total = cars + un;
+  const losses = rows.reduce((a, r) => a + r.cars.filter(c => c.estimate < 0).length, 0);
+  const subject = 'Used Car Profit Challenge: ' + total + ' estimated profit' + (total === 1 ? '' : 's') + ' to check' + (noEst ? ', ' + noEst + ' to enter' : '');
+  const text = ['Hi Will,', '', 'The Used Car Profit Challenge board is showing estimated profits for the used cars you have not entered yet, under a red "Profits to be validated" banner.',
+    'Please check them and confirm or correct each one. Your figure always replaces the estimate.', ''];
+  rows.forEach(r => {
+    if (!r.cars.length && !r.unassigned.length && !r.noEst) return;
+    text.push(monthName(r.mk) + ':');
+    r.cars.forEach(c => text.push('  * ' + c.reg + '  ' + (NAMES[c.exec] || c.exec) + '  sold ' + short(c.sold) + '  estimated ' + gbp(c.estimate) + (c.estimate < 0 ? '  (A LOSS, counts as \u00a30 on the board)' : '')));
+    r.unassigned.forEach(c => text.push('  * ' + c.reg + '  NO EXEC  sold ' + short(c.sold) + '  estimated ' + gbp(c.estimate) + '  (not on the board until it has an exec)'));
+    if (r.noEst) text.push('  * ' + r.noEst + ' more used car' + (r.noEst === 1 ? '' : 's') + ' with no estimate: please enter ' + (r.noEst === 1 ? 'it' : 'them'));
+    text.push('');
+  });
+  text.push('Check and correct them: ' + LINK, '', 'Tap Confirm to accept an estimate, or type the real figure. Losses still count as \u00a30 on the board.', '',
+    'Sent every Monday morning from the Ruxley Team app. If there is nothing to check, no email is sent.', 'Ruxley Team');
+  const cell = 'padding:7px 8px;border-top:1px solid #e3e9f0;font-size:14px';
+  const table = r => '<table style="width:100%;border-collapse:collapse;margin:0 0 6px">' +
+    r.cars.map(c => '<tr' + (c.estimate < 0 ? ' style="background:#fdecec"' : '') + '><td style="' + cell + ';font-weight:800;font-family:monospace">' + esc(c.reg) + '</td><td style="' + cell + '">' + esc(NAMES[c.exec] || c.exec) + '<br><span style="color:#6b7a8c;font-size:12px">sold ' + esc(short(c.sold)) + '</span></td>' +
+      '<td style="' + cell + ';text-align:right;font-weight:800;' + (c.estimate < 0 ? 'color:#b42318' : '') + '">' + esc(gbp(c.estimate)) + (c.estimate < 0 ? '<br><span style="font-size:11px">loss, \u00a30 on the board</span>' : '') + '</td></tr>').join('') +
+    r.unassigned.map(c => '<tr style="background:#fff6db"><td style="' + cell + ';font-weight:800;font-family:monospace">' + esc(c.reg) + '</td><td style="' + cell + ';color:#8a5a00;font-weight:700">No exec<br><span style="font-size:12px;font-weight:400">not on the board until assigned</span></td><td style="' + cell + ';text-align:right;font-weight:800">' + esc(gbp(c.estimate)) + '</td></tr>').join('') +
+    '</table>' + (r.noEst ? '<p style="margin:0 0 6px;font-size:14px">' + r.noEst + ' more used car' + (r.noEst === 1 ? '' : 's') + ' with no estimate: please enter ' + (r.noEst === 1 ? 'it' : 'them') + '.</p>' : '');
+  const html = '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:560px;margin:auto;color:#12263a">' +
+    '<div style="background:#0b1220;color:#fff;border-radius:14px 14px 0 0;padding:18px 20px;font-size:18px;font-weight:800">&#128176; Used Car Profit Challenge &middot; &pound;15k</div>' +
+    '<div style="background:#c8102e;color:#fff;padding:8px 20px;font-weight:800;letter-spacing:.08em;font-size:13px">&#9888; PROFITS TO BE VALIDATED</div>' +
     '<div style="border:1px solid #d9e3ee;border-top:0;border-radius:0 0 14px 14px;padding:20px"><p style="margin:0 0 12px">Hi Will,</p>' +
-    '<p style="margin:0 0 14px">Here is your Monday reminder to enter the profits for the used cars sold.</p>' +
-    '<div style="background:#f4f7fb;border-radius:12px;padding:14px 16px;margin:0 0 18px"><p style="margin:0 0 6px;font-size:22px;font-weight:800">' + total + ' used car' + (total === 1 ? '' : 's') + ' still need' + (total === 1 ? 's' : '') + ' a profit</p>' +
-    '<ul style="padding-left:18px;margin:6px 0 0">' + lines.map(l => '<li style="margin:4px 0">' + esc(l) + '</li>').join('') + '</ul></div>' +
-    '<a href="' + LINK + '" style="display:block;text-align:center;background:#4d94d8;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;font-size:17px">Enter the profits</a>' +
-    '<p style="margin:16px 0 0">The page lists each used car with its registration, exec and date, with a box for the profit. It saves as soon as you tap away or press Enter.</p>' +
-    '<p style="color:#6b7a8c;font-size:12px;margin:16px 0 0">Sent every Monday morning from the Ruxley Team app. If every used car already has its profit, no email is sent. Ruxley Team</p></div></div>';
-  return { subject, text, html };
+    '<p style="margin:0 0 14px">The board is showing <b>estimated</b> profits for the used cars you have not entered yet. Please check them and confirm or correct each one. Your figure always replaces the estimate.</p>' +
+    '<p style="margin:0 0 14px;font-size:20px;font-weight:800">' + total + ' to check' + (losses ? ' &middot; <span style="color:#b42318">' + losses + ' loss' + (losses === 1 ? '' : 'es') + '</span>' : '') + (un ? ' &middot; <span style="color:#8a5a00">' + un + ' with no exec</span>' : '') + '</p>' +
+    rows.filter(r => r.cars.length || r.unassigned.length || r.noEst).map(r => '<h3 style="margin:14px 0 6px;font-size:15px">' + esc(monthName(r.mk)) + '</h3>' + table(r)).join('') +
+    '<a href="' + LINK + '" style="display:block;text-align:center;background:#4d94d8;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;font-size:17px;margin-top:14px">Check and correct the estimates</a>' +
+    '<p style="margin:16px 0 0">Tap Confirm to accept an estimate, or type the real figure. Losses still count as &pound;0 on the board.</p>' +
+    '<p style="color:#6b7a8c;font-size:12px;margin:16px 0 0">Sent every Monday morning from the Ruxley Team app. If there is nothing to check, no email is sent. Ruxley Team</p></div></div>';
+  return { subject, text: text.join('\n'), html };
 }
 
 /* db: Admin SDK database. opts: { nowMs, repoDir, dry, sendMail(msg), from, log } */
@@ -79,10 +102,16 @@ async function run(db, opts) {
     const have = {};
     Object.values(priv).forEach(d => { if (d && d.reg) have[normReg(d.reg)] = 1; });
     Object.values(deals).forEach(d => { if (d && d.reg) have[normReg(d.reg)] = 1; });
-    rows.push({ mk, total: used.length, missing: used.filter(r => !have[r]).length });
+    /* the estimates scripts/profit-estimates.js keeps for the cars Will has not entered */
+    const est = (await db.ref('profitprivate/estimates/' + mk).get()).val() || {}, estRegs = {};
+    const cars = Object.keys(est).filter(k => k !== '_meta' && est[k] && est[k].reg && !have[normReg(est[k].reg)])
+      .map(k => (estRegs[normReg(est[k].reg)] = 1, est[k])).sort((a, b) => String(a.sold).localeCompare(String(b.sold)));
+    const unassigned = (((est._meta || {}).unassigned) || []).filter(c => c && c.reg && !have[normReg(c.reg)]);
+    unassigned.forEach(c => { estRegs[normReg(c.reg)] = 1; });
+    rows.push({ mk, cars, unassigned, noEst: used.filter(r => !have[r] && !estRegs[r]).length });
   }
-  const missing = rows.reduce((a, r) => a + r.missing, 0);
-  if (!missing) { say('profits reminder: nothing missing, no email'); return { skipped: 'nothing missing' }; }
+  const missing = rows.reduce((a, r) => a + r.cars.length + r.unassigned.length + r.noEst, 0);
+  if (!missing) { say('profits reminder: nothing to check, no email'); return { skipped: 'nothing missing' }; }
   const cfg = WILL_EMAIL;
   const m = mail(rows);
   say((opts.dry ? '[dry] ' : '') + 'Send "' + m.subject + '" to ' + cfg);

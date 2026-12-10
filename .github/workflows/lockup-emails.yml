@@ -57,6 +57,7 @@ jobs:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          PROFIT_EST_KEY: ${{ secrets.PROFIT_EST_KEY }}
           MAIL_FROM_NAME: Hedin Used Cars
           GITHUB_TOKEN: ${{ github.token }}
           ROTA_WEEKLY: '1'
