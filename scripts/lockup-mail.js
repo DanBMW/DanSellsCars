@@ -109,10 +109,17 @@ async function main() {
   } catch (e) { console.error('auth-help failed', e && e.message); }
   /* Estimated used car profits (scripts/profit-estimates.js): fill the board for the cars Will
      has not entered yet, before the reminder reads them. Only with PROFIT_EST_KEY. Never stops lockup. */
-  try {
-    const r = await require('./profit-estimates.js').sync(db, { dry: DRY, repoDir: require('path').join(__dirname, '..'), keyB64: process.env.PROFIT_EST_KEY });
-    if (r.skipped) console.log('profit estimates skipped:', r.skipped);
-  } catch (e) { console.error('profit estimates failed', e && e.message); }
+  {
+    /* the outcome is also kept at profitchallenge/estimatesStatus (no figures or regs in it), so
+       the PC can see why the board has no estimates without reading the Actions log */
+    let status;
+    try {
+      const r = await require('./profit-estimates.js').sync(db, { dry: DRY, repoDir: require('path').join(__dirname, '..'), keyB64: process.env.PROFIT_EST_KEY });
+      if (r.skipped) console.log('profit estimates skipped:', r.skipped);
+      status = r.skipped ? 'skipped: ' + r.skipped : 'ok: ' + r.shown + ' on the board';
+    } catch (e) { console.error('profit estimates failed', e && e.message); status = 'failed: ' + String(e && e.message).slice(0, 200); }
+    if (!DRY) await db.ref('profitchallenge/estimatesStatus').set({ at: Date.now(), status }).catch(() => {});
+  }
   /* Monday profits reminder to Will (scripts/profits-reminder.js), Mondays 09:00 to 11:00
      London, once, from Monday 14 December 2026. Only when PROFITS_REMINDER=1. Never stops lockup. */
   try {
