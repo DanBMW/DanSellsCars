@@ -1,9 +1,39 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-11T12:01:48.811Z",
+  "captured": "2026-12-11T14:02:01.537Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LC66BMZ",
+      "appraisedAt": "2026-12-11T13:52:37.585Z",
+      "make": "MERCEDES-BENZ",
+      "model": "GLE",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--jeow0k_w--/c_fill,h_300,w_300/v1796997194/Live/Appraisals/9695470/4914d76b-ed38-43e6-860a-13bf58d7ac20.jpg"
+    },
+    {
+      "registration": "LV22BVT",
+      "appraisedAt": "2026-12-11T13:49:37.960Z",
+      "make": "BMW",
+      "model": "i3",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--wFONaOLD--/c_fill,h_300,w_300/v1796997038/Live/Appraisals/9695461/279bdd02-7225-4982-8eaf-23ffca47210e.jpg"
+    },
+    {
+      "registration": "DD24REW",
+      "appraisedAt": "2026-12-11T13:38:18.248Z",
+      "make": "VOLKSWAGEN",
+      "model": "Tiguan",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--qwzn9yHc--/c_fill,h_300,w_300/v1796996312/Live/Appraisals/9695436/7b6ec324-56fc-4374-869a-bce2e9218779.jpg"
+    },
     {
       "registration": "GF18MVU",
       "appraisedAt": "2026-12-11T11:38:44.275Z",
@@ -33,16 +63,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--GuBRMP_f--/c_fill,h_300,w_300/v1796980099/Live/Appraisals/9694570/e68d9c97-f5d3-4bde-ab4a-b2973c77739f.png"
-    },
-    {
-      "registration": "DD24REW",
-      "appraisedAt": "2026-12-10T14:48:17.884Z",
-      "make": "VOLKSWAGEN",
-      "model": "Tiguan",
-      "status": "Valued",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
       "registration": "RV65FPN",
@@ -653,26 +673,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--uFhjIiFJ--/c_fill,h_300,w_300/v1785327071/Live/Appraisals/9383444/5ea90c5f-7d67-4160-961c-4892053fe536.jpg"
-    },
-    {
-      "registration": "LV22BVT",
-      "appraisedAt": "2026-11-26T13:21:52.272Z",
-      "make": "BMW",
-      "model": "i3",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--B_jta6pQ--/c_fill,h_300,w_300/v1795699327/Live/Appraisals/9669396/a664d2a6-ea17-4565-bff0-97072233b485.jpg"
-    },
-    {
-      "registration": "LC66BMZ",
-      "appraisedAt": "2026-11-26T13:16:32.305Z",
-      "make": "MERCEDES-BENZ",
-      "model": "GLE",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--xLdBUVSA--/c_fill,h_300,w_300/v1795699024/Live/Appraisals/9669371/b4a23b68-22b1-4545-9687-2c72e5fe91ad.jpg"
     },
     {
       "registration": "P8DPX",
