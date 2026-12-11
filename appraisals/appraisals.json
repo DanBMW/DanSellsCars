@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-11T10:01:40.167Z",
+  "captured": "2026-12-11T12:01:48.811Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "GF18MVU",
+      "appraisedAt": "2026-12-11T11:38:44.275Z",
+      "make": "MERCEDES-BENZ",
+      "model": "C Class",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Fair",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--gX4ecucu--/c_fill,h_300,w_300/v1796989143/Live/Appraisals/9695062/157dde0a-e329-4162-bb0e-edb7bf1c2285.jpg"
+    },
+    {
+      "registration": "P20NWD",
+      "appraisedAt": "2026-12-11T11:00:56.378Z",
+      "make": "BMW",
+      "model": "X3",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--kRmTHz_P--/c_fill,h_300,w_300/v1796986926/Live/Appraisals/9694901/58a8d324-3308-48e6-9d8b-62f379ba48df.jpg"
+    },
     {
       "registration": "X88SHB",
       "appraisedAt": "2026-12-11T09:08:17.952Z",
@@ -503,16 +523,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--ZTcV97lW--/c_fill,h_300,w_300/v1796056553/Live/Appraisals/9677807/3df7a9df-c158-46f7-8384-a51a727677f1.jpg"
-    },
-    {
-      "registration": "GF18MVU",
-      "appraisedAt": "2026-11-30T13:21:26.492Z",
-      "make": "MERCEDES-BENZ",
-      "model": "C Class",
-      "status": "Expired",
-      "price": null,
-      "condition": "Fair",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
       "registration": "LV22RVA",
