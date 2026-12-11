@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-11T14:02:01.537Z",
+  "captured": "2026-12-11T16:01:44.783Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "EN24PGE",
+      "appraisedAt": "2026-12-11T15:48:31.719Z",
+      "make": "FORD",
+      "model": "Kuga",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "GJ70DHZ",
+      "appraisedAt": "2026-12-11T15:35:28.938Z",
+      "make": "BMW",
+      "model": "X1",
+      "status": "Valued",
+      "price": null,
+      "condition": "Fair",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--LJbI0dVl--/c_fill,h_300,w_300/v1797003335/Live/Appraisals/9695821/08576828-a36b-40e9-b2fa-0fe5341a8471.png"
+    },
     {
       "registration": "LC66BMZ",
       "appraisedAt": "2026-12-11T13:52:37.585Z",
