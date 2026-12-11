@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T07:21:09.000Z",
+ "generated_at": "2026-12-11T12:21:38.000Z",
  "today": "2026-12-11",
  "note": "first_seen is the first morning this repo saw the car in a stock snapshot. A car whose first_seen equals its list's history_from was already there when the history began and has NOT just arrived.",
  "lists": {
@@ -998,7 +998,8 @@
     "265123": "2026-12-10",
     "265124": "2026-12-10",
     "265125": "2026-12-10",
-    "265139": "2026-12-11"
+    "265139": "2026-12-11",
+    "265234": "2026-12-11"
    }
   }
  }

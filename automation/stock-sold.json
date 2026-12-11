@@ -484,7 +484,7 @@
    "reg": "YG26LKE",
    "mileage": "8,749 miles",
    "colour": "Grey",
-   "fuel": "Diesel",
+   "fuel": "Diesel (mild hybrid)",
    "fuelGroup": "Diesel",
    "body": "SUV",
    "power": "298 hp",
@@ -712,7 +712,7 @@
    "gearbox": "Automatic",
    "seats": "4",
    "price": "£14,995",
-   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a24092-32f9-7866-b4fa-d3f987814aaa-preview.jpg"
+   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a26430-a85b-761b-98a1-26ec8a67628c-preview.jpg"
   },
   "264502": {
    "id": "264502",
@@ -971,7 +971,7 @@
    "price": "£33,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/019eca4d-864a-7893-acd8-2b272226cbd9-preview.jpg",
    "first_missing": "2026-11-11",
-   "runs_missing": 99
+   "runs_missing": 100
   },
   "238266": {
    "id": "238266",
@@ -990,7 +990,7 @@
    "price": "£26,450",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/019ebc24-5e27-7650-9ad0-478a09ff0901-preview.jpg",
    "first_missing": "2026-11-11",
-   "runs_missing": 99
+   "runs_missing": 100
   },
   "258088": {
    "id": "258088",
@@ -1009,7 +1009,7 @@
    "price": "£26,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1b47a-ce6a-7e0d-8eeb-0e6c5a7129ec-preview.jpg",
    "first_missing": "2026-11-12",
-   "runs_missing": 97
+   "runs_missing": 98
   },
   "260130": {
    "id": "260130",
@@ -1028,7 +1028,7 @@
    "price": "£17,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1b60c-819b-7f2e-84ca-d9a78e897210-preview.jpg",
    "first_missing": "2026-11-13",
-   "runs_missing": 96
+   "runs_missing": 97
   },
   "249386": {
    "id": "249386",
@@ -1047,7 +1047,7 @@
    "price": "£38,390",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0cb97-8b7e-7b99-9ea2-bec55587cc9c-preview.jpg",
    "first_missing": "2026-11-13",
-   "runs_missing": 95
+   "runs_missing": 96
   },
   "237377": {
    "id": "237377",
@@ -1066,7 +1066,7 @@
    "price": "£42,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/019ea786-3879-7508-a04a-57f57e8af647-preview.jpg",
    "first_missing": "2026-11-13",
-   "runs_missing": 94
+   "runs_missing": 95
   },
   "254946": {
    "id": "254946",
@@ -1085,7 +1085,7 @@
    "price": "£37,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a143c8-cf94-773a-aad3-10195d61ec7e-preview.jpg",
    "first_missing": "2026-11-18",
-   "runs_missing": 93
+   "runs_missing": 94
   },
   "254948": {
    "id": "254948",
@@ -1104,7 +1104,7 @@
    "price": "£62,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a138c3-215c-78f1-ac54-ffb22bd47cbd-preview.jpg",
    "first_missing": "2026-11-18",
-   "runs_missing": 93
+   "runs_missing": 94
   },
   "245526": {
    "id": "245526",
@@ -1123,7 +1123,7 @@
    "price": "£32,875",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/019ff095-a915-7bef-bf00-44b351bb8d89-preview.jpg",
    "first_missing": "2026-11-18",
-   "runs_missing": 93
+   "runs_missing": 94
   },
   "252731": {
    "id": "252731",
@@ -1142,7 +1142,7 @@
    "price": "£31,995",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0d6ab-e802-7ec9-93cf-227252bb6841-preview.jpg",
    "first_missing": "2026-11-18",
-   "runs_missing": 93
+   "runs_missing": 94
   },
   "247742": {
    "id": "247742",
@@ -1161,7 +1161,7 @@
    "price": "£45,900",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a185d7-f824-7ce5-ba1f-904c46fefe30-preview.jpg",
    "first_missing": "2026-11-18",
-   "runs_missing": 93
+   "runs_missing": 94
   },
   "259391": {
    "id": "259391",
@@ -1180,7 +1180,7 @@
    "price": "£56,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1aa92-fb12-7202-bd14-71e6adc89725-preview.jpg",
    "first_missing": "2026-11-18",
-   "runs_missing": 93
+   "runs_missing": 94
   },
   "259385": {
    "id": "259385",
@@ -1199,7 +1199,7 @@
    "price": "£29,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1cfb4-0f49-7160-afbb-129bbb02ca20-preview.jpg",
    "first_missing": "2026-11-18",
-   "runs_missing": 93
+   "runs_missing": 94
   },
   "259799": {
    "id": "259799",
@@ -1218,7 +1218,7 @@
    "price": "£17,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1ac8c-3093-7ec1-a805-eb682446c850-preview.jpg",
    "first_missing": "2026-11-18",
-   "runs_missing": 93
+   "runs_missing": 94
   },
   "260131": {
    "id": "260131",
@@ -1237,7 +1237,7 @@
    "price": "£18,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1ce2c-2573-7c64-9175-b8bdea22d11d-preview.jpg",
    "first_missing": "2026-11-18",
-   "runs_missing": 93
+   "runs_missing": 94
   },
   "242784": {
    "id": "242784",
@@ -1256,7 +1256,7 @@
    "price": "£53,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/019f6c86-1fcc-7ce6-b3db-a8576c287470-preview.jpg",
    "first_missing": "2026-11-18",
-   "runs_missing": 91
+   "runs_missing": 92
   },
   "237425": {
    "id": "237425",
@@ -1275,7 +1275,7 @@
    "price": "£66,490",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/019ea788-ac8e-7349-92d0-39669cbb9211-preview.jpg",
    "first_missing": "2026-11-21",
-   "runs_missing": 80
+   "runs_missing": 81
   },
   "261593": {
    "id": "261593",
@@ -1294,7 +1294,7 @@
    "price": "£25,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1ea4f-be6e-7581-8927-8c2be1114bf1-preview.jpg",
    "first_missing": "2026-11-21",
-   "runs_missing": 80
+   "runs_missing": 81
   },
   "261836": {
    "id": "261836",
@@ -1313,7 +1313,7 @@
    "price": "£35,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1ec91-75cc-7132-ae75-442bd7916174-preview.jpg",
    "first_missing": "2026-11-21",
-   "runs_missing": 80
+   "runs_missing": 81
   },
   "258115": {
    "id": "258115",
@@ -1332,7 +1332,7 @@
    "price": "£67,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1f234-5481-7c41-ae87-1fd939185500-preview.jpg",
    "first_missing": "2026-11-22",
-   "runs_missing": 76
+   "runs_missing": 77
   },
   "259392": {
    "id": "259392",
@@ -1351,7 +1351,7 @@
    "price": "£40,750",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1c022-11ba-77c5-93ef-d0f85fe771d8-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 62
+   "runs_missing": 63
   },
   "244796": {
    "id": "244796",
@@ -1370,7 +1370,7 @@
    "price": "£27,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/019fcc81-2985-79a2-b578-b88056fb3235-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 61
+   "runs_missing": 62
   },
   "247404": {
    "id": "247404",
@@ -1389,7 +1389,7 @@
    "price": "£18,749",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0465d-d1d9-7325-a2a5-f379345fe8af-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 61
+   "runs_missing": 62
   },
   "257457": {
    "id": "257457",
@@ -1408,7 +1408,7 @@
    "price": "£18,750",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a16d39-8ed0-722b-8175-3e067e879e86-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 61
+   "runs_missing": 62
   },
   "258483": {
    "id": "258483",
@@ -1427,7 +1427,7 @@
    "price": "£19,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1c97a-23f4-7306-8a18-6177f393d41a-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 61
+   "runs_missing": 62
   },
   "259386": {
    "id": "259386",
@@ -1446,7 +1446,7 @@
    "price": "£49,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1ce16-0c4a-7a1a-84f3-3b013630fda8-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 61
+   "runs_missing": 62
   },
   "252930": {
    "id": "252930",
@@ -1465,7 +1465,7 @@
    "price": "£40,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0f51a-ed3b-794a-9f42-c8157e7c24a2-preview.jpg",
    "first_missing": "2026-11-30",
-   "runs_missing": 45
+   "runs_missing": 46
   },
   "251470": {
    "id": "251470",
@@ -1484,7 +1484,7 @@
    "price": "£32,695",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0ce9a-0511-74de-ad58-69e18fdb1f84-preview.jpg",
    "first_missing": "2026-11-30",
-   "runs_missing": 45
+   "runs_missing": 46
   },
   "241288": {
    "id": "241288",
@@ -1503,7 +1503,7 @@
    "price": "£64,750",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a14024-d902-7038-b383-8e9d2622587d-preview.jpg",
    "first_missing": "2026-11-30",
-   "runs_missing": 45
+   "runs_missing": 46
   },
   "263035": {
    "id": "263035",
@@ -1522,7 +1522,7 @@
    "price": "£42,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a22b9f-0d52-7d98-a498-f48c75b6afdf-preview.jpg",
    "first_missing": "2026-11-30",
-   "runs_missing": 44
+   "runs_missing": 45
   },
   "247769": {
    "id": "247769",
@@ -1541,7 +1541,7 @@
    "price": "£34,395",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a04309-45ba-7cd8-bb15-a6745126a444-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "252730": {
    "id": "252730",
@@ -1560,7 +1560,7 @@
    "price": "£45,495",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a115bc-a2f7-7045-9081-c56e2728f141-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "250260": {
    "id": "250260",
@@ -1579,7 +1579,7 @@
    "price": "£25,770",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0a588-42c7-7cd1-858a-68f8e0de5a07-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "249630": {
    "id": "249630",
@@ -1598,7 +1598,7 @@
    "price": "£43,749",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0899d-0acd-7a9c-828b-b766faffb58f-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "248440": {
    "id": "248440",
@@ -1617,7 +1617,7 @@
    "price": "£43,895",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a08fcd-c361-779a-b4cb-3afb52c3066e-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "247223": {
    "id": "247223",
@@ -1636,7 +1636,7 @@
    "price": "£29,395",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0428e-5567-7d5f-8ec1-7fe4453c66e8-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "259390": {
    "id": "259390",
@@ -1655,7 +1655,7 @@
    "price": "£46,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1c00e-d5b2-7bf7-bc28-8390a98650ca-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "254664": {
    "id": "254664",
@@ -1674,7 +1674,7 @@
    "price": "£67,895",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a134cc-3658-710b-9771-1d3b59697602-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "260132": {
    "id": "260132",
@@ -1693,7 +1693,7 @@
    "price": "£30,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1e7f9-d4b8-7c81-a156-f9bf0d26db14-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "260154": {
    "id": "260154",
@@ -1712,7 +1712,7 @@
    "price": "£29,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1bfd3-5979-7eeb-916c-fa888bc20190-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "261589": {
    "id": "261589",
@@ -1731,7 +1731,7 @@
    "price": "£32,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1e500-8da4-7011-a175-51351c5d47a3-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "254949": {
    "id": "254949",
@@ -1750,7 +1750,7 @@
    "price": "£65,740",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a142ad-821b-7241-8b82-3cd22b55bf48-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "263032": {
    "id": "263032",
@@ -1769,7 +1769,7 @@
    "price": "£26,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a22c43-e10e-766a-928a-5f91e01ea51f-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   },
   "263029": {
    "id": "263029",
@@ -1788,7 +1788,7 @@
    "price": "£20,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a22c87-7915-74a3-ba69-7d7bfdf46b04-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 10
+   "runs_missing": 11
   }
  },
  "updated": "2026-12-11",
