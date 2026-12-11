@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-11T16:01:44.783Z",
+  "captured": "2026-12-11T18:01:49.270Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "B5AMM",
+      "appraisedAt": "2026-12-11T16:29:49.160Z",
+      "make": "FORD",
+      "model": "Mondeo",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--fJVyxhC0--/c_fill,h_300,w_300/v1797006644/Live/Appraisals/9695984/7138b271-8611-49dc-b264-1a0061dc82a5.jpg"
+    },
     {
       "registration": "EN24PGE",
       "appraisedAt": "2026-12-11T15:48:31.719Z",
@@ -239,16 +249,6 @@
       "appraisedAt": "2026-12-07T15:17:00.594Z",
       "make": "MERCEDES-BENZ",
       "model": "E Class",
-      "status": "Valued",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "B5AMM",
-      "appraisedAt": "2026-12-07T11:28:58.494Z",
-      "make": "FORD",
-      "model": "Mondeo",
       "status": "Valued",
       "price": null,
       "condition": "Excellent",
