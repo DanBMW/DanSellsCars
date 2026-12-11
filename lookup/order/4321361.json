@@ -12,10 +12,10 @@
  "seats": 5,
  "engine_cc": 1995,
  "zero_to_62": 7.7,
- "price": "£50,545.40",
- "price_gbp": 50545,
- "monthly": "£552.39",
- "monthly_gbp": 552.39,
+ "price": "£47,610.00",
+ "price_gbp": 47610,
+ "monthly": "£483.77",
+ "monthly_gbp": 483.77,
  "apr": 4.9,
  "lead_time_weeks_min": 1,
  "lead_time_weeks_max": 3,
@@ -62,7 +62,7 @@
  "retailer_name": "Hedin Automotive Woolwich",
  "first_seen": "2026-10-29",
  "first_seen_seed": true,
- "removed_at": "2026-11-20",
- "status": "removed",
- "available_until": "2026-12-20"
+ "status": "in_stock",
+ "removed_at": null,
+ "available_until": null
 }
