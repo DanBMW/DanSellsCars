@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-11T08:01:57.078Z",
+  "captured": "2026-12-11T10:01:40.167Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "X88SHB",
+      "appraisedAt": "2026-12-11T09:08:17.952Z",
+      "make": "BMW",
+      "model": "4 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--GuBRMP_f--/c_fill,h_300,w_300/v1796980099/Live/Appraisals/9694570/e68d9c97-f5d3-4bde-ab4a-b2973c77739f.png"
+    },
     {
       "registration": "DD24REW",
       "appraisedAt": "2026-12-10T14:48:17.884Z",
