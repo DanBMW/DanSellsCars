@@ -2429,7 +2429,7 @@ body.premiere .rcrota{display:none!important}
 
 <div class="unscene" id="unscene" aria-hidden="true">
   <div class="lb-inner">
-    <div class="wi-kicker" id="un-kicker">Orders taken &middot; This month</div>
+    <div class="wi-kicker" id="un-kicker">Orders taken this month</div>
     <div class="wi-sub" id="un-sub"></div>
     <div class="lb-cols" id="un-rows"></div>
     <div class="wi-when" id="un-when"></div>
@@ -2853,13 +2853,14 @@ var LB_CROWN='<svg class="lb-crown" viewBox="0 0 64 40" aria-hidden="true"><path
    starts before it falls back to the Sales Docs order forms (scrapeCounts). The Sales Docs scrape
    itself stays: the 5pm email on Dan's PC uses it to flag deals that are in one system only. */
 /* ---- one period for every stat screen (Dan, 10 December 2026: "please align all stats on the
-   team board to the same dates", then chose "calendar months and last 7 days") ----
-   The wall takes turns: one full round of the rotation on This month, the next on Last 7 days
-   (rotateView flips periodK when it wraps), and every stat screen in that round counts the same
-   London days from boardPeriod(): orders taken, the product leaderboards (sent into their frame),
-   CitNOW videos and test drives. This month is the 1st to today; Last 7 days is today and the six
-   days before it. The profit challenge stays on the calendar month in both rounds: its targets
-   are monthly. */
+   team board to the same dates"; settled 12 December: "ppu should be calendar months, units should
+   be, test drives should be and citnows should be also") ----
+   Every stat screen counts the same London days from boardPeriod(): the calendar month, the 1st
+   to today, labelled with the month name. Orders taken, the product leaderboards (sent into their
+   frame), CitNOW videos and test drives use it, and the profit challenge is monthly anyway. Each
+   source reaches back far enough for a whole month: the sold emails 30 days (from the 1st even on
+   the 31st), CitNOW 200 days, the published test drives 60. A 7 day period (k '7d') is still
+   understood, but nothing switches to it. */
 var periodK='month';
 var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function londonYmd(d){ return londonStamp(d).slice(0,10) }
@@ -2872,7 +2873,7 @@ function boardPeriod(k){
   k=k||periodK;
   var to=londonYmd(), from=to.slice(0,8)+'01';
   if(k==='7d'){ var f=new Date(to+'T12:00:00Z'); f.setUTCDate(f.getUTCDate()-6); from=f.toISOString().slice(0,10) }
-  return {k:k, from:from, to:to, name:k==='7d'?'Last 7 days':'This month', range:rangeText(from,to)};
+  return {k:k, from:from, to:to, name:k==='7d'?'Last 7 days':MONTHS[+to.slice(5,7)-1]+' '+to.slice(0,4), range:rangeText(from,to)};
 }
 function inBoardPeriod(day,p){ day=String(day||'').slice(0,10); return day>=p.from&&day<=p.to }
 /* the earliest day either period reaches back to, so a slot that has figures for one of them
@@ -4918,8 +4919,6 @@ function rotateView(){
   if(busy){armRotation();return}
   var list=views(), next=(viewIdx+1)%list.length;
   if(boardIdle(list[next])&&list.length>1)next=(next+1)%list.length;
-  /* a new round: the stat screens take turns on This month and Last 7 days */
-  if(next<=viewIdx&&list.length>1)setPeriod(periodK==='month'?'7d':'month');
   var v=list[next];
   /* their own clip rides along with the card, but not every time it comes
      round - the same ten seconds every couple of minutes all day is not a
@@ -4986,7 +4985,7 @@ document.addEventListener('keydown',function(e){
 var VIEWPINS=[
   {id:'auto',         name:'Rotate through them all', sub:'Fifteen seconds each'},
   {id:'board',        name:'Used car board',          sub:'The Profit Challenge'},
-  {id:'units',        name:'Units leaderboard',       sub:'Orders taken by name: new, used and both, this month and last 7 days in turn'},
+  {id:'units',        name:'Units leaderboard',       sub:'Orders taken this month by name: new, used and both'},
   {id:'products',     name:'Product leaderboards',    sub:'Who sells the most of each product this month'},
   {id:'ruxleyway',    name:'The Ruxley Way',          sub:'The sales process, with the two product steps'},
   {id:'citnow',       name:'CitNOW and test drives',  sub:'Videos and test drives, last 7 days'},
