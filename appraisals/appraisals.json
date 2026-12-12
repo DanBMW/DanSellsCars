@@ -1,9 +1,39 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-12T08:02:10.652Z",
+  "captured": "2026-12-12T12:01:54.679Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "GK76YSW",
+      "appraisedAt": "2026-12-12T11:41:25.240Z",
+      "make": "BYD",
+      "model": "Seal",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "RX74ZKM",
+      "appraisedAt": "2026-12-12T11:39:49.631Z",
+      "make": "LAND ROVER",
+      "model": "Defender 110",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "LV23VXM",
+      "appraisedAt": "2026-12-12T10:54:55.797Z",
+      "make": "AUDI",
+      "model": "Q3",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--LKd7tgN7--/c_fill,h_300,w_300/v1797072953/Live/Appraisals/9696630/1334374d-7e49-445c-9334-8e8cc8e03b37.jpg"
+    },
     {
       "registration": "B5AMM",
       "appraisedAt": "2026-12-11T16:29:49.160Z",
@@ -153,16 +183,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--S6tU51GO--/c_fill,h_300,w_300/v1796818309/Live/Appraisals/9691889/262eaec2-6ca0-4e36-b1e8-0c40a3b82876.jpg"
-    },
-    {
-      "registration": "LV23VXM",
-      "appraisedAt": "2026-12-09T10:58:50.880Z",
-      "make": "AUDI",
-      "model": "Q3",
-      "status": "Valued",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--lVCBZAuy--/c_fill,h_300,w_300/v1796813931/Live/Appraisals/9691665/2ed94016-cee0-4af4-9207-2bd566774203.jpg"
     },
     {
       "registration": "LX73JOJ",
