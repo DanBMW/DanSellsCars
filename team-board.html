@@ -2361,7 +2361,7 @@ body.premiere .rcrota{display:none!important}
 </div>
 
 <div class="ctscene" id="ctscene" aria-hidden="true">
-  <div class="ct-k">Last 7 days</div>
+  <div class="ct-k" id="ct-k">This month</div>
   <h2>Filming &amp; driving</h2>
   <div class="ct-cols">
     <section class="ct-col">
@@ -2429,7 +2429,7 @@ body.premiere .rcrota{display:none!important}
 
 <div class="unscene" id="unscene" aria-hidden="true">
   <div class="lb-inner">
-    <div class="wi-kicker">Orders taken this month</div>
+    <div class="wi-kicker" id="un-kicker">Orders taken &middot; This month</div>
     <div class="wi-sub" id="un-sub"></div>
     <div class="lb-cols" id="un-rows"></div>
     <div class="wi-when" id="un-when"></div>
@@ -2852,7 +2852,63 @@ var LB_CROWN='<svg class="lb-crown" viewBox="0 0 64 40" aria-hidden="true"><path
    deals are already left out of the feed. The feed only goes back 30 days, so a month that
    starts before it falls back to the Sales Docs order forms (scrapeCounts). The Sales Docs scrape
    itself stays: the 5pm email on Dan's PC uses it to flag deals that are in one system only. */
+/* ---- one period for every stat screen (Dan, 10 December 2026: "please align all stats on the
+   team board to the same dates", then chose "calendar months and last 7 days") ----
+   The wall takes turns: one full round of the rotation on This month, the next on Last 7 days
+   (rotateView flips periodK when it wraps), and every stat screen in that round counts the same
+   London days from boardPeriod(): orders taken, the product leaderboards (sent into their frame),
+   CitNOW videos and test drives. This month is the 1st to today; Last 7 days is today and the six
+   days before it. The profit challenge stays on the calendar month in both rounds: its targets
+   are monthly. */
+var periodK='month';
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function londonYmd(d){ return londonStamp(d).slice(0,10) }
+function dayText(k,withMonth){ var p=k.split('-'); return +p[2]+(withMonth?' '+MONTHS[+p[1]-1]:'') }
+function rangeText(from,to){
+  if(from===to)return dayText(to,true);
+  return dayText(from,from.slice(0,7)!==to.slice(0,7))+' to '+dayText(to,true);
+}
+function boardPeriod(k){
+  k=k||periodK;
+  var to=londonYmd(), from=to.slice(0,8)+'01';
+  if(k==='7d'){ var f=new Date(to+'T12:00:00Z'); f.setUTCDate(f.getUTCDate()-6); from=f.toISOString().slice(0,10) }
+  return {k:k, from:from, to:to, name:k==='7d'?'Last 7 days':'This month', range:rangeText(from,to)};
+}
+function inBoardPeriod(day,p){ day=String(day||'').slice(0,10); return day>=p.from&&day<=p.to }
+/* the earliest day either period reaches back to, so a slot that has figures for one of them
+   stays in the rotation for both rounds rather than dropping out halfway */
+function periodsFrom(){ var a=boardPeriod('7d').from, b=boardPeriod('month').from; return a<b?a:b }
+function setPeriod(k){
+  periodK=k;
+  prSendPeriod();
+  if(CT_DATA)ctPaint(CT_DATA);
+  if(TD_DATA)tdPaint(TD_DATA);
+  if(curViewId==='units')paintUnits();
+}
 function soldCovers(mk){ return SOLD.length>0 && SOLD_FROM && (mk+'-01')>=SOLD_FROM }
+function soldCoversFrom(from){ return SOLD.length>0 && SOLD_FROM && from>=SOLD_FROM }
+/* orders taken in a board period, new and used per exec: the sold emails when they reach back
+   far enough, else the Sales Docs order forms, the same rule orderCounts uses for a month */
+function periodCounts(p){
+  var neu={}, used={}, ids={};
+  TEAM.forEach(function(t){ neu[t.id]=0; used[t.id]=0; ids[t.ini]=t.id });
+  if(soldCoversFrom(p.from)){
+    SOLD.forEach(function(s){
+      if(!s||!inBoardPeriod(s.soldAtLondon,p))return;
+      var id=ids[String(s.salesExecInitials||'').toUpperCase()];
+      if(!id)return;
+      if(s.type==='new')neu[id]++; else used[id]++;
+    });
+  }else{
+    SALES.forEach(function(o){
+      if(!o||!inBoardPeriod(o.order_date,p))return;
+      var id=execFromName(String(o.sales_exec||'').split(/\s+/));
+      if(!id||neu[id]===undefined)return;
+      if(isUsedSale(o))used[id]++; else neu[id]++;
+    });
+  }
+  return {neu:neu, used:used};
+}
 function soldCounts(mk){
   var neu={}, used={}, ids={};
   TEAM.forEach(function(t){ neu[t.id]=0; used[t.id]=0; ids[t.ini]=t.id });
@@ -2923,11 +2979,12 @@ function lbColumn(kind,title,rows){
   '</div>';
 }
 function paintUnits(){
-  var mk=viewMonth||monthKey(), fromSold=soldCovers(mk), c=orderCounts(mk), all={};
+  var p=boardPeriod(), fromSold=soldCoversFrom(p.from), c=periodCounts(p), all={};
   TEAM.forEach(function(t){ all[t.id]=(c.neu[t.id]||0)+(c.used[t.id]||0) });
   var rn=lbRank(c.neu), ru=lbRank(c.used), ro=lbRank(all);
   var tot=ro.reduce(function(n,r){ return n+r.n },0);
-  $('un-sub').textContent=monthName(mk)+' · '+tot+' '+lbCars(tot)+' taken by name · new, used and both';
+  $('un-kicker').textContent='Orders taken · '+p.name;
+  $('un-sub').textContent=p.range+' · '+tot+' '+lbCars(tot)+' taken by name · new, used and both';
   $('un-rows').innerHTML=
     lbColumn('new','New',rn)+
     lbColumn('used','Used',ru)+
@@ -3888,6 +3945,12 @@ function prCheck(){
   })['catch'](function(){ PR_OK=false });
 }
 prCheck(); setInterval(prCheck,600000);
+/* the product page in the wall frame counts whatever period the board is on (boardPeriod) */
+function prSendPeriod(){
+  var f=$('pr-frame');
+  if(f&&f.getAttribute('src')&&f.contentWindow)try{ f.contentWindow.postMessage({type:'board-period', period:boardPeriod()}, location.origin) }catch(e){}
+}
+$('pr-frame').addEventListener('load',prSendPeriod);
 function normReg(r){ return String(r||'').toUpperCase().replace(/[^A-Z0-9]/g,'') }
 function loadSales(){
   var j=function(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ return r.ok?r.json():null })['catch'](function(){ return null }) };
@@ -4647,15 +4710,16 @@ function profitIn(){ var t=totals(); return Object.keys(t).some(function(k){ ret
 function boardIdle(v){ return v&&v.id==='board'&&!profitIn() }
 /* CitNOW leaderboard: citnow/daily.json (published by staff-stats/citnow_daily.py --publish), read
    every 10 minutes and added up over the last 7 days it holds. Watched % = videos the customer watched. */
-var CT_OK=false;
+var CT_OK=false, CT_DATA=null, TD_DATA=null;
 function ctFirst(n){ return String(n||'').split(' ')[0] }
 function ctDay(k){ var p=k.split('-'); return +p[2]+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1] }
 function ctPaint(d){
+  CT_DATA=d;
   var body=$('ct-body'), keys=Object.keys(d||{}).filter(function(k){ return /^\d{4}-\d\d-\d\d$/.test(k) }).sort();
-  var last=keys[keys.length-1], from='';
-  if(last){ var f=new Date(last+'T12:00:00Z'); f.setUTCDate(f.getUTCDate()-6); from=f.toISOString().slice(0,10) }
+  var last=keys[keys.length-1], per=boardPeriod(), early=periodsFrom();
+  var any=keys.some(function(k){ return k>=early&&((d[k]&&d[k].presenters)||[]).some(function(p){ return +p.videos>0 }) });
   var by={};
-  keys.filter(function(k){ return k>=from }).forEach(function(k){
+  keys.filter(function(k){ return inBoardPeriod(k,per) }).forEach(function(k){
     ((d[k]&&d[k].presenters)||[]).forEach(function(p){
       var e=by[p.name]||(by[p.name]={name:p.name,uploaded:0,watched:0});
       e.uploaded+=+p.videos||0; e.watched+=+((p.statuses||{}).Watched)||0;
@@ -4664,7 +4728,8 @@ function ctPaint(d){
   var rows=Object.keys(by).map(function(n){ var e=by[n]; e.watchedPct=e.uploaded?Math.round(e.watched/e.uploaded*100):null; return e })
     .filter(function(p){ return p.uploaded>0 })
     .sort(function(a,b){ return b.uploaded-a.uploaded||(b.watchedPct||0)-(a.watchedPct||0) });
-  CT_OK=rows.length>0; $('ct-empty').hidden=CT_OK;
+  CT_OK=any; $('ct-empty').hidden=rows.length>0;
+  $('ct-empty').textContent=any?'No videos in these dates yet':'Waiting for the CitNOW figures';
   var max=rows.length?rows[0].uploaded:1;
   var rk=0;
   body.innerHTML=rows.map(function(p,i){
@@ -4674,7 +4739,8 @@ function ctPaint(d){
       '</td><td class="ct-v"><div class="ct-bar"><i style="width:'+w+'%"></i><b>'+p.uploaded+'</b></div></td><td class="ct-w">'+
       (p.watchedPct==null?'-':p.watchedPct+'%')+'</td></tr>';
   }).join('');
-  if(last)$('ct-when').textContent='Videos sent, '+ctDay(from)+' to '+ctDay(last);
+  $('ct-k').textContent=per.name+' · '+per.range;
+  $('ct-when').textContent='Videos sent'+(last&&last<per.to?', figures up to '+dayText(last,true):'');
   ctShow();
 }
 function ctCheck(){
@@ -4686,10 +4752,12 @@ function ctCheck(){
    --publish: per day, per exec initials, new and used counts only - no regs. Last 7 days it holds. */
 var TD_OK=false;
 function tdPaint(d){
-  var days=(d&&d.days)||{}, keys=Object.keys(days).sort(), last=keys[keys.length-1], from='';
-  if(last){ var f=new Date(last+'T12:00:00Z'); f.setUTCDate(f.getUTCDate()-6); from=f.toISOString().slice(0,10) }
+  TD_DATA=d;
+  var days=(d&&d.days)||{}, keys=Object.keys(days).sort(), last=keys[keys.length-1], per=boardPeriod(), early=periodsFrom();
+  var any=keys.some(function(k){ return k>=early&&Object.keys(days[k]||{}).some(function(ini){
+    var x=days[k][ini]||{}; return TEAM.some(function(t){ return t.ini===ini })&&((+x.new||0)+(+x.used||0))>0 }) });
   var by={};
-  keys.filter(function(k){ return k>=from }).forEach(function(k){
+  keys.filter(function(k){ return inBoardPeriod(k,per) }).forEach(function(k){
     Object.keys(days[k]).forEach(function(ini){
       var t=TEAM.filter(function(x){ return x.ini===ini })[0]; if(!t)return;
       var e=by[ini]||(by[ini]={name:t.name,n:0,u:0}); e.n+=+days[k][ini].new||0; e.u+=+days[k][ini].used||0;
@@ -4697,7 +4765,8 @@ function tdPaint(d){
   });
   var rows=Object.keys(by).map(function(k){ var e=by[k]; e.all=e.n+e.u; return e }).filter(function(e){ return e.all>0 })
     .sort(function(a,b){ return b.all-a.all||b.n-a.n });
-  TD_OK=rows.length>0; $('td-empty').hidden=TD_OK;
+  TD_OK=any; $('td-empty').hidden=rows.length>0;
+  $('td-empty').textContent=any?'No test drives in these dates yet':'Waiting for the test drive figures';
   var max=rows.length?rows[0].all:1;
   var rk=0;
   $('td-body').innerHTML=rows.map(function(e,i){
@@ -4706,7 +4775,8 @@ function tdPaint(d){
       '</td><td class="ct-v"><div class="ct-bar"><i style="width:'+Math.max(4,Math.round(e.all/max*100))+'%"></i><b>'+e.all+'</b></div></td>'+
       '<td class="ct-w">'+e.n+' <small>/</small> '+e.u+'</td></tr>';
   }).join('');
-  if(last)$('td-when').textContent='Demo log, '+ctDay(from)+' to '+ctDay(last);
+  $('ct-k').textContent=per.name+' · '+per.range;
+  $('td-when').textContent='From the Fullpower demo log'+(last&&last<per.to?', figures up to '+dayText(last,true):'');
   ctShow();
 }
 function ctShow(){ CT_ANY=CT_OK||TD_OK }
@@ -4812,7 +4882,7 @@ function showView(i){
   if($('welcomeview'))$('welcomeview').setAttribute('aria-hidden', welcomeOn?'false':'true');
   $('wiscene').classList.toggle('show',v.kind==='whosin');
   $('unscene').classList.toggle('show',v.kind==='units');
-  if(v.kind==='products'&&!$('pr-frame').getAttribute('src'))$('pr-frame').setAttribute('src','products.html?wall=1');
+  if(v.kind==='products'&&!$('pr-frame').getAttribute('src'))$('pr-frame').setAttribute('src','products.html?wall=1&period='+periodK+(/[?&]demo=1/.test(location.search)?'&demo=1':''));
   $('prscene').classList.toggle('show',v.kind==='products');
   $('rwscene').classList.toggle('show',v.kind==='ruxleyway');
   $('ctscene').classList.toggle('show',v.kind==='citnow');
@@ -4848,6 +4918,8 @@ function rotateView(){
   if(busy){armRotation();return}
   var list=views(), next=(viewIdx+1)%list.length;
   if(boardIdle(list[next])&&list.length>1)next=(next+1)%list.length;
+  /* a new round: the stat screens take turns on This month and Last 7 days */
+  if(next<=viewIdx&&list.length>1)setPeriod(periodK==='month'?'7d':'month');
   var v=list[next];
   /* their own clip rides along with the card, but not every time it comes
      round - the same ten seconds every couple of minutes all day is not a
@@ -4914,7 +4986,7 @@ document.addEventListener('keydown',function(e){
 var VIEWPINS=[
   {id:'auto',         name:'Rotate through them all', sub:'Fifteen seconds each'},
   {id:'board',        name:'Used car board',          sub:'The Profit Challenge'},
-  {id:'units',        name:'Units leaderboard',       sub:'Orders taken this month by name: new, used and both'},
+  {id:'units',        name:'Units leaderboard',       sub:'Orders taken by name: new, used and both, this month and last 7 days in turn'},
   {id:'products',     name:'Product leaderboards',    sub:'Who sells the most of each product this month'},
   {id:'ruxleyway',    name:'The Ruxley Way',          sub:'The sales process, with the two product steps'},
   {id:'citnow',       name:'CitNOW and test drives',  sub:'Videos and test drives, last 7 days'},

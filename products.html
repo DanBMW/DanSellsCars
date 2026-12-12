@@ -16,7 +16,8 @@
   No customer details are in the feed, and no registrations are shown here.
   Main ranking: products per unit (the five products: ceramic, warranty, GAP, SMART, tyre & alloy).
   Service Inclusive is not counted; finance cases are their own board, not a product.
-  ?wall=1 is the team board's wall slot: this month, no buttons, a product lit up in turn.
+  ?wall=1 is the team board's wall slot: no buttons, a product lit up in turn, counting the board's period
+  (This month or Last 7 days, from ?period= and then the board's board-period messages).
   ?demo=1 draws made-up sales, marked SAMPLE, for trying the page before the feed is live.
 -->
 <style>
@@ -197,10 +198,22 @@ var PRODUCTS=[
    finance is its own board, not a product ("finance cases are a separate thing") */
 var FIN={k:'financed', name:'Finance cases', ic:'\ud83d\udcb7'};
 var HOUSE=['ceramicCoating','extendedWarranty','gap','smart','tyreAndAlloy'];
-var PERIODS=[{k:'today',t:'Today'},{k:'week',t:'This week'},{k:'month',t:'This month'},{k:'all',t:'Last 30 days'}];
+var PERIODS=[{k:'today',t:'Today'},{k:'week',t:'This week'},{k:'7d',t:'Last 7 days'},{k:'month',t:'This month'},{k:'all',t:'Last 30 days'}];
 var CROWN='<svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><path fill="#f5cf6b" stroke="#b8862c" stroke-width="2" stroke-linejoin="round" d="M6 32 L4 10 L20 22 L32 4 L44 22 L60 10 L58 32 Z"/><rect x="6" y="31" width="52" height="6" rx="2" fill="#e0b352"/></svg>';
 
-var state={sales:[], period:WALL?'month':(localStorage.getItem('prPeriod')||'month'), fetched:null, error:null};
+/* on the wall the team board says which period to count (This month or Last 7 days, the same
+   days as its other stat screens): ?period= to start with, then a 'board-period' message with
+   the exact from and to days each time its round changes (Dan, 10 December 2026) */
+var state={sales:[], period:WALL?(qs.get('period')==='7d'?'7d':'month'):(localStorage.getItem('prPeriod')||'month'), range:null, fetched:null, error:null};
+if(WALL)window.addEventListener('message',function(ev){
+  var d=ev.data;
+  if(ev.origin!==location.origin||!d||d.type!=='board-period'||!d.period)return;
+  var p=d.period;
+  if(!/^\d{4}-\d\d-\d\d$/.test(p.from)||!/^\d{4}-\d\d-\d\d$/.test(p.to))return;
+  state.period=p.k==='7d'?'7d':'month';
+  state.range={from:p.from, to:p.to, name:String(p.name||''), range:String(p.range||'')};
+  paint();
+});
 var $=function(id){ return document.getElementById(id) };
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] }) }
 function yes(v){ return /^\s*yes/i.test(String(v==null?'':v)) }
@@ -222,7 +235,9 @@ function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDat
 /* ---- period ---- */
 function inPeriod(s){
   var day=String(s.soldAtLondon||'').slice(0,10), now=new Date();
+  if(state.range)return day>=state.range.from&&day<=state.range.to;
   if(state.period==='today')return day===ymd(now);
+  if(state.period==='7d'){ var f=new Date(now); f.setDate(now.getDate()-6); return day>=ymd(f)&&day<=ymd(now) }
   if(state.period==='week'){
     var m=new Date(now); m.setDate(now.getDate()-((now.getDay()+6)%7));
     return day>=ymd(m);
@@ -232,6 +247,7 @@ function inPeriod(s){
 }
 function periodName(){
   var now=new Date();
+  if(state.range)return state.range.name+' · '+state.range.range;
   if(state.period==='month')return now.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
   for(var i=0;i<PERIODS.length;i++)if(PERIODS[i].k===state.period)return PERIODS[i].t;
   return '';
