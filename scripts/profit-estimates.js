@@ -18,6 +18,16 @@
  * A car Will has entered (its reg in profitprivate/months/<this or last month>, or on a public deal
  * from before the move) is left out: Will's figure always wins. A car with no exec is private only.
  * Nothing on the page names where the figures come from; they are only called estimated.
+ *
+ * F&I (Dan, 12 December 2026: "dont break them down on profit board, just show total profit"; "include
+ * finance comms estimated"). Each car in the file may carry fi_products, fi_finance (null: financed,
+ * no price yet) and financed. Then:
+ *   the public estimate's profit is chassis + products + finance (one figure, no breakdown);
+ *   profitprivate/fi/<m>/<id>       = { reg, products, finance, financed }   every car, entered or not
+ *   profitchallenge/fi/<m>/<dealId> = £                                       public, a number only
+ * for each of Will's deals: products + his finance commission (profitprivate/months/<m>/<dealId>/fin,
+ * typed on profits.html) or, until he types one, the estimated finance. The board adds it to the
+ * deal's profit. Admin SDK writes, so neither node needs a rules change to be written.
  */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -42,6 +52,10 @@ function decrypt(envelope, key) {
 }
 /* the months the file covers: priced cars and, since 11 December 2026, unpriced ones */
 const monthsOf = est => Object.keys(Object.assign({}, (est && est.months) || {}, (est && est.unpriced) || {})).filter(mk => /^\d{4}-\d{2}$/.test(mk)).sort();
+const fiOf = c => {
+  const p = Math.round(Number(c && c.fi_products) || 0), f = c && c.fi_finance;
+  return { products: p, finance: f == null ? null : Math.round(Number(f) || 0), financed: !!(c && c.financed) };
+};
 const carId = (key, reg) => crypto.createHmac('sha256', key).update('est|' + normReg(reg)).digest('hex').slice(0, 16);
 
 /* plan(est, entered, key) -> { <m>: { pub, priv } } ; pure, so the tests need no database */
@@ -58,14 +72,37 @@ function plan(est, enteredRegs, key) {
       const id = carId(key, reg);
       /* ts (midday on the sold date) puts the car on the right day of the month-on-month chart */
       const ts = Date.parse(String(c.sold_date || '') + 'T12:00:00Z');
-      pub[id] = isFinite(ts) ? { exec, profit: v, ts } : { exec, profit: v };
-      priv[id] = { reg, exec, estimate: v, sold: String(c.sold_date || ''), vatq: !!c.vat_qualifying };
+      const fi = fiOf(c), total = v + fi.products + (fi.finance || 0);
+      pub[id] = isFinite(ts) ? { exec, profit: total, ts } : { exec, profit: total };
+      priv[id] = { reg, exec, estimate: v, sold: String(c.sold_date || ''), vatq: !!c.vat_qualifying,
+        fiProducts: fi.products, fiFinance: fi.finance, financed: fi.financed };
     });
     /* sold used cars with no estimate yet (est.unpriced, from 11 December 2026): Will enters these */
     const unpriced = (((est.unpriced || {})[mk]) || []).filter(c => c && !enteredRegs[normReg(c.reg)])
       .map(c => ({ reg: normReg(c.reg), exec: EXEC[String(c.exec || '').toUpperCase()] || null, sold: String(c.sold_date || ''), reason: String(c.reason || '') }));
     priv._meta = { generated: String(est.generated_at || ''), unassigned, unpriced };
-    out[mk] = { pub, priv };
+    /* F&I for every car, entered by Will or not, keyed by the same id */
+    const fi = {};
+    ['months', 'unpriced'].forEach(sec => (((est[sec] || {})[mk]) || []).forEach(c => {
+      const reg = normReg(c && c.reg);
+      if (reg && c && c.fi_products != null) fi[carId(key, reg)] = Object.assign({ reg }, fiOf(c));
+    }));
+    out[mk] = { pub, priv, fi };
+  });
+  return out;
+}
+
+/* dealFi(fiByReg, deals, priv) -> { dealId: £ } ; pure. Will's own finance commission wins. */
+function dealFi(fiByReg, deals, priv) {
+  const out = {};
+  Object.keys(deals || {}).forEach(id => {
+    const reg = normReg(((priv || {})[id] || {}).reg || (deals[id] || {}).reg);
+    const f = reg && fiByReg[reg];
+    if (!f) return;
+    const pv = (priv || {})[id] || {};
+    const own = pv.fin != null && isFinite(Number(pv.fin));
+    const v = f.products + (own ? Math.round(Number(pv.fin)) : (f.finance || 0));
+    if (v) out[id] = v;
   });
   return out;
 }
@@ -92,15 +129,28 @@ async function sync(db, opts) {
   /* Will may file a car under the month before or after the sale date, so look either side */
   const look = {}; months.forEach(mk => { look[mk] = 1; look[prevMonth(mk)] = 1; look[nextMonth(mk)] = 1; });
   const p = plan(est, await enteredRegs(db, Object.keys(look)), key);
-  const ups = {}; let shown = 0;
+  const ups = {}; let shown = 0, withFi = 0;
+  const fiByReg = {};
   Object.keys(p).forEach(mk => {
     ups['profitchallenge/months/' + mk + '/estimates'] = Object.keys(p[mk].pub).length ? p[mk].pub : null;
     ups['profitprivate/estimates/' + mk] = p[mk].priv;
+    ups['profitprivate/fi/' + mk] = Object.keys(p[mk].fi).length ? p[mk].fi : null;
+    Object.values(p[mk].fi).forEach(f => { fiByReg[f.reg] = f; });
     shown += Object.keys(p[mk].pub).length;
   });
-  say((opts.dry ? '[dry] ' : '') + 'profit estimates: ' + shown + ' estimated car(s) on the board across ' + months.join(', '));
+  /* F&I on Will's entered deals, in the months the file covers and either side (as enteredRegs) */
+  if (Object.keys(fiByReg).length) {
+    for (const mk of Object.keys(look)) {
+      const deals = (await db.ref('profitchallenge/months/' + mk + '/deals').get()).val() || {};
+      const priv = (await db.ref('profitprivate/months/' + mk).get()).val() || {};
+      const v = dealFi(fiByReg, deals, priv);
+      withFi += Object.keys(v).length;
+      ups['profitchallenge/fi/' + mk] = Object.keys(v).length ? v : null;
+    }
+  }
+  say((opts.dry ? '[dry] ' : '') + 'profit estimates: ' + shown + ' estimated car(s) on the board across ' + months.join(', ') + ', F&I on ' + withFi + ' entered deal(s)');
   if (!opts.dry && Object.keys(ups).length) await db.ref().update(ups);
   return { shown, months };
 }
 
-module.exports = { sync, plan, decrypt, carId, keyFrom, normReg, EXEC };
+module.exports = { sync, plan, dealFi, decrypt, carId, keyFrom, normReg, EXEC };

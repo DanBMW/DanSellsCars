@@ -102,6 +102,9 @@
             "reg": {
               ".validate": "newData.isString() && newData.val().length <= 12"
             },
+            "fin": {
+              ".validate": "newData.isNumber() && newData.val() >= -100000 && newData.val() <= 100000"
+            },
             "$other": {
               ".validate": false
             }

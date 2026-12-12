@@ -132,6 +132,13 @@ await t('staff list account reads the private regs', get(ref(staff, 'profitpriva
 await t('Nathan writes a private reg', set(ref(nathan, PP), { reg: 'AB12CDE' }), 'deny');
 await t('anonymous writes a private reg', set(ref(anon, PP), { reg: 'AB12CDE' }), 'deny');
 await t('private reg with an extra field refused', set(ref(will, PP), { reg: 'AB12CDE', profit: 5 }), 'deny');
+/* Will's finance commission (12 December 2026) */
+await t('Will writes a finance commission', set(ref(will, PP), { reg: 'AB12CDE', fin: 1500 }), 'allow');
+await t('Will updates just the finance commission', set(ref(will, PP + '/fin'), 900), 'allow');
+await t('Will clears the finance commission', remove(ref(will, PP + '/fin')), 'allow');
+await t('finance commission as text refused', set(ref(will, PP + '/fin'), '900'), 'deny');
+await t('finance commission over the limit refused', set(ref(will, PP + '/fin'), 200000), 'deny');
+await t('Nathan writes a finance commission', set(ref(nathan, PP + '/fin'), 5), 'deny');
 console.log('--- colleague features (any sign-in, incl. anonymous)');
 const colleague = [
   ['mugshot/entries/e9', { img, ts: 1, by: 'A' }], ['mugshot/votes/e9/anonUid', 3],

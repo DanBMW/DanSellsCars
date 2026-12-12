@@ -31,6 +31,26 @@ assert.strictEqual(Object.values(dec.pub).find(x => x.exec === 'ca').profit, -80
 assert.deepStrictEqual(dec.priv._meta.unpriced, [{ reg: 'UN11PRC', exec: 'ms', sold: '2026-12-08', reason: 'waiting for the stock record' }], 'unpriced kept, Will-entered dropped');
 assert.ok(p['2026-10'] && !Object.keys(p['2026-10'].pub).length && p['2026-10'].priv._meta.unpriced.length === 1, 'a month with only unpriced cars');
 
+/* F&I (12 December 2026): added to the public estimate, kept privately for every car, and on Will's deals */
+{
+  const fiEst = { generated_at: 'x', months: { '2026-12': [
+    { reg: 'FI11AAA', exec: 'DC', sold_date: '2026-12-09', estimate: 1000, fi_products: 300, fi_finance: 1200, financed: true },
+    { reg: 'FI22BBB', exec: 'CA', sold_date: '2026-12-09', estimate: -2000, fi_products: 150, fi_finance: null, financed: true },
+    { reg: 'WI11ENT', exec: 'KJ', sold_date: '2026-12-02', estimate: 500, fi_products: 200, fi_finance: 900, financed: true } ] } };
+  const q = E.plan(fiEst, { WI11ENT: 1 }, key)['2026-12'];
+  const a = E.carId(key, 'FI11AAA'), b = E.carId(key, 'FI22BBB'), w = E.carId(key, 'WI11ENT');
+  assert.strictEqual(q.pub[a].profit, 2500, 'chassis + products + finance');
+  assert.strictEqual(q.pub[b].profit, -1850, 'no finance price yet: products only, loss kept');
+  assert.ok(!q.pub[w], 'Will-entered car not estimated');
+  assert.deepStrictEqual(q.fi[w], { reg: 'WI11ENT', products: 200, finance: 900, financed: true }, 'F&I kept for an entered car');
+  assert.strictEqual(q.priv[a].fiFinance, 1200);
+  const byReg = { WI11ENT: q.fi[w], FI11AAA: q.fi[a] };
+  assert.deepStrictEqual(E.dealFi(byReg, { d1: { exec: 'kj', profit: 400 } }, { d1: { reg: 'WI11ENT' } }), { d1: 1100 }, 'estimated finance until Will types his');
+  assert.deepStrictEqual(E.dealFi(byReg, { d1: { exec: 'kj', profit: 400 } }, { d1: { reg: 'WI11ENT', fin: 1500 } }), { d1: 1700 }, "Will's finance commission wins");
+  assert.deepStrictEqual(E.dealFi(byReg, { d1: { exec: 'kj', profit: 400 } }, { d1: { reg: 'WI11ENT', fin: 0 } }), { d1: 200 }, 'a typed 0 counts');
+  assert.deepStrictEqual(E.dealFi(byReg, { d2: { exec: 'dc', profit: 1 } }, { d2: { reg: 'NO11FIX' } }), {}, 'no F&I known: nothing');
+}
+
 /* sync against a fake database */
 const store = { 'profitprivate/months/2026-12': { d1: { reg: 'WI11ENT' } } }, wrote = {};
 const db = { ref: p => ({ get: async () => ({ val: () => store[p] || null }), update: async u => Object.assign(wrote, u) }) };

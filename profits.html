@@ -48,6 +48,15 @@ body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .est{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;font-weight:700;color:#b42318}
 .est .pill{background:#fde8e8;border:1px solid #f5b5b5;border-radius:999px;padding:3px 10px}
 .est.loss .pill{background:#b42318;color:#fff;border-color:#b42318}
+.fi{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;color:var(--muted)}
+.fi b{color:inherit}
+.fi .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fin{display:flex;align-items:center;background:#0e1626;border:2px solid var(--line);border-radius:10px;padding:0 10px;min-height:42px;max-width:200px}
+.fin:focus-within{border-color:var(--gold)}
+.fin b{font-size:17px;margin-right:4px}
+.fin input{flex:1;width:100%;min-width:0;border:0;background:transparent;font-size:18px;font-weight:800;padding:6px 0;outline:none}
+.fi .note{font-size:12px}
+.fi .note.ok{color:#1f9d55}.fi .note.bad{color:#b42318}
 .est button{border:0;border-radius:999px;padding:6px 12px;font-weight:800;background:#4d94d8;color:#fff;cursor:pointer}
 .state.ok{color:var(--green)}.state.bad{color:var(--red)}
 .note{color:var(--muted);font-size:13px;line-height:1.45;margin-top:18px}
@@ -192,9 +201,47 @@ function watchDeals(mk){
   onValue(ref(db,dealsPath(mk)),s=>{DEALS[mk]=s.val()||{};paint()});
   onValue(ref(db,privPath(mk)),s=>{PRIV[mk]=s.val()||{};paint()},()=>{PRIV[mk]={};paint()});
   onValue(ref(db,'profitprivate/estimates/'+mk),s=>{ESTP[mk]=s.val()||{};paint()},()=>{ESTP[mk]={};paint()});
+  onValue(ref(db,'profitprivate/fi/'+mk),s=>{FIP[mk]=s.val()||{};paint()},()=>{FIP[mk]={};paint()});
 }
 /* the estimate for a car Will has not entered yet: profitprivate/estimates/<m>/<id> = {reg, exec, estimate, sold} */
 const ESTP={};
+/* F&I per car (Dan, 12 December 2026): profitprivate/fi/<m>/<id> = {reg, products, finance, financed},
+   from scripts/profit-estimates.js. Will can type the real finance commission on a financed deal he
+   has entered: profitprivate/months/<m>/<dealId>/fin. The board shows the total only, and picks up
+   his figure on the next server run (every 15 minutes in opening hours). */
+const FIP={};
+function fiFor(mk,reg){
+  const f=FIP[mk]||{};
+  for(const k of Object.keys(f)){ if(f[k]&&normReg(f[k].reg)===reg)return f[k] }
+  return null;
+}
+function fiHTML(x,hit){
+  const f=fiFor(x.mk,x.reg);
+  if(!f)return '';
+  const own=hit&&(PRIV[x.mk]||{})[hit.id]&&(PRIV[x.mk][hit.id].fin!=null)?Number(PRIV[x.mk][hit.id].fin):null;
+  const fin=own!=null?own:(f.finance||0), tot=(f.products||0)+(f.financed?fin:0);
+  let h='<div class="fi">F&amp;I '+(own!=null?'':'estimated ')+'<b>'+esc(money(tot))+'</b>: products '+esc(money(f.products||0));
+  if(f.financed){
+    h+=' + finance '+(own!=null?esc(money(own))+' (yours)':f.finance!=null?esc(money(f.finance))+' (estimated)':'(no estimate yet)');
+    h+=hit?'<div class="row"><span>Finance commission</span><label class="fin"><b>£</b><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="'+esc(f.finance!=null?String(f.finance):'')+'" value="'+esc(own!=null?String(Math.round(own)):'')+'" data-saved="'+esc(own!=null?String(Math.round(own)):'')+'" aria-label="Finance commission for '+esc(x.reg)+'"></label><span class="note">'+(own!=null?'':'type the real figure when you have it')+'</span></div>'
+      :'<div class="row"><span class="note">Save the chassis profit first, then you can type the finance commission.</span></div>';
+  }
+  return h+'</div>';
+}
+function saveFin(input){
+  const card=input.closest('.car'), [mk,reg]=card.dataset.key.split('|');
+  const raw=input.value.trim(), note=card.querySelector('.fi .note');
+  if(raw===String(input.dataset.saved||''))return;
+  const hit=dealFor(mk,reg); if(!hit)return;
+  let v=null;
+  if(raw!==''){ v=parseProfit(raw); if(v==null||Math.abs(v)>100000){ if(note){note.className='note bad';note.textContent='Numbers only, in pounds'} return } }
+  const ups={}; ups[privPath(mk)+'/'+hit.id+'/fin']=v;
+  if(note){note.className='note';note.textContent='Saving'}
+  update(ref(db),ups).then(()=>{
+    input.dataset.saved=v==null?'':String(v);
+    if(note){note.className='note ok';note.textContent=v==null?'Cleared: back to the estimate':'Saved. The board updates within 15 minutes'}
+  }).catch(()=>{ if(note){note.className='note bad';note.textContent='Could not save, try again'} });
+}
 const EST_INI={dw:1,ca:1,ms:1,kj:1,ch:1,ta:1,dc:1,ps:1};
 function estFor(mk,reg){
   const e=ESTP[mk]||{};
@@ -247,11 +294,11 @@ function carHTML(x){
     '<div class="top"><span class="plate">'+esc(x.reg)+'</span>'+
       '<span class="who"><b>'+esc(t?t.name:(x.who||'No exec'))+'</b><span>'+(x.delivered?'Delivery ':'Ordered ')+esc(shortDate(x.date))+'</span></span></div>'+
     (x.model?'<div class="model">'+esc(tidyModel(x.model))+'</div>':'')+
-    (t?'<div class="entry"><label class="money"><b>£</b><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Profit" value="'+esc(val)+'" data-saved="'+esc(val)+'" aria-label="Profit for '+esc(x.reg)+'"></label>'+
+    (t?'<div class="entry"><label class="money"><b>£</b><input type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Chassis profit" value="'+esc(val)+'" data-saved="'+esc(val)+'" aria-label="Profit for '+esc(x.reg)+'"></label>'+
         '<span class="tick'+(hit?' saved':'')+'" aria-hidden="true">'+(hit?'&#10003;':'')+'</span></div>'+
         (!hit&&est?'<div class="est'+(est.estimate<0?' loss':'')+'"><span class="pill">Estimated '+esc(money(est.estimate))+(est.estimate<0?' (a loss)':'')+'</span>'+
           '<button type="button" data-confirm="'+esc(String(est.estimate))+'">Confirm '+esc(money(est.estimate))+'</button><span>or type the real figure</span></div>':'')+
-        '<div class="state'+(hit?' ok':'')+'">'+(hit?'Saved on the profit board':'')+'</div>'
+        '<div class="state'+(hit?' ok':'')+'">'+(hit?'Saved on the profit board':'')+'</div>'+fiHTML(x,hit)
       :'<div class="state">This exec is not on the profit board, so it cannot be added here.</div>')+
   '</div>';
 }
@@ -271,10 +318,10 @@ function paint(){
   }
   /* keep what is typed but not yet saved, and any error message, across a redraw */
   const typed={}, errs={};
-  document.querySelectorAll('.car input').forEach(i=>{ if(i.value!==i.dataset.saved)typed[i.closest('.car').dataset.key]=i.value });
+  document.querySelectorAll('.car .money input').forEach(i=>{ if(i.value!==i.dataset.saved)typed[i.closest('.car').dataset.key]=i.value });
   document.querySelectorAll('.car').forEach(c=>{ const tk=c.querySelector('.tick'); if(tk&&tk.classList.contains('err'))errs[c.dataset.key]=c.querySelector('.state').textContent });
   $('lists').innerHTML=html;
-  document.querySelectorAll('.car input').forEach(i=>{ const k=i.closest('.car').dataset.key; if(k in typed)i.value=typed[k] });
+  document.querySelectorAll('.car .money input').forEach(i=>{ const k=i.closest('.car').dataset.key; if(k in typed)i.value=typed[k] });
   Object.keys(errs).forEach(k=>{ const c=document.querySelector('.car[data-key="'+k+'"]'); if(c)setState(c,'err','!',errs[k]) });
   const all=cur.concat(prev);
   const done=all.filter(x=>dealFor(x.mk,x.reg)).length;
@@ -347,9 +394,15 @@ function updateProgress(){
 function bind(){
   document.querySelectorAll('.car [data-confirm]').forEach(b=>{
     if(b.dataset.bound)return; b.dataset.bound='1';
-    b.addEventListener('click',()=>{ const i=b.closest('.car').querySelector('input'); i.value=b.dataset.confirm; save(i); setTimeout(paint,0) });
+    b.addEventListener('click',()=>{ const i=b.closest('.car').querySelector('.money input'); i.value=b.dataset.confirm; save(i); setTimeout(paint,0) });
   });
-  document.querySelectorAll('.car input').forEach(i=>{
+  document.querySelectorAll('.car .fin input').forEach(i=>{
+    if(i.dataset.bound)return;
+    i.dataset.bound='1';
+    i.addEventListener('blur',()=>{ saveFin(i); setTimeout(paint,0) });
+    i.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); i.blur() } });
+  });
+  document.querySelectorAll('.car .money input').forEach(i=>{
     if(i.dataset.bound)return;
     i.dataset.bound='1';
     i.addEventListener('blur',()=>{ save(i); setTimeout(paint,0) });
