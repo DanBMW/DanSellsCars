@@ -766,6 +766,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .ctscene tr.ct-top td{background:#1c69d41f}
 .ctscene .td tr.ct-top td{background:#1f9d551f}
 .ctscene .ct-empty{font-size:2.6vh;color:#9aa7b8;margin-top:4vh;text-align:center}
+.stscene .st-car{font-weight:700;font-size:2.9vh;line-height:1.15}
+.stscene .st-car small{display:block;font-weight:500;font-size:2vh;color:#9aa7b8;margin-top:.3vh}
+.stscene .st-stars{white-space:nowrap;color:#ffc93c;font-size:3.2vh;letter-spacing:.05em;text-align:right}
+.stscene .st-days{white-space:nowrap;text-align:right;font-weight:800;font-size:3.4vh;color:#ff9b5c}
+.stscene .st-days small{font-size:1.8vh;color:#9aa7b8;font-weight:600;margin-left:.3vw}
+.stscene .ag .ct-r{color:#ff9b5c}
+.stscene .ag tr.ct-top td{background:#ff9b5c1f}
+.stscene .ea tr.ct-top td{background:#ffc93c1a}
+.stscene .ea .ct-r{color:#ffc93c}
 .prscene{position:fixed;inset:0;z-index:50;background:#05080d;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;pointer-events:none}
 .prscene.show{opacity:1;visibility:visible}
 .prscene iframe{width:100%;height:100%;border:0;display:block}
@@ -2373,6 +2382,23 @@ body.premiere .rcrota{display:none!important}
       <h3>&#128663; Test drives</h3><div class="ct-sub" id="td-when">From the Fullpower demo log</div>
       <table><thead><tr><th></th><th>Exec</th><th>Drives</th><th>New / used</th></tr></thead><tbody id="td-body"></tbody></table>
       <div class="ct-empty" id="td-empty" hidden>Waiting for the test drive figures</div>
+    </section>
+  </div>
+</div>
+<!-- Ruxley used stock (Dan, 12 December 2026): "the best earners" of the cars not sold yet, "use
+     stars 1 star per £1k, show ageing stock too. only do this for ruxley stock". stock-board/top.json
+     from staff-stats/stock_profits.py: model, colour, year, stars or days. No registrations, no £. -->
+<div class="ctscene stscene" id="stscene" aria-hidden="true">
+  <div class="ct-k">Ruxley used stock</div>
+  <h2>Cars to push</h2>
+  <div class="ct-cols">
+    <section class="ct-col ea">
+      <h3>&#11088; Best earners</h3><div class="ct-sub">One star for every £1,000 it should make</div>
+      <table><tbody id="st-earn"></tbody></table>
+    </section>
+    <section class="ct-col ag">
+      <h3>&#9203; Longest in stock</h3><div class="ct-sub" id="st-when">Days since we bought it</div>
+      <table><tbody id="st-age"></tbody></table>
     </section>
   </div>
 </div>
@@ -4788,27 +4814,52 @@ function tdCheck(){
 }
 ctCheck(); setInterval(ctCheck,600000);
 tdCheck(); setInterval(tdCheck,600000);
+/* Ruxley used stock: best earners (stars) and longest in stock (days). */
+var ST_OK=false;
+function stCar(c,i,right){
+  return '<tr'+(i===0?' class="ct-top"':'')+'><td class="ct-r">'+(i+1)+'</td><td class="st-car">'+esc(c.model||'')+
+    '<small>'+esc([c.colour,c.year].filter(Boolean).join(' · '))+'</small></td>'+right+'</tr>';
+}
+function stPaint(d){
+  var earn=(d&&d.earners)||[], age=(d&&d.ageing)||[];
+  ST_OK=earn.length>0||age.length>0;
+  $('st-earn').innerHTML=earn.map(function(c,i){
+    var n=Math.max(0,Math.min(10,+c.stars||0));
+    return stCar(c,i,'<td class="st-stars">'+(n?new Array(n+1).join('★'):'<small style="color:#9aa7b8">under £1k</small>')+'</td>');
+  }).join('');
+  $('st-age').innerHTML=age.map(function(c,i){
+    return stCar(c,i,'<td class="st-days">'+(+c.days||0)+'<small>days</small></td>');
+  }).join('');
+}
+function stCheck(){
+  fetch('stock-board/top.json?t='+Math.floor(Date.now()/600000),{cache:'no-cache'})
+    .then(function(r){ return r.ok?r.json():null }).then(function(d){ if(d)stPaint(d) }).catch(function(){});
+}
+stCheck(); setInterval(stCheck,600000);
 function views(){
   var out=[{id:'board'}];   /* index 0 is always our own board */
-  /* the units leaderboard straight after it, so the two alternate as the
-     profit challenge's own pair (Dan, 7 December 2026) */
-  if(sOn('unitsboard'))out.push({id:'units', kind:'units'});
-  if(sOn('productsboard')&&PR_OK)out.push({id:'products', kind:'products'});
-  if(sOn('ruxleyway'))out.push({id:'ruxleyway', kind:'ruxleyway'});
-  if(sOn('citnowboard')&&(CT_OK||TD_OK))out.push({id:'citnow', kind:'citnow'});
-  /* first extra slot while it is live, so it is seen every round */
-  if(sOn('patrykwelcome')&&welcomeLive())out.push({id:'patrykwelcome', kind:'patrykwelcome'});
-  if(NEWCAR.img&&sOn('newcar')&&!(NEWCAR.ts&&Date.now()-NEWCAR.ts>STALE_SHOT_MS))out.push({
-    id:'newcar', kind:'newcar',
-    img:NEWCAR.img,
-    cap:NEWCAR.note?esc(NEWCAR.note):'New car &mdash; 76 plate leaderboard',
-    when:NEWCAR.seed?'Waiting on the first upload':stamp('Updated',NEWCAR.ts)
-  });
+  /* Grouped (Dan, 12 December 2026: "all the performance related in order, then used cars then new
+     cars"). The rotation is a loop and index 0 must stay our board, so: used cars from 0, then new
+     cars, then the general screens, and the performance screens last - they play straight before
+     the board comes round again, so on the wall it reads performance, used, new. */
+  /* --- used cars --- */
   if(EXTRA.used&&sOn('extras'))out.push({
     id:'extra-used',
     img:EXTRA.used.img,
     cap:EXTRA.used.note?esc(EXTRA.used.note):'From the used car desk',
     when:stamp('Put up',EXTRA.used.ts)
+  });
+  if(sOn('stockboard')&&ST_OK)out.push({id:'stock', kind:'stock'});
+  /* what has landed on the forecourt since yesterday morning */
+  if(sOn('forecourt')&&fcCars())out.push({id:'forecourt', kind:'forecourt'});
+  /* six cars from the stock sheet at a time, a fresh six each go round */
+  if(sOn('offers')&&offerCars().length)out.push({id:'offers', kind:'offers'});
+  /* --- new cars --- */
+  if(NEWCAR.img&&sOn('newcar')&&!(NEWCAR.ts&&Date.now()-NEWCAR.ts>STALE_SHOT_MS))out.push({
+    id:'newcar', kind:'newcar',
+    img:NEWCAR.img,
+    cap:NEWCAR.note?esc(NEWCAR.note):'New car &mdash; 76 plate leaderboard',
+    when:NEWCAR.seed?'Waiting on the first upload':stamp('Updated',NEWCAR.ts)
   });
   if(EXTRA.newcar&&sOn('extras'))out.push({
     id:'extra-newcar',
@@ -4816,6 +4867,9 @@ function views(){
     cap:EXTRA.newcar.note?esc(EXTRA.newcar.note):'From the new car desk',
     when:stamp('Put up',EXTRA.newcar.ts)
   });
+  /* --- everything else --- */
+  /* first extra slot while it is live, so it is seen every round */
+  if(sOn('patrykwelcome')&&welcomeLive())out.push({id:'patrykwelcome', kind:'patrykwelcome'});
   var mug=liveMug();
   if(mug&&sOn('mugshot'))out.push({
     id:'mugshot', kind:'mugshot',
@@ -4828,17 +4882,20 @@ function views(){
   /* the event list goes in ahead of the forecourt slot - for the few days it
      is up it is the thing the team most need off the wall */
   if(sOn('eventdeals')&&evLive())out.push({id:'eventdeals', kind:'eventdeals'});
-  /* what has landed on the forecourt since yesterday morning */
   /* who is in this week, with tonight's lockup in orange */
   if(sOn('whosin')&&whosinWeek())out.push({id:'whosin', kind:'whosin'});
-  if(sOn('forecourt')&&fcCars())out.push({id:'forecourt', kind:'forecourt'});
-  /* six cars from the stock sheet at a time, a fresh six each go round */
-  if(sOn('offers')&&offerCars().length)out.push({id:'offers', kind:'offers'});
   if(sOn('santa')&&santaLive())out.push({id:'santa', kind:'santa'});
   /* birthdays come after the boards and screenshots, not in between them */
   if(sOn('birthdays'))liveBirthdays().forEach(function(bd){
     out.push({id:'bday-'+bd.id, kind:'birthday', bday:bd});
   });
+  /* --- performance, last so it leads into the board --- */
+  /* the units leaderboard is the profit challenge's own pair (Dan, 7 December 2026): with the
+     grouping it now plays just before the board instead of just after it */
+  if(sOn('unitsboard'))out.push({id:'units', kind:'units'});
+  if(sOn('productsboard')&&PR_OK)out.push({id:'products', kind:'products'});
+  if(sOn('citnowboard')&&(CT_OK||TD_OK))out.push({id:'citnow', kind:'citnow'});
+  if(sOn('ruxleyway'))out.push({id:'ruxleyway', kind:'ruxleyway'});
   return out;
 }
 function bdayDayNote(ts){
@@ -4887,6 +4944,8 @@ function showView(i){
   $('prscene').classList.toggle('show',v.kind==='products');
   $('rwscene').classList.toggle('show',v.kind==='ruxleyway');
   $('ctscene').classList.toggle('show',v.kind==='citnow');
+  $('stscene').classList.toggle('show',v.kind==='stock');
+  $('stscene').setAttribute('aria-hidden', v.kind==='stock'?'false':'true');
   $('ctscene').setAttribute('aria-hidden', v.kind==='citnow'?'false':'true');
   $('rwscene').setAttribute('aria-hidden', v.kind==='ruxleyway'?'false':'true');
   $('prscene').setAttribute('aria-hidden', v.kind==='products'?'false':'true');
@@ -4982,23 +5041,24 @@ document.addEventListener('keydown',function(e){
    controls this goes through the database, so the wall follows a tap made on
    a phone, and unlike a play command it is *state*: a screen switched on
    later comes up on the pinned board rather than starting to rotate. */
-var VIEWPINS=[
+var VIEWPINS=[   /* grouped like the rotation: performance, used cars, new cars, the rest */
   {id:'auto',         name:'Rotate through them all', sub:'Fifteen seconds each'},
-  {id:'board',        name:'Used car board',          sub:'The Profit Challenge'},
   {id:'units',        name:'Units leaderboard',       sub:'Orders taken this month by name: new, used and both'},
   {id:'products',     name:'Product leaderboards',    sub:'Who sells the most of each product this month'},
-  {id:'ruxleyway',    name:'The Ruxley Way',          sub:'The sales process, with the two product steps'},
   {id:'citnow',       name:'CitNOW and test drives',  sub:'Videos and test drives, last 7 days'},
-  {id:'patrykwelcome',name:'Welcome to the team',     sub:'Patryk, until 8 December'},
-  {id:'newcar',       name:'New car board',           sub:'76 Plate leaderboard'},
+  {id:'ruxleyway',    name:'The Ruxley Way',          sub:'The sales process, with the two product steps'},
+  {id:'board',        name:'Used car board',          sub:'The Profit Challenge'},
   {id:'extra-used',   name:'Used car secondary',      sub:'Your own screenshot'},
-  {id:'extra-newcar', name:'New car secondary',       sub:"Nathan's screenshot"},
-  {id:'mugshot',      name:'Mug shot of the week',    sub:'Voted for by the team'},
-  {id:'whosin',      name:"Who's in this week",    sub:'With tonight\u2019s lockup in orange'},
+  {id:'stock',        name:'Ruxley used stock',       sub:'Best earners (stars) and longest in stock'},
   {id:'forecourt',    name:"What's new on the forecourt", sub:'Fresh stock, from the stock list'},
   {id:'offers',      name:'Offers from the stock sheet', sub:'Six cars at a time, with the monthly'},
-  {id:'santa',        name:'Secret Santa',            sub:'Wishlists and shopping, until 5 December'},
-  {id:'eventdeals',   name:'Event deals',            sub:'Highest margin first'}
+  {id:'newcar',       name:'New car board',           sub:'76 Plate leaderboard'},
+  {id:'extra-newcar', name:'New car secondary',       sub:"Nathan's screenshot"},
+  {id:'patrykwelcome',name:'Welcome to the team',     sub:'Patryk, until 8 December'},
+  {id:'mugshot',      name:'Mug shot of the week',    sub:'Voted for by the team'},
+  {id:'eventdeals',   name:'Event deals',            sub:'Highest margin first'},
+  {id:'whosin',      name:"Who's in this week",    sub:'With tonight\u2019s lockup in orange'},
+  {id:'santa',        name:'Secret Santa',            sub:'Wishlists and shopping, until 5 December'}
 ];
 /* A pin lapses after fifteen minutes. Somebody holds a board up to talk to
    the team and then walks off; a wall display stuck on one screen all
@@ -5037,6 +5097,7 @@ function viewAvailable(id){
   if(id==='products')return PR_OK;
   if(id==='ruxleyway')return true;
   if(id==='citnow')return CT_OK||TD_OK;
+  if(id==='stock')return ST_OK;
   return false;
 }
 
@@ -8159,7 +8220,7 @@ function paintSettingsNote(){
   var off=[];
   ['dance','stats','nathan','fire','relief','paper','champ','bubbles','trailer',
    'premiere',
-   'ncchat','newcar','extras','mugshot','mugask','birthdays','forecourt','offers','whosin','santa','patrykwelcome','unitsboard','productsboard','ruxleyway','citnowboard','ticker',
+   'ncchat','newcar','extras','mugshot','mugask','birthdays','forecourt','offers','whosin','santa','patrykwelcome','unitsboard','productsboard','ruxleyway','citnowboard','stockboard','ticker',
    'seasons',
    'eventdeals','dealmargin','radio',
    'sound'].forEach(function(k){ if(!sOn(k))off.push(k) });
