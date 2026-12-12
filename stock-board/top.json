@@ -1,0 +1,69 @@
+{
+  "generated": "2026-12-12T18:29:14Z",
+  "cars": 53,
+  "matched": 49,
+  "earners": [
+    {
+      "model": "BMW X4 M40d",
+      "colour": "Black",
+      "year": "2023",
+      "stars": 5
+    },
+    {
+      "model": "BMW 330e M Sport Pro Saloon",
+      "colour": "Grey",
+      "year": "2026",
+      "stars": 4
+    },
+    {
+      "model": "BMW X3 xDrive20d M Sport",
+      "colour": "Silver",
+      "year": "2021",
+      "stars": 3
+    },
+    {
+      "model": "BMW X6 xDrive30d M Sport",
+      "colour": "Grey",
+      "year": "2026",
+      "stars": 3
+    },
+    {
+      "model": "BMW M2 Coupe",
+      "colour": "Black",
+      "year": "2024",
+      "stars": 3
+    }
+  ],
+  "ageing": [
+    {
+      "model": "BMW 120 M Sport",
+      "colour": "Black",
+      "year": "2026",
+      "days": 218
+    },
+    {
+      "model": "BMW X5 xDrive45e M Sport",
+      "colour": "White",
+      "year": "2022",
+      "days": 196
+    },
+    {
+      "model": "BMW 330e M Sport Pro Saloon",
+      "colour": "Grey",
+      "year": "2026",
+      "days": 148
+    },
+    {
+      "model": "BMW 220i M Sport Coupe",
+      "colour": "White",
+      "year": "2024",
+      "days": 137
+    },
+    {
+      "model": "BMW X5 xDrive50e M Sport",
+      "colour": "White",
+      "year": "2026",
+      "days": 100
+    }
+  ]
+}
