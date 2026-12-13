@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-13T06:01:43.767Z",
+  "captured": "2026-12-13T08:01:47.849Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -6577,28 +6577,6 @@
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--kGH3qDEX--/c_fill,h_300,w_300/v1785938730/Live/Appraisals/9399486/8240db7c-1bf0-4c35-abe2-3d5fe3a81d62.jpg",
       "droppedAt": "2026-11-14T06:02:00.209Z"
-    },
-    {
-      "registration": "EN73GHD",
-      "appraisedAt": "2026-08-12T13:36:35.124Z",
-      "make": "AUDI",
-      "model": "Q5",
-      "status": "Returned",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--x5BKpy9Q--/c_fill,h_300,w_300/v1786541830/Live/Appraisals/9416461/396f50d6-a57e-4eb0-b666-d53f246d44cb.jpg",
-      "droppedAt": "2026-11-13T06:02:26.232Z"
-    },
-    {
-      "registration": "CH55LEZ",
-      "appraisedAt": "2026-08-12T07:56:49.152Z",
-      "make": "MERCEDES-BENZ",
-      "model": "C Class",
-      "status": "Expired",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--lprety_S--/c_fill,h_300,w_300/v1786521279/Live/Appraisals/9415151/5a07040d-7270-45e6-af53-c8dcf821af41.png",
-      "droppedAt": "2026-11-13T06:02:26.232Z"
     }
   ]
 }
