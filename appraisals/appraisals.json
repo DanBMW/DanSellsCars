@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-14T06:01:38.792Z",
+  "captured": "2026-12-14T08:01:49.492Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -6516,72 +6516,6 @@
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
       "droppedAt": "2026-11-15T06:02:27.022Z"
-    },
-    {
-      "registration": "LV20UCD",
-      "appraisedAt": "2026-08-13T15:55:48.892Z",
-      "make": "FORD",
-      "model": "Fiesta",
-      "status": "Returned",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--entXzY8U--/c_fill,h_300,w_300/v1786636571/Live/Appraisals/9419218/93c92bf2-4438-4d1e-9020-31373e910b91.jpg",
-      "droppedAt": "2026-11-14T06:02:00.209Z"
-    },
-    {
-      "registration": "YE16MOA",
-      "appraisedAt": "2026-08-13T15:52:06.516Z",
-      "make": "BMW",
-      "model": "3 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Fair",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--J_2weHoi--/c_fill,h_300,w_300/v1786635782/Live/Appraisals/9419164/126eac9b-f2bc-4b03-98a8-08bb33c4aad4.jpg",
-      "droppedAt": "2026-11-14T06:02:00.209Z"
-    },
-    {
-      "registration": "GH05TUR",
-      "appraisedAt": "2026-08-13T13:47:09.227Z",
-      "make": "BMW",
-      "model": "M3",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-14T06:02:00.209Z"
-    },
-    {
-      "registration": "LX71UPM",
-      "appraisedAt": "2026-08-13T12:49:04.405Z",
-      "make": "KIA",
-      "model": "Sportage",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--2dOtQH6H--/c_fill,h_300,w_300/v1786625349/Live/Appraisals/9418442/bc001da6-2e12-41ae-8256-e088682b5482.jpg",
-      "droppedAt": "2026-11-14T06:02:00.209Z"
-    },
-    {
-      "registration": "LY26RYU",
-      "appraisedAt": "2026-08-13T09:25:26.875Z",
-      "make": "BMW",
-      "model": "2 Series Gran Coupe",
-      "status": "UnableToEvaluate",
-      "price": null,
-      "condition": "",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-14T06:02:00.209Z"
-    },
-    {
-      "registration": "BT72MVY",
-      "appraisedAt": "2026-08-13T07:49:04.448Z",
-      "make": "RENAULT",
-      "model": "Clio",
-      "status": "Returned",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--kGH3qDEX--/c_fill,h_300,w_300/v1785938730/Live/Appraisals/9399486/8240db7c-1bf0-4c35-abe2-3d5fe3a81d62.jpg",
-      "droppedAt": "2026-11-14T06:02:00.209Z"
     }
   ]
 }
