@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-14T10:01:52.320Z",
+  "captured": "2026-12-14T12:01:58.669Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "W4DXE",
+      "appraisedAt": "2026-12-14T11:19:29.955Z",
+      "make": "BMW",
+      "model": "X2",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--N0LiMvRz--/c_fill,h_300,w_300/v1797247744/Live/Appraisals/9699492/57586063-2bae-4e12-ae52-5443f42ac470.jpg"
+    },
+    {
+      "registration": "NJ23AAJ",
+      "appraisedAt": "2026-12-14T11:04:53.825Z",
+      "make": "BMW",
+      "model": "iX",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "LV72NCC",
       "appraisedAt": "2026-12-14T09:58:05.045Z",
