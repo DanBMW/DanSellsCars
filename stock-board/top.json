@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-14T08:32:30Z",
-  "cars": 53,
-  "matched": 48,
+  "generated": "2026-12-14T12:31:34Z",
+  "cars": 54,
+  "matched": 47,
   "earners": [
     {
       "model": "BMW X4 M40d",
@@ -36,12 +36,6 @@
   ],
   "ageing": [
     {
-      "model": "BMW 120 M Sport",
-      "colour": "Black",
-      "year": "2026",
-      "days": 220
-    },
-    {
       "model": "BMW X5 xDrive45e M Sport",
       "colour": "White",
       "year": "2022",
@@ -64,6 +58,12 @@
       "colour": "White",
       "year": "2026",
       "days": 102
+    },
+    {
+      "model": "BMW X5 xDrive30d M Sport",
+      "colour": "Grey",
+      "year": "2026",
+      "days": 101
     }
   ]
 }
