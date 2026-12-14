@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-14T08:01:49.492Z",
+  "captured": "2026-12-14T10:01:52.320Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LV72NCC",
+      "appraisedAt": "2026-12-14T09:58:05.045Z",
+      "make": "BMW",
+      "model": "i4",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--evxf_TgZ--/c_fill,h_300,w_300/v1797242316/Live/Appraisals/9699218/a0f3fd22-a3cf-4804-bc9d-00028e3b81c3.jpg"
+    },
+    {
+      "registration": "YE64CVW",
+      "appraisedAt": "2026-12-14T09:23:01.850Z",
+      "make": "BMW",
+      "model": "3 Series",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--IaWQcKUl--/c_fill,h_300,w_300/v1797240202/Live/Appraisals/9699133/d8591698-7eb9-44d4-b004-6c205e93bc55.jpg"
+    },
     {
       "registration": "KX68SXL",
       "appraisedAt": "2026-12-12T14:26:21.036Z",
@@ -372,16 +392,6 @@
       "status": "Expired",
       "price": null,
       "condition": "Good",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "YE64CVW",
-      "appraisedAt": "2026-12-05T09:26:34.751Z",
-      "make": "BMW",
-      "model": "3 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Fair",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
