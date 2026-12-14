@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-14T06:57:00.817Z",
+ "generated_at": "2026-12-14T09:37:25.202Z",
  "source": "stock.bmw.co.uk vehicle pages, BMW Financial Services quote as loaded by the page",
- "count": 317,
+ "count": 411,
  "quotes": {
   "4143024": {
    "vin": "WBA22FY080FW91010",
@@ -21,8 +21,8 @@
    "excess_pence": 11.85,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:28:46.1299892+00:00",
-   "fetched_at": "2026-12-14T06:28:48.295Z"
+   "quoted_at": "2026-12-14T08:58:11.3470715+00:00",
+   "fetched_at": "2026-12-14T08:58:13.708Z"
   },
   "4164527": {
    "vin": "WBA22FY080FW09258",
@@ -42,8 +42,8 @@
    "excess_pence": 11.85,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:11:21.9534875+00:00",
-   "fetched_at": "2026-12-14T06:11:24.126Z"
+   "quoted_at": "2026-12-14T08:42:08.5865931+00:00",
+   "fetched_at": "2026-12-14T08:42:10.213Z"
   },
   "4206239": {
    "vin": "WBA32GG0907V68421",
@@ -63,8 +63,8 @@
    "excess_pence": 12.15,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:38:36.0290877+00:00",
-   "fetched_at": "2026-12-14T06:38:38.043Z"
+   "quoted_at": "2026-12-14T09:10:50.7267819+00:00",
+   "fetched_at": "2026-12-14T09:10:53.078Z"
   },
   "4206251": {
    "vin": "WBA32GG0007V39339",
@@ -84,8 +84,8 @@
    "excess_pence": 12.15,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:38:44.252066+00:00",
-   "fetched_at": "2026-12-14T06:38:46.294Z"
+   "quoted_at": "2026-12-14T09:10:58.7935185+00:00",
+   "fetched_at": "2026-12-14T09:11:01.161Z"
   },
   "4209450": {
    "vin": "WBA32GG0807V21199",
@@ -105,8 +105,50 @@
    "excess_pence": 12.15,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:11:06.0534473+00:00",
-   "fetched_at": "2026-12-14T06:11:07.393Z"
+   "quoted_at": "2026-12-14T08:41:52.2539445+00:00",
+   "fetched_at": "2026-12-14T08:41:54.645Z"
+  },
+  "4209786": {
+   "vin": "WBA12GV010CW68840",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 777.05,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 56087.62,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 51587.62,
+   "final_payment": 22219.43,
+   "total_payable": 63240.78,
+   "charge_for_credit": 7153.16,
+   "annual_mileage": 10000,
+   "excess_pence": 14.1,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:19:33.9167847+00:00",
+   "fetched_at": "2026-12-14T09:19:36.274Z"
+  },
+  "4209787": {
+   "vin": "WBA12GV020CW81080",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 777.05,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 56087.62,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 51587.62,
+   "final_payment": 22219.43,
+   "total_payable": 63240.78,
+   "charge_for_credit": 7153.16,
+   "annual_mileage": 10000,
+   "excess_pence": 14.1,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:19:42.0766058+00:00",
+   "fetched_at": "2026-12-14T09:19:44.334Z"
   },
   "4213554": {
    "vin": "WBA12HC090FW42154",
@@ -126,8 +168,8 @@
    "excess_pence": 11.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:12:12.3867447+00:00",
-   "fetched_at": "2026-12-14T06:12:14.540Z"
+   "quoted_at": "2026-12-14T08:42:57.1222005+00:00",
+   "fetched_at": "2026-12-14T08:42:59.545Z"
   },
   "4213569": {
    "vin": "WBA12HC060FV99554",
@@ -147,8 +189,8 @@
    "excess_pence": 11.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:41:57.025271+00:00",
-   "fetched_at": "2026-12-14T06:41:59.192Z"
+   "quoted_at": "2026-12-14T09:14:06.6526861+00:00",
+   "fetched_at": "2026-12-14T09:14:08.980Z"
   },
   "4244244": {
    "vin": "WBA16GR090N382253",
@@ -168,8 +210,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:45:18.62792+00:00",
-   "fetched_at": "2026-12-14T06:45:20.796Z"
+   "quoted_at": "2026-12-14T09:17:23.13131+00:00",
+   "fetched_at": "2026-12-14T09:17:25.020Z"
   },
   "4249038": {
    "vin": "WBA32GG0307V73968",
@@ -189,8 +231,29 @@
    "excess_pence": 12.15,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:28:21.163551+00:00",
-   "fetched_at": "2026-12-14T06:28:23.330Z"
+   "quoted_at": "2026-12-14T08:57:46.3464652+00:00",
+   "fetched_at": "2026-12-14T08:57:48.704Z"
+  },
+  "4295341": {
+   "vin": "WBA42EX0009078169",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1171.4,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 89239.85,
+   "deposit": 8500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 80739.85,
+   "final_payment": 37094.4,
+   "total_payable": 100650.2,
+   "charge_for_credit": 11410.35,
+   "annual_mileage": 10000,
+   "excess_pence": 18.6,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:24:59.336788+00:00",
+   "fetched_at": "2026-12-14T09:25:01.651Z"
   },
   "4302434": {
    "vin": "WBA50FF0908F85095",
@@ -210,8 +273,8 @@
    "excess_pence": 10.8,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:40:42.8581652+00:00",
-   "fetched_at": "2026-12-14T06:40:44.888Z"
+   "quoted_at": "2026-12-14T09:12:52.1383514+00:00",
+   "fetched_at": "2026-12-14T09:12:54.497Z"
   },
   "4302448": {
    "vin": "WBA22FY050FW49684",
@@ -231,8 +294,8 @@
    "excess_pence": 11.85,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:42:05.5052935+00:00",
-   "fetched_at": "2026-12-14T06:42:07.551Z"
+   "quoted_at": "2026-12-14T09:14:14.5150304+00:00",
+   "fetched_at": "2026-12-14T09:14:16.859Z"
   },
   "4311097": {
    "vin": "WBA22FY050FW89134",
@@ -252,8 +315,8 @@
    "excess_pence": 11.85,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:26:40.5035688+00:00",
-   "fetched_at": "2026-12-14T06:26:42.705Z"
+   "quoted_at": "2026-12-14T08:56:07.986203+00:00",
+   "fetched_at": "2026-12-14T08:56:10.279Z"
   },
   "4314501": {
    "vin": "WBA32EE0205788986",
@@ -273,8 +336,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:46:25.7376272+00:00",
-   "fetched_at": "2026-12-14T06:46:27.858Z"
+   "quoted_at": "2026-12-14T09:26:53.8825933+00:00",
+   "fetched_at": "2026-12-14T09:26:56.206Z"
   },
   "4321361": {
    "vin": "WBA16GR030N398934",
@@ -294,8 +357,29 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:48:57.5020485+00:00",
-   "fetched_at": "2026-12-14T06:48:59.652Z"
+   "quoted_at": "2026-12-14T09:29:21.0916043+00:00",
+   "fetched_at": "2026-12-14T09:29:23.446Z"
+  },
+  "4332121": {
+   "vin": "WBS32HK010CX21129",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 980.44,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 86435,
+   "deposit": 10000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 76435,
+   "final_payment": 36877.09,
+   "total_payable": 92957.77,
+   "charge_for_credit": 6522.77,
+   "annual_mileage": 10000,
+   "excess_pence": 20.85,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:04:00.7424205+00:00",
+   "fetched_at": "2026-12-14T09:04:03.061Z"
   },
   "4340434": {
    "vin": "WBA12CM0108G05124",
@@ -315,8 +399,8 @@
    "excess_pence": 10.8,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T01:24:55.7622074+00:00",
-   "fetched_at": "2026-12-14T01:24:57.889Z"
+   "quoted_at": "2026-12-14T08:41:20.2431164+00:00",
+   "fetched_at": "2026-12-14T08:41:22.583Z"
   },
   "4340681": {
    "vin": "WBA22CM0508G09388",
@@ -336,8 +420,29 @@
    "excess_pence": 11.4,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-13T17:01:34.7113589+00:00",
-   "fetched_at": "2026-12-13T17:01:37.028Z"
+   "quoted_at": "2026-12-14T09:30:59.4447023+00:00",
+   "fetched_at": "2026-12-14T09:31:01.794Z"
+  },
+  "4361872": {
+   "vin": "WBS42BA060CX16432",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1029,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 84519.9,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 77019.9,
+   "final_payment": 35114.72,
+   "total_payable": 90977.72,
+   "charge_for_credit": 6457.82,
+   "annual_mileage": 10000,
+   "excess_pence": 21.3,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:23:46.07591+00:00",
+   "fetched_at": "2026-12-14T09:23:48.302Z"
   },
   "4371835": {
    "vin": "WBA12CM0608G27054",
@@ -357,8 +462,8 @@
    "excess_pence": 10.8,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:24:16.0318481+00:00",
-   "fetched_at": "2026-12-14T06:24:18.195Z"
+   "quoted_at": "2026-12-14T08:53:47.5828356+00:00",
+   "fetched_at": "2026-12-14T08:53:49.933Z"
   },
   "4373179": {
    "vin": "WBA50FF0808G44315",
@@ -378,8 +483,29 @@
    "excess_pence": 10.8,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:26:23.9538363+00:00",
-   "fetched_at": "2026-12-14T06:26:26.063Z"
+   "quoted_at": "2026-12-14T08:55:51.8117704+00:00",
+   "fetched_at": "2026-12-14T08:55:54.097Z"
+  },
+  "4373499": {
+   "vin": "WBA22EY0109626430",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1051.58,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 80875.01,
+   "deposit": 6500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 74375.01,
+   "final_payment": 35593.4,
+   "total_payable": 91517.66,
+   "charge_for_credit": 10642.65,
+   "annual_mileage": 10000,
+   "excess_pence": 17.1,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:24:02.155939+00:00",
+   "fetched_at": "2026-12-14T09:24:05.532Z"
   },
   "4373630": {
    "vin": "WBA12HC080FX11657",
@@ -399,8 +525,8 @@
    "excess_pence": 11.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:42:22.3557942+00:00",
-   "fetched_at": "2026-12-14T06:42:24.418Z"
+   "quoted_at": "2026-12-14T09:14:30.6993505+00:00",
+   "fetched_at": "2026-12-14T09:14:32.941Z"
   },
   "4373631": {
    "vin": "WBA12HC060FX10751",
@@ -420,8 +546,29 @@
    "excess_pence": 11.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:42:47.407815+00:00",
-   "fetched_at": "2026-12-14T06:42:49.550Z"
+   "quoted_at": "2026-12-14T09:14:54.5031284+00:00",
+   "fetched_at": "2026-12-14T09:14:56.827Z"
+  },
+  "4373804": {
+   "vin": "WBA12EG0105777319",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 668.26,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 51335.01,
+   "deposit": 5500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 45835.01,
+   "final_payment": 18113.81,
+   "total_payable": 55022.03,
+   "charge_for_credit": 3687.02,
+   "annual_mileage": 10000,
+   "excess_pence": 11.1,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:19:01.3620981+00:00",
+   "fetched_at": "2026-12-14T09:19:04.719Z"
   },
   "4373805": {
    "vin": "WBA12EG0705582325",
@@ -441,8 +588,29 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:39:34.2225244+00:00",
-   "fetched_at": "2026-12-14T06:39:36.397Z"
+   "quoted_at": "2026-12-14T09:11:48.3432644+00:00",
+   "fetched_at": "2026-12-14T09:11:50.690Z"
+  },
+  "4373806": {
+   "vin": "WBA12EG0X05776556",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 668.26,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 51335.01,
+   "deposit": 5500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 45835.01,
+   "final_payment": 18113.81,
+   "total_payable": 55022.03,
+   "charge_for_credit": 3687.02,
+   "annual_mileage": 10000,
+   "excess_pence": 11.1,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:18:53.4653883+00:00",
+   "fetched_at": "2026-12-14T09:18:55.813Z"
   },
   "4374132": {
    "vin": "WBA12CM0008G37854",
@@ -462,8 +630,8 @@
    "excess_pence": 10.8,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:12:29.3586634+00:00",
-   "fetched_at": "2026-12-14T06:12:31.389Z"
+   "quoted_at": "2026-12-14T08:43:14.8914195+00:00",
+   "fetched_at": "2026-12-14T08:43:18.237Z"
   },
   "4374135": {
    "vin": "WBA50FF0108G23161",
@@ -483,8 +651,8 @@
    "excess_pence": 10.8,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:48:07.2803142+00:00",
-   "fetched_at": "2026-12-14T06:48:09.438Z"
+   "quoted_at": "2026-12-14T09:28:31.6489141+00:00",
+   "fetched_at": "2026-12-14T09:28:34.069Z"
   },
   "4374253": {
    "vin": "WBA12EG0005765839",
@@ -504,8 +672,8 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:10:48.8908369+00:00",
-   "fetched_at": "2026-12-14T06:10:50.877Z"
+   "quoted_at": "2026-12-14T08:41:36.232202+00:00",
+   "fetched_at": "2026-12-14T08:41:38.576Z"
   },
   "4374254": {
    "vin": "WBA12EG0X05779750",
@@ -525,8 +693,8 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:10:40.278394+00:00",
-   "fetched_at": "2026-12-14T06:10:42.462Z"
+   "quoted_at": "2026-12-14T08:41:28.1779261+00:00",
+   "fetched_at": "2026-12-14T08:41:30.556Z"
   },
   "4374576": {
    "vin": "WBA32GG0707V61130",
@@ -546,8 +714,8 @@
    "excess_pence": 12.15,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:38:19.3240218+00:00",
-   "fetched_at": "2026-12-14T06:38:21.486Z"
+   "quoted_at": "2026-12-14T09:10:34.4345873+00:00",
+   "fetched_at": "2026-12-14T09:10:36.729Z"
   },
   "4374595": {
    "vin": "WBA12CM0108G32971",
@@ -567,8 +735,8 @@
    "excess_pence": 10.8,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:39:59.1332087+00:00",
-   "fetched_at": "2026-12-14T06:40:01.274Z"
+   "quoted_at": "2026-12-14T09:12:12.1756942+00:00",
+   "fetched_at": "2026-12-14T09:12:14.523Z"
   },
   "4374668": {
    "vin": "WBA22FY060FW90454",
@@ -588,8 +756,29 @@
    "excess_pence": 12.45,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:41:48.819119+00:00",
-   "fetched_at": "2026-12-14T06:41:51.019Z"
+   "quoted_at": "2026-12-14T09:13:57.5815304+00:00",
+   "fetched_at": "2026-12-14T09:13:59.934Z"
+  },
+  "4375069": {
+   "vin": "WBS82FK000CX17034",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1286.92,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 101089.01,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 93589.01,
+   "final_payment": 40849.16,
+   "total_payable": 108834.4,
+   "charge_for_credit": 7745.39,
+   "annual_mileage": 10000,
+   "excess_pence": 25.65,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:25:23.2466302+00:00",
+   "fetched_at": "2026-12-14T09:25:25.543Z"
   },
   "4375361": {
    "vin": "WBS12CS0609547744",
@@ -609,8 +798,8 @@
    "excess_pence": 22.2,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:18:54.5713356+00:00",
-   "fetched_at": "2026-12-14T06:18:56.718Z"
+   "quoted_at": "2026-12-14T08:48:58.9579204+00:00",
+   "fetched_at": "2026-12-14T08:49:01.292Z"
   },
   "4375527": {
    "vin": "WBA12HC030FX08472",
@@ -630,8 +819,29 @@
    "excess_pence": 11.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:30:10.0088167+00:00",
-   "fetched_at": "2026-12-14T06:30:12.213Z"
+   "quoted_at": "2026-12-14T08:58:59.9475088+00:00",
+   "fetched_at": "2026-12-14T08:59:02.323Z"
+  },
+  "4375626": {
+   "vin": "WBS82FK060CX17457",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1250.8,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 99485,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 91985,
+   "final_payment": 40849.16,
+   "total_payable": 107136.76,
+   "charge_for_credit": 7651.76,
+   "annual_mileage": 10000,
+   "excess_pence": 25.65,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:04:49.251415+00:00",
+   "fetched_at": "2026-12-14T09:04:51.576Z"
   },
   "4376363": {
    "vin": "WBA72GP0X09440744",
@@ -654,6 +864,27 @@
    "quoted_at": "2026-12-14T06:33:24.721548+00:00",
    "fetched_at": "2026-12-14T06:33:26.890Z"
   },
+  "4376394": {
+   "vin": "WBA12EY0509378310",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 970.09,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 75235.01,
+   "deposit": 5500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 69735.01,
+   "final_payment": 34195.77,
+   "total_payable": 85290,
+   "charge_for_credit": 10054.99,
+   "annual_mileage": 10000,
+   "excess_pence": 16.5,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:23:13.6496691+00:00",
+   "fetched_at": "2026-12-14T09:23:16.015Z"
+  },
   "4382017": {
    "vin": "WBA32EE0005790204",
    "product": "BMW Select (PCP)",
@@ -672,8 +903,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:25:40.861957+00:00",
-   "fetched_at": "2026-12-14T06:25:43.008Z"
+   "quoted_at": "2026-12-14T08:55:11.7126423+00:00",
+   "fetched_at": "2026-12-14T08:55:13.987Z"
   },
   "4385675": {
    "vin": "WBA12CM0408G43611",
@@ -693,8 +924,8 @@
    "excess_pence": 10.8,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:46:34.0591881+00:00",
-   "fetched_at": "2026-12-14T06:46:36.133Z"
+   "quoted_at": "2026-12-14T09:27:01.6828169+00:00",
+   "fetched_at": "2026-12-14T09:27:05.127Z"
   },
   "4385685": {
    "vin": "WBA12HC000FX11622",
@@ -714,8 +945,8 @@
    "excess_pence": 11.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:50:54.8219246+00:00",
-   "fetched_at": "2026-12-14T06:50:56.939Z"
+   "quoted_at": "2026-12-14T09:31:15.6498215+00:00",
+   "fetched_at": "2026-12-14T09:31:17.979Z"
   },
   "4385693": {
    "vin": "WBA12EG0705762209",
@@ -735,8 +966,8 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:51:29.1479347+00:00",
-   "fetched_at": "2026-12-14T06:51:31.296Z"
+   "quoted_at": "2026-12-14T09:31:47.9230376+00:00",
+   "fetched_at": "2026-12-14T09:31:50.262Z"
   },
   "4385700": {
    "vin": "WBA22EY0909385345",
@@ -756,8 +987,8 @@
    "excess_pence": 17.1,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:55:31.7426009+00:00",
-   "fetched_at": "2026-12-14T06:55:33.735Z"
+   "quoted_at": "2026-12-14T09:35:57.5438261+00:00",
+   "fetched_at": "2026-12-14T09:35:59.934Z"
   },
   "4385858": {
    "vin": "WBA22GE0407V95220",
@@ -777,8 +1008,8 @@
    "excess_pence": 11.55,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:13:53.535412+00:00",
-   "fetched_at": "2026-12-14T06:13:55.686Z"
+   "quoted_at": "2026-12-14T08:44:38.9236804+00:00",
+   "fetched_at": "2026-12-14T08:44:41.278Z"
   },
   "4395691": {
    "vin": "WBA22GV000CX63412",
@@ -798,8 +1029,8 @@
    "excess_pence": 13.95,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:31:25.6941191+00:00",
-   "fetched_at": "2026-12-14T06:31:27.778Z"
+   "quoted_at": "2026-12-14T09:00:14.8879848+00:00",
+   "fetched_at": "2026-12-14T09:00:17.136Z"
   },
   "4395696": {
    "vin": "WBA22GV0X0CX71517",
@@ -819,8 +1050,8 @@
    "excess_pence": 13.95,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:31:17.5370645+00:00",
-   "fetched_at": "2026-12-14T06:31:19.311Z"
+   "quoted_at": "2026-12-14T09:00:05.6347133+00:00",
+   "fetched_at": "2026-12-14T09:00:09.051Z"
   },
   "4400320": {
    "vin": "WBA82GE0607X10457",
@@ -840,8 +1071,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:35:31.1675049+00:00",
-   "fetched_at": "2026-12-14T06:35:33.301Z"
+   "quoted_at": "2026-12-14T09:07:48.5316816+00:00",
+   "fetched_at": "2026-12-14T09:07:50.885Z"
   },
   "4400503": {
    "vin": "WBA82GE0707X17076",
@@ -861,8 +1092,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:37:03.3434226+00:00",
-   "fetched_at": "2026-12-14T06:37:05.581Z"
+   "quoted_at": "2026-12-14T09:09:21.7596967+00:00",
+   "fetched_at": "2026-12-14T09:09:24.122Z"
   },
   "4400504": {
    "vin": "WBA82GE0307X33730",
@@ -882,8 +1113,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:47:07.725224+00:00",
-   "fetched_at": "2026-12-14T06:47:09.840Z"
+   "quoted_at": "2026-12-14T09:27:35.0803282+00:00",
+   "fetched_at": "2026-12-14T09:27:37.438Z"
   },
   "4400568": {
    "vin": "WBA12CM0708G46390",
@@ -903,8 +1134,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:28:04.1749522+00:00",
-   "fetched_at": "2026-12-14T06:28:06.570Z"
+   "quoted_at": "2026-12-14T08:57:30.3976526+00:00",
+   "fetched_at": "2026-12-14T08:57:32.661Z"
   },
   "4400591": {
    "vin": "WBA12CM0708G67188",
@@ -924,8 +1155,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:28:54.524729+00:00",
-   "fetched_at": "2026-12-14T06:28:56.690Z"
+   "quoted_at": "2026-12-14T08:58:19.6615086+00:00",
+   "fetched_at": "2026-12-14T08:58:21.825Z"
   },
   "4400609": {
    "vin": "WBA50FF0608G44989",
@@ -945,8 +1176,8 @@
    "excess_pence": 11.4,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:30:26.7679524+00:00",
-   "fetched_at": "2026-12-14T06:30:28.963Z"
+   "quoted_at": "2026-12-14T08:59:17.0105748+00:00",
+   "fetched_at": "2026-12-14T08:59:19.394Z"
   },
   "4401667": {
    "vin": "WBA32EE0605794127",
@@ -966,8 +1197,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:39:26.0719706+00:00",
-   "fetched_at": "2026-12-14T06:39:27.989Z"
+   "quoted_at": "2026-12-14T09:11:40.1901624+00:00",
+   "fetched_at": "2026-12-14T09:11:42.549Z"
   },
   "4402553": {
    "vin": "WBA32EE0905738781",
@@ -987,8 +1218,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:25:24.0870788+00:00",
-   "fetched_at": "2026-12-14T06:25:26.176Z"
+   "quoted_at": "2026-12-14T08:54:54.6158467+00:00",
+   "fetched_at": "2026-12-14T08:54:56.972Z"
   },
   "4402558": {
    "vin": "WBA12EG0305773899",
@@ -1008,8 +1239,8 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:26:32.4602353+00:00",
-   "fetched_at": "2026-12-14T06:26:34.484Z"
+   "quoted_at": "2026-12-14T08:55:59.9580832+00:00",
+   "fetched_at": "2026-12-14T08:56:02.247Z"
   },
   "4402568": {
    "vin": "WBA50FF0008G73548",
@@ -1029,8 +1260,8 @@
    "excess_pence": 10.8,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:24:58.7807419+00:00",
-   "fetched_at": "2026-12-14T06:25:00.944Z"
+   "quoted_at": "2026-12-14T08:54:28.7070115+00:00",
+   "fetched_at": "2026-12-14T08:54:30.985Z"
   },
   "4402570": {
    "vin": "WBA40GK0208G70304",
@@ -1050,8 +1281,8 @@
    "excess_pence": 11.1,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:26:48.9333049+00:00",
-   "fetched_at": "2026-12-14T06:26:51.066Z"
+   "quoted_at": "2026-12-14T08:56:16.0704274+00:00",
+   "fetched_at": "2026-12-14T08:56:18.456Z"
   },
   "4402571": {
    "vin": "WBA40GK0808G72588",
@@ -1071,8 +1302,8 @@
    "excess_pence": 11.1,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:28:29.5970291+00:00",
-   "fetched_at": "2026-12-14T06:28:31.734Z"
+   "quoted_at": "2026-12-14T08:57:54.3604475+00:00",
+   "fetched_at": "2026-12-14T08:57:56.704Z"
   },
   "4402576": {
    "vin": "WBA22FY0X0FX56911",
@@ -1092,8 +1323,8 @@
    "excess_pence": 11.85,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:26:57.3081685+00:00",
-   "fetched_at": "2026-12-14T06:26:59.472Z"
+   "quoted_at": "2026-12-14T08:56:24.8294366+00:00",
+   "fetched_at": "2026-12-14T08:56:27.213Z"
   },
   "4402669": {
    "vin": "WBA72GP0X09537720",
@@ -1113,8 +1344,8 @@
    "excess_pence": 18.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:54:43.0607823+00:00",
-   "fetched_at": "2026-12-14T06:54:45.172Z"
+   "quoted_at": "2026-12-14T09:35:10.5040169+00:00",
+   "fetched_at": "2026-12-14T09:35:12.759Z"
   },
   "4403254": {
    "vin": "WBA12CM0408G42121",
@@ -1134,8 +1365,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:44:12.0847354+00:00",
-   "fetched_at": "2026-12-14T06:44:14.137Z"
+   "quoted_at": "2026-12-14T09:16:17.2892644+00:00",
+   "fetched_at": "2026-12-14T09:16:19.611Z"
   },
   "4403260": {
    "vin": "WBA12CM0508G48994",
@@ -1155,8 +1386,29 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:44:03.3222645+00:00",
-   "fetched_at": "2026-12-14T06:44:05.697Z"
+   "quoted_at": "2026-12-14T09:16:09.2897258+00:00",
+   "fetched_at": "2026-12-14T09:16:11.521Z"
+  },
+  "4403265": {
+   "vin": "WBA12CM0808G49279",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 659.12,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 48446.2,
+   "deposit": 5500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 42946.2,
+   "final_payment": 17864.06,
+   "total_payable": 54342.7,
+   "charge_for_credit": 5896.5,
+   "annual_mileage": 10000,
+   "excess_pence": 11.25,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:18:45.4323224+00:00",
+   "fetched_at": "2026-12-14T09:18:47.800Z"
   },
   "4403266": {
    "vin": "WBA12CM0108G59121",
@@ -1176,8 +1428,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:44:20.3409258+00:00",
-   "fetched_at": "2026-12-14T06:44:22.497Z"
+   "quoted_at": "2026-12-14T09:16:25.4952453+00:00",
+   "fetched_at": "2026-12-14T09:16:27.798Z"
   },
   "4403267": {
    "vin": "WBA12CM0308G59136",
@@ -1197,8 +1449,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:44:28.8222258+00:00",
-   "fetched_at": "2026-12-14T06:44:30.897Z"
+   "quoted_at": "2026-12-14T09:16:33.5561996+00:00",
+   "fetched_at": "2026-12-14T09:16:35.924Z"
   },
   "4403268": {
    "vin": "WBA12CM0508G59123",
@@ -1218,8 +1470,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:43:12.6789495+00:00",
-   "fetched_at": "2026-12-14T06:43:14.799Z"
+   "quoted_at": "2026-12-14T09:15:19.5540315+00:00",
+   "fetched_at": "2026-12-14T09:15:21.788Z"
   },
   "4403269": {
    "vin": "WBA12CM0708G59110",
@@ -1239,8 +1491,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:44:37.2278609+00:00",
-   "fetched_at": "2026-12-14T06:44:39.330Z"
+   "quoted_at": "2026-12-14T09:16:41.6950283+00:00",
+   "fetched_at": "2026-12-14T09:16:44.080Z"
   },
   "4403270": {
    "vin": "WBA12CM0108G59054",
@@ -1260,8 +1512,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:43:03.8143292+00:00",
-   "fetched_at": "2026-12-14T06:43:06.232Z"
+   "quoted_at": "2026-12-14T09:15:11.5277089+00:00",
+   "fetched_at": "2026-12-14T09:15:13.877Z"
   },
   "4403278": {
    "vin": "WBA50FF0908G39317",
@@ -1281,8 +1533,8 @@
    "excess_pence": 10.8,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:27:39.6858781+00:00",
-   "fetched_at": "2026-12-14T06:27:41.781Z"
+   "quoted_at": "2026-12-14T08:57:05.5007148+00:00",
+   "fetched_at": "2026-12-14T08:57:08.838Z"
   },
   "4403282": {
    "vin": "WBA50FF0708G81744",
@@ -1302,8 +1554,8 @@
    "excess_pence": 11.4,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:42:38.9892928+00:00",
-   "fetched_at": "2026-12-14T06:42:41.149Z"
+   "quoted_at": "2026-12-14T09:14:46.5500996+00:00",
+   "fetched_at": "2026-12-14T09:14:48.902Z"
   },
   "4403287": {
    "vin": "WBA40GK0608G71987",
@@ -1323,8 +1575,8 @@
    "excess_pence": 11.1,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:40:07.418498+00:00",
-   "fetched_at": "2026-12-14T06:40:09.589Z"
+   "quoted_at": "2026-12-14T09:12:20.1838706+00:00",
+   "fetched_at": "2026-12-14T09:12:22.552Z"
   },
   "4403306": {
    "vin": "WBA32EE0505766707",
@@ -1344,8 +1596,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:43:21.1020116+00:00",
-   "fetched_at": "2026-12-14T06:43:23.239Z"
+   "quoted_at": "2026-12-14T09:15:27.5000103+00:00",
+   "fetched_at": "2026-12-14T09:15:29.834Z"
   },
   "4403307": {
    "vin": "WBA32EE0305745449",
@@ -1365,8 +1617,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:43:29.4158808+00:00",
-   "fetched_at": "2026-12-14T06:43:31.572Z"
+   "quoted_at": "2026-12-14T09:15:35.5581126+00:00",
+   "fetched_at": "2026-12-14T09:15:37.924Z"
   },
   "4403363": {
    "vin": "WBA12EG0705773257",
@@ -1386,8 +1638,155 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:42:55.7444444+00:00",
-   "fetched_at": "2026-12-14T06:42:57.783Z"
+   "quoted_at": "2026-12-14T09:15:02.3889628+00:00",
+   "fetched_at": "2026-12-14T09:15:05.739Z"
+  },
+  "4403620": {
+   "vin": "WBS82GV000CZ54608",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1748.87,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 122210.01,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 114710.01,
+   "final_payment": 41527.41,
+   "total_payable": 131224.3,
+   "charge_for_credit": 9014.29,
+   "annual_mileage": 10000,
+   "excess_pence": 26.7,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:25:55.6126184+00:00",
+   "fetched_at": "2026-12-14T09:25:57.984Z"
+  },
+  "4403675": {
+   "vin": "WBS82GV060CZ52314",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1956.57,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 135835,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 128335,
+   "final_payment": 46461.36,
+   "total_payable": 145920.15,
+   "charge_for_credit": 10085.15,
+   "annual_mileage": 10000,
+   "excess_pence": 26.7,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:26:20.2771826+00:00",
+   "fetched_at": "2026-12-14T09:26:22.564Z"
+  },
+  "4403691": {
+   "vin": "WBS82GV030CZ53078",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1970.65,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 136460.01,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 128960.01,
+   "final_payment": 46461.36,
+   "total_payable": 146581.91,
+   "charge_for_credit": 10121.9,
+   "annual_mileage": 10000,
+   "excess_pence": 26.7,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:26:29.4899377+00:00",
+   "fetched_at": "2026-12-14T09:26:31.788Z"
+  },
+  "4403722": {
+   "vin": "WBS82FK060CY28820",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1273.85,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 104046,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 96546,
+   "final_payment": 44815.09,
+   "total_payable": 112186.04,
+   "charge_for_credit": 8140.04,
+   "annual_mileage": 10000,
+   "excess_pence": 25.65,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:25:07.574274+00:00",
+   "fetched_at": "2026-12-14T09:25:09.877Z"
+  },
+  "4403730": {
+   "vin": "WBS82FK050CY40652",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1285.42,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 104560.01,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 97060.01,
+   "final_payment": 44815.09,
+   "total_payable": 112729.83,
+   "charge_for_credit": 8169.82,
+   "annual_mileage": 10000,
+   "excess_pence": 25.65,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:25:15.4742716+00:00",
+   "fetched_at": "2026-12-14T09:25:17.773Z"
+  },
+  "4403837": {
+   "vin": "WBS82FK050CZ53145",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1950.79,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 134110,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 126610,
+   "final_payment": 44815.09,
+   "total_payable": 144002.22,
+   "charge_for_credit": 9892.22,
+   "annual_mileage": 10000,
+   "excess_pence": 25.65,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:26:03.552011+00:00",
+   "fetched_at": "2026-12-14T09:26:06.890Z"
+  },
+  "4403882": {
+   "vin": "WBS82FK040CZ48227",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1950.79,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 134110,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 126610,
+   "final_payment": 44815.09,
+   "total_payable": 144002.22,
+   "charge_for_credit": 9892.22,
+   "annual_mileage": 10000,
+   "excess_pence": 25.65,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:26:12.2779403+00:00",
+   "fetched_at": "2026-12-14T09:26:14.551Z"
   },
   "4404232": {
    "vin": "WBA16GR060N439167",
@@ -1407,8 +1806,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:30:18.434019+00:00",
-   "fetched_at": "2026-12-14T06:30:20.607Z"
+   "quoted_at": "2026-12-14T08:59:08.2382492+00:00",
+   "fetched_at": "2026-12-14T08:59:10.599Z"
   },
   "4404235": {
    "vin": "WBA16GR010N432496",
@@ -1428,8 +1827,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:31:00.1728851+00:00",
-   "fetched_at": "2026-12-14T06:31:02.528Z"
+   "quoted_at": "2026-12-14T08:59:49.5205229+00:00",
+   "fetched_at": "2026-12-14T08:59:51.895Z"
   },
   "4404245": {
    "vin": "WBA66GP020N459635",
@@ -1449,8 +1848,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:15:27.2705534+00:00",
-   "fetched_at": "2026-12-14T06:15:29.440Z"
+   "quoted_at": "2026-12-14T08:46:09.3162086+00:00",
+   "fetched_at": "2026-12-14T08:46:11.638Z"
   },
   "4404253": {
    "vin": "WBA66GP040N445249",
@@ -1470,8 +1869,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:31:08.7560354+00:00",
-   "fetched_at": "2026-12-14T06:31:10.945Z"
+   "quoted_at": "2026-12-14T08:59:57.6381285+00:00",
+   "fetched_at": "2026-12-14T09:00:00.005Z"
   },
   "4404282": {
    "vin": "WBA12HC000FW98869",
@@ -1491,8 +1890,8 @@
    "excess_pence": 12.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:30:35.2561483+00:00",
-   "fetched_at": "2026-12-14T06:30:37.425Z"
+   "quoted_at": "2026-12-14T08:59:25.3990538+00:00",
+   "fetched_at": "2026-12-14T08:59:27.745Z"
   },
   "4404288": {
    "vin": "WBA12HC090FW97574",
@@ -1512,8 +1911,71 @@
    "excess_pence": 11.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:27:31.1482007+00:00",
-   "fetched_at": "2026-12-14T06:27:33.288Z"
+   "quoted_at": "2026-12-14T08:56:57.72398+00:00",
+   "fetched_at": "2026-12-14T08:57:00.070Z"
+  },
+  "4404311": {
+   "vin": "WBS82GV030CY59296",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1233.11,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 99671,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 92171,
+   "final_payment": 41938.58,
+   "total_payable": 107394.75,
+   "charge_for_credit": 7723.75,
+   "annual_mileage": 10000,
+   "excess_pence": 26.7,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:04:41.5044223+00:00",
+   "fetched_at": "2026-12-14T09:04:43.859Z"
+  },
+  "4404323": {
+   "vin": "WBS82FK010CZ13760",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1319.87,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 101845,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 94345,
+   "final_payment": 40055.97,
+   "total_payable": 109589.86,
+   "charge_for_credit": 7744.86,
+   "annual_mileage": 10000,
+   "excess_pence": 25.65,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:05:23.3732272+00:00",
+   "fetched_at": "2026-12-14T09:05:25.725Z"
+  },
+  "4404327": {
+   "vin": "WBS82FK050CZ58426",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1509.91,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 110285,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 102785,
+   "final_payment": 40055.97,
+   "total_payable": 118521.74,
+   "charge_for_credit": 8236.74,
+   "annual_mileage": 10000,
+   "excess_pence": 25.65,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:05:39.6125139+00:00",
+   "fetched_at": "2026-12-14T09:05:41.957Z"
   },
   "4404392": {
    "vin": "WBA12CM0008G47171",
@@ -1533,8 +1995,8 @@
    "excess_pence": 10.8,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:46:59.3450895+00:00",
-   "fetched_at": "2026-12-14T06:47:01.482Z"
+   "quoted_at": "2026-12-14T09:27:27.0607201+00:00",
+   "fetched_at": "2026-12-14T09:27:29.433Z"
   },
   "4404405": {
    "vin": "WBA22FY020FW84179",
@@ -1554,8 +2016,8 @@
    "excess_pence": 11.85,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:48:49.1426755+00:00",
-   "fetched_at": "2026-12-14T06:48:51.253Z"
+   "quoted_at": "2026-12-14T09:29:13.0886606+00:00",
+   "fetched_at": "2026-12-14T09:29:15.426Z"
   },
   "4404406": {
    "vin": "WBA22FY050FW90655",
@@ -1575,8 +2037,8 @@
    "excess_pence": 11.85,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:50:04.6513174+00:00",
-   "fetched_at": "2026-12-14T06:50:06.915Z"
+   "quoted_at": "2026-12-14T09:30:27.2304593+00:00",
+   "fetched_at": "2026-12-14T09:30:29.575Z"
   },
   "4404407": {
    "vin": "WBA50FF0208G45329",
@@ -1596,8 +2058,8 @@
    "excess_pence": 10.8,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:49:22.7580885+00:00",
-   "fetched_at": "2026-12-14T06:49:24.801Z"
+   "quoted_at": "2026-12-14T09:29:45.935593+00:00",
+   "fetched_at": "2026-12-14T09:29:48.310Z"
   },
   "4405732": {
    "vin": "WBA12CM0508G54794",
@@ -1617,8 +2079,8 @@
    "excess_pence": 10.8,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:11:13.6400331+00:00",
-   "fetched_at": "2026-12-14T06:11:15.784Z"
+   "quoted_at": "2026-12-14T08:42:00.211562+00:00",
+   "fetched_at": "2026-12-14T08:42:02.559Z"
   },
   "4405735": {
    "vin": "WBA12CM0108G40259",
@@ -1638,8 +2100,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:13:20.0871352+00:00",
-   "fetched_at": "2026-12-14T06:13:22.136Z"
+   "quoted_at": "2026-12-14T08:44:05.6435456+00:00",
+   "fetched_at": "2026-12-14T08:44:08.984Z"
   },
   "4405742": {
    "vin": "WBA16GR030N429776",
@@ -1659,8 +2121,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:13:45.1792394+00:00",
-   "fetched_at": "2026-12-14T06:13:47.319Z"
+   "quoted_at": "2026-12-14T08:44:30.9528098+00:00",
+   "fetched_at": "2026-12-14T08:44:33.248Z"
   },
   "4691144": {
    "vin": "WBS82FK040CY83475",
@@ -1680,8 +2142,8 @@
    "excess_pence": 25.65,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:18:29.357101+00:00",
-   "fetched_at": "2026-12-14T06:18:31.509Z"
+   "quoted_at": "2026-12-14T08:48:35.0729329+00:00",
+   "fetched_at": "2026-12-14T08:48:37.365Z"
   },
   "4691270": {
    "vin": "WBA32GG0407W08470",
@@ -1701,8 +2163,8 @@
    "excess_pence": 12.15,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:38:11.006804+00:00",
-   "fetched_at": "2026-12-14T06:38:13.170Z"
+   "quoted_at": "2026-12-14T09:10:26.3344402+00:00",
+   "fetched_at": "2026-12-14T09:10:28.696Z"
   },
   "4691663": {
    "vin": "WBS82GV050CY45450",
@@ -1722,8 +2184,29 @@
    "excess_pence": 26.7,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:18:21.0283395+00:00",
-   "fetched_at": "2026-12-14T06:18:23.201Z"
+   "quoted_at": "2026-12-14T08:48:26.9720424+00:00",
+   "fetched_at": "2026-12-14T08:48:29.323Z"
+  },
+  "4692773": {
+   "vin": "WBA52JB0X0FX36960",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 975.08,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 63105.01,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 58605.01,
+   "final_payment": 24012.08,
+   "total_payable": 74340.84,
+   "charge_for_credit": 11235.83,
+   "annual_mileage": 10000,
+   "excess_pence": 15.3,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:23:21.7558543+00:00",
+   "fetched_at": "2026-12-14T09:23:24.132Z"
   },
   "4692844": {
    "vin": "WBA52JB010FX37561",
@@ -1743,8 +2226,29 @@
    "excess_pence": 15.3,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:17:38.5664227+00:00",
-   "fetched_at": "2026-12-14T06:17:40.736Z"
+   "quoted_at": "2026-12-14T08:47:45.2090523+00:00",
+   "fetched_at": "2026-12-14T08:47:47.554Z"
+  },
+  "4692926": {
+   "vin": "WBA52JB030FX36945",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 968.29,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 62825,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 58325,
+   "final_payment": 24012.08,
+   "total_payable": 74021.71,
+   "charge_for_credit": 11196.71,
+   "annual_mileage": 10000,
+   "excess_pence": 15.3,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:03:52.7579965+00:00",
+   "fetched_at": "2026-12-14T09:03:55.083Z"
   },
   "4693082": {
    "vin": "WBA52JB060FX39273",
@@ -1764,8 +2268,29 @@
    "excess_pence": 15.3,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:17:47.1552994+00:00",
-   "fetched_at": "2026-12-14T06:17:49.301Z"
+   "quoted_at": "2026-12-14T08:47:53.3171019+00:00",
+   "fetched_at": "2026-12-14T08:47:55.600Z"
+  },
+  "4693102": {
+   "vin": "WBA52JB010FX39214",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 977.5,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 63205,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 58705,
+   "final_payment": 24012.08,
+   "total_payable": 74454.58,
+   "charge_for_credit": 11249.58,
+   "annual_mileage": 10000,
+   "excess_pence": 15.3,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:23:29.8596082+00:00",
+   "fetched_at": "2026-12-14T09:23:32.231Z"
   },
   "4693165": {
    "vin": "WBA52JB060FX38656",
@@ -1785,8 +2310,8 @@
    "excess_pence": 15.3,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:55:15.0733026+00:00",
-   "fetched_at": "2026-12-14T06:55:17.247Z"
+   "quoted_at": "2026-12-14T09:35:41.492528+00:00",
+   "fetched_at": "2026-12-14T09:35:43.690Z"
   },
   "4693347": {
    "vin": "WBA32EE0905762580",
@@ -1806,8 +2331,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:39:09.4348408+00:00",
-   "fetched_at": "2026-12-14T06:39:11.459Z"
+   "quoted_at": "2026-12-14T09:11:22.9764269+00:00",
+   "fetched_at": "2026-12-14T09:11:25.239Z"
   },
   "4693669": {
    "vin": "WBS32HJ040FX56599",
@@ -1827,8 +2352,8 @@
    "excess_pence": 22.35,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:18:37.8064295+00:00",
-   "fetched_at": "2026-12-14T06:18:39.975Z"
+   "quoted_at": "2026-12-14T08:48:43.04437+00:00",
+   "fetched_at": "2026-12-14T08:48:45.332Z"
   },
   "4693688": {
    "vin": "WBA32EE0405737165",
@@ -1848,8 +2373,29 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:25:15.6167171+00:00",
-   "fetched_at": "2026-12-14T06:25:17.789Z"
+   "quoted_at": "2026-12-14T08:54:46.4550491+00:00",
+   "fetched_at": "2026-12-14T08:54:48.817Z"
+  },
+  "4693712": {
+   "vin": "WBS82FK000CZ46989",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1169.77,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 94825,
+   "deposit": 7500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 87325,
+   "final_payment": 39659.38,
+   "total_payable": 102138.57,
+   "charge_for_credit": 7313.57,
+   "annual_mileage": 10000,
+   "excess_pence": 25.65,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:04:32.8615941+00:00",
+   "fetched_at": "2026-12-14T09:04:35.210Z"
   },
   "4693713": {
    "vin": "WBS82FK080CZ48845",
@@ -1869,8 +2415,8 @@
    "excess_pence": 25.65,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:19:11.3976822+00:00",
-   "fetched_at": "2026-12-14T06:19:13.573Z"
+   "quoted_at": "2026-12-14T08:49:14.8755674+00:00",
+   "fetched_at": "2026-12-14T08:49:18.209Z"
   },
   "4696897": {
    "vin": "WBA32EF0X05722295",
@@ -1890,8 +2436,8 @@
    "excess_pence": 15.15,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:45:43.8257121+00:00",
-   "fetched_at": "2026-12-14T06:45:45.972Z"
+   "quoted_at": "2026-12-14T09:17:47.5707477+00:00",
+   "fetched_at": "2026-12-14T09:17:49.859Z"
   },
   "4700991": {
    "vin": "WBA16GR020N443586",
@@ -1911,8 +2457,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:12:37.7046566+00:00",
-   "fetched_at": "2026-12-14T06:12:39.872Z"
+   "quoted_at": "2026-12-14T08:43:24.6011142+00:00",
+   "fetched_at": "2026-12-14T08:43:27.937Z"
   },
   "4702207": {
    "vin": "WBA12HR040DA77172",
@@ -1932,8 +2478,8 @@
    "excess_pence": 15.15,
    "apr": 5.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:55:23.3032256+00:00",
-   "fetched_at": "2026-12-14T06:55:25.453Z"
+   "quoted_at": "2026-12-14T09:35:49.5054626+00:00",
+   "fetched_at": "2026-12-14T09:35:51.868Z"
   },
   "4702322": {
    "vin": "WBA12HR030DA81603",
@@ -1953,8 +2499,50 @@
    "excess_pence": 15.15,
    "apr": 5.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:33:49.6339655+00:00",
-   "fetched_at": "2026-12-14T06:33:51.806Z"
+   "quoted_at": "2026-12-14T09:02:32.8377807+00:00",
+   "fetched_at": "2026-12-14T09:02:35.048Z"
+  },
+  "4702387": {
+   "vin": "WBA12HR030DA81312",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 819.44,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 58024.99,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 53524.99,
+   "final_payment": 24036.13,
+   "total_payable": 67049.81,
+   "charge_for_credit": 9024.82,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:20:39.565963+00:00",
+   "fetched_at": "2026-12-14T09:20:41.923Z"
+  },
+  "4702527": {
+   "vin": "WBA12HR040DA84770",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 819.44,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 58024.99,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 53524.99,
+   "final_payment": 24036.13,
+   "total_payable": 67049.81,
+   "charge_for_credit": 9024.82,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:20:47.5472629+00:00",
+   "fetched_at": "2026-12-14T09:20:49.888Z"
   },
   "4702726": {
    "vin": "WBA12HR020DA76456",
@@ -1974,8 +2562,29 @@
    "excess_pence": 15.15,
    "apr": 5.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:16:47.2874477+00:00",
-   "fetched_at": "2026-12-14T06:16:49.479Z"
+   "quoted_at": "2026-12-14T08:46:57.6240131+00:00",
+   "fetched_at": "2026-12-14T08:46:59.902Z"
+  },
+  "4702760": {
+   "vin": "WBA12HR090DA81329",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 819.44,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 58024.99,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 53524.99,
+   "final_payment": 24036.13,
+   "total_payable": 67049.81,
+   "charge_for_credit": 9024.82,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:20:23.362332+00:00",
+   "fetched_at": "2026-12-14T09:20:25.720Z"
   },
   "4702763": {
    "vin": "WBA12HR040DA83635",
@@ -1995,8 +2604,71 @@
    "excess_pence": 15.15,
    "apr": 5.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:16:39.0410587+00:00",
-   "fetched_at": "2026-12-14T06:16:41.208Z"
+   "quoted_at": "2026-12-14T08:46:49.5343812+00:00",
+   "fetched_at": "2026-12-14T08:46:51.903Z"
+  },
+  "4702764": {
+   "vin": "WBA12HR040DA87409",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 834.92,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 58675,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 54175,
+   "final_payment": 24036.13,
+   "total_payable": 67777.37,
+   "charge_for_credit": 9102.37,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:21:12.7995211+00:00",
+   "fetched_at": "2026-12-14T09:21:15.147Z"
+  },
+  "4702854": {
+   "vin": "WBA12HR020DA81592",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 805.02,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 57419.35,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 52919.35,
+   "final_payment": 24036.13,
+   "total_payable": 66372.07,
+   "charge_for_credit": 8952.72,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:20:15.2999191+00:00",
+   "fetched_at": "2026-12-14T09:20:17.668Z"
+  },
+  "4702950": {
+   "vin": "WBA12HR010DA77811",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 872.04,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 60915,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 56415,
+   "final_payment": 24892.68,
+   "total_payable": 70378.56,
+   "charge_for_credit": 9463.56,
+   "annual_mileage": 10000,
+   "excess_pence": 15.75,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:03:04.6553293+00:00",
+   "fetched_at": "2026-12-14T09:03:08.118Z"
   },
   "4703000": {
    "vin": "WBA12HR040DA85871",
@@ -2016,8 +2688,8 @@
    "excess_pence": 15.15,
    "apr": 5.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:16:30.6754089+00:00",
-   "fetched_at": "2026-12-14T06:16:32.856Z"
+   "quoted_at": "2026-12-14T08:46:41.4257614+00:00",
+   "fetched_at": "2026-12-14T08:46:43.773Z"
   },
   "4703067": {
    "vin": "WBA12HR090DA68404",
@@ -2037,8 +2709,134 @@
    "excess_pence": 15.15,
    "apr": 5.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:54:08.7797854+00:00",
-   "fetched_at": "2026-12-14T06:54:10.823Z"
+   "quoted_at": "2026-12-14T09:34:30.2378227+00:00",
+   "fetched_at": "2026-12-14T09:34:32.591Z"
+  },
+  "4703102": {
+   "vin": "WBA12HR090DA81976",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 819.44,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 58024.99,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 53524.99,
+   "final_payment": 24036.13,
+   "total_payable": 67049.81,
+   "charge_for_credit": 9024.82,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:20:31.6014008+00:00",
+   "fetched_at": "2026-12-14T09:20:33.885Z"
+  },
+  "4703168": {
+   "vin": "WBA12HR070DA87484",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 835.52,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 58700,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 54200,
+   "final_payment": 24036.13,
+   "total_payable": 67805.57,
+   "charge_for_credit": 9105.57,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:21:20.7110266+00:00",
+   "fetched_at": "2026-12-14T09:21:23.035Z"
+  },
+  "4703233": {
+   "vin": "WBA12HR030DA87563",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 828.97,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 58425,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 53925,
+   "final_payment": 24036.13,
+   "total_payable": 67497.72,
+   "charge_for_credit": 9072.72,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:21:03.6824301+00:00",
+   "fetched_at": "2026-12-14T09:21:07.109Z"
+  },
+  "4703284": {
+   "vin": "WBA12HR050DA72613",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 823.49,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 58195,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 53695,
+   "final_payment": 24036.13,
+   "total_payable": 67240.16,
+   "charge_for_credit": 9045.16,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:02:48.6974977+00:00",
+   "fetched_at": "2026-12-14T09:02:50.993Z"
+  },
+  "4703459": {
+   "vin": "WBA12HR060DA76380",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1044.33,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 68425,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 63925,
+   "final_payment": 25237.93,
+   "total_payable": 78821.44,
+   "charge_for_credit": 10396.44,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:23:54.1851672+00:00",
+   "fetched_at": "2026-12-14T09:23:56.512Z"
+  },
+  "4703718": {
+   "vin": "WBA12HR080DA66501",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 884.42,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 60945,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 56445,
+   "final_payment": 24276.49,
+   "total_payable": 70344.23,
+   "charge_for_credit": 9399.23,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 5.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:03:13.9504342+00:00",
+   "fetched_at": "2026-12-14T09:03:16.208Z"
   },
   "4704000": {
    "vin": "WBA12HR000DA64094",
@@ -2058,8 +2856,8 @@
    "excess_pence": 15.15,
    "apr": 5.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:33:41.2237165+00:00",
-   "fetched_at": "2026-12-14T06:33:43.339Z"
+   "quoted_at": "2026-12-14T09:02:24.6915842+00:00",
+   "fetched_at": "2026-12-14T09:02:27.044Z"
   },
   "6196562": {
    "vin": "WBA82GE0X07X16763",
@@ -2079,8 +2877,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:35:57.7551399+00:00",
-   "fetched_at": "2026-12-14T06:35:58.094Z"
+   "quoted_at": "2026-12-14T09:08:13.6161143+00:00",
+   "fetched_at": "2026-12-14T09:08:15.983Z"
   },
   "6197185": {
    "vin": "WBA82GE0907X16723",
@@ -2100,8 +2898,50 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:29:36.8743163+00:00",
-   "fetched_at": "2026-12-14T06:29:39.048Z"
+   "quoted_at": "2026-12-14T09:06:12.2053013+00:00",
+   "fetched_at": "2026-12-14T09:06:14.514Z"
+  },
+  "6197278": {
+   "vin": "WBS32HJ090FX39054",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1132.46,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 88006,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 83506,
+   "final_payment": 37235.23,
+   "total_payable": 94960.85,
+   "charge_for_credit": 6954.85,
+   "annual_mileage": 10000,
+   "excess_pence": 22.35,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:24:43.4340858+00:00",
+   "fetched_at": "2026-12-14T09:24:45.758Z"
+  },
+  "6197310": {
+   "vin": "WBA36GP070N446740",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 675.82,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 52754.2,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 48254.2,
+   "final_payment": 23426.32,
+   "total_payable": 59689.86,
+   "charge_for_credit": 6935.66,
+   "annual_mileage": 10000,
+   "excess_pence": 15,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:19:10.3465039+00:00",
+   "fetched_at": "2026-12-14T09:19:12.692Z"
   },
   "6197371": {
    "vin": "WBS32HJ090FX22416",
@@ -2121,8 +2961,8 @@
    "excess_pence": 22.35,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:55:57.009307+00:00",
-   "fetched_at": "2026-12-14T06:55:58.969Z"
+   "quoted_at": "2026-12-14T09:36:22.7139543+00:00",
+   "fetched_at": "2026-12-14T09:36:24.971Z"
   },
   "6197382": {
    "vin": "WBA66GP020N457917",
@@ -2142,8 +2982,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:52:27.8685036+00:00",
-   "fetched_at": "2026-12-14T06:52:30.025Z"
+   "quoted_at": "2026-12-14T09:32:44.3081911+00:00",
+   "fetched_at": "2026-12-14T09:32:46.676Z"
   },
   "6197383": {
    "vin": "WBA66GP070N459677",
@@ -2163,8 +3003,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:52:36.5037186+00:00",
-   "fetched_at": "2026-12-14T06:52:38.660Z"
+   "quoted_at": "2026-12-14T09:32:52.4482025+00:00",
+   "fetched_at": "2026-12-14T09:32:54.815Z"
   },
   "6197385": {
    "vin": "WBA36GP000N449799",
@@ -2184,8 +3024,8 @@
    "excess_pence": 15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:53:01.8888314+00:00",
-   "fetched_at": "2026-12-14T06:53:04.042Z"
+   "quoted_at": "2026-12-14T09:33:24.7062669+00:00",
+   "fetched_at": "2026-12-14T09:33:27.074Z"
   },
   "6197397": {
    "vin": "WBA82GE0007X09983",
@@ -2205,8 +3045,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:29:20.1232832+00:00",
-   "fetched_at": "2026-12-14T06:29:22.284Z"
+   "quoted_at": "2026-12-14T09:26:37.5171204+00:00",
+   "fetched_at": "2026-12-14T09:26:39.874Z"
   },
   "6197400": {
    "vin": "WBA82GE0407X06469",
@@ -2226,8 +3066,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:20:12.4742154+00:00",
-   "fetched_at": "2026-12-14T06:20:14.638Z"
+   "quoted_at": "2026-12-14T08:50:12.2147872+00:00",
+   "fetched_at": "2026-12-14T08:50:14.586Z"
   },
   "6197409": {
    "vin": "WBA82GE0X07X17489",
@@ -2247,8 +3087,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:47:41.8590321+00:00",
-   "fetched_at": "2026-12-14T06:47:44.006Z"
+   "quoted_at": "2026-12-14T09:28:07.3802686+00:00",
+   "fetched_at": "2026-12-14T09:28:09.700Z"
   },
   "6197411": {
    "vin": "WBA82GE0907X06774",
@@ -2268,8 +3108,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:20:22.1912711+00:00",
-   "fetched_at": "2026-12-14T06:20:24.254Z"
+   "quoted_at": "2026-12-14T09:05:47.6386991+00:00",
+   "fetched_at": "2026-12-14T09:05:49.973Z"
   },
   "6197414": {
    "vin": "WBA82GE0707X11312",
@@ -2289,8 +3129,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:47:16.0060471+00:00",
-   "fetched_at": "2026-12-14T06:47:18.163Z"
+   "quoted_at": "2026-12-14T09:27:43.0737012+00:00",
+   "fetched_at": "2026-12-14T09:27:45.437Z"
   },
   "6197418": {
    "vin": "WBA82GE0407W82965",
@@ -2310,8 +3150,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:29:11.5623602+00:00",
-   "fetched_at": "2026-12-14T06:29:13.748Z"
+   "quoted_at": "2026-12-14T09:05:55.8478358+00:00",
+   "fetched_at": "2026-12-14T09:05:58.164Z"
   },
   "6197421": {
    "vin": "WBA82GE0207X09337",
@@ -2331,8 +3171,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:19:37.4449978+00:00",
-   "fetched_at": "2026-12-14T06:19:39.613Z"
+   "quoted_at": "2026-12-14T08:49:39.9249172+00:00",
+   "fetched_at": "2026-12-14T08:49:42.307Z"
   },
   "6197451": {
    "vin": "WBA12CM0008G75729",
@@ -2352,8 +3192,8 @@
    "excess_pence": 10.8,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:47:58.6891437+00:00",
-   "fetched_at": "2026-12-14T06:48:00.844Z"
+   "quoted_at": "2026-12-14T09:28:23.6921572+00:00",
+   "fetched_at": "2026-12-14T09:28:25.946Z"
   },
   "6197477": {
    "vin": "WBA22EN0309587523",
@@ -2373,8 +3213,8 @@
    "excess_pence": 20.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:55:48.4145207+00:00",
-   "fetched_at": "2026-12-14T06:55:50.552Z"
+   "quoted_at": "2026-12-14T09:36:14.4730319+00:00",
+   "fetched_at": "2026-12-14T09:36:16.841Z"
   },
   "6197478": {
    "vin": "WBA22EN0109583664",
@@ -2394,8 +3234,8 @@
    "excess_pence": 20.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:55:40.0946662+00:00",
-   "fetched_at": "2026-12-14T06:55:42.236Z"
+   "quoted_at": "2026-12-14T09:36:05.4912723+00:00",
+   "fetched_at": "2026-12-14T09:36:08.838Z"
   },
   "6197479": {
    "vin": "WBA16GR030N457660",
@@ -2415,8 +3255,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:51:45.8943412+00:00",
-   "fetched_at": "2026-12-14T06:51:48.064Z"
+   "quoted_at": "2026-12-14T09:32:04.0508031+00:00",
+   "fetched_at": "2026-12-14T09:32:07.365Z"
   },
   "6197480": {
    "vin": "WBA16GR040N460597",
@@ -2436,8 +3276,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T02:17:50.4781127+00:00",
-   "fetched_at": "2026-12-14T02:17:52.595Z"
+   "quoted_at": "2026-12-14T09:32:28.0220648+00:00",
+   "fetched_at": "2026-12-14T09:32:30.402Z"
   },
   "6197481": {
    "vin": "WBA16GR050N460446",
@@ -2457,8 +3297,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:52:19.5636167+00:00",
-   "fetched_at": "2026-12-14T06:52:21.718Z"
+   "quoted_at": "2026-12-14T09:32:36.1681356+00:00",
+   "fetched_at": "2026-12-14T09:32:38.509Z"
   },
   "6197482": {
    "vin": "WBA36GP060N456191",
@@ -2478,8 +3318,8 @@
    "excess_pence": 15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:53:51.9122593+00:00",
-   "fetched_at": "2026-12-14T06:53:54.067Z"
+   "quoted_at": "2026-12-14T09:34:14.042567+00:00",
+   "fetched_at": "2026-12-14T09:34:16.422Z"
   },
   "6197483": {
    "vin": "WBA36GP050N475105",
@@ -2499,8 +3339,8 @@
    "excess_pence": 15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:54:00.2524391+00:00",
-   "fetched_at": "2026-12-14T06:54:02.391Z"
+   "quoted_at": "2026-12-14T09:34:22.1120735+00:00",
+   "fetched_at": "2026-12-14T09:34:24.452Z"
   },
   "6197484": {
    "vin": "WBA36GP050N470860",
@@ -2520,8 +3360,8 @@
    "excess_pence": 15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:53:26.8632051+00:00",
-   "fetched_at": "2026-12-14T06:53:29.000Z"
+   "quoted_at": "2026-12-14T09:33:48.7981407+00:00",
+   "fetched_at": "2026-12-14T09:33:51.155Z"
   },
   "6197485": {
    "vin": "WBA36GP020N476812",
@@ -2541,8 +3381,8 @@
    "excess_pence": 15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:54:26.1328937+00:00",
-   "fetched_at": "2026-12-14T06:54:28.189Z"
+   "quoted_at": "2026-12-14T09:34:46.2355719+00:00",
+   "fetched_at": "2026-12-14T09:34:48.597Z"
   },
   "6197486": {
    "vin": "WBA66GP070N453460",
@@ -2562,8 +3402,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:52:44.9879793+00:00",
-   "fetched_at": "2026-12-14T06:52:47.094Z"
+   "quoted_at": "2026-12-14T09:33:08.0528738+00:00",
+   "fetched_at": "2026-12-14T09:33:10.442Z"
   },
   "6197487": {
    "vin": "WBA66GP040N452542",
@@ -2583,8 +3423,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:52:53.4073225+00:00",
-   "fetched_at": "2026-12-14T06:52:55.526Z"
+   "quoted_at": "2026-12-14T09:33:16.1784555+00:00",
+   "fetched_at": "2026-12-14T09:33:18.558Z"
   },
   "6197490": {
    "vin": "WBA72GP0909632141",
@@ -2604,8 +3444,8 @@
    "excess_pence": 18.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:54:17.0060473+00:00",
-   "fetched_at": "2026-12-14T06:54:19.171Z"
+   "quoted_at": "2026-12-14T09:34:38.3633875+00:00",
+   "fetched_at": "2026-12-14T09:34:40.719Z"
   },
   "6197491": {
    "vin": "WBA72GP0409566257",
@@ -2625,8 +3465,8 @@
    "excess_pence": 18.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:54:34.5935495+00:00",
-   "fetched_at": "2026-12-14T06:54:36.755Z"
+   "quoted_at": "2026-12-14T09:34:54.3510705+00:00",
+   "fetched_at": "2026-12-14T09:34:56.668Z"
   },
   "6197513": {
    "vin": "WBA82GE0007X13693",
@@ -2646,8 +3486,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:36:30.0470543+00:00",
-   "fetched_at": "2026-12-14T06:36:32.199Z"
+   "quoted_at": "2026-12-14T09:08:46.7760233+00:00",
+   "fetched_at": "2026-12-14T09:08:48.695Z"
   },
   "6197590": {
    "vin": "WBA12EG0605807818",
@@ -2667,8 +3507,8 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:51:03.1890115+00:00",
-   "fetched_at": "2026-12-14T06:51:05.347Z"
+   "quoted_at": "2026-12-14T09:31:23.6553969+00:00",
+   "fetched_at": "2026-12-14T09:31:26.015Z"
   },
   "6197592": {
    "vin": "WBA32EE0905819375",
@@ -2688,8 +3528,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:50:12.608061+00:00",
-   "fetched_at": "2026-12-14T06:50:14.765Z"
+   "quoted_at": "2026-12-14T09:30:34.8522775+00:00",
+   "fetched_at": "2026-12-14T09:30:37.214Z"
   },
   "6197594": {
    "vin": "WBA22EF0905894099",
@@ -2709,8 +3549,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:50:29.8803106+00:00",
-   "fetched_at": "2026-12-14T06:50:32.033Z"
+   "quoted_at": "2026-12-14T09:30:50.9087656+00:00",
+   "fetched_at": "2026-12-14T09:30:53.284Z"
   },
   "6197598": {
    "vin": "WBA22EF0605893976",
@@ -2730,8 +3570,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:51:20.7584134+00:00",
-   "fetched_at": "2026-12-14T06:51:22.913Z"
+   "quoted_at": "2026-12-14T09:31:39.883491+00:00",
+   "fetched_at": "2026-12-14T09:31:42.178Z"
   },
   "6197606": {
    "vin": "WBA22EF0405818337",
@@ -2751,8 +3591,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:52:01.5244748+00:00",
-   "fetched_at": "2026-12-14T06:52:03.895Z"
+   "quoted_at": "2026-12-14T09:32:20.2983609+00:00",
+   "fetched_at": "2026-12-14T09:32:22.532Z"
   },
   "6197813": {
    "vin": "WBA82GE0907X12624",
@@ -2772,8 +3612,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:22:52.4811118+00:00",
-   "fetched_at": "2026-12-14T06:22:54.615Z"
+   "quoted_at": "2026-12-14T08:52:27.2447561+00:00",
+   "fetched_at": "2026-12-14T08:52:29.620Z"
   },
   "6197937": {
    "vin": "WBA16GR020N455768",
@@ -2793,8 +3633,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:32:07.9395581+00:00",
-   "fetched_at": "2026-12-14T06:32:10.094Z"
+   "quoted_at": "2026-12-14T09:00:55.2535154+00:00",
+   "fetched_at": "2026-12-14T09:00:57.497Z"
   },
   "6197940": {
    "vin": "WBA72GP0209534276",
@@ -2814,8 +3654,8 @@
    "excess_pence": 18.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:33:16.5538146+00:00",
-   "fetched_at": "2026-12-14T06:33:18.723Z"
+   "quoted_at": "2026-12-14T09:02:00.6060063+00:00",
+   "fetched_at": "2026-12-14T09:02:02.933Z"
   },
   "6197945": {
    "vin": "WBA16GR060N475425",
@@ -2835,8 +3675,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:32:25.7934585+00:00",
-   "fetched_at": "2026-12-14T06:32:27.941Z"
+   "quoted_at": "2026-12-14T09:01:12.2553259+00:00",
+   "fetched_at": "2026-12-14T09:01:14.618Z"
   },
   "6197947": {
    "vin": "WBA66GP010N460758",
@@ -2856,8 +3696,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T01:30:15.0878518+00:00",
-   "fetched_at": "2026-12-14T01:30:17.276Z"
+   "quoted_at": "2026-12-14T08:46:33.3739578+00:00",
+   "fetched_at": "2026-12-14T08:46:35.734Z"
   },
   "6197958": {
    "vin": "WBS22GB0X0FX44963",
@@ -2877,8 +3717,8 @@
    "excess_pence": 20.85,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:56:38.6693361+00:00",
-   "fetched_at": "2026-12-14T06:56:40.800Z"
+   "quoted_at": "2026-12-14T09:37:02.506379+00:00",
+   "fetched_at": "2026-12-14T09:37:05.905Z"
   },
   "6197960": {
    "vin": "WBA12CM0008G72653",
@@ -2898,8 +3738,302 @@
    "excess_pence": 10.8,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:27:05.8913666+00:00",
-   "fetched_at": "2026-12-14T06:27:08.054Z"
+   "quoted_at": "2026-12-14T08:56:32.9440683+00:00",
+   "fetched_at": "2026-12-14T08:56:35.313Z"
+  },
+  "6198437": {
+   "vin": "WBS22DM0208G87855",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 826.19,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 67181.4,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 62681.4,
+   "final_payment": 29137.5,
+   "total_payable": 72468.43,
+   "charge_for_credit": 5287.03,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:20:55.5579339+00:00",
+   "fetched_at": "2026-12-14T09:20:57.845Z"
+  },
+  "6198438": {
+   "vin": "WBS22DM0808H05775",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 946.29,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 72515,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 68015,
+   "final_payment": 29137.5,
+   "total_payable": 78113.13,
+   "charge_for_credit": 5598.13,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:22:56.8980357+00:00",
+   "fetched_at": "2026-12-14T09:22:59.199Z"
+  },
+  "6198440": {
+   "vin": "WBS32HJ0X0FX63542",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1344.21,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 97410,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 92910,
+   "final_payment": 37235.23,
+   "total_payable": 104913.1,
+   "charge_for_credit": 7503.1,
+   "annual_mileage": 10000,
+   "excess_pence": 22.35,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:25:39.326817+00:00",
+   "fetched_at": "2026-12-14T09:25:41.709Z"
+  },
+  "6198446": {
+   "vin": "WBA22EN0X09556382",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1083.84,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 91659.99,
+   "deposit": 10500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 81159.99,
+   "final_payment": 42138.23,
+   "total_payable": 103578.71,
+   "charge_for_credit": 11918.72,
+   "annual_mileage": 10000,
+   "excess_pence": 20.7,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:24:19.4412933+00:00",
+   "fetched_at": "2026-12-14T09:24:21.718Z"
+  },
+  "6198447": {
+   "vin": "WBA22EN0209587707",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1083.84,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 91659.99,
+   "deposit": 10500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 81159.99,
+   "final_payment": 42138.23,
+   "total_payable": 103578.71,
+   "charge_for_credit": 11918.72,
+   "annual_mileage": 10000,
+   "excess_pence": 20.7,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:24:27.3744364+00:00",
+   "fetched_at": "2026-12-14T09:24:29.712Z"
+  },
+  "6198448": {
+   "vin": "WBA22EN0X09587468",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1083.84,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 91659.99,
+   "deposit": 10500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 81159.99,
+   "final_payment": 42138.23,
+   "total_payable": 103578.71,
+   "charge_for_credit": 11918.72,
+   "annual_mileage": 10000,
+   "excess_pence": 20.7,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:24:35.4136283+00:00",
+   "fetched_at": "2026-12-14T09:24:37.691Z"
+  },
+  "6198459": {
+   "vin": "WBA16GR010N449802",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 878.65,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 64845.01,
+   "deposit": 6000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 58845.01,
+   "final_payment": 25744.99,
+   "total_payable": 73041.54,
+   "charge_for_credit": 8196.53,
+   "annual_mileage": 10000,
+   "excess_pence": 14.85,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:22:01.3424715+00:00",
+   "fetched_at": "2026-12-14T09:22:03.565Z"
+  },
+  "6198462": {
+   "vin": "WBA16GR020N461764",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 894.53,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 65170,
+   "deposit": 6000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 59170,
+   "final_payment": 25316.33,
+   "total_payable": 73359.24,
+   "charge_for_credit": 8189.24,
+   "annual_mileage": 10000,
+   "excess_pence": 15.6,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:22:25.0387723+00:00",
+   "fetched_at": "2026-12-14T09:22:27.383Z"
+  },
+  "6198463": {
+   "vin": "WBA16GR000N462556",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 894.53,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 65170,
+   "deposit": 6000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 59170,
+   "final_payment": 25316.33,
+   "total_payable": 73359.24,
+   "charge_for_credit": 8189.24,
+   "annual_mileage": 10000,
+   "excess_pence": 15.6,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:22:17.0092728+00:00",
+   "fetched_at": "2026-12-14T09:22:19.331Z"
+  },
+  "6198465": {
+   "vin": "WBA16GR010N461030",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 894.53,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 65170,
+   "deposit": 6000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 59170,
+   "final_payment": 25316.33,
+   "total_payable": 73359.24,
+   "charge_for_credit": 8189.24,
+   "annual_mileage": 10000,
+   "excess_pence": 15.6,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:22:33.2444617+00:00",
+   "fetched_at": "2026-12-14T09:22:35.616Z"
+  },
+  "6198466": {
+   "vin": "WBA66GP080N459476",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 863.65,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 65875,
+   "deposit": 8000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 57875,
+   "final_payment": 25347.74,
+   "total_payable": 73939.29,
+   "charge_for_credit": 8064.29,
+   "annual_mileage": 10000,
+   "excess_pence": 15.45,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:21:46.9140356+00:00",
+   "fetched_at": "2026-12-14T09:21:47.380Z"
+  },
+  "6198468": {
+   "vin": "WBA66GP060N459136",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 863.65,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 65875,
+   "deposit": 8000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 57875,
+   "final_payment": 25347.74,
+   "total_payable": 73939.29,
+   "charge_for_credit": 8064.29,
+   "annual_mileage": 10000,
+   "excess_pence": 15.45,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:21:53.270803+00:00",
+   "fetched_at": "2026-12-14T09:21:55.543Z"
+  },
+  "6198469": {
+   "vin": "WBA66GP000N459617",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 863.65,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 65875,
+   "deposit": 8000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 57875,
+   "final_payment": 25347.74,
+   "total_payable": 73939.29,
+   "charge_for_credit": 8064.29,
+   "annual_mileage": 10000,
+   "excess_pence": 15.45,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:21:37.0488862+00:00",
+   "fetched_at": "2026-12-14T09:21:39.308Z"
+  },
+  "6198470": {
+   "vin": "WBA66GP040N471091",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 935.53,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 68950,
+   "deposit": 8000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 60950,
+   "final_payment": 25347.78,
+   "total_payable": 77317.69,
+   "charge_for_credit": 8367.69,
+   "annual_mileage": 10000,
+   "excess_pence": 16.05,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:22:48.9247955+00:00",
+   "fetched_at": "2026-12-14T09:22:51.240Z"
   },
   "6198471": {
    "vin": "WBA66GP050N464201",
@@ -2919,8 +4053,50 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:14:53.4882172+00:00",
-   "fetched_at": "2026-12-14T06:14:55.634Z"
+   "quoted_at": "2026-12-14T08:45:36.1003184+00:00",
+   "fetched_at": "2026-12-14T08:45:38.455Z"
+  },
+  "6198474": {
+   "vin": "WBA72GP0509584864",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1062.63,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 80004.99,
+   "deposit": 9500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 70504.99,
+   "final_payment": 30335.05,
+   "total_payable": 89778.66,
+   "charge_for_credit": 9773.67,
+   "annual_mileage": 10000,
+   "excess_pence": 18.15,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:24:11.3032819+00:00",
+   "fetched_at": "2026-12-14T09:24:13.645Z"
+  },
+  "6198475": {
+   "vin": "WBA72GP0509647624",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1022.88,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 78305,
+   "deposit": 9500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 68805,
+   "final_payment": 30335.05,
+   "total_payable": 87910.41,
+   "charge_for_credit": 9605.41,
+   "annual_mileage": 10000,
+   "excess_pence": 18.15,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:23:38.0294266+00:00",
+   "fetched_at": "2026-12-14T09:23:40.327Z"
   },
   "6198493": {
    "vin": "WBA82GE0307W91849",
@@ -2940,8 +4116,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:35:06.0157024+00:00",
-   "fetched_at": "2026-12-14T06:35:08.181Z"
+   "quoted_at": "2026-12-14T09:07:26.0116394+00:00",
+   "fetched_at": "2026-12-14T09:07:26.747Z"
   },
   "6198494": {
    "vin": "WBA82GE0807X06622",
@@ -2961,8 +4137,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:35:14.5387199+00:00",
-   "fetched_at": "2026-12-14T06:35:16.585Z"
+   "quoted_at": "2026-12-14T09:07:32.438908+00:00",
+   "fetched_at": "2026-12-14T09:07:34.820Z"
   },
   "6198498": {
    "vin": "WBA82GE0807X17023",
@@ -2982,8 +4158,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:35:47.5628367+00:00",
-   "fetched_at": "2026-12-14T06:35:49.707Z"
+   "quoted_at": "2026-12-14T09:08:04.527665+00:00",
+   "fetched_at": "2026-12-14T09:08:07.880Z"
   },
   "6198500": {
    "vin": "WBA82GE0807X15367",
@@ -3003,8 +4179,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:36:21.65257+00:00",
-   "fetched_at": "2026-12-14T06:36:23.815Z"
+   "quoted_at": "2026-12-14T09:08:38.2666257+00:00",
+   "fetched_at": "2026-12-14T09:08:40.634Z"
   },
   "6198503": {
    "vin": "WBA82GE0907X16785",
@@ -3024,8 +4200,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:36:13.6265189+00:00",
-   "fetched_at": "2026-12-14T06:36:15.567Z"
+   "quoted_at": "2026-12-14T09:08:29.9536996+00:00",
+   "fetched_at": "2026-12-14T09:08:32.201Z"
   },
   "6198505": {
    "vin": "WBA82GE0207X16871",
@@ -3045,8 +4221,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:36:04.2847787+00:00",
-   "fetched_at": "2026-12-14T06:36:06.547Z"
+   "quoted_at": "2026-12-14T09:08:21.6345983+00:00",
+   "fetched_at": "2026-12-14T09:08:24.007Z"
   },
   "6198506": {
    "vin": "WBA82GE0507X13706",
@@ -3066,8 +4242,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:35:22.7976461+00:00",
-   "fetched_at": "2026-12-14T06:35:24.951Z"
+   "quoted_at": "2026-12-14T09:07:40.6229388+00:00",
+   "fetched_at": "2026-12-14T09:07:42.886Z"
   },
   "6198513": {
    "vin": "WBA82GE0107X08969",
@@ -3087,8 +4263,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:35:39.4856783+00:00",
-   "fetched_at": "2026-12-14T06:35:41.524Z"
+   "quoted_at": "2026-12-14T09:07:56.4724027+00:00",
+   "fetched_at": "2026-12-14T09:07:58.862Z"
   },
   "6198529": {
    "vin": "WBA50FF0508G81029",
@@ -3108,8 +4284,8 @@
    "excess_pence": 10.8,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:39:42.5730651+00:00",
-   "fetched_at": "2026-12-14T06:39:44.741Z"
+   "quoted_at": "2026-12-14T09:11:56.2672617+00:00",
+   "fetched_at": "2026-12-14T09:11:58.642Z"
   },
   "6198530": {
    "vin": "WBA50FF0108G81013",
@@ -3129,8 +4305,8 @@
    "excess_pence": 10.8,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:39:51.1765378+00:00",
-   "fetched_at": "2026-12-14T06:39:53.291Z"
+   "quoted_at": "2026-12-14T09:12:04.426154+00:00",
+   "fetched_at": "2026-12-14T09:12:06.870Z"
   },
   "6198547": {
    "vin": "WBA12CM0008G72233",
@@ -3150,8 +4326,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:45:35.4647465+00:00",
-   "fetched_at": "2026-12-14T06:45:37.577Z"
+   "quoted_at": "2026-12-14T09:17:39.4651098+00:00",
+   "fetched_at": "2026-12-14T09:17:41.812Z"
   },
   "6198548": {
    "vin": "WBA12CM0908G74224",
@@ -3171,8 +4347,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:45:27.1354364+00:00",
-   "fetched_at": "2026-12-14T06:45:29.261Z"
+   "quoted_at": "2026-12-14T09:17:30.8274575+00:00",
+   "fetched_at": "2026-12-14T09:17:33.106Z"
   },
   "6198559": {
    "vin": "WBA32GH0407X19616",
@@ -3192,8 +4368,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:38:02.5231994+00:00",
-   "fetched_at": "2026-12-14T06:38:04.895Z"
+   "quoted_at": "2026-12-14T09:10:18.2540036+00:00",
+   "fetched_at": "2026-12-14T09:10:20.582Z"
   },
   "6198561": {
    "vin": "WBA32GH0107X17502",
@@ -3213,8 +4389,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:38:27.7165528+00:00",
-   "fetched_at": "2026-12-14T06:38:29.851Z"
+   "quoted_at": "2026-12-14T09:10:42.6009851+00:00",
+   "fetched_at": "2026-12-14T09:10:44.854Z"
   },
   "6198579": {
    "vin": "WBA22EF0905815854",
@@ -3234,8 +4410,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:45:10.441285+00:00",
-   "fetched_at": "2026-12-14T06:45:12.462Z"
+   "quoted_at": "2026-12-14T09:17:14.8035028+00:00",
+   "fetched_at": "2026-12-14T09:17:17.152Z"
   },
   "6198581": {
    "vin": "WBA22EF0005820716",
@@ -3255,8 +4431,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:45:01.7799343+00:00",
-   "fetched_at": "2026-12-14T06:45:03.996Z"
+   "quoted_at": "2026-12-14T09:17:05.6731608+00:00",
+   "fetched_at": "2026-12-14T09:17:09.088Z"
   },
   "6198585": {
    "vin": "WBA12EG0205798597",
@@ -3276,8 +4452,8 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:44:45.6914876+00:00",
-   "fetched_at": "2026-12-14T06:44:47.803Z"
+   "quoted_at": "2026-12-14T09:16:49.8314935+00:00",
+   "fetched_at": "2026-12-14T09:16:52.207Z"
   },
   "6198587": {
    "vin": "WBA12EG0405801774",
@@ -3297,8 +4473,8 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:44:53.8804+00:00",
-   "fetched_at": "2026-12-14T06:44:56.028Z"
+   "quoted_at": "2026-12-14T09:16:58.0815977+00:00",
+   "fetched_at": "2026-12-14T09:17:00.435Z"
   },
   "6198593": {
    "vin": "WBA32EE0705820072",
@@ -3318,8 +4494,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:42:30.6123952+00:00",
-   "fetched_at": "2026-12-14T06:42:32.776Z"
+   "quoted_at": "2026-12-14T09:14:38.6673668+00:00",
+   "fetched_at": "2026-12-14T09:14:40.936Z"
   },
   "6198906": {
    "vin": "WBA82GE0707X10063",
@@ -3339,8 +4515,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:21:47.8445384+00:00",
-   "fetched_at": "2026-12-14T06:21:49.784Z"
+   "quoted_at": "2026-12-14T08:51:33.2911243+00:00",
+   "fetched_at": "2026-12-14T08:51:36.633Z"
   },
   "6198910": {
    "vin": "WBA82GE0907X12655",
@@ -3360,8 +4536,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:22:44.0308246+00:00",
-   "fetched_at": "2026-12-14T06:22:46.165Z"
+   "quoted_at": "2026-12-14T08:52:19.2734924+00:00",
+   "fetched_at": "2026-12-14T08:52:21.623Z"
   },
   "6198911": {
    "vin": "WBA82GE0107X12827",
@@ -3381,8 +4557,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:37:11.7624068+00:00",
-   "fetched_at": "2026-12-14T06:37:13.936Z"
+   "quoted_at": "2026-12-14T09:09:29.7462377+00:00",
+   "fetched_at": "2026-12-14T09:09:32.078Z"
   },
   "6198913": {
    "vin": "WBA82GE0707X15831",
@@ -3402,8 +4578,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:25:32.4803795+00:00",
-   "fetched_at": "2026-12-14T06:25:34.638Z"
+   "quoted_at": "2026-12-14T08:55:02.5676238+00:00",
+   "fetched_at": "2026-12-14T08:55:05.918Z"
   },
   "6198914": {
    "vin": "WBA82GE0707W97041",
@@ -3423,8 +4599,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:20:03.6057174+00:00",
-   "fetched_at": "2026-12-14T06:20:06.038Z"
+   "quoted_at": "2026-12-14T08:50:04.0766775+00:00",
+   "fetched_at": "2026-12-14T08:50:06.525Z"
   },
   "6198916": {
    "vin": "WBA82GE0507X09056",
@@ -3444,8 +4620,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:23:09.1033425+00:00",
-   "fetched_at": "2026-12-14T06:23:11.166Z"
+   "quoted_at": "2026-12-14T08:52:43.217837+00:00",
+   "fetched_at": "2026-12-14T08:52:45.593Z"
   },
   "6198919": {
    "vin": "WBA82GE0907X16740",
@@ -3465,8 +4641,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:23:00.482839+00:00",
-   "fetched_at": "2026-12-14T06:23:02.881Z"
+   "quoted_at": "2026-12-14T08:52:35.1445166+00:00",
+   "fetched_at": "2026-12-14T08:52:37.538Z"
   },
   "6198920": {
    "vin": "WBA82GE0X07X13751",
@@ -3486,8 +4662,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:24:33.6004891+00:00",
-   "fetched_at": "2026-12-14T06:24:35.743Z"
+   "quoted_at": "2026-12-14T08:54:03.6433589+00:00",
+   "fetched_at": "2026-12-14T08:54:06.068Z"
   },
   "6198921": {
    "vin": "WBA82GE0107X13900",
@@ -3507,8 +4683,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:24:25.2219766+00:00",
-   "fetched_at": "2026-12-14T06:24:27.278Z"
+   "quoted_at": "2026-12-14T08:53:55.6961047+00:00",
+   "fetched_at": "2026-12-14T08:53:58.074Z"
   },
   "6198923": {
    "vin": "WBA82GE0507X12913",
@@ -3528,8 +4704,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:22:17.9742631+00:00",
-   "fetched_at": "2026-12-14T06:22:20.000Z"
+   "quoted_at": "2026-12-14T08:51:50.4480283+00:00",
+   "fetched_at": "2026-12-14T08:51:52.764Z"
   },
   "6198924": {
    "vin": "WBA82GE0807X11402",
@@ -3549,8 +4725,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:24:41.9961401+00:00",
-   "fetched_at": "2026-12-14T06:24:44.127Z"
+   "quoted_at": "2026-12-14T08:54:11.7041366+00:00",
+   "fetched_at": "2026-12-14T08:54:14.078Z"
   },
   "6198925": {
    "vin": "WBA82GE0007X13760",
@@ -3570,8 +4746,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T01:35:44.6410368+00:00",
-   "fetched_at": "2026-12-14T01:35:46.745Z"
+   "quoted_at": "2026-12-14T08:51:42.5380519+00:00",
+   "fetched_at": "2026-12-14T08:51:44.790Z"
   },
   "6198926": {
    "vin": "WBA82GE0307X13655",
@@ -3591,8 +4767,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:21:39.4288222+00:00",
-   "fetched_at": "2026-12-14T06:21:41.467Z"
+   "quoted_at": "2026-12-14T08:51:25.2442646+00:00",
+   "fetched_at": "2026-12-14T08:51:27.625Z"
   },
   "6198927": {
    "vin": "WBA82GE0507X15875",
@@ -3612,8 +4788,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:22:35.6274252+00:00",
-   "fetched_at": "2026-12-14T06:22:37.791Z"
+   "quoted_at": "2026-12-14T08:52:07.8876214+00:00",
+   "fetched_at": "2026-12-14T08:52:11.043Z"
   },
   "6198937": {
    "vin": "WBA32GH0307X17193",
@@ -3633,8 +4809,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:23:59.49561+00:00",
-   "fetched_at": "2026-12-14T06:24:01.562Z"
+   "quoted_at": "2026-12-14T08:53:31.5631669+00:00",
+   "fetched_at": "2026-12-14T08:53:33.817Z"
   },
   "6198938": {
    "vin": "WBA32GH0507X15509",
@@ -3654,8 +4830,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:24:07.8688184+00:00",
-   "fetched_at": "2026-12-14T06:24:09.986Z"
+   "quoted_at": "2026-12-14T08:53:39.5806083+00:00",
+   "fetched_at": "2026-12-14T08:53:41.943Z"
   },
   "6198947": {
    "vin": "WBA12CM0908G75079",
@@ -3675,8 +4851,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:29:02.8786195+00:00",
-   "fetched_at": "2026-12-14T06:29:05.279Z"
+   "quoted_at": "2026-12-14T08:58:28.0653558+00:00",
+   "fetched_at": "2026-12-14T08:58:30.037Z"
   },
   "6198961": {
    "vin": "WBA22FY080FX69379",
@@ -3696,8 +4872,29 @@
    "excess_pence": 11.85,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:27:22.8165933+00:00",
-   "fetched_at": "2026-12-14T06:27:24.820Z"
+   "quoted_at": "2026-12-14T08:56:49.2303092+00:00",
+   "fetched_at": "2026-12-14T08:56:51.600Z"
+  },
+  "6198967": {
+   "vin": "WBS32HK010CY99364",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 981.51,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 84654.98,
+   "deposit": 10000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 74654.98,
+   "final_payment": 34828.36,
+   "total_payable": 90959.33,
+   "charge_for_credit": 6304.35,
+   "annual_mileage": 10000,
+   "excess_pence": 20.85,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:04:08.7704809+00:00",
+   "fetched_at": "2026-12-14T09:04:11.139Z"
   },
   "6199021": {
    "vin": "WBA12EG0705798028",
@@ -3717,8 +4914,8 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:26:15.4433368+00:00",
-   "fetched_at": "2026-12-14T06:26:17.657Z"
+   "quoted_at": "2026-12-14T08:55:43.6703552+00:00",
+   "fetched_at": "2026-12-14T08:55:46.037Z"
   },
   "6199022": {
    "vin": "WBA12EG0105802509",
@@ -3738,8 +4935,8 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T01:40:05.2801604+00:00",
-   "fetched_at": "2026-12-14T01:40:07.402Z"
+   "quoted_at": "2026-12-14T08:55:27.6846983+00:00",
+   "fetched_at": "2026-12-14T08:55:30.062Z"
   },
   "6199030": {
    "vin": "WBA22EF0005836091",
@@ -3759,8 +4956,8 @@
    "excess_pence": 13.35,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:28:37.9857922+00:00",
-   "fetched_at": "2026-12-14T06:28:40.051Z"
+   "quoted_at": "2026-12-14T08:58:02.294008+00:00",
+   "fetched_at": "2026-12-14T08:58:05.651Z"
   },
   "6199035": {
    "vin": "WBA22EF0905819404",
@@ -3780,8 +4977,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:27:47.6247797+00:00",
-   "fetched_at": "2026-12-14T06:27:49.752Z"
+   "quoted_at": "2026-12-14T08:57:14.0838469+00:00",
+   "fetched_at": "2026-12-14T08:57:16.448Z"
   },
   "6199036": {
    "vin": "WBA12EF0905827451",
@@ -3801,8 +4998,8 @@
    "excess_pence": 15.9,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:31:34.0296071+00:00",
-   "fetched_at": "2026-12-14T06:31:36.194Z"
+   "quoted_at": "2026-12-14T09:00:23.1219131+00:00",
+   "fetched_at": "2026-12-14T09:00:25.394Z"
   },
   "6199838": {
    "vin": "WBA16GR090N460725",
@@ -3822,8 +5019,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:31:50.9155367+00:00",
-   "fetched_at": "2026-12-14T06:31:53.076Z"
+   "quoted_at": "2026-12-14T09:00:39.182945+00:00",
+   "fetched_at": "2026-12-14T09:00:41.547Z"
   },
   "6199840": {
    "vin": "WBA16GR070N461999",
@@ -3843,8 +5040,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:31:42.4002663+00:00",
-   "fetched_at": "2026-12-14T06:31:44.560Z"
+   "quoted_at": "2026-12-14T09:00:31.2725762+00:00",
+   "fetched_at": "2026-12-14T09:00:33.486Z"
   },
   "6199841": {
    "vin": "WBA16GR000N461150",
@@ -3864,8 +5061,29 @@
    "excess_pence": 15.6,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T01:47:01.5791894+00:00",
-   "fetched_at": "2026-12-14T01:47:03.752Z"
+   "quoted_at": "2026-12-14T09:02:16.6452448+00:00",
+   "fetched_at": "2026-12-14T09:02:19.015Z"
+  },
+  "6199843": {
+   "vin": "WBA36GP040N476892",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 835.95,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 60195,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 55695,
+   "final_payment": 24142.5,
+   "total_payable": 67932.15,
+   "charge_for_credit": 7737.15,
+   "annual_mileage": 10000,
+   "excess_pence": 15.6,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:02:56.7166831+00:00",
+   "fetched_at": "2026-12-14T09:02:59.071Z"
   },
   "6199849": {
    "vin": "WBA66GP090N453072",
@@ -3885,8 +5103,29 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:32:42.6859474+00:00",
-   "fetched_at": "2026-12-14T06:32:44.842Z"
+   "quoted_at": "2026-12-14T09:01:28.2362229+00:00",
+   "fetched_at": "2026-12-14T09:01:30.600Z"
+  },
+  "6199853": {
+   "vin": "WBA72GP0X09597707",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 830.38,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 69355,
+   "deposit": 9500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 59855,
+   "final_payment": 29468.34,
+   "total_payable": 77996.2,
+   "charge_for_credit": 8641.2,
+   "annual_mileage": 10000,
+   "excess_pence": 18.15,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:02:40.5685371+00:00",
+   "fetched_at": "2026-12-14T09:02:42.948Z"
   },
   "6199863": {
    "vin": "WBA60FT0808G97539",
@@ -3906,8 +5145,29 @@
    "excess_pence": 14.85,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:31:59.3719424+00:00",
-   "fetched_at": "2026-12-14T06:32:01.411Z"
+   "quoted_at": "2026-12-14T09:00:47.1924699+00:00",
+   "fetched_at": "2026-12-14T09:00:49.468Z"
+  },
+  "6200773": {
+   "vin": "WBS22DM0408G92846",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 998.75,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 74845,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 70345,
+   "final_payment": 29137.5,
+   "total_payable": 80578.75,
+   "charge_for_credit": 5733.75,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:04:24.6981813+00:00",
+   "fetched_at": "2026-12-14T09:04:27.021Z"
   },
   "6200830": {
    "vin": "WBA82GE0807X17538",
@@ -3927,8 +5187,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:20:30.7258381+00:00",
-   "fetched_at": "2026-12-14T06:20:32.655Z"
+   "quoted_at": "2026-12-14T08:50:20.1533137+00:00",
+   "fetched_at": "2026-12-14T08:50:22.509Z"
   },
   "6200835": {
    "vin": "WBA82GE0707X17661",
@@ -3948,8 +5208,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:19:47.0556767+00:00",
-   "fetched_at": "2026-12-14T06:19:48.906Z"
+   "quoted_at": "2026-12-14T08:49:48.0535514+00:00",
+   "fetched_at": "2026-12-14T08:49:50.408Z"
   },
   "6200864": {
    "vin": "WBA22GE0907W95149",
@@ -3969,8 +5229,8 @@
    "excess_pence": 11.55,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:30:43.7286093+00:00",
-   "fetched_at": "2026-12-14T06:30:45.862Z"
+   "quoted_at": "2026-12-14T08:59:33.5773256+00:00",
+   "fetched_at": "2026-12-14T08:59:35.838Z"
   },
   "6200923": {
    "vin": "WBA32GG0507W70105",
@@ -3990,8 +5250,8 @@
    "excess_pence": 12.15,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:13:28.4286455+00:00",
-   "fetched_at": "2026-12-14T06:13:30.527Z"
+   "quoted_at": "2026-12-14T08:44:14.6144995+00:00",
+   "fetched_at": "2026-12-14T08:44:16.970Z"
   },
   "6200940": {
    "vin": "WBA32EE0805823353",
@@ -4032,8 +5292,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:40:50.6605427+00:00",
-   "fetched_at": "2026-12-14T06:40:52.822Z"
+   "quoted_at": "2026-12-14T09:12:59.7727231+00:00",
+   "fetched_at": "2026-12-14T09:13:02.133Z"
   },
   "6200953": {
    "vin": "WBA22EF0705820938",
@@ -4053,8 +5313,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:41:23.9184652+00:00",
-   "fetched_at": "2026-12-14T06:41:26.070Z"
+   "quoted_at": "2026-12-14T09:13:32.7767452+00:00",
+   "fetched_at": "2026-12-14T09:13:35.136Z"
   },
   "6200989": {
    "vin": "WBA66GP020N459828",
@@ -4074,8 +5334,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:15:10.462652+00:00",
-   "fetched_at": "2026-12-14T06:15:12.617Z"
+   "quoted_at": "2026-12-14T08:45:52.1358203+00:00",
+   "fetched_at": "2026-12-14T08:45:54.523Z"
   },
   "6200991": {
    "vin": "WBA66GP030N459613",
@@ -4095,8 +5355,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:15:01.8070983+00:00",
-   "fetched_at": "2026-12-14T06:15:04.184Z"
+   "quoted_at": "2026-12-14T08:45:44.2718279+00:00",
+   "fetched_at": "2026-12-14T08:45:46.518Z"
   },
   "6200993": {
    "vin": "WBA66GP080N452642",
@@ -4116,8 +5376,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:15:18.9536337+00:00",
-   "fetched_at": "2026-12-14T06:15:21.117Z"
+   "quoted_at": "2026-12-14T08:46:00.506826+00:00",
+   "fetched_at": "2026-12-14T08:46:02.489Z"
   },
   "6200995": {
    "vin": "WBA66GP0X0N453162",
@@ -4137,8 +5397,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:15:36.2426521+00:00",
-   "fetched_at": "2026-12-14T06:15:38.399Z"
+   "quoted_at": "2026-12-14T08:46:17.2561719+00:00",
+   "fetched_at": "2026-12-14T08:46:19.616Z"
   },
   "6201007": {
    "vin": "WBA16GR020N446830",
@@ -4158,8 +5418,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:13:11.2219778+00:00",
-   "fetched_at": "2026-12-14T06:13:13.254Z"
+   "quoted_at": "2026-12-14T08:43:57.6282809+00:00",
+   "fetched_at": "2026-12-14T08:44:00.008Z"
   },
   "6201010": {
    "vin": "WBA16GR080N455564",
@@ -4179,8 +5439,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:14:27.3861727+00:00",
-   "fetched_at": "2026-12-14T06:14:29.535Z"
+   "quoted_at": "2026-12-14T08:45:11.8666976+00:00",
+   "fetched_at": "2026-12-14T08:45:14.247Z"
   },
   "6201012": {
    "vin": "WBA16GR060N461735",
@@ -4200,8 +5460,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:14:35.7951417+00:00",
-   "fetched_at": "2026-12-14T06:14:37.950Z"
+   "quoted_at": "2026-12-14T08:45:19.963909+00:00",
+   "fetched_at": "2026-12-14T08:45:22.341Z"
   },
   "6201013": {
    "vin": "WBA16GR060N461783",
@@ -4221,8 +5481,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:14:19.0534724+00:00",
-   "fetched_at": "2026-12-14T06:14:21.218Z"
+   "quoted_at": "2026-12-14T08:45:02.8715934+00:00",
+   "fetched_at": "2026-12-14T08:45:06.233Z"
   },
   "6201015": {
    "vin": "WBA16GR0X0N460913",
@@ -4242,8 +5502,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:14:44.9767365+00:00",
-   "fetched_at": "2026-12-14T06:14:47.133Z"
+   "quoted_at": "2026-12-14T08:45:28.0705365+00:00",
+   "fetched_at": "2026-12-14T08:45:30.422Z"
   },
   "6201019": {
    "vin": "WBA36GP090N450689",
@@ -4263,8 +5523,29 @@
    "excess_pence": 15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:14:10.5518943+00:00",
-   "fetched_at": "2026-12-14T06:14:12.716Z"
+   "quoted_at": "2026-12-14T08:44:54.9082487+00:00",
+   "fetched_at": "2026-12-14T08:44:57.278Z"
+  },
+  "6201023": {
+   "vin": "WBA36GP0X0N477318",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 783.54,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 57170.01,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 52670.01,
+   "final_payment": 23194.38,
+   "total_payable": 64520.76,
+   "charge_for_credit": 7350.75,
+   "annual_mileage": 10000,
+   "excess_pence": 15,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:19:58.2532047+00:00",
+   "fetched_at": "2026-12-14T09:20:00.573Z"
   },
   "6201024": {
    "vin": "WBA36GP090N475818",
@@ -4284,8 +5565,8 @@
    "excess_pence": 15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:32:17.4333878+00:00",
-   "fetched_at": "2026-12-14T06:32:19.608Z"
+   "quoted_at": "2026-12-14T09:01:03.4295379+00:00",
+   "fetched_at": "2026-12-14T09:01:06.786Z"
   },
   "6201031": {
    "vin": "WBA72GP0409579249",
@@ -4305,8 +5586,8 @@
    "excess_pence": 18.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:18:03.8215658+00:00",
-   "fetched_at": "2026-12-14T06:18:06.211Z"
+   "quoted_at": "2026-12-14T08:48:10.0972572+00:00",
+   "fetched_at": "2026-12-14T08:48:13.436Z"
   },
   "6201036": {
    "vin": "WBA22EN0909575862",
@@ -4326,8 +5607,8 @@
    "excess_pence": 20.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:18:12.5500227+00:00",
-   "fetched_at": "2026-12-14T06:18:14.694Z"
+   "quoted_at": "2026-12-14T08:48:18.9477527+00:00",
+   "fetched_at": "2026-12-14T08:48:21.289Z"
   },
   "6201165": {
    "vin": "WBA66GP050N460617",
@@ -4347,8 +5628,71 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:32:51.3902754+00:00",
-   "fetched_at": "2026-12-14T06:32:53.557Z"
+   "quoted_at": "2026-12-14T09:01:36.305834+00:00",
+   "fetched_at": "2026-12-14T09:01:38.667Z"
+  },
+  "6202371": {
+   "vin": "WBA66GP010N457259",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 786.38,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 61765,
+   "deposit": 8000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 53765,
+   "final_payment": 24372.83,
+   "total_payable": 69332.69,
+   "charge_for_credit": 7567.69,
+   "annual_mileage": 10000,
+   "excess_pence": 15.45,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:20:06.0831439+00:00",
+   "fetched_at": "2026-12-14T09:20:09.491Z"
+  },
+  "6202468": {
+   "vin": "WBS32HJ080FX34959",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1136.52,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 88186,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 83686,
+   "final_payment": 37235.23,
+   "total_payable": 95151.67,
+   "charge_for_credit": 6965.67,
+   "annual_mileage": 10000,
+   "excess_pence": 22.35,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:24:51.4314225+00:00",
+   "fetched_at": "2026-12-14T09:24:53.796Z"
+  },
+  "6202985": {
+   "vin": "WBA36GP010N453523",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 773.6,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 56745.01,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 52245.01,
+   "final_payment": 23194.38,
+   "total_payable": 64053.58,
+   "charge_for_credit": 7308.57,
+   "annual_mileage": 10000,
+   "excess_pence": 15,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:19:25.9443867+00:00",
+   "fetched_at": "2026-12-14T09:19:28.289Z"
   },
   "6203162": {
    "vin": "WBA82GE0X07X04080",
@@ -4368,8 +5712,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:20:39.1070168+00:00",
-   "fetched_at": "2026-12-14T06:20:41.071Z"
+   "quoted_at": "2026-12-14T08:50:28.2288754+00:00",
+   "fetched_at": "2026-12-14T08:50:30.510Z"
   },
   "6203428": {
    "vin": "WBS22DM0X08G84234",
@@ -4389,8 +5733,29 @@
    "excess_pence": 15.15,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:17:55.5567482+00:00",
-   "fetched_at": "2026-12-14T06:17:57.723Z"
+   "quoted_at": "2026-12-14T08:48:01.1344718+00:00",
+   "fetched_at": "2026-12-14T08:48:04.499Z"
+  },
+  "6203619": {
+   "vin": "WBS22DM0908H07440",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 963.74,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 73289.99,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 68789.99,
+   "final_payment": 29137.5,
+   "total_payable": 78933.28,
+   "charge_for_credit": 5643.29,
+   "annual_mileage": 10000,
+   "excess_pence": 15.15,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:23:06.1733232+00:00",
+   "fetched_at": "2026-12-14T09:23:07.932Z"
   },
   "6205298": {
    "vin": "WBS32HJ000FX60178",
@@ -4410,8 +5775,8 @@
    "excess_pence": 22.35,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:18:46.1502529+00:00",
-   "fetched_at": "2026-12-14T06:18:48.292Z"
+   "quoted_at": "2026-12-14T08:48:51.0370425+00:00",
+   "fetched_at": "2026-12-14T08:48:53.292Z"
   },
   "6206639": {
    "vin": "WBS22DM0908G82832",
@@ -4431,8 +5796,71 @@
    "excess_pence": 15.15,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:17:30.1393146+00:00",
-   "fetched_at": "2026-12-14T06:17:32.268Z"
+   "quoted_at": "2026-12-14T08:47:37.4958015+00:00",
+   "fetched_at": "2026-12-14T08:47:39.507Z"
+  },
+  "6206971": {
+   "vin": "WBA52JB010FX58099",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 900.78,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 59680.01,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 55180.01,
+   "final_payment": 23541.25,
+   "total_payable": 70377.91,
+   "charge_for_credit": 10697.9,
+   "annual_mileage": 10000,
+   "excess_pence": 15.3,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:22:40.8729711+00:00",
+   "fetched_at": "2026-12-14T09:22:43.229Z"
+  },
+  "6207006": {
+   "vin": "WBA52JB000FX57218",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 957.39,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 62195,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 57695,
+   "final_payment": 23776.66,
+   "total_payable": 73273.99,
+   "charge_for_credit": 11078.99,
+   "annual_mileage": 10000,
+   "excess_pence": 15.3,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:03:37.1440687+00:00",
+   "fetched_at": "2026-12-14T09:03:39.479Z"
+  },
+  "6207007": {
+   "vin": "WBA52JB000FX65500",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 944.05,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 61645,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 57145,
+   "final_payment": 23776.66,
+   "total_payable": 72647.01,
+   "charge_for_credit": 11002.01,
+   "annual_mileage": 10000,
+   "excess_pence": 15.3,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:03:29.6533861+00:00",
+   "fetched_at": "2026-12-14T09:03:31.923Z"
   },
   "6207134": {
    "vin": "WBA52JB090FX57976",
@@ -4452,8 +5880,8 @@
    "excess_pence": 15.3,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:54:50.8973522+00:00",
-   "fetched_at": "2026-12-14T06:54:53.039Z"
+   "quoted_at": "2026-12-14T09:35:18.0864506+00:00",
+   "fetched_at": "2026-12-14T09:35:20.470Z"
   },
   "6207135": {
    "vin": "WBA52JB000FX62404",
@@ -4473,8 +5901,8 @@
    "excess_pence": 15.3,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:17:12.8408061+00:00",
-   "fetched_at": "2026-12-14T06:17:15.002Z"
+   "quoted_at": "2026-12-14T08:47:21.1600769+00:00",
+   "fetched_at": "2026-12-14T08:47:23.530Z"
   },
   "6207190": {
    "vin": "WBA52JB010FX63142",
@@ -4494,8 +5922,29 @@
    "excess_pence": 15.3,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:55:06.7963211+00:00",
-   "fetched_at": "2026-12-14T06:55:08.804Z"
+   "quoted_at": "2026-12-14T09:35:33.3782445+00:00",
+   "fetched_at": "2026-12-14T09:35:35.719Z"
+  },
+  "6207226": {
+   "vin": "WBA52JB040FX56993",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 888.66,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 59180,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 54680,
+   "final_payment": 23541.25,
+   "total_payable": 69808.27,
+   "charge_for_credit": 10628.27,
+   "annual_mileage": 10000,
+   "excess_pence": 15.3,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:22:08.7837731+00:00",
+   "fetched_at": "2026-12-14T09:22:11.118Z"
   },
   "6207261": {
    "vin": "WBA52JB060FX66313",
@@ -4515,8 +5964,50 @@
    "excess_pence": 15.3,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:17:03.2830114+00:00",
-   "fetched_at": "2026-12-14T06:17:05.554Z"
+   "quoted_at": "2026-12-14T08:47:13.1416382+00:00",
+   "fetched_at": "2026-12-14T08:47:15.509Z"
+  },
+  "6207262": {
+   "vin": "WBA52JB0X0FX65312",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 986.47,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 63575,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 59075,
+   "final_payment": 24012.08,
+   "total_payable": 74876.17,
+   "charge_for_credit": 11301.17,
+   "annual_mileage": 10000,
+   "excess_pence": 15.3,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:04:16.6495022+00:00",
+   "fetched_at": "2026-12-14T09:04:18.955Z"
+  },
+  "6207300": {
+   "vin": "WBA52JB000FX66288",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 966.6,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 62575,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 58075,
+   "final_payment": 23776.66,
+   "total_payable": 73706.86,
+   "charge_for_credit": 11131.86,
+   "annual_mileage": 10000,
+   "excess_pence": 15.3,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:03:44.6587678+00:00",
+   "fetched_at": "2026-12-14T09:03:47.024Z"
   },
   "6207317": {
    "vin": "WBA52JB060FX56378",
@@ -4536,8 +6027,8 @@
    "excess_pence": 15.3,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:54:58.8923016+00:00",
-   "fetched_at": "2026-12-14T06:55:00.937Z"
+   "quoted_at": "2026-12-14T09:35:25.8086372+00:00",
+   "fetched_at": "2026-12-14T09:35:28.092Z"
   },
   "6207750": {
    "vin": "WBA82GE0607X34094",
@@ -4557,8 +6048,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:48:15.5252986+00:00",
-   "fetched_at": "2026-12-14T06:48:17.694Z"
+   "quoted_at": "2026-12-14T09:28:39.7184652+00:00",
+   "fetched_at": "2026-12-14T09:28:42.100Z"
   },
   "6209369": {
    "vin": "WBA12CM0408G81226",
@@ -4578,8 +6069,8 @@
    "excess_pence": 11.25,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:28:12.8824515+00:00",
-   "fetched_at": "2026-12-14T06:28:15.036Z"
+   "quoted_at": "2026-12-14T08:57:38.2448345+00:00",
+   "fetched_at": "2026-12-14T08:57:40.636Z"
   },
   "6210650": {
    "vin": "WBA36GP0X0N475018",
@@ -4599,8 +6090,29 @@
    "excess_pence": 15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:15:44.5706909+00:00",
-   "fetched_at": "2026-12-14T06:15:46.744Z"
+   "quoted_at": "2026-12-14T08:46:25.3985532+00:00",
+   "fetched_at": "2026-12-14T08:46:27.760Z"
+  },
+  "6211745": {
+   "vin": "WBA36GP080N460436",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 857.77,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 60920.01,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 56420.01,
+   "final_payment": 23890.21,
+   "total_payable": 68705.4,
+   "charge_for_credit": 7785.39,
+   "annual_mileage": 10000,
+   "excess_pence": 15,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:21:28.8255133+00:00",
+   "fetched_at": "2026-12-14T09:21:31.109Z"
   },
   "6211897": {
    "vin": "WBA66GP050N458396",
@@ -4620,8 +6132,8 @@
    "excess_pence": 15.45,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:33:08.2228574+00:00",
-   "fetched_at": "2026-12-14T06:33:10.389Z"
+   "quoted_at": "2026-12-14T09:01:52.4780825+00:00",
+   "fetched_at": "2026-12-14T09:01:54.833Z"
   },
   "6212231": {
    "vin": "WBA22EF0805818549",
@@ -4641,8 +6153,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:40:35.1840355+00:00",
-   "fetched_at": "2026-12-14T06:40:36.556Z"
+   "quoted_at": "2026-12-14T09:12:44.1268091+00:00",
+   "fetched_at": "2026-12-14T09:12:46.473Z"
   },
   "6212714": {
    "vin": "WBA82GE0607X04223",
@@ -4662,8 +6174,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:22:26.3972482+00:00",
-   "fetched_at": "2026-12-14T06:22:28.516Z"
+   "quoted_at": "2026-12-14T08:51:58.5370364+00:00",
+   "fetched_at": "2026-12-14T08:52:01.881Z"
   },
   "6213115": {
    "vin": "WBA22EF0905890781",
@@ -4683,8 +6195,50 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:29:53.7899548+00:00",
-   "fetched_at": "2026-12-14T06:29:55.998Z"
+   "quoted_at": "2026-12-14T08:58:43.987902+00:00",
+   "fetched_at": "2026-12-14T08:58:46.385Z"
+  },
+  "6213138": {
+   "vin": "WBS42DM0908G92902",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 927.68,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 72225,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 67725,
+   "final_payment": 29738.75,
+   "total_payable": 77839.71,
+   "charge_for_credit": 5614.71,
+   "annual_mileage": 10000,
+   "excess_pence": 15.45,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:03:21.9013964+00:00",
+   "fetched_at": "2026-12-14T09:03:24.246Z"
+  },
+  "6213649": {
+   "vin": "WBS22GB040FX72371",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1307.41,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 94875,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 90375,
+   "final_payment": 36225.54,
+   "total_payable": 102173.81,
+   "charge_for_credit": 7298.81,
+   "annual_mileage": 10000,
+   "excess_pence": 20.85,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:05:15.3081756+00:00",
+   "fetched_at": "2026-12-14T09:05:17.641Z"
   },
   "6219582": {
    "vin": "WBA32EE0405826539",
@@ -4704,8 +6258,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:40:59.0596843+00:00",
-   "fetched_at": "2026-12-14T06:41:01.155Z"
+   "quoted_at": "2026-12-14T09:13:07.9571839+00:00",
+   "fetched_at": "2026-12-14T09:13:10.320Z"
   },
   "6219845": {
    "vin": "WBA22EF0405884743",
@@ -4725,8 +6279,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:51:12.5281064+00:00",
-   "fetched_at": "2026-12-14T06:51:14.647Z"
+   "quoted_at": "2026-12-14T09:31:31.8796868+00:00",
+   "fetched_at": "2026-12-14T09:31:34.041Z"
   },
   "6219879": {
    "vin": "WBA22EF0005887168",
@@ -4746,8 +6300,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:41:40.4969927+00:00",
-   "fetched_at": "2026-12-14T06:41:42.636Z"
+   "quoted_at": "2026-12-14T09:13:48.9428286+00:00",
+   "fetched_at": "2026-12-14T09:13:51.305Z"
   },
   "6220165": {
    "vin": "WBA60FT0708G92509",
@@ -4767,8 +6321,8 @@
    "excess_pence": 14.1,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:53:18.4272622+00:00",
-   "fetched_at": "2026-12-14T06:53:20.575Z"
+   "quoted_at": "2026-12-14T09:33:41.0527713+00:00",
+   "fetched_at": "2026-12-14T09:33:43.228Z"
   },
   "6220589": {
    "vin": "WBA22EF0105850940",
@@ -4788,8 +6342,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:41:32.366456+00:00",
-   "fetched_at": "2026-12-14T06:41:34.394Z"
+   "quoted_at": "2026-12-14T09:13:40.8818558+00:00",
+   "fetched_at": "2026-12-14T09:13:43.238Z"
   },
   "6220890": {
    "vin": "WBA22GM0705901582",
@@ -4809,8 +6363,8 @@
    "excess_pence": 12.75,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T01:57:33.1717574+00:00",
-   "fetched_at": "2026-12-14T01:57:35.361Z"
+   "quoted_at": "2026-12-14T09:12:36.4500477+00:00",
+   "fetched_at": "2026-12-14T09:12:38.807Z"
   },
   "6220910": {
    "vin": "WBA12EF0505816611",
@@ -4830,8 +6384,8 @@
    "excess_pence": 15.9,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:51:53.7457595+00:00",
-   "fetched_at": "2026-12-14T06:51:55.909Z"
+   "quoted_at": "2026-12-14T09:32:12.6430494+00:00",
+   "fetched_at": "2026-12-14T09:32:14.936Z"
   },
   "6221002": {
    "vin": "WBA22EF0305887178",
@@ -4851,8 +6405,8 @@
    "excess_pence": 12.75,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:48:32.2752279+00:00",
-   "fetched_at": "2026-12-14T06:48:34.430Z"
+   "quoted_at": "2026-12-14T09:28:55.9439161+00:00",
+   "fetched_at": "2026-12-14T09:28:58.297Z"
   },
   "6222332": {
    "vin": "WBA32JB080FX69849",
@@ -4872,8 +6426,8 @@
    "excess_pence": 13.2,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:17:21.224981+00:00",
-   "fetched_at": "2026-12-14T06:17:23.394Z"
+   "quoted_at": "2026-12-14T08:47:29.2211278+00:00",
+   "fetched_at": "2026-12-14T08:47:31.590Z"
   },
   "6222342": {
    "vin": "WBA22EF0305845500",
@@ -4893,8 +6447,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:13:36.8115004+00:00",
-   "fetched_at": "2026-12-14T06:13:38.983Z"
+   "quoted_at": "2026-12-14T08:44:22.8532341+00:00",
+   "fetched_at": "2026-12-14T08:44:25.143Z"
   },
   "6222631": {
    "vin": "WBA32GH0707X17567",
@@ -4914,8 +6468,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:23:50.8566512+00:00",
-   "fetched_at": "2026-12-14T06:23:52.979Z"
+   "quoted_at": "2026-12-14T08:53:23.4651481+00:00",
+   "fetched_at": "2026-12-14T08:53:25.814Z"
   },
   "6222993": {
    "vin": "WBA82GE0907X13613",
@@ -4935,8 +6489,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:21:30.7515615+00:00",
-   "fetched_at": "2026-12-14T06:21:32.902Z"
+   "quoted_at": "2026-12-14T08:51:17.2106839+00:00",
+   "fetched_at": "2026-12-14T08:51:19.558Z"
   },
   "6223625": {
    "vin": "WBS22GB0X0FX42095",
@@ -4956,8 +6510,8 @@
    "excess_pence": 20.85,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:56:21.8693265+00:00",
-   "fetched_at": "2026-12-14T06:56:24.018Z"
+   "quoted_at": "2026-12-14T09:36:46.6326033+00:00",
+   "fetched_at": "2026-12-14T09:36:48.999Z"
   },
   "6224039": {
    "vin": "WBA32GH0007X19726",
@@ -4977,8 +6531,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:47:50.1334714+00:00",
-   "fetched_at": "2026-12-14T06:47:52.271Z"
+   "quoted_at": "2026-12-14T09:28:15.4995021+00:00",
+   "fetched_at": "2026-12-14T09:28:17.868Z"
   },
   "6224221": {
    "vin": "WBA82GE0907X06550",
@@ -4998,8 +6552,50 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:19:55.3367921+00:00",
-   "fetched_at": "2026-12-14T06:19:57.389Z"
+   "quoted_at": "2026-12-14T08:49:56.1312744+00:00",
+   "fetched_at": "2026-12-14T08:49:58.510Z"
+  },
+  "6224407": {
+   "vin": "WBA22EN0609614682",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1285.2,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 99935,
+   "deposit": 10500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 89435,
+   "final_payment": 41729.12,
+   "total_payable": 112633.52,
+   "charge_for_credit": 12698.52,
+   "annual_mileage": 10000,
+   "excess_pence": 20.7,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:04:57.6647854+00:00",
+   "fetched_at": "2026-12-14T09:05:00.026Z"
+  },
+  "6225062": {
+   "vin": "WBY72HY060CZ18926",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1462.37,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 102835.01,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 98335.01,
+   "final_payment": 40330,
+   "total_payable": 113561.39,
+   "charge_for_credit": 10726.38,
+   "annual_mileage": 10000,
+   "excess_pence": 28.8,
+   "apr": 3.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:05:31.6388727+00:00",
+   "fetched_at": "2026-12-14T09:05:33.869Z"
   },
   "6227850": {
    "vin": "WBA22EF0305849918",
@@ -5019,8 +6615,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:30:02.0677022+00:00",
-   "fetched_at": "2026-12-14T06:30:03.814Z"
+   "quoted_at": "2026-12-14T08:58:51.9942008+00:00",
+   "fetched_at": "2026-12-14T08:58:54.371Z"
   },
   "6229282": {
    "vin": "WBA82GE0507X08005",
@@ -5040,8 +6636,29 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:20:47.9120517+00:00",
-   "fetched_at": "2026-12-14T06:20:50.069Z"
+   "quoted_at": "2026-12-14T08:50:36.1783055+00:00",
+   "fetched_at": "2026-12-14T08:50:38.538Z"
+  },
+  "6229516": {
+   "vin": "WBS32HK060CZ58781",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1330.06,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 99829.98,
+   "deposit": 10000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 89829.98,
+   "final_payment": 34486.9,
+   "total_payable": 106999.72,
+   "charge_for_credit": 7169.74,
+   "annual_mileage": 10000,
+   "excess_pence": 20.85,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:25:31.3946102+00:00",
+   "fetched_at": "2026-12-14T09:25:33.767Z"
   },
   "6231744": {
    "vin": "WBA22EF0805861949",
@@ -5061,8 +6678,8 @@
    "excess_pence": 14.25,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:29:45.5170698+00:00",
-   "fetched_at": "2026-12-14T06:29:47.732Z"
+   "quoted_at": "2026-12-14T08:58:38.1086758+00:00",
+   "fetched_at": "2026-12-14T08:58:38.374Z"
   },
   "6231853": {
    "vin": "WBA36GP070N473257",
@@ -5082,8 +6699,8 @@
    "excess_pence": 15.6,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:53:10.1283506+00:00",
-   "fetched_at": "2026-12-14T06:53:12.275Z"
+   "quoted_at": "2026-12-14T09:33:33.0169275+00:00",
+   "fetched_at": "2026-12-14T09:33:35.271Z"
   },
   "6231867": {
    "vin": "WBA66GP040N474735",
@@ -5103,8 +6720,8 @@
    "excess_pence": 16.05,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:16:55.6359643+00:00",
-   "fetched_at": "2026-12-14T06:16:57.786Z"
+   "quoted_at": "2026-12-14T08:47:05.5671589+00:00",
+   "fetched_at": "2026-12-14T08:47:08.002Z"
   },
   "6232465": {
    "vin": "WBA32EE0X05873428",
@@ -5124,8 +6741,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:49:14.3481824+00:00",
-   "fetched_at": "2026-12-14T06:49:16.501Z"
+   "quoted_at": "2026-12-14T09:29:37.8878088+00:00",
+   "fetched_at": "2026-12-14T09:29:40.214Z"
   },
   "6232471": {
    "vin": "WBA32EE0605872714",
@@ -5145,8 +6762,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:40:15.8248386+00:00",
-   "fetched_at": "2026-12-14T06:40:19.656Z"
+   "quoted_at": "2026-12-14T09:12:28.3097034+00:00",
+   "fetched_at": "2026-12-14T09:12:30.667Z"
   },
   "6232474": {
    "vin": "WBA32EE0105872815",
@@ -5166,8 +6783,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:41:07.574142+00:00",
-   "fetched_at": "2026-12-14T06:41:09.729Z"
+   "quoted_at": "2026-12-14T09:13:16.8683402+00:00",
+   "fetched_at": "2026-12-14T09:13:19.240Z"
   },
   "6232477": {
    "vin": "WBA32EE0405878141",
@@ -5187,8 +6804,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:27:56.0039168+00:00",
-   "fetched_at": "2026-12-14T06:27:58.153Z"
+   "quoted_at": "2026-12-14T08:57:22.3023277+00:00",
+   "fetched_at": "2026-12-14T08:57:24.534Z"
   },
   "6232480": {
    "vin": "WBA32EE0405877636",
@@ -5208,8 +6825,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:25:07.1863664+00:00",
-   "fetched_at": "2026-12-14T06:25:09.356Z"
+   "quoted_at": "2026-12-14T08:54:37.5134202+00:00",
+   "fetched_at": "2026-12-14T08:54:39.893Z"
   },
   "6232483": {
    "vin": "WBA32EE0305872461",
@@ -5229,8 +6846,29 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:27:14.2556981+00:00",
-   "fetched_at": "2026-12-14T06:27:16.432Z"
+   "quoted_at": "2026-12-14T08:56:41.157447+00:00",
+   "fetched_at": "2026-12-14T08:56:43.412Z"
+  },
+  "6233097": {
+   "vin": "WBS22GB000FX64462",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1373.38,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 97804.98,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 93304.98,
+   "final_payment": 36225.54,
+   "total_payable": 105274.4,
+   "charge_for_credit": 7469.42,
+   "annual_mileage": 10000,
+   "excess_pence": 20.85,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:25:47.4678212+00:00",
+   "fetched_at": "2026-12-14T09:25:49.825Z"
   },
   "6233513": {
    "vin": "WBA32EE0005877259",
@@ -5250,8 +6888,29 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:41:16.0246935+00:00",
-   "fetched_at": "2026-12-14T06:41:18.145Z"
+   "quoted_at": "2026-12-14T09:13:25.1483839+00:00",
+   "fetched_at": "2026-12-14T09:13:27.488Z"
+  },
+  "6236760": {
+   "vin": "WBS22GB0X0FX72522",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 1301.55,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 94615,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 90115,
+   "final_payment": 36225.54,
+   "total_payable": 101898.39,
+   "charge_for_credit": 7283.39,
+   "annual_mileage": 10000,
+   "excess_pence": 20.85,
+   "apr": 2.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:05:05.6138108+00:00",
+   "fetched_at": "2026-12-14T09:05:09.415Z"
   },
   "6236772": {
    "vin": "WBS22GB080FX69571",
@@ -5271,8 +6930,8 @@
    "excess_pence": 20.85,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:56:47.1485818+00:00",
-   "fetched_at": "2026-12-14T06:56:49.315Z"
+   "quoted_at": "2026-12-14T09:37:11.7475267+00:00",
+   "fetched_at": "2026-12-14T09:37:14.115Z"
   },
   "6236773": {
    "vin": "WBS22GB030FX74032",
@@ -5292,8 +6951,8 @@
    "excess_pence": 20.85,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T02:22:34.3194939+00:00",
-   "fetched_at": "2026-12-14T02:22:36.484Z"
+   "quoted_at": "2026-12-14T09:37:19.9011302+00:00",
+   "fetched_at": "2026-12-14T09:37:22.101Z"
   },
   "6239149": {
    "vin": "WBA82GE0607X19658",
@@ -5313,8 +6972,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:36:38.4924488+00:00",
-   "fetched_at": "2026-12-14T06:36:40.656Z"
+   "quoted_at": "2026-12-14T09:08:54.5855793+00:00",
+   "fetched_at": "2026-12-14T09:08:57.909Z"
   },
   "6239352": {
    "vin": "WBA32EE0X05886437",
@@ -5334,8 +6993,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:26:07.1693293+00:00",
-   "fetched_at": "2026-12-14T06:26:09.208Z"
+   "quoted_at": "2026-12-14T08:55:35.733088+00:00",
+   "fetched_at": "2026-12-14T08:55:38.032Z"
   },
   "6240166": {
    "vin": "WBS22GB080FX65830",
@@ -5355,8 +7014,50 @@
    "excess_pence": 20.85,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:19:29.0045442+00:00",
-   "fetched_at": "2026-12-14T06:19:31.177Z"
+   "quoted_at": "2026-12-14T08:49:31.9153452+00:00",
+   "fetched_at": "2026-12-14T08:49:34.207Z"
+  },
+  "6240612": {
+   "vin": "WBA42JM060CZ59104",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 740.97,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 51550,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 47050,
+   "final_payment": 21532.15,
+   "total_payable": 60857.74,
+   "charge_for_credit": 9307.74,
+   "annual_mileage": 10000,
+   "excess_pence": 13.5,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:33:00.0943612+00:00",
+   "fetched_at": "2026-12-14T09:33:02.459Z"
+  },
+  "6240674": {
+   "vin": "WBA42JM020CZ59116",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 740.97,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 51550,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 47050,
+   "final_payment": 21532.15,
+   "total_payable": 60857.74,
+   "charge_for_credit": 9307.74,
+   "annual_mileage": 10000,
+   "excess_pence": 13.5,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:19:17.8787059+00:00",
+   "fetched_at": "2026-12-14T09:19:20.245Z"
   },
   "6241097": {
    "vin": "WBA32JB090FX78334",
@@ -5376,8 +7077,29 @@
    "excess_pence": 13.2,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:32:59.6662427+00:00",
-   "fetched_at": "2026-12-14T06:33:01.890Z"
+   "quoted_at": "2026-12-14T09:01:44.3997052+00:00",
+   "fetched_at": "2026-12-14T09:01:46.760Z"
+  },
+  "6241151": {
+   "vin": "WBA32JB090FX78253",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 855.53,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 56275.01,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 51775.01,
+   "final_payment": 21532.15,
+   "total_payable": 66242.06,
+   "charge_for_credit": 9967.05,
+   "annual_mileage": 10000,
+   "excess_pence": 13.5,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:35:02.2215833+00:00",
+   "fetched_at": "2026-12-14T09:35:04.668Z"
   },
   "6241209": {
    "vin": "WBA32JB040FX76667",
@@ -5397,8 +7119,29 @@
    "excess_pence": 13.2,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:53:35.0252309+00:00",
-   "fetched_at": "2026-12-14T06:53:37.184Z"
+   "quoted_at": "2026-12-14T09:33:56.9106383+00:00",
+   "fetched_at": "2026-12-14T09:33:59.295Z"
+  },
+  "6241288": {
+   "vin": "WBA32JB000FX76696",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 779.91,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 52755,
+   "deposit": 4500,
+   "deposit_contribution": 0,
+   "amount_of_credit": 48255,
+   "final_payment": 21008.14,
+   "total_payable": 62163.91,
+   "charge_for_credit": 9408.91,
+   "annual_mileage": 10000,
+   "excess_pence": 13.2,
+   "apr": 6.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:19:50.1268236+00:00",
+   "fetched_at": "2026-12-14T09:19:52.440Z"
   },
   "6241422": {
    "vin": "WBA32JB060FX75942",
@@ -5418,8 +7161,8 @@
    "excess_pence": 13.2,
    "apr": 6.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:53:43.4907277+00:00",
-   "fetched_at": "2026-12-14T06:53:45.654Z"
+   "quoted_at": "2026-12-14T09:34:04.9075512+00:00",
+   "fetched_at": "2026-12-14T09:34:08.306Z"
   },
   "6245963": {
    "vin": "WBA32GH0207X29948",
@@ -5439,8 +7182,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:47:33.6174112+00:00",
-   "fetched_at": "2026-12-14T06:47:35.655Z"
+   "quoted_at": "2026-12-14T09:27:59.3104141+00:00",
+   "fetched_at": "2026-12-14T09:28:01.637Z"
   },
   "6245967": {
    "vin": "WBA32GH0807X29842",
@@ -5460,8 +7203,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:47:24.4845906+00:00",
-   "fetched_at": "2026-12-14T06:47:26.589Z"
+   "quoted_at": "2026-12-14T09:27:51.2442053+00:00",
+   "fetched_at": "2026-12-14T09:27:53.582Z"
   },
   "6245974": {
    "vin": "WBA32GH0107X29231",
@@ -5481,8 +7224,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:37:54.4468612+00:00",
-   "fetched_at": "2026-12-14T06:37:56.579Z"
+   "quoted_at": "2026-12-14T09:10:10.1364292+00:00",
+   "fetched_at": "2026-12-14T09:10:12.497Z"
   },
   "6245980": {
    "vin": "WBA32GH0507X31449",
@@ -5502,8 +7245,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:37:37.1987729+00:00",
-   "fetched_at": "2026-12-14T06:37:39.345Z"
+   "quoted_at": "2026-12-14T09:09:53.7525792+00:00",
+   "fetched_at": "2026-12-14T09:09:56.107Z"
   },
   "6245983": {
    "vin": "WBA32GH0X07X29342",
@@ -5523,8 +7266,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:37:28.7201861+00:00",
-   "fetched_at": "2026-12-14T06:37:30.895Z"
+   "quoted_at": "2026-12-14T09:09:45.7723303+00:00",
+   "fetched_at": "2026-12-14T09:09:48.147Z"
   },
   "6245987": {
    "vin": "WBA32GH0807X31624",
@@ -5544,8 +7287,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:37:20.2634961+00:00",
-   "fetched_at": "2026-12-14T06:37:22.380Z"
+   "quoted_at": "2026-12-14T09:09:37.5911904+00:00",
+   "fetched_at": "2026-12-14T09:09:39.960Z"
   },
   "6245990": {
    "vin": "WBA32GH0907X31776",
@@ -5565,8 +7308,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:37:46.1431128+00:00",
-   "fetched_at": "2026-12-14T06:37:48.262Z"
+   "quoted_at": "2026-12-14T09:10:01.9102282+00:00",
+   "fetched_at": "2026-12-14T09:10:04.360Z"
   },
   "6245997": {
    "vin": "WBA32GH0007X25638",
@@ -5586,8 +7329,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T01:24:39.8065553+00:00",
-   "fetched_at": "2026-12-14T01:24:41.263Z"
+   "quoted_at": "2026-12-14T08:41:02.2031253+00:00",
+   "fetched_at": "2026-12-14T08:41:05.618Z"
   },
   "6246008": {
    "vin": "WBA32GH0207X31621",
@@ -5607,8 +7350,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:23:17.3119091+00:00",
-   "fetched_at": "2026-12-14T06:23:19.465Z"
+   "quoted_at": "2026-12-14T08:52:51.3492167+00:00",
+   "fetched_at": "2026-12-14T08:52:53.614Z"
   },
   "6246011": {
    "vin": "WBA32GH0707X32294",
@@ -5628,8 +7371,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:23:25.771133+00:00",
-   "fetched_at": "2026-12-14T06:23:27.763Z"
+   "quoted_at": "2026-12-14T08:52:59.3374616+00:00",
+   "fetched_at": "2026-12-14T08:53:01.700Z"
   },
   "6246017": {
    "vin": "WBA32GH0807X29940",
@@ -5649,8 +7392,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:24:50.3963202+00:00",
-   "fetched_at": "2026-12-14T06:24:52.544Z"
+   "quoted_at": "2026-12-14T08:54:20.6706997+00:00",
+   "fetched_at": "2026-12-14T08:54:23.018Z"
   },
   "6246974": {
    "vin": "WBA82GE0607X32359",
@@ -5670,8 +7413,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:46:17.2763582+00:00",
-   "fetched_at": "2026-12-14T06:46:19.448Z"
+   "quoted_at": "2026-12-14T09:26:45.6787356+00:00",
+   "fetched_at": "2026-12-14T09:26:48.037Z"
   },
   "6246979": {
    "vin": "WBA82GE0207X29927",
@@ -5691,8 +7434,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:46:50.8384241+00:00",
-   "fetched_at": "2026-12-14T06:46:53.040Z"
+   "quoted_at": "2026-12-14T09:27:19.0824914+00:00",
+   "fetched_at": "2026-12-14T09:27:21.368Z"
   },
   "6246981": {
    "vin": "WBA82GE0907X29780",
@@ -5712,8 +7455,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:34:24.1896613+00:00",
-   "fetched_at": "2026-12-14T06:34:26.220Z"
+   "quoted_at": "2026-12-14T09:06:46.4038306+00:00",
+   "fetched_at": "2026-12-14T09:06:46.872Z"
   },
   "6246983": {
    "vin": "WBA82GE0307X29919",
@@ -5733,8 +7476,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:34:32.4377596+00:00",
-   "fetched_at": "2026-12-14T06:34:34.470Z"
+   "quoted_at": "2026-12-14T09:06:52.5377955+00:00",
+   "fetched_at": "2026-12-14T09:06:54.836Z"
   },
   "6246987": {
    "vin": "WBA82GE0707X31947",
@@ -5754,8 +7497,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:34:48.902595+00:00",
-   "fetched_at": "2026-12-14T06:34:51.086Z"
+   "quoted_at": "2026-12-14T09:07:08.4589753+00:00",
+   "fetched_at": "2026-12-14T09:07:10.821Z"
   },
   "6246989": {
    "vin": "WBA82GE0107X30180",
@@ -5775,8 +7518,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:34:07.2425334+00:00",
-   "fetched_at": "2026-12-14T06:34:09.421Z"
+   "quoted_at": "2026-12-14T09:06:28.2869785+00:00",
+   "fetched_at": "2026-12-14T09:06:30.640Z"
   },
   "6246991": {
    "vin": "WBA82GE0X07X29917",
@@ -5796,8 +7539,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:34:57.667346+00:00",
-   "fetched_at": "2026-12-14T06:34:59.718Z"
+   "quoted_at": "2026-12-14T09:07:16.4077137+00:00",
+   "fetched_at": "2026-12-14T09:07:18.737Z"
   },
   "6246994": {
    "vin": "WBA82GE0X07X30047",
@@ -5817,8 +7560,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:34:40.6453714+00:00",
-   "fetched_at": "2026-12-14T06:34:42.818Z"
+   "quoted_at": "2026-12-14T09:07:00.5747973+00:00",
+   "fetched_at": "2026-12-14T09:07:02.888Z"
   },
   "6246996": {
    "vin": "WBA82GE0807X32072",
@@ -5838,8 +7581,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:34:15.6382694+00:00",
-   "fetched_at": "2026-12-14T06:34:17.788Z"
+   "quoted_at": "2026-12-14T09:06:36.3212448+00:00",
+   "fetched_at": "2026-12-14T09:06:38.666Z"
   },
   "6246998": {
    "vin": "WBA82GE0X07X32168",
@@ -5859,8 +7602,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:36:46.825955+00:00",
-   "fetched_at": "2026-12-14T06:36:48.981Z"
+   "quoted_at": "2026-12-14T09:09:03.6673312+00:00",
+   "fetched_at": "2026-12-14T09:09:06.998Z"
   },
   "6247000": {
    "vin": "WBA82GE0007X29523",
@@ -5880,8 +7623,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:29:28.4644897+00:00",
-   "fetched_at": "2026-12-14T06:29:30.632Z"
+   "quoted_at": "2026-12-14T09:06:04.0281691+00:00",
+   "fetched_at": "2026-12-14T09:06:06.455Z"
   },
   "6247019": {
    "vin": "WBA82GE0207X29829",
@@ -5901,8 +7644,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:20:56.3278612+00:00",
-   "fetched_at": "2026-12-14T06:20:58.495Z"
+   "quoted_at": "2026-12-14T08:50:44.1459821+00:00",
+   "fetched_at": "2026-12-14T08:50:46.509Z"
   },
   "6247023": {
    "vin": "WBA82GE0407X29878",
@@ -5922,8 +7665,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:21:13.6917538+00:00",
-   "fetched_at": "2026-12-14T06:21:15.857Z"
+   "quoted_at": "2026-12-14T08:51:00.3942923+00:00",
+   "fetched_at": "2026-12-14T08:51:02.742Z"
   },
   "6247026": {
    "vin": "WBA82GE0307X31590",
@@ -5943,8 +7686,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:21:04.5708257+00:00",
-   "fetched_at": "2026-12-14T06:21:06.953Z"
+   "quoted_at": "2026-12-14T08:50:52.2288362+00:00",
+   "fetched_at": "2026-12-14T08:50:54.593Z"
   },
   "6247028": {
    "vin": "WBA82GE0207X32214",
@@ -5964,8 +7707,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:21:22.3055128+00:00",
-   "fetched_at": "2026-12-14T06:21:24.462Z"
+   "quoted_at": "2026-12-14T08:51:08.5921099+00:00",
+   "fetched_at": "2026-12-14T08:51:10.909Z"
   },
   "6247032": {
    "vin": "WBA82GE0507X29856",
@@ -5985,8 +7728,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:23:34.0191555+00:00",
-   "fetched_at": "2026-12-14T06:23:36.147Z"
+   "quoted_at": "2026-12-14T08:53:07.380515+00:00",
+   "fetched_at": "2026-12-14T08:53:09.746Z"
   },
   "6247034": {
    "vin": "WBA82GE0507X29761",
@@ -6006,8 +7749,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:23:42.4241111+00:00",
-   "fetched_at": "2026-12-14T06:23:44.578Z"
+   "quoted_at": "2026-12-14T08:53:15.3997325+00:00",
+   "fetched_at": "2026-12-14T08:53:17.754Z"
   },
   "6247762": {
    "vin": "WBA82GE0107X30101",
@@ -6027,8 +7770,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:33:58.716686+00:00",
-   "fetched_at": "2026-12-14T06:34:00.854Z"
+   "quoted_at": "2026-12-14T09:06:20.3067046+00:00",
+   "fetched_at": "2026-12-14T09:06:22.623Z"
   },
   "6248495": {
    "vin": "WBA32EE0405914507",
@@ -6048,8 +7791,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:49:47.9676537+00:00",
-   "fetched_at": "2026-12-14T06:49:50.116Z"
+   "quoted_at": "2026-12-14T09:30:11.1846195+00:00",
+   "fetched_at": "2026-12-14T09:30:13.470Z"
   },
   "6248496": {
    "vin": "WBA32EE0805901209",
@@ -6069,8 +7812,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:49:39.5057433+00:00",
-   "fetched_at": "2026-12-14T06:49:41.651Z"
+   "quoted_at": "2026-12-14T09:30:02.0928882+00:00",
+   "fetched_at": "2026-12-14T09:30:05.519Z"
   },
   "6248497": {
    "vin": "WBA32EE0905900876",
@@ -6090,8 +7833,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:49:05.9340769+00:00",
-   "fetched_at": "2026-12-14T06:49:08.053Z"
+   "quoted_at": "2026-12-14T09:29:29.0824865+00:00",
+   "fetched_at": "2026-12-14T09:29:31.450Z"
   },
   "6248499": {
    "vin": "WBA32EE0805915689",
@@ -6111,8 +7854,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:50:46.5636059+00:00",
-   "fetched_at": "2026-12-14T06:50:48.598Z"
+   "quoted_at": "2026-12-14T09:31:07.4451321+00:00",
+   "fetched_at": "2026-12-14T09:31:09.813Z"
   },
   "6248507": {
    "vin": "WBA32EE0805914185",
@@ -6132,8 +7875,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:39:00.7316407+00:00",
-   "fetched_at": "2026-12-14T06:39:03.127Z"
+   "quoted_at": "2026-12-14T09:11:14.8851048+00:00",
+   "fetched_at": "2026-12-14T09:11:17.238Z"
   },
   "6248510": {
    "vin": "WBA32EE0805906975",
@@ -6153,8 +7896,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:11:55.5494657+00:00",
-   "fetched_at": "2026-12-14T06:11:57.708Z"
+   "quoted_at": "2026-12-14T08:42:41.1643033+00:00",
+   "fetched_at": "2026-12-14T08:42:43.500Z"
   },
   "6248514": {
    "vin": "WBA32EE0305914157",
@@ -6174,8 +7917,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:11:47.2010895+00:00",
-   "fetched_at": "2026-12-14T06:11:49.358Z"
+   "quoted_at": "2026-12-14T08:42:31.9781651+00:00",
+   "fetched_at": "2026-12-14T08:42:35.451Z"
   },
   "6248515": {
    "vin": "WBA32EE0105901729",
@@ -6195,8 +7938,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:11:38.7603038+00:00",
-   "fetched_at": "2026-12-14T06:11:40.942Z"
+   "quoted_at": "2026-12-14T08:42:24.0230211+00:00",
+   "fetched_at": "2026-12-14T08:42:26.346Z"
   },
   "6248516": {
    "vin": "WBA32EE0805914316",
@@ -6216,8 +7959,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:11:30.4939837+00:00",
-   "fetched_at": "2026-12-14T06:11:32.659Z"
+   "quoted_at": "2026-12-14T08:42:15.8946741+00:00",
+   "fetched_at": "2026-12-14T08:42:18.280Z"
   },
   "6248517": {
    "vin": "WBA32EE0005909241",
@@ -6237,8 +7980,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:12:20.7238227+00:00",
-   "fetched_at": "2026-12-14T06:12:22.890Z"
+   "quoted_at": "2026-12-14T08:43:05.0744188+00:00",
+   "fetched_at": "2026-12-14T08:43:08.424Z"
   },
   "7960643": {
    "vin": "WBA32GG0507V95163",
@@ -6258,8 +8001,8 @@
    "excess_pence": 12.15,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:25:50.0062971+00:00",
-   "fetched_at": "2026-12-14T06:25:52.191Z"
+   "quoted_at": "2026-12-14T08:55:19.6866855+00:00",
+   "fetched_at": "2026-12-14T08:55:22.063Z"
   },
   "7961346": {
    "vin": "WBA32EE0905811048",
@@ -6279,8 +8022,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:12:03.8322383+00:00",
-   "fetched_at": "2026-12-14T06:12:06.241Z"
+   "quoted_at": "2026-12-14T08:42:49.0290181+00:00",
+   "fetched_at": "2026-12-14T08:42:51.422Z"
   },
   "7962136": {
    "vin": "WBA16GR000N422512",
@@ -6300,8 +8043,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:30:52.0410144+00:00",
-   "fetched_at": "2026-12-14T06:30:54.179Z"
+   "quoted_at": "2026-12-14T08:59:41.5365199+00:00",
+   "fetched_at": "2026-12-14T08:59:43.904Z"
   },
   "7963574": {
    "vin": "WBA12CM0708G48575",
@@ -6321,8 +8064,8 @@
    "excess_pence": 10.8,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:10:57.257189+00:00",
-   "fetched_at": "2026-12-14T06:10:59.443Z"
+   "quoted_at": "2026-12-14T08:41:44.245002+00:00",
+   "fetched_at": "2026-12-14T08:41:46.597Z"
   },
   "7963597": {
    "vin": "WBA16GR050N442433",
@@ -6342,8 +8085,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:12:54.516819+00:00",
-   "fetched_at": "2026-12-14T06:12:56.655Z"
+   "quoted_at": "2026-12-14T08:43:41.5967208+00:00",
+   "fetched_at": "2026-12-14T08:43:43.959Z"
   },
   "7966925": {
    "vin": "WBS42BA010CY60602",
@@ -6363,8 +8106,8 @@
    "excess_pence": 21.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:56:13.5955481+00:00",
-   "fetched_at": "2026-12-14T06:56:15.735Z"
+   "quoted_at": "2026-12-14T09:36:38.6530161+00:00",
+   "fetched_at": "2026-12-14T09:36:41.028Z"
   },
   "7967775": {
    "vin": "WBA16GR040N441726",
@@ -6384,8 +8127,50 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:45:52.2444554+00:00",
-   "fetched_at": "2026-12-14T06:45:54.393Z"
+   "quoted_at": "2026-12-14T09:17:55.5253309+00:00",
+   "fetched_at": "2026-12-14T09:17:57.893Z"
+  },
+  "7967777": {
+   "vin": "WBA16GR0X0N441746",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 658.87,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 55243.41,
+   "deposit": 6000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 49243.41,
+   "final_payment": 25502.11,
+   "total_payable": 62469,
+   "charge_for_credit": 7225.59,
+   "annual_mileage": 10000,
+   "excess_pence": 14.85,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:18:29.3701312+00:00",
+   "fetched_at": "2026-12-14T09:18:31.736Z"
+  },
+  "7967778": {
+   "vin": "WBA16GR020N437089",
+   "product": "BMW Select (PCP)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 661.25,
+   "payments": 47,
+   "term_months": 48,
+   "cash_price": 55345.01,
+   "deposit": 6000,
+   "deposit_contribution": 0,
+   "amount_of_credit": 49345.01,
+   "final_payment": 25502.11,
+   "total_payable": 62580.86,
+   "charge_for_credit": 7235.85,
+   "annual_mileage": 10000,
+   "excess_pence": 14.85,
+   "apr": 4.9,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-14T09:18:37.3562541+00:00",
+   "fetched_at": "2026-12-14T09:18:39.676Z"
   },
   "7967784": {
    "vin": "WBA16GR060N429755",
@@ -6405,8 +8190,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:46:08.9230775+00:00",
-   "fetched_at": "2026-12-14T06:46:11.076Z"
+   "quoted_at": "2026-12-14T09:18:12.5151949+00:00",
+   "fetched_at": "2026-12-14T09:18:14.893Z"
   },
   "7967786": {
    "vin": "WBA16GR010N432255",
@@ -6426,8 +8211,8 @@
    "excess_pence": 14.85,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:46:00.4267397+00:00",
-   "fetched_at": "2026-12-14T06:46:02.676Z"
+   "quoted_at": "2026-12-14T09:18:03.4730645+00:00",
+   "fetched_at": "2026-12-14T09:18:06.864Z"
   },
   "7967823": {
    "vin": "WBA12HC030FX07418",
@@ -6447,8 +8232,8 @@
    "excess_pence": 12.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:43:46.8153548+00:00",
-   "fetched_at": "2026-12-14T06:43:48.965Z"
+   "quoted_at": "2026-12-14T09:15:51.8972034+00:00",
+   "fetched_at": "2026-12-14T09:15:54.259Z"
   },
   "7967825": {
    "vin": "WBA12HC040FX07458",
@@ -6468,8 +8253,8 @@
    "excess_pence": 12.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:43:55.2141853+00:00",
-   "fetched_at": "2026-12-14T06:43:57.231Z"
+   "quoted_at": "2026-12-14T09:16:00.205154+00:00",
+   "fetched_at": "2026-12-14T09:16:02.461Z"
   },
   "7967826": {
    "vin": "WBA12HC060FX07476",
@@ -6489,8 +8274,8 @@
    "excess_pence": 12.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:43:37.7999622+00:00",
-   "fetched_at": "2026-12-14T06:43:39.955Z"
+   "quoted_at": "2026-12-14T09:15:43.7829731+00:00",
+   "fetched_at": "2026-12-14T09:15:46.117Z"
   },
   "7967858": {
    "vin": "WBA36GP020N429408",
@@ -6510,8 +8295,8 @@
    "excess_pence": 15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:32:34.1575127+00:00",
-   "fetched_at": "2026-12-14T06:32:36.308Z"
+   "quoted_at": "2026-12-14T09:01:20.2061337+00:00",
+   "fetched_at": "2026-12-14T09:01:22.578Z"
   },
   "7968393": {
    "vin": "WBS82GV0X0CZ58259",
@@ -6531,8 +8316,8 @@
    "excess_pence": 26.7,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:19:20.5953579+00:00",
-   "fetched_at": "2026-12-14T06:19:22.607Z"
+   "quoted_at": "2026-12-14T08:49:23.7961342+00:00",
+   "fetched_at": "2026-12-14T08:49:26.157Z"
   },
   "7968914": {
    "vin": "WBA82GE0607X07803",
@@ -6552,8 +8337,8 @@
    "excess_pence": 9.3,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:36:55.1655624+00:00",
-   "fetched_at": "2026-12-14T06:36:57.299Z"
+   "quoted_at": "2026-12-14T09:09:12.7540401+00:00",
+   "fetched_at": "2026-12-14T09:09:14.998Z"
   },
   "7969797": {
    "vin": "WBA32EE0105810525",
@@ -6573,8 +8358,8 @@
    "excess_pence": 13.5,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:42:13.9002101+00:00",
-   "fetched_at": "2026-12-14T06:42:15.985Z"
+   "quoted_at": "2026-12-14T09:14:22.5536615+00:00",
+   "fetched_at": "2026-12-14T09:14:24.903Z"
   },
   "7969943": {
    "vin": "WBA12CM0308G69049",
@@ -6594,8 +8379,8 @@
    "excess_pence": 10.8,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:46:42.5743283+00:00",
-   "fetched_at": "2026-12-14T06:46:44.592Z"
+   "quoted_at": "2026-12-14T09:27:10.8563787+00:00",
+   "fetched_at": "2026-12-14T09:27:13.205Z"
   },
   "7969961": {
    "vin": "WBA50FF0108G70190",
@@ -6615,8 +8400,8 @@
    "excess_pence": 10.8,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:38:52.4577595+00:00",
-   "fetched_at": "2026-12-14T06:38:54.626Z"
+   "quoted_at": "2026-12-14T09:11:06.8804191+00:00",
+   "fetched_at": "2026-12-14T09:11:09.238Z"
   },
   "7969966": {
    "vin": "WBA22FY030FW93067",
@@ -6636,29 +8421,29 @@
    "excess_pence": 11.85,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:48:24.1522695+00:00",
-   "fetched_at": "2026-12-14T06:48:26.103Z"
+   "quoted_at": "2026-12-14T09:28:47.9017236+00:00",
+   "fetched_at": "2026-12-14T09:28:50.207Z"
   },
   "7969968": {
    "vin": "WBA12HC060FX06926",
    "product": "BMW Select (PCP)",
    "lender": "BMW Group Financial Services",
-   "monthly": 766.3,
-   "payments": 23,
-   "term_months": 24,
+   "monthly": 576.43,
+   "payments": 47,
+   "term_months": 48,
    "cash_price": 46811.09,
    "deposit": 6500,
    "deposit_contribution": 0,
    "amount_of_credit": 40311.09,
-   "final_payment": 25863.35,
-   "total_payable": 49988.25,
-   "charge_for_credit": 3177.16,
-   "annual_mileage": 6000,
-   "excess_pence": 15.38,
+   "final_payment": 18955.91,
+   "total_payable": 52548.12,
+   "charge_for_credit": 5737.03,
+   "annual_mileage": 10000,
+   "excess_pence": 11.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:51:37.7062405+00:00",
-   "fetched_at": "2026-12-14T06:51:39.679Z"
+   "quoted_at": "2026-12-14T09:31:56.1000363+00:00",
+   "fetched_at": "2026-12-14T09:31:58.311Z"
   },
   "7969969": {
    "vin": "WBA12HC020FX06888",
@@ -6678,8 +8463,8 @@
    "excess_pence": 11.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:50:21.1923966+00:00",
-   "fetched_at": "2026-12-14T06:50:23.627Z"
+   "quoted_at": "2026-12-14T09:30:43.2791351+00:00",
+   "fetched_at": "2026-12-14T09:30:45.345Z"
   },
   "7969970": {
    "vin": "WBA12HC090FX07651",
@@ -6699,8 +8484,8 @@
    "excess_pence": 11.7,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:49:31.2115015+00:00",
-   "fetched_at": "2026-12-14T06:49:33.366Z"
+   "quoted_at": "2026-12-14T09:29:54.1390075+00:00",
+   "fetched_at": "2026-12-14T09:29:56.502Z"
   },
   "7969971": {
    "vin": "WBS82FK010CY32922",
@@ -6720,8 +8505,8 @@
    "excess_pence": 25.65,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:56:30.2313331+00:00",
-   "fetched_at": "2026-12-14T06:56:32.393Z"
+   "quoted_at": "2026-12-14T09:36:54.7275026+00:00",
+   "fetched_at": "2026-12-14T09:36:57.066Z"
   },
   "7969972": {
    "vin": "WBS82GV030CY47164",
@@ -6741,8 +8526,8 @@
    "excess_pence": 26.7,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:56:05.2139539+00:00",
-   "fetched_at": "2026-12-14T06:56:07.378Z"
+   "quoted_at": "2026-12-14T09:36:30.526788+00:00",
+   "fetched_at": "2026-12-14T09:36:32.897Z"
   },
   "7969981": {
    "vin": "WBA12EG0205729179",
@@ -6762,8 +8547,8 @@
    "excess_pence": 11.1,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:48:40.8066067+00:00",
-   "fetched_at": "2026-12-14T06:48:42.946Z"
+   "quoted_at": "2026-12-14T09:29:03.907278+00:00",
+   "fetched_at": "2026-12-14T09:29:07.302Z"
   },
   "7969985": {
    "vin": "WBA40GK0308G62308",
@@ -6783,8 +8568,8 @@
    "excess_pence": 11.1,
    "apr": 3.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:49:56.363815+00:00",
-   "fetched_at": "2026-12-14T06:49:58.533Z"
+   "quoted_at": "2026-12-14T09:30:19.1277052+00:00",
+   "fetched_at": "2026-12-14T09:30:21.505Z"
   },
   "7970973": {
    "vin": "WBA32GH0107W03712",
@@ -6804,8 +8589,8 @@
    "excess_pence": 9.6,
    "apr": 2.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T01:24:47.4029881+00:00",
-   "fetched_at": "2026-12-14T01:24:49.573Z"
+   "quoted_at": "2026-12-14T08:41:12.121894+00:00",
+   "fetched_at": "2026-12-14T08:41:14.482Z"
   },
   "7974921": {
    "vin": "WBA12HC030FX09962",
@@ -6825,8 +8610,8 @@
    "excess_pence": 12.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:14:01.8778509+00:00",
-   "fetched_at": "2026-12-14T06:14:04.170Z"
+   "quoted_at": "2026-12-14T08:44:46.9201772+00:00",
+   "fetched_at": "2026-12-14T08:44:49.291Z"
   },
   "7974922": {
    "vin": "WBA12HC040FX20503",
@@ -6846,8 +8631,8 @@
    "excess_pence": 12.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:12:46.0983178+00:00",
-   "fetched_at": "2026-12-14T06:12:48.272Z"
+   "quoted_at": "2026-12-14T08:43:33.6287817+00:00",
+   "fetched_at": "2026-12-14T08:43:36.010Z"
   },
   "7974926": {
    "vin": "WBA12HC030FX18094",
@@ -6867,8 +8652,8 @@
    "excess_pence": 12.15,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:13:02.9871336+00:00",
-   "fetched_at": "2026-12-14T06:13:04.752Z"
+   "quoted_at": "2026-12-14T08:43:49.6003174+00:00",
+   "fetched_at": "2026-12-14T08:43:51.958Z"
   },
   "7975243": {
    "vin": "WBS12CS0X09537248",
@@ -6888,8 +8673,8 @@
    "excess_pence": 22.2,
    "apr": 4.9,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-14T06:19:02.7577365+00:00",
-   "fetched_at": "2026-12-14T06:19:05.141Z"
+   "quoted_at": "2026-12-14T08:49:06.9945967+00:00",
+   "fetched_at": "2026-12-14T08:49:09.363Z"
   }
  }
 }
