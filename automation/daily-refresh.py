@@ -368,7 +368,16 @@ def finish():
     title = ('Stock refresh: ' if LITE else 'Morning stock job: ') + ('CHECK' if failed else 'done')
     body = '\n'.join(REPORT)
     say('\n' + title + '\n' + body)
-    notify(title, body[:3500])
+    # pushed only when something failed, and never 22:00-06:00 UK (Dan, 12 December 2026: "only
+    # message through the day if something drops out"); a clean run is just logged
+    import datetime as _dt
+    try:
+        from zoneinfo import ZoneInfo
+        hour = _dt.datetime.now(ZoneInfo('Europe/London')).hour
+    except Exception:
+        hour = _dt.datetime.now().hour
+    if failed and 6 <= hour < 22:
+        notify(title, body[:3500])
 
 
 if __name__ == '__main__':
