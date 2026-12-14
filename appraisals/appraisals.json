@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-14T12:01:58.669Z",
+  "captured": "2026-12-14T14:01:55.935Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "HD18NXH",
+      "appraisedAt": "2026-12-14T12:37:58.562Z",
+      "make": "VOLKSWAGEN",
+      "model": "Golf",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "W4DXE",
       "appraisedAt": "2026-12-14T11:19:29.955Z",
