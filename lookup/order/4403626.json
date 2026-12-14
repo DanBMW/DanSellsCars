@@ -17,8 +17,8 @@
  "monthly": "£1,227.34",
  "monthly_gbp": 1227.34,
  "apr": 2.9,
- "lead_time_weeks_min": 2,
- "lead_time_weeks_max": 4,
+ "lead_time_weeks_min": 1,
+ "lead_time_weeks_max": 3,
  "on_hold": false,
  "options": [
   "M Carbon Side Mirror Caps",
@@ -74,7 +74,7 @@
  "retailer_name": "Hedin Automotive Enfield",
  "first_seen": "2026-10-29",
  "first_seen_seed": true,
- "removed_at": "2026-11-26",
- "status": "removed",
- "available_until": "2026-12-26"
+ "status": "in_stock",
+ "removed_at": null,
+ "available_until": null
 }
