@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T12:31:44Z",
+  "generated": "2026-12-15T16:31:40Z",
   "cars": 58,
   "matched": 53,
   "earners": [
@@ -16,6 +16,12 @@
       "stars": 4
     },
     {
+      "model": "BMW iX3 M Sport Pro",
+      "colour": "Black",
+      "year": "2023",
+      "stars": 3
+    },
+    {
       "model": "BMW X3 xDrive20d M Sport",
       "colour": "Silver",
       "year": "2021",
@@ -25,12 +31,6 @@
       "model": "BMW X6 xDrive30d M Sport",
       "colour": "Grey",
       "year": "2026",
-      "stars": 3
-    },
-    {
-      "model": "BMW M2 Coupe",
-      "colour": "Black",
-      "year": "2024",
       "stars": 3
     }
   ],
