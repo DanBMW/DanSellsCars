@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-15T06:01:47.892Z",
+  "captured": "2026-12-15T08:01:53.110Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -6493,61 +6493,6 @@
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--ka6KvmmR--/c_fill,h_300,w_300/v1786781640/Live/Appraisals/9422178/51c307e9-e833-419b-84d1-5eac7a8f38f7.jpg",
       "droppedAt": "2026-11-16T06:02:13.458Z"
-    },
-    {
-      "registration": "LK75SNZ",
-      "appraisedAt": "2026-08-14T12:05:32.159Z",
-      "make": "BMW",
-      "model": "X1",
-      "status": "SaleInProgress",
-      "price": null,
-      "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--KCaCJhue--/c_fill,h_300,w_300/v1786709321/Live/Appraisals/9420779/1ea7f0b2-77c0-41b5-ab5b-aa5113dd08d8.jpg",
-      "droppedAt": "2026-11-15T06:02:27.022Z"
-    },
-    {
-      "registration": "YY23OPT",
-      "appraisedAt": "2026-08-14T12:03:44.892Z",
-      "make": "BMW",
-      "model": "i4",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-15T06:02:27.022Z"
-    },
-    {
-      "registration": "V3LLH",
-      "appraisedAt": "2026-08-14T10:51:20.914Z",
-      "make": "BMW",
-      "model": "X3 M",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-15T06:02:27.022Z"
-    },
-    {
-      "registration": "GJ24SKD",
-      "appraisedAt": "2026-08-14T10:36:06.031Z",
-      "make": "BMW",
-      "model": "M3",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-15T06:02:27.022Z"
-    },
-    {
-      "registration": "LG20FLW",
-      "appraisedAt": "2026-08-14T09:08:12.513Z",
-      "make": "BMW",
-      "model": "X1",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-15T06:02:27.022Z"
     }
   ]
 }
