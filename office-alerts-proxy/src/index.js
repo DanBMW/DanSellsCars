@@ -20,6 +20,10 @@ export default {
       return cors(await soldEmails(env), origin, allowed);
     }
 
+    if (request.method === "GET" && url.pathname === "/tts") {
+      return cors(await tts(url, origin, allowed), origin, allowed);
+    }
+
     if (request.method !== "GET" || url.pathname !== "/alerts") {
       return cors(new Response("Not found", { status: 404 }), origin, allowed);
     }
@@ -100,6 +104,66 @@ function cors(res, origin, allowed) {
   headers.set("access-control-allow-headers", "Content-Type");
   headers.set("cache-control", "no-store");
   return new Response(res.body, { status: res.status, headers });
+}
+
+/* ---- walk-in voice for the team board (16 December 2026) ----
+ * GET /tts?q=<line> -> {clips: [base64 mp3], mime}. The board plays it through Web Audio, which the
+ * LG wall screens allow (they block remote <audio> and speechSynthesis). British Google voice.
+ * This route was live in September but never saved here, so the 9 December deploy of this file
+ * removed it and the board fell back to the robot voice. KEEP IT IN THIS FILE.
+ * Only for the board's own origins, at most 180 characters, cached a week per line.
+ */
+const TTS_MAX = 180;
+const TTS_PIECE = 190;   // Google's limit per request is about 200 characters
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
+
+async function tts(url, origin, allowed) {
+  if (!origin || !allowed.includes(origin)) return json({ error: "forbidden" }, 403);
+  const text = String(url.searchParams.get("q") || "").replace(/\s+/g, " ").trim().slice(0, TTS_MAX);
+  if (!text) return json({ error: "no text" }, 400);
+
+  const cache = caches.default;
+  const key = "https://dansells-cache.invalid/tts/en-GB/" + encodeURIComponent(text.toLowerCase());
+  const kept = await cache.match(key);
+  if (kept) return new Response(kept.body, { headers: { "content-type": "application/json; charset=utf-8" } });
+
+  const clips = [];
+  for (const piece of splitText(text, TTS_PIECE)) {
+    const g = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-GB&q=" + encodeURIComponent(piece);
+    let r;
+    try {
+      r = await fetch(g, { headers: { "User-Agent": UA, Accept: "*/*", Referer: "https://translate.google.com/" } });
+    } catch (err) {
+      return json({ error: "voice fetch failed" }, 502);
+    }
+    const type = r.headers.get("content-type") || "";
+    if (!r.ok || !type.includes("audio")) return json({ error: "voice unavailable", status: r.status }, 502);
+    clips.push(toBase64(await r.arrayBuffer()));
+  }
+  const body = JSON.stringify({ clips, mime: "audio/mpeg", voice: "google-en-GB" });
+  await cache.put(key, new Response(body, {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=604800" },
+  }));
+  return new Response(body, { headers: { "content-type": "application/json; charset=utf-8" } });
+}
+
+function splitText(text, max) {
+  if (text.length <= max) return [text];
+  const out = [];
+  let cur = "";
+  for (const word of text.split(" ")) {
+    if ((cur + " " + word).trim().length > max) { if (cur) out.push(cur); cur = word; }
+    else cur = (cur + " " + word).trim();
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+function toBase64(buf) {
+  const bytes = new Uint8Array(buf);
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
 }
 
 /* ---- sold emails (Nathan's feed, 10 December 2026) ----
