@@ -20,11 +20,11 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(
 .sparkles i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0;
   box-shadow:0 0 8px 2px rgba(245,207,107,.7);animation:tw 4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
-header{position:relative;z-index:1;text-align:center;padding:2.2vh 2vw 1vh}
-h1{font-size:clamp(28px,4.6vw,76px);font-weight:900;letter-spacing:.02em;line-height:1;
-  background:linear-gradient(180deg,#fff6d8,#f5cf6b 55%,#b8862c);-webkit-background-clip:text;background-clip:text;color:transparent;
+header{position:relative;z-index:1;text-align:center;padding:1.8vh 2vw .6vh}
+h1{font-size:clamp(28px,4.2vw,68px);font-weight:900;letter-spacing:.02em;line-height:1}
+h1 .t{background:linear-gradient(180deg,#fff6d8,#f5cf6b 55%,#b8862c);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
-h1 .c{display:inline-block;animation:bob 2.6s ease-in-out infinite;-webkit-text-fill-color:initial}
+h1 .c{display:inline-block;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
 .sub{margin-top:.8vh;color:var(--dim);font-size:clamp(13px,1.3vw,22px);letter-spacing:.08em;text-transform:uppercase}
 main{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;padding:1.6vh 2.4vw 2vh}
@@ -35,15 +35,15 @@ main{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:repea
 .card .art{position:absolute;right:-2vw;bottom:-3vh;font-size:clamp(90px,11vw,200px);opacity:.16;transform:rotate(-12deg);pointer-events:none;line-height:1}
 .card .tag{font-size:clamp(13px,1.25vw,22px);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .card .tag .e{font-size:1.4em;vertical-align:-.15em;margin-right:.3em}
-.who{display:flex;justify-content:center;gap:1vw;margin:1.4vh 0 .8vh}
-.ava{position:relative;width:clamp(84px,9vw,170px);aspect-ratio:1}
+.who{display:flex;justify-content:center;gap:1.2vw;margin:min(5.5vh,4vw) 0 .8vh}
+.ava{position:relative;width:clamp(84px,min(8vw,13.5vh),170px);aspect-ratio:1}
 .ava img,.ava .ph{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--gold);
   box-shadow:0 0 0 4px rgba(0,0,0,.35),0 0 30px rgba(245,207,107,.55);background:#3a2357}
 .ava .ph{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:2.2em;color:var(--gold)}
 .ava svg{position:absolute;left:50%;top:-34%;width:62%;transform:translateX(-50%) rotate(-8deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));animation:crown 3s ease-in-out infinite}
 @keyframes crown{0%,100%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-50%) translateY(-4px) rotate(4deg)}}
-.name{font-size:clamp(20px,2.2vw,40px);font-weight:900;line-height:1.1}
-.fig{margin-top:.6vh;font-size:clamp(26px,3.2vw,60px);font-weight:900;color:var(--gold);line-height:1;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+.name{font-size:clamp(20px,min(2vw,3.6vh),40px);font-weight:900;line-height:1.1}
+.fig{margin-top:.4vh;font-size:clamp(26px,min(3vw,5vh),60px);font-weight:900;color:var(--gold);line-height:1;text-shadow:0 3px 12px rgba(0,0,0,.5)}
 .fig small{display:block;font-size:.34em;font-weight:700;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:.4vh}
 .next{margin-top:1vh;font-size:clamp(12px,1.05vw,18px);color:var(--dim)}
 .next b{color:var(--ink)}
@@ -55,13 +55,13 @@ footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-size:
   .card{padding:16px 10px}
 }
 @media (max-width:520px){ main{grid-template-columns:1fr} }
-@media (min-width:821px) and (min-aspect-ratio:16/10){ body{height:100vh} main{grid-template-rows:1fr 1fr} }
+@media (min-width:821px) and (min-aspect-ratio:16/10){ body{height:100vh} main{grid-template-rows:1fr 1fr;min-height:0} .card{padding:1.4vh 1.2vw} }
 </style>
 </head>
 <body>
 <div class="sparkles" id="sparkles"></div>
 <header>
-  <h1><span class="c">👑</span> Kings &amp; Queens of Ruxley <span class="c">👑</span></h1>
+  <h1><span class="c">👑</span> <span class="t">Kings &amp; Queens of Ruxley</span> <span class="c">👑</span></h1>
   <div class="sub" id="sub">This month</div>
 </header>
 <main id="grid"></main>
