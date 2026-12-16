@@ -778,6 +778,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .prscene{position:fixed;inset:0;z-index:50;background:#05080d;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;pointer-events:none}
 .prscene.show{opacity:1;visibility:visible}
 .prscene iframe{width:100%;height:100%;border:0;display:block}
+/* Kings & Queens (Dan, 16 Dec 2026): kings.html in a frame, like the product leaderboards */
+.kqscene{position:fixed;inset:0;z-index:50;background:#12071f;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;pointer-events:none}
+.kqscene.show{opacity:1;visibility:visible}
+.kqscene iframe{width:100%;height:100%;border:0;display:block}
 .un-rows{width:100%;display:grid;gap:clamp(4px,.8vh,8px)}
 .un-row{display:grid;grid-template-columns:clamp(24px,3vw,40px) clamp(40px,4.4vw,60px) 1fr auto;gap:clamp(8px,1.2vw,16px);align-items:center;
   background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(6px,1vh,10px) clamp(10px,1.3vw,16px)}
@@ -2452,6 +2456,7 @@ body.premiere .rcrota{display:none!important}
 </div>
 
 <div class="prscene" id="prscene" aria-hidden="true"><iframe id="pr-frame" title="Product leaderboards" loading="lazy"></iframe></div>
+<div class="kqscene" id="kqscene" aria-hidden="true"><iframe id="kq-frame" title="Kings and Queens" loading="lazy"></iframe></div>
 
 <div class="unscene" id="unscene" aria-hidden="true">
   <div class="lb-inner">
@@ -4899,6 +4904,7 @@ function views(){
   if(sOn('unitsboard'))out.push({id:'units', kind:'units'});
   if(sOn('productsboard')&&PR_OK)out.push({id:'products', kind:'products'});
   if(sOn('citnowboard')&&(CT_OK||TD_OK))out.push({id:'citnow', kind:'citnow'});
+  if(sOn('kingsboard'))out.push({id:'kings', kind:'kings'});
   if(sOn('ruxleyway'))out.push({id:'ruxleyway', kind:'ruxleyway'});
   return out;
 }
@@ -4946,6 +4952,10 @@ function showView(i){
   $('unscene').classList.toggle('show',v.kind==='units');
   if(v.kind==='products'&&!$('pr-frame').getAttribute('src'))$('pr-frame').setAttribute('src','products.html?wall=1&period='+periodK+(/[?&]demo=1/.test(location.search)?'&demo=1':''));
   $('prscene').classList.toggle('show',v.kind==='products');
+  /* reloaded each time it comes round so the crowns are this minute's */
+  if(v.kind==='kings')$('kq-frame').setAttribute('src','kings.html?wall=1&t='+Date.now());
+  $('kqscene').classList.toggle('show',v.kind==='kings');
+  $('kqscene').setAttribute('aria-hidden', v.kind==='kings'?'false':'true');
   $('rwscene').classList.toggle('show',v.kind==='ruxleyway');
   $('ctscene').classList.toggle('show',v.kind==='citnow');
   $('stscene').classList.toggle('show',v.kind==='stock');
@@ -5049,6 +5059,7 @@ var VIEWPINS=[   /* grouped like the rotation: performance, used cars, new cars,
   {id:'auto',         name:'Rotate through them all', sub:'Fifteen seconds each'},
   {id:'units',        name:'Units leaderboard',       sub:'Orders taken this month by name: new, used and both'},
   {id:'products',     name:'Product leaderboards',    sub:'Who sells the most of each product this month'},
+  {id:'kings',        name:'Kings & Queens',          sub:'One crown per area this month'},
   {id:'citnow',       name:'CitNOW and test drives',  sub:'Videos and test drives, last 7 days'},
   {id:'ruxleyway',    name:'The Ruxley Way',          sub:'The sales process, with the two product steps'},
   {id:'board',        name:'Used car board',          sub:'The Profit Challenge'},
@@ -5099,6 +5110,7 @@ function viewAvailable(id){
   if(id==='santa')return santaLive();
   if(id==='patrykwelcome')return welcomeLive();
   if(id==='products')return PR_OK;
+  if(id==='kings')return true;
   if(id==='ruxleyway')return true;
   if(id==='citnow')return CT_OK||TD_OK;
   if(id==='stock')return ST_OK;
@@ -8224,7 +8236,7 @@ function paintSettingsNote(){
   var off=[];
   ['dance','stats','nathan','fire','relief','paper','champ','bubbles','trailer',
    'premiere',
-   'ncchat','newcar','extras','mugshot','mugask','birthdays','forecourt','offers','whosin','santa','patrykwelcome','unitsboard','productsboard','ruxleyway','citnowboard','stockboard','ticker',
+   'ncchat','newcar','extras','mugshot','mugask','birthdays','forecourt','offers','whosin','santa','patrykwelcome','unitsboard','productsboard','ruxleyway','citnowboard','kingsboard','stockboard','ticker',
    'seasons',
    'eventdeals','dealmargin','radio',
    'sound'].forEach(function(k){ if(!sOn(k))off.push(k) });
