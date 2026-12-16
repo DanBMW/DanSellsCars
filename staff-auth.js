@@ -118,7 +118,9 @@ export function staffSignIn(app, opts) {
       };
       q('[data-x]').onclick = () => { close(); reject(new Error('PERMISSION_DENIED: staff sign-in cancelled')); };
       document.body.appendChild(wrap);
-      if (auth.currentUser && !auth.currentUser.isAnonymous) check(auth.currentUser);
+      /* wait for the remembered sign-in: auth.currentUser is still null for a moment after the page
+         loads, and asking then sent a signed-in Dan round team.html and back forever (16 Dec 2026) */
+      authSettled(app).then((u) => { if (u && !u.isAnonymous && wrap.parentNode) check(u); });
     }).catch((e) => { staffP = null; reject(e); });
   });
   return staffP;
@@ -136,6 +138,10 @@ export function guard(app, level) {
       if (!u) throw e;
       return fn(...args);
     }
+    /* the write may have gone out before the remembered sign-in had loaded: if that sign-in is
+       staff, just try again rather than asking (the cause of the team.html loop, 16 Dec 2026) */
+    const u = await authSettled(app);
+    if (u && await isStaff(app, u)) return fn(...args);
     await staffSignIn(app);
     return fn(...args);
   });
