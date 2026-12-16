@@ -153,6 +153,11 @@ input:focus{outline:2px solid var(--blue);outline-offset:1px}
       <div class="row"><button class="btn" id="reload-all">Reload every screen</button></div>
       <div class="row"><button class="btn" id="walkin-test">Test walk-in speech</button></div>
       <p class="hint" style="margin:8px 0 0">Temporary test control. Rings a toast and chime on every team board screen, the same path a real walk-in will use.</p>
+      <h2 style="margin-top:18px">Announce on the wall</h2>
+      <p class="hint">Rings the bell, shows the line on a card and reads it out in the board voice, once on every screen that is on in the next ten minutes.</p>
+      <div class="row"><input id="ann-title" maxlength="80" placeholder="Card title (optional), e.g. Sergio" style="flex:1;min-width:0;padding:10px;font:inherit"></div>
+      <div class="row"><textarea id="ann-text" maxlength="300" rows="3" placeholder="What the wall should say" style="flex:1;min-width:0;padding:10px;font:inherit"></textarea></div>
+      <div class="row"><button class="btn" id="ann-send">Announce on every screen</button></div>
     </div>
 
     <!-- ---------- the rotation ---------- -->
@@ -483,6 +488,18 @@ $('walkin-test').onclick=function(){
   /* uses boardcontrol/play with a reserved clip id so Firebase rules need no change */
   backend.play('walkin:test').then(function(){
     toast('Walk-in test sent to every screen','ok');
+  })['catch'](fail);
+};
+
+/* One-off announcement (Dan, 16 Dec 2026): boardcontrol/announce {kicker,title,text,ts}. The board
+   shows it once per screen within ten minutes and reads the text out; the rules cap the lengths. */
+$('ann-send').onclick=function(){
+  if(!backend){toast('Not connected to the board','err');return}
+  var text=$('ann-text').value.replace(/\s+/g,' ').trim().slice(0,300);
+  var title=$('ann-title').value.replace(/\s+/g,' ').trim().slice(0,80);
+  if(!text){toast('Type what the wall should say','err');return}
+  backend.announce({kicker:'Announcement', title:title||'Announcement', text:text, ts:Date.now()}).then(function(){
+    toast('Announcement sent to every screen','ok');
   })['catch'](fail);
 };
 
@@ -852,6 +869,7 @@ window.adBindBackend({
   setView:STAFF((id,ts)=>set(ref(db,'boardcontrol/view'),{id:String(id),ts:ts||Date.now()})),
   setReload:STAFF((ts)=>set(ref(db,'boardcontrol/reload'),ts)),
   play:STAFF((clip)=>set(ref(db,'boardcontrol/play'),{clip:clip,ts:Date.now()})),
+  announce:STAFF((a)=>set(ref(db,'boardcontrol/announce'),a)),
   addTicker:STAFF((payload)=>push(ref(db,'ticker/items'),payload)),
   delTicker:STAFF((id)=>remove(ref(db,'ticker/items/'+id))),
   blockMug:STAFF((id,on)=>on?set(ref(db,'mugshot/blocked/'+id),true)
