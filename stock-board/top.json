@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T12:31:35Z",
+  "generated": "2026-12-16T16:31:34Z",
   "cars": 54,
   "matched": 50,
   "earners": [
@@ -10,15 +10,15 @@
       "stars": 5
     },
     {
-      "model": "BMW 330e M Sport Pro Saloon",
-      "colour": "Grey",
-      "year": "2026",
-      "stars": 4
-    },
-    {
       "model": "BMW iX3 M Sport Pro",
       "colour": "Black",
       "year": "2023",
+      "stars": 3
+    },
+    {
+      "model": "BMW 330e M Sport Pro Saloon",
+      "colour": "Grey",
+      "year": "2026",
       "stars": 3
     },
     {
@@ -28,9 +28,9 @@
       "stars": 3
     },
     {
-      "model": "BMW X6 xDrive30d M Sport",
-      "colour": "Grey",
-      "year": "2026",
+      "model": "BMW 118i M Sport",
+      "colour": "White",
+      "year": "2022",
       "stars": 3
     }
   ],
