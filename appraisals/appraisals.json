@@ -1,9 +1,49 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-16T08:01:37.717Z",
+  "captured": "2026-12-16T10:01:42.689Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LR20NTY",
+      "appraisedAt": "2026-12-16T09:59:01.384Z",
+      "make": "BMW",
+      "model": "M4",
+      "status": "ManualValuationPending",
+      "price": null,
+      "condition": "",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--pqOfzQFd--/c_fill,h_300,w_300/v1797415147/Live/Appraisals/9702529/2f4c2bc5-cce2-4d41-ab02-cf4753a79c82.jpg"
+    },
+    {
+      "registration": "WG69OUE",
+      "appraisedAt": "2026-12-16T09:57:43.087Z",
+      "make": "BMW",
+      "model": "X4",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "A19ENC",
+      "appraisedAt": "2026-12-16T09:45:29.854Z",
+      "make": "BMW",
+      "model": "M4",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "NK76OTP",
+      "appraisedAt": "2026-12-16T08:14:22.562Z",
+      "make": "BMW",
+      "model": "X3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "WG71NRF",
       "appraisedAt": "2026-12-15T16:31:44.535Z",
@@ -4103,16 +4143,6 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "A19ENC",
-      "appraisedAt": "2026-09-24T12:48:29.122Z",
-      "make": "BMW",
-      "model": "M4",
-      "status": "Expired",
-      "price": null,
-      "condition": "",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
