@@ -1,9 +1,49 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-16T16:01:39.607Z",
+  "captured": "2026-12-16T18:01:47.803Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LX74HMY",
+      "appraisedAt": "2026-12-16T17:26:52.355Z",
+      "make": "BMW",
+      "model": "X4",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--BrwXI6rw--/c_fill,h_300,w_300/v1778497436/Live/Appraisals/9210430/aa078d4b-181e-47b2-b570-880ba1e9b373.jpg"
+    },
+    {
+      "registration": "DE11BOX",
+      "appraisedAt": "2026-12-16T17:18:16.749Z",
+      "make": "BMW",
+      "model": "2 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--6a90UeaZ--/c_fill,h_300,w_300/v1797441504/Live/Appraisals/9703677/9b1f8a64-e22d-4f00-a790-e1b466564474.png"
+    },
+    {
+      "registration": "FX69MHF",
+      "appraisedAt": "2026-12-16T17:13:58.310Z",
+      "make": "BMW",
+      "model": "5 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Average",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--ZpwSW8Rz--/c_fill,h_300,w_300/v1797441325/Live/Appraisals/9703666/65c0e856-8647-4e92-9321-58e57dc6a0bf.png"
+    },
+    {
+      "registration": "LP17EOA",
+      "appraisedAt": "2026-12-16T16:01:05.855Z",
+      "make": "FORD",
+      "model": "Edge",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--KyTBuBTk--/c_fill,h_300,w_300/v1797436888/Live/Appraisals/9703541/6b8599e6-d34a-478a-a745-8c860370a084.jpg"
+    },
     {
       "registration": "LR20NTY",
       "appraisedAt": "2026-12-16T10:02:27.355Z",
@@ -493,16 +533,6 @@
       "price": null,
       "condition": "Good",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--T5x0ul5_--/c_fill,h_300,w_300/v1796462194/Live/Appraisals/9684921/b3d70a9c-08c0-460d-a84a-aaf21ddcc05c.jpg"
-    },
-    {
-      "registration": "LP17EOA",
-      "appraisedAt": "2026-12-04T12:05:01.691Z",
-      "make": "FORD",
-      "model": "Edge",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
       "registration": "LV72NAO",
@@ -3772,8 +3802,7 @@
       "status": "Expired",
       "price": null,
       "condition": "Fair",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--mJ4ZyrQT--/c_fill,h_300,w_300/v1790953031/Live/Appraisals/9549885/863fbf33-ec96-4ce3-b2c5-8f42cf69506c.jpg",
-      "droppedAt": "2026-12-16T06:01:38.480Z"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--mJ4ZyrQT--/c_fill,h_300,w_300/v1790953031/Live/Appraisals/9549885/863fbf33-ec96-4ce3-b2c5-8f42cf69506c.jpg"
     },
     {
       "registration": "LV20YCS",
