@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-16T06:01:38.481Z",
+  "captured": "2026-12-16T08:01:37.717Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -6486,39 +6486,6 @@
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
       "droppedAt": "2026-11-18T06:02:04.735Z"
-    },
-    {
-      "registration": "LX20HTC",
-      "appraisedAt": "2026-08-15T15:57:26.142Z",
-      "make": "BMW",
-      "model": "3 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-16T06:02:13.458Z"
-    },
-    {
-      "registration": "LV72GUX",
-      "appraisedAt": "2026-08-15T12:19:22.354Z",
-      "make": "BMW",
-      "model": "2 Series",
-      "status": "Returned",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-16T06:02:13.458Z"
-    },
-    {
-      "registration": "HN16UGU",
-      "appraisedAt": "2026-08-15T08:13:46.739Z",
-      "make": "BMW",
-      "model": "1 Series",
-      "status": "Returned",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--ka6KvmmR--/c_fill,h_300,w_300/v1786781640/Live/Appraisals/9422178/51c307e9-e833-419b-84d1-5eac7a8f38f7.jpg",
-      "droppedAt": "2026-11-16T06:02:13.458Z"
     }
   ]
 }
