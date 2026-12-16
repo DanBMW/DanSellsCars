@@ -322,10 +322,15 @@
  "HX73RFE": {
   "first_seen": "2026-11-18",
   "last_seen": "2026-12-16",
-  "removed_at": null
+  "removed_at": "2026-12-16"
  },
  "KD19PZH": {
   "first_seen": "2026-11-21",
+  "last_seen": "2026-12-16",
+  "removed_at": null
+ },
+ "KD23LAA": {
+  "first_seen": "2026-12-16",
   "last_seen": "2026-12-16",
   "removed_at": null
  },
@@ -342,7 +347,7 @@
  "KF72VYT": {
   "first_seen": "2026-11-03",
   "last_seen": "2026-12-16",
-  "removed_at": null
+  "removed_at": "2026-12-16"
  },
  "KF73XML": {
   "first_seen": "2026-10-29",
@@ -366,6 +371,11 @@
  },
  "KT72ORW": {
   "first_seen": "2026-11-13",
+  "last_seen": "2026-12-16",
+  "removed_at": null
+ },
+ "LC22TGZ": {
+  "first_seen": "2026-12-16",
   "last_seen": "2026-12-16",
   "removed_at": null
  },
@@ -671,8 +681,8 @@
  },
  "LM72HBX": {
   "first_seen": "2026-11-27",
-  "last_seen": "2026-11-27",
-  "removed_at": "2026-11-28"
+  "last_seen": "2026-12-16",
+  "removed_at": null
  },
  "LM72HVO": {
   "first_seen": "2026-10-07",
@@ -687,7 +697,7 @@
  "LO26YXE": {
   "first_seen": "2026-11-18",
   "last_seen": "2026-12-16",
-  "removed_at": null
+  "removed_at": "2026-12-16"
  },
  "LO75VOC": {
   "first_seen": "2026-10-07",
@@ -756,8 +766,8 @@
  },
  "LS23NXV": {
   "first_seen": "2026-10-31",
-  "last_seen": "2026-12-14",
-  "removed_at": "2026-12-14"
+  "last_seen": "2026-12-16",
+  "removed_at": null
  },
  "LS26CWL": {
   "first_seen": "2026-10-07",
@@ -866,8 +876,8 @@
  },
  "LV23FRK": {
   "first_seen": "2026-11-21",
-  "last_seen": "2026-11-25",
-  "removed_at": "2026-11-25"
+  "last_seen": "2026-12-16",
+  "removed_at": null
  },
  "LV23KRN": {
   "first_seen": "2026-11-24",
@@ -1294,6 +1304,11 @@
   "last_seen": "2026-12-16",
   "removed_at": null
  },
+ "LX26GHJ": {
+  "first_seen": "2026-12-16",
+  "last_seen": "2026-12-16",
+  "removed_at": null
+ },
  "LX26GHZ": {
   "first_seen": "2026-10-07",
   "last_seen": "2026-11-30",
@@ -1377,7 +1392,7 @@
  "LX75FZO": {
   "first_seen": "2026-10-09",
   "last_seen": "2026-12-16",
-  "removed_at": null
+  "removed_at": "2026-12-16"
  },
  "LX76FMG": {
   "first_seen": "2026-12-15",
@@ -1562,7 +1577,7 @@
  "MP23KUS": {
   "first_seen": "2026-12-01",
   "last_seen": "2026-12-16",
-  "removed_at": null
+  "removed_at": "2026-12-16"
  },
  "MP23KWN": {
   "first_seen": "2026-11-10",
@@ -1613,6 +1628,11 @@
   "first_seen": "2026-10-07",
   "last_seen": "2026-12-09",
   "removed_at": "2026-12-09"
+ },
+ "PA21OLG": {
+  "first_seen": "2026-12-16",
+  "last_seen": "2026-12-16",
+  "removed_at": null
  },
  "PF23CYT": {
   "first_seen": "2026-11-18",
@@ -1693,6 +1713,11 @@
   "first_seen": "2026-12-11",
   "last_seen": "2026-12-13",
   "removed_at": "2026-12-14"
+ },
+ "VN73TXG": {
+  "first_seen": "2026-12-16",
+  "last_seen": "2026-12-16",
+  "removed_at": null
  },
  "W14JNR": {
   "first_seen": "2026-10-07",
@@ -1867,7 +1892,7 @@
  "YG26LKE": {
   "first_seen": "2026-11-25",
   "last_seen": "2026-12-16",
-  "removed_at": null
+  "removed_at": "2026-12-16"
  },
  "YG26OJA": {
   "first_seen": "2026-10-09",
@@ -1891,6 +1916,11 @@
  },
  "YG26ZXK": {
   "first_seen": "2026-10-07",
+  "last_seen": "2026-12-16",
+  "removed_at": null
+ },
+ "YG74ZYO": {
+  "first_seen": "2026-12-16",
   "last_seen": "2026-12-16",
   "removed_at": null
  },
