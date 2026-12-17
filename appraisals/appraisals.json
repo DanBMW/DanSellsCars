@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-17T10:01:48.235Z",
+  "captured": "2026-12-17T12:01:57.586Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "DA11SYV",
+      "appraisedAt": "2026-12-17T10:01:13.668Z",
+      "make": "LAND ROVER",
+      "model": "Range Rover",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "PE70OHY",
       "appraisedAt": "2026-12-17T09:40:20.325Z",
