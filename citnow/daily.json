@@ -1,10 +1,28 @@
 {
   "2026-12-17": {
     "date": "2026-12-17",
-    "generated_at": "2026-12-17T09:00:06Z",
+    "generated_at": "2026-12-17T10:00:07Z",
     "complete": false,
-    "total": 0,
+    "total": 4,
     "presenters": [
+      {
+        "id": "u211026",
+        "name": "Daniel Cane",
+        "videos": 2,
+        "statuses": {
+          "Sent": 1,
+          "Watched": 1
+        }
+      },
+      {
+        "id": "u164260",
+        "name": "Tomiwa Adelaja",
+        "videos": 2,
+        "statuses": {
+          "Failed": 1,
+          "Watched": 1
+        }
+      },
       {
         "id": "u156432",
         "name": "Carl Hadwin",
@@ -14,12 +32,6 @@
       {
         "id": "u192206",
         "name": "Clive Ankomah",
-        "videos": 0,
-        "statuses": {}
-      },
-      {
-        "id": "u211026",
-        "name": "Daniel Cane",
         "videos": 0,
         "statuses": {}
       },
@@ -44,12 +56,6 @@
       {
         "id": "u245191",
         "name": "Patryk Sygiet",
-        "videos": 0,
-        "statuses": {}
-      },
-      {
-        "id": "u164260",
-        "name": "Tomiwa Adelaja",
         "videos": 0,
         "statuses": {}
       }
