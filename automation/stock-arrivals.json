@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T12:27:43.000Z",
+ "generated_at": "2026-12-17T16:25:13.000Z",
  "today": "2026-12-17",
  "note": "first_seen is the first morning this repo saw the car in a stock snapshot. A car whose first_seen equals its list's history_from was already there when the history began and has NOT just arrived.",
  "lists": {
@@ -223,7 +223,8 @@
     "265687": "2026-12-15",
     "265688": "2026-12-15",
     "265689": "2026-12-15",
-    "265690": "2026-12-15"
+    "265690": "2026-12-15",
+    "266094": "2026-12-17"
    }
   },
   "group": {
@@ -1038,7 +1039,10 @@
     "266070": "2026-12-17",
     "266071": "2026-12-17",
     "266072": "2026-12-17",
-    "266082": "2026-12-17"
+    "266082": "2026-12-17",
+    "266096": "2026-12-17",
+    "266097": "2026-12-17",
+    "266098": "2026-12-17"
    }
   }
  }
