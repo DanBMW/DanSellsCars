@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-16T18:01:47.803Z",
+  "captured": "2026-12-17T06:01:41.941Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -329,7 +329,7 @@
       "appraisedAt": "2026-12-09T13:38:37.949Z",
       "make": "LAND ROVER",
       "model": "Discovery",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
@@ -339,7 +339,7 @@
       "appraisedAt": "2026-12-09T12:19:55.762Z",
       "make": "PORSCHE",
       "model": "911",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--S6tU51GO--/c_fill,h_300,w_300/v1796818309/Live/Appraisals/9691889/262eaec2-6ca0-4e36-b1e8-0c40a3b82876.jpg"
@@ -3802,7 +3802,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Fair",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--mJ4ZyrQT--/c_fill,h_300,w_300/v1790953031/Live/Appraisals/9549885/863fbf33-ec96-4ce3-b2c5-8f42cf69506c.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--mJ4ZyrQT--/c_fill,h_300,w_300/v1790953031/Live/Appraisals/9549885/863fbf33-ec96-4ce3-b2c5-8f42cf69506c.jpg",
+      "droppedAt": "2026-12-17T06:01:41.939Z"
     },
     {
       "registration": "LV20YCS",
@@ -4612,7 +4613,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--yiGG_VQR--/c_fill,h_300,w_300/v1789576176/Live/Appraisals/9510245/58bf8ba6-051b-4929-aa09-128fa3484665.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--yiGG_VQR--/c_fill,h_300,w_300/v1789576176/Live/Appraisals/9510245/58bf8ba6-051b-4929-aa09-128fa3484665.jpg",
+      "droppedAt": "2026-12-17T06:01:41.939Z"
     },
     {
       "registration": "EU15XBY",
@@ -4622,7 +4624,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-17T06:01:41.939Z"
     },
     {
       "registration": "J80SHA",
@@ -4632,7 +4635,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-17T06:01:41.939Z"
     },
     {
       "registration": "DU22FTE",
@@ -4642,7 +4646,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Average",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-17T06:01:41.939Z"
     },
     {
       "registration": "ET68LMM",
@@ -4652,7 +4657,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-17T06:01:41.939Z"
     },
     {
       "registration": "GN19XTM",
