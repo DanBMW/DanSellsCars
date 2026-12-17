@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-17T06:01:41.941Z",
+  "captured": "2026-12-17T10:01:48.235Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "PE70OHY",
+      "appraisedAt": "2026-12-17T09:40:20.325Z",
+      "make": "MERCEDES-BENZ",
+      "model": "GLC",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "YH69XVP",
+      "appraisedAt": "2026-12-17T09:39:12.368Z",
+      "make": "BMW",
+      "model": "5 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "LX74HMY",
       "appraisedAt": "2026-12-16T17:26:52.355Z",
