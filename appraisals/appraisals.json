@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-17T14:01:43.255Z",
+  "captured": "2026-12-17T16:02:06.427Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LX65WRO",
+      "appraisedAt": "2026-12-17T15:36:04.356Z",
+      "make": "BMW",
+      "model": "4 Series",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--wvj8fBrm--/c_fill,h_300,w_300/v1797521778/Live/Appraisals/9705068/2cc38599-d6db-4d6c-811a-78d792568109.jpg"
+    },
+    {
+      "registration": "HK70VHX",
+      "appraisedAt": "2026-12-17T14:48:02.180Z",
+      "make": "BMW",
+      "model": "X3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--RgSAsgwr--/c_fill,h_300,w_300/v1797518884/Live/Appraisals/9704929/648bb4eb-8cba-43d9-862f-25f53ef5ae00.png"
+    },
     {
       "registration": "LV24HMZ",
       "appraisedAt": "2026-12-17T13:51:33.789Z",
@@ -3133,16 +3153,6 @@
       "price": null,
       "condition": "Average",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--a27BjiB6--/c_fill,h_300,w_300/v1792057917/Live/Appraisals/9578816/5dab7601-129b-499e-8eb5-4a33c07498a9.png"
-    },
-    {
-      "registration": "LX65WRO",
-      "appraisedAt": "2026-10-15T09:15:49.119Z",
-      "make": "BMW",
-      "model": "4 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
       "registration": "A2UTA",
