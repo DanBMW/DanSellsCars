@@ -566,7 +566,7 @@
   /* one-off corrections to who is in on a day, on top of the shift calendar. Tomi has appointments on Friday 6
      November, his usual day off, so he is assumed in for that day. Danny is in on Wednesday 25 November, his usual
      day off (Dan, 25 November). Remove a line once the rota itself is corrected. */
-  var ONE_OFF_IN = { '2026-11-06': ['tomi'], '2026-11-25': ['danny'] };
+  var ONE_OFF_IN = { '2026-11-06': ['tomi'], '2026-11-25': ['danny'], '2026-12-17': ['patryk'] };
 /* public rota: one row a shift, initials only, no names, emails, notes or reasons.
    day = reception/<date> as stored; team = lockup config team by id.
    A shift whose holder stepped off (status declined) carries endedAt, the London time

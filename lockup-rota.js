@@ -294,6 +294,10 @@
      at once, and join the showroom rota from this date (Dan, 1 December 2026).
      A coverFrom field on the person record, if set, wins. */
   var COVER_STARTS = { patryk: '2026-12-07' };
+  /* one-off days someone is in on their usual day off, counted as swapped in everywhere (the team
+     calendar, who's in, showroom cover). Patryk is in on Thursday 17 December (Dan, 17 December). */
+  var ONE_OFF_IN = { '2026-12-17': ['patryk'] };
+  function inOneOff(id, date) { return (ONE_OFF_IN[date] || []).indexOf(id) >= 0; }
   function coverReady(id, date, team) {
     var from = (team && team[id] && team[id].coverFrom) || COVER_STARTS[id];
     if (!from || !date) return true;
@@ -490,7 +494,7 @@
   }
 
   var api = { DAYS: DAYS, DAY_NAMES: DAY_NAMES, defaults: defaults, london: london, isoWeek: isoWeek, weekStart: weekStart,
-    addDays: addDays, awayOn: awayOn, cantLabel: cantLabel, shiftWeek: shiftWeek, dateFor: dateFor, counts: counts, pairCounts: pairCounts, ids: ids, isPaired: isPaired, needsWeek: needsWeek, applyFixed: applyFixed, canDo: canDo, normalOn: normalOn, isFixedOn: isFixedOn, fixedFor: fixedFor, arr: arr, shortLabel: shortLabel, generate: generate, onFor: onFor, satIds: satIds, SEED_ABSENCES: SEED_ABSENCES, FIXED_ROTAS: FIXED_ROTAS, rotaDay: rotaDay, rotaClosed: rotaClosed, STARTS: STARTS, COVER_STARTS: COVER_STARTS, coverReady: coverReady, absentOn: absentOn, worksOn: worksOn, pairOn: pairOn, replacement: replacement, applyAbsences: applyAbsences,
+    addDays: addDays, awayOn: awayOn, cantLabel: cantLabel, shiftWeek: shiftWeek, dateFor: dateFor, counts: counts, pairCounts: pairCounts, ids: ids, isPaired: isPaired, needsWeek: needsWeek, applyFixed: applyFixed, canDo: canDo, normalOn: normalOn, isFixedOn: isFixedOn, fixedFor: fixedFor, arr: arr, shortLabel: shortLabel, generate: generate, onFor: onFor, satIds: satIds, SEED_ABSENCES: SEED_ABSENCES, FIXED_ROTAS: FIXED_ROTAS, rotaDay: rotaDay, rotaClosed: rotaClosed, ONE_OFF_IN: ONE_OFF_IN, inOneOff: inOneOff, STARTS: STARTS, COVER_STARTS: COVER_STARTS, coverReady: coverReady, absentOn: absentOn, worksOn: worksOn, pairOn: pairOn, replacement: replacement, applyAbsences: applyAbsences,
     REMIND_MINS: 17 * 60, NUDGE_MINS: 18 * 60 + 5, NUDGE_SAT_MINS: 17 * 60 + 5, ESCALATE_SAT_MINS: 17 * 60 + 30,
     /* Saturday closes at 5pm: reminder 4pm, nudge 5:05pm, managers 5:30pm */
     remindAt: function (dow) { return dow === 'sat' ? 16 * 60 : 17 * 60; },

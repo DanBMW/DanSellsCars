@@ -111,7 +111,7 @@
       return { on: true, why: 'bh' };
     }
     if (away) return { on: false, why: away };
-    var works = !!LR.worksOn(ctx.absences, date)[id];
+    var works = !!LR.worksOn(ctx.absences, date)[id] || !!(LR.inOneOff && LR.inOneOff(id, date));
     var usual = LR.canDo(t, dowOf(date));
     if (!usual && !works) return { on: false, why: 'off' };
     return { on: true, why: usual ? 'working' : 'swapped-in' };
