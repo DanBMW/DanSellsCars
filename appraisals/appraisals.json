@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-18T08:02:09.804Z",
+  "captured": "2026-12-18T12:01:59.808Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "EF20SEO",
+      "appraisedAt": "2026-12-18T11:47:27.623Z",
+      "make": "BMW",
+      "model": "X2",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Jw6bo7WZ--/c_fill,h_300,w_300/v1797594457/Live/Appraisals/9705998/2bccb42a-ff78-4529-8e68-c88933e15112.jpg"
+    },
+    {
+      "registration": "LA18UMM",
+      "appraisedAt": "2026-12-18T11:01:56.078Z",
+      "make": "BMW",
+      "model": "X5",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--KunUe4jX--/c_fill,h_300,w_300/v1797591809/Live/Appraisals/9705815/230c8357-c248-46d7-8340-276db64b5f9e.jpg"
+    },
     {
       "registration": "LX65WRO",
       "appraisedAt": "2026-12-17T15:36:04.356Z",
