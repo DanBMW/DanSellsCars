@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-18T16:01:52.673Z",
+  "captured": "2026-12-18T18:02:05.272Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "WG71NRF",
+      "appraisedAt": "2026-12-18T17:02:09.904Z",
+      "make": "VAUXHALL",
+      "model": "Corsa Electric",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--wb7TT69f--/c_fill,h_300,w_300/v1797613338/Live/Appraisals/9706864/35ec7235-1446-4b10-9f8b-9930197218e2.jpg"
+    },
     {
       "registration": "LY22EPP",
       "appraisedAt": "2026-12-18T15:58:07.001Z",
@@ -183,16 +193,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "WG71NRF",
-      "appraisedAt": "2026-12-15T16:31:44.535Z",
-      "make": "VAUXHALL",
-      "model": "Corsa Electric",
-      "status": "Valued",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--wGXgJki3--/c_fill,h_300,w_300/v1797352308/Live/Appraisals/9702139/90902292-2826-45f7-ba76-68198a67678c.jpg"
     },
     {
       "registration": "BN20CTU",
