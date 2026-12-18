@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-18T12:01:59.808Z",
+  "captured": "2026-12-18T14:01:53.343Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LV75NHU",
+      "appraisedAt": "2026-12-18T12:53:44.808Z",
+      "make": "VOLKSWAGEN",
+      "model": "Tiguan",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--iUfjwySK--/c_fill,h_300,w_300/v1797598441/Live/Appraisals/9706220/e3aa99d7-09a2-4ca5-9923-df798cfb95fa.jpg"
+    },
     {
       "registration": "EF20SEO",
       "appraisedAt": "2026-12-18T11:47:27.623Z",
