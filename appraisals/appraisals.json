@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-18T14:01:53.343Z",
+  "captured": "2026-12-18T16:01:52.673Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LY22EPP",
+      "appraisedAt": "2026-12-18T15:58:07.001Z",
+      "make": "AUDI",
+      "model": "Q3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--1mOCSbWO--/c_fill,h_300,w_300/v1797609495/Live/Appraisals/9706742/c131fb72-068e-4fb6-9b53-a2ae5fd5e551.jpg"
+    },
     {
       "registration": "LV75NHU",
       "appraisedAt": "2026-12-18T12:53:44.808Z",
