@@ -47,6 +47,52 @@ function toast(msg, ms) {
   const t = el('div', 'toast', msg); document.body.appendChild(t);
   setTimeout(() => t.remove(), ms || 2600);
 }
+/* ---------------- sounds (Dan, 19 December: "fun noises when people are close") ----------------
+   Made in the browser with Web Audio, so there are no sound files to load. Off with the speaker
+   button in the header (remembered). Phones that vibrate also buzz on a close guess. */
+const SFX = (() => {
+  let ac = null, on = store.get('piSound', true);
+  const ctx = () => { if (!on) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { return null; } return ac; };
+  function tone(f, t0, dur, type, vol, slideTo) {
+    const a = ctx(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  const buzzPhone = (pattern) => { try { on && navigator.vibrate && navigator.vibrate(pattern); } catch (e) {} };
+  const api = {
+    go() { tone(523, 0, 0.12, 'triangle', 0.14); tone(784, 0.09, 0.18, 'triangle', 0.14); },
+    tick(n) { tone(880 + (5 - n) * 110, 0, 0.07, 'square', 0.06); },
+    lock() { tone(220, 0, 0.08, 'square', 0.08); tone(440, 0.05, 0.1, 'triangle', 0.1); },
+    buzz() { tone(160, 0, 0.45, 'sawtooth', 0.1, 90); },
+    result(blocks, guessed) {
+      if (!guessed) return;
+      if (blocks >= 5) {           /* bang on: a little fanfare */
+        [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.3, 'triangle', 0.16));
+        tone(1319, 0.4, 0.5, 'sine', 0.12); buzzPhone([60, 40, 60, 40, 140]);
+      } else if (blocks >= 3) {    /* close: bright chime */
+        [659, 880, 1175].forEach((f, i) => tone(f, i * 0.1, 0.28, 'sine', 0.15)); buzzPhone([50, 40, 80]);
+      } else if (blocks >= 1) {    /* in the ballpark: two soft notes */
+        tone(440, 0, 0.2, 'sine', 0.13); tone(554, 0.14, 0.26, 'sine', 0.13);
+      } else {                     /* miles out: the sad trombone */
+        [392, 370, 349].forEach((f, i) => tone(f, i * 0.28, 0.3, 'sawtooth', 0.07));
+        tone(330, 0.84, 0.7, 'sawtooth', 0.07, 300);
+      }
+    },
+    get on() { return on; },
+    set on(v) { on = !!v; store.set('piSound', on); if (on) api.go(); }
+  };
+  return api;
+})();
+function bindSound() {
+  const b = $('sndBtn'); if (!b) return;
+  const draw = () => { b.setAttribute('aria-pressed', String(SFX.on)); b.setAttribute('aria-label', SFX.on ? 'Sound on' : 'Sound off'); b.innerHTML = SFX.on ? '&#128266;' : '&#128263;'; };
+  b.onclick = () => { SFX.on = !SFX.on; draw(); };
+  draw();
+}
+
 function dayNo(date) { return Math.round((Date.parse(date) - Date.parse(LAUNCH)) / 864e5) + 1; }
 function prettyDate(date) { return new Date(date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
 function median(a) { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
@@ -179,6 +225,7 @@ const SCREENS = ['home', 'intro', 'play', 'reveal', 'crowd', 'upload', 'sent', '
 let timer = null;
 function show(name) {
   SCREENS.forEach((s) => { $('s-' + s).hidden = s !== name; });
+  document.body.classList.toggle('on-play', name === 'play');
   document.querySelectorAll('[data-go]').forEach((b) => {
     if (b.tagName === 'BUTTON') b.setAttribute('aria-current', b.dataset.go === name ? 'page' : 'false');
   });
@@ -337,7 +384,7 @@ function intro(car) {
     $('introH').innerHTML = 'What would you <em>pay for this?</em>';
     $('introP').textContent = 'Its owner put it up to test the waters. You get ' + secs + ' seconds from the moment it appears' + (car.mods ? ' to guess what it\u2019s worth and what\u2019s been spent on the mods.' : ' to type what you think it\u2019s worth.');
   } else {
-    $('introTag').textContent = 'Price It \u00b7 30 seconds';
+    $('introTag').textContent = 'What\u2019s It Worth? \u00b7 30 seconds';
     $('introH').innerHTML = 'Your turn to be <em>put on the spot.</em>';
     $('introP').textContent = 'A real car for sale right now. You get 30 seconds from the moment it appears to guess its retail price, the price it sells for at a dealership.';
   }
@@ -384,6 +431,7 @@ async function play(car, isDaily) {
   $('guess').value = ''; $('modGuess').value = '';
   $('lockIn').disabled = false; $('lockIn').textContent = 'Lock it in';
   gallery(car.images);
+  SFX.go();
   setTimeout(() => $('guess').focus({ preventScroll: true }), 150);
 
   /* the clock: the server's start time if we have one, so a refresh does not reset it */
@@ -405,11 +453,14 @@ async function play(car, isDaily) {
 
 function tick() {
   const left = Math.max(0, CUR.deadline - Date.now()), frac = left / (CUR.secs * 1000);
-  $('ringT').textContent = Math.ceil(left / 1000);
+  const secs = Math.ceil(left / 1000);
+  /* a tick for each of the last five seconds, higher as it gets closer */
+  if (secs !== CUR.lastSec) { if (CUR.lastSec != null && secs <= 5 && secs > 0) SFX.tick(secs); CUR.lastSec = secs; }
+  $('ringT').textContent = secs;
   $('ringArc').style.strokeDashoffset = String(201.06 * (1 - frac));
-  $('ringArc').style.stroke = left < 10000 ? '#ff5a5a' : left < 20000 && CUR.secs > 30 ? '#ffd35c' : '#3b8bff';
+  $('ringArc').style.stroke = left < 10000 ? '#d9715b' : left < 20000 && CUR.secs > 30 ? '#d6b46a' : '#5b8ac9';
   $('ring').classList.toggle('warn', left < 10000);
-  if (left <= 0) { submit(true); return; }
+  if (left <= 0) { SFX.buzz(); submit(true); return; }
   timer = requestAnimationFrame(tick);
 }
 
@@ -443,6 +494,7 @@ async function submit(timedOut) {
   if (!timedOut && CUR.car.mods && !m) { $('modGuess').focus(); toast('And a figure for the mods'); return; }
   if (p && p < 100) p = 0;
   CUR.sent = true;
+  if (!timedOut) SFX.lock();
   if (timer) { cancelAnimationFrame(timer); timer = null; }
   $('lockIn').disabled = true; $('lockIn').innerHTML = '<span class="spin"></span>';
   const { car, isDaily } = CUR;
@@ -508,6 +560,8 @@ function vsBox(items) {
 }
 
 async function reveal(car, p, m, isDaily) {
+  /* only the round just played makes a noise, not opening an old result */
+  const fresh = !!(CUR && CUR.car === car && CUR.sent && !CUR.heard); if (fresh) CUR.heard = true;
   show('reveal');
   history.replaceState({}, '', 'price-it.html?car=' + car.key);
   $('rImg').src = car.kind === 'crowd' ? car.thumb : car.images[0];
@@ -520,6 +574,7 @@ async function reveal(car, p, m, isDaily) {
   if (car.kind === 'stock') {
     const actual = car.price, g = grade(p, actual), d = p ? (p - actual) / actual : null;
     $('rGrade').textContent = g.label;
+    if (fresh) SFX.result(g.blocks, !!p);
     $('rBig').textContent = money(actual);
     $('rBigSub').textContent = car.sold ? 'The retail price it was advertised at before it sold' : 'The retail price it\u2019s advertised at today';
     $('rVs').replaceWith(vsBox([
@@ -550,7 +605,7 @@ async function reveal(car, p, m, isDaily) {
     const ptxt = el('p', null, car.sold ? 'Someone beat you to it. Want one like it? Tell me what you\u2019re after and I\u2019ll find it.' : 'Like the look of it? Ask me anything about it, or what yours is worth against it in part exchange.');
     const row = el('div', 'row');
     const wa = el('a', 'btn wa', 'WhatsApp Dan');
-    wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(car.sold ? 'Hi Dan, I just played Price It on a ' + car.year + ' ' + car.title + ' that has sold. I\u2019m after something like it.' : 'Hi Dan, I just played Price It on the ' + car.year + ' ' + car.title + ' (' + car.reg + '). Is it still available?');
+    wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(car.sold ? 'Hi Dan, I just played What\u2019s It Worth? on a ' + car.year + ' ' + car.title + ' that has sold. I\u2019m after something like it.' : 'Hi Dan, I just played What\u2019s It Worth? on the ' + car.year + ' ' + car.title + ' (' + car.reg + '). Is it still available?');
     wa.target = '_blank'; wa.rel = 'noopener';
     wa.onclick = () => ga('pi_enquire', { key: car.key });
     row.appendChild(wa);
@@ -564,6 +619,7 @@ async function reveal(car, p, m, isDaily) {
     $('rBig').textContent = med ? money(med) : (p ? money(p) : '\u2014');
     $('rBigSub').textContent = all.length > 1 ? 'The middle of ' + all.length + ' guesses' : 'More guesses will come in. Check back later.';
     const dc = p && med ? (p - med) / med : null;
+    if (fresh) SFX.result(dc == null ? 0 : Math.abs(dc) <= 0.03 ? 5 : Math.abs(dc) <= 0.08 ? 3 : Math.abs(dc) <= 0.2 ? 2 : 0, !!p);
     const items = [['You said', p ? money(p) : 'No guess'], ['Owner thinks', car.owner ? money(car.owner) : 'Not saying']];
     items.push(['You v crowd', dc == null ? '\u2014' : (dc > 0 ? '+' : '') + (dc * 100).toFixed(0) + '%', dc == null ? '' : Math.abs(dc) <= 0.05 ? 'good' : dc > 0 ? 'up' : 'down']);
     const vs = vsBox(items); $('rVs').replaceWith(vs); vs.id = 'rVs';
@@ -606,7 +662,7 @@ function shareSetup(car, p, isDaily, pct, med) {
     if (car.kind === 'stock') {
       const g = grade(p, car.price), d = p ? Math.abs(p - car.price) / car.price : null;
       const blocks = '\ud83d\udfe9'.repeat(g.blocks) + '\u2b1b'.repeat(5 - g.blocks);
-      text = 'Price It ' + (isDaily ? '#' + dayNo(ukDate()) + ' ' : '') + '\ud83d\ude97\n' + car.year + ' ' + car.title + '\n' + blocks + '\n' +
+      text = 'What\u2019s It Worth? ' + (isDaily ? '#' + dayNo(ukDate()) + ' ' : '') + '\ud83d\ude97\n' + car.year + ' ' + car.title + '\n' + blocks + '\n' +
         (d == null ? 'Ran out of time!' : (d * 100).toFixed(1) + '% off \u00b7 ' + points(d) + ' pts') + (pct != null && p ? '\nCloser than ' + pct + '% of players' : '') + '\nCan you beat me?';
     } else {
       text = 'What would you pay for this ' + car.year + ' ' + car.title + '? I said ' + (p ? money(p) : 'nothing in time') + '. You\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds.';
@@ -622,8 +678,19 @@ function shareSetup(car, p, isDaily, pct, med) {
 /* ---------------- upload ---------------- */
 const SPEC = ['Full service history', 'One owner', 'Low mileage', 'Panoramic roof', 'Leather', 'Heated seats', 'Premium sound', 'Head-up display', 'Parking cameras', 'Adaptive cruise', 'Tow bar', 'New tyres', 'Upgraded wheels', 'Warranty left'];
 let PHOTOS = [];   /* [{full, thumb}] after the plate blur */
+/* Upload protection (Dan, 19 December: "some level of protection so bots cannot add lots of
+   images"). Server side, in database.rules.json: one upload per browser every 10 minutes, one
+   upload across the whole site every 30 seconds (pi/lastAny, so new browsers or fresh anonymous
+   accounts don't get round it), size and count limits on photos, nothing public until Dan
+   approves, and Dan's switch pi/config/uploads to stop all uploads at once. On the page: a box
+   only bots fill in, the form must have been open a few seconds, and you must have played a car. */
+let UPLOAD_OPENED = 0;
 function uploadScreen() {
   show('upload');
+  UPLOAD_OPENED = Date.now();
+  fb().then((ok) => ok && get(ref(db, 'pi/config/uploads'))).then((x) => {
+    if (x && x.val() === false) $('upErr').textContent = 'New cars are paused for a little while. Play a few in the meantime and try again later.';
+  }).catch(() => {});
   drawPhotos();
   const chips = $('specChips');
   if (!chips.children.length) SPEC.forEach((s) => {
@@ -672,6 +739,9 @@ $('uModded').onchange = () => { $('modFields').hidden = !$('uModded').checked; }
 $('upForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = $('upErr'); err.textContent = '';
+  if ($('uWebsite').value) return (err.textContent = 'That didn\u2019t send. Check your signal and try again.');
+  if (Date.now() - UPLOAD_OPENED < 8000) return (err.textContent = 'Steady on! Give the details a quick check first.');
+  if (!Object.keys(store.get('piPlays', {})).length) return (err.textContent = 'Have a go at pricing one car first, then put yours up.');
   const make = $('uMake').value.trim(), model = $('uModel').value.trim(), year = digits($('uYear').value), mileage = digits($('uMiles').value);
   const owner = digits($('uOwner').value), mods = $('uModded').checked ? digits($('uMods').value) : 0, modlist = $('uModded').checked ? $('uModList').value.trim() : '';
   const thisYear = new Date().getFullYear();
@@ -716,6 +786,7 @@ $('upForm').addEventListener('submit', async (e) => {
     const upd = {};
     upd['pending/' + id] = rec;
     upd['last/' + uid] = serverTimestamp();
+    upd['lastAny'] = serverTimestamp();
     upd['mine/' + uid + '/' + id] = { st: 'pending', ts: serverTimestamp(), title: (year + ' ' + make + ' ' + model).slice(0, 100) };
     if (offer) upd['leads/' + id] = { uid, ts: serverTimestamp(), name: name.slice(0, 60), phone };
     await update(ref(db, 'pi'), upd);
@@ -723,7 +794,7 @@ $('upForm').addEventListener('submit', async (e) => {
     if (offer) {
       /* one email for a real lead, so Dan hears about it the same day */
       fetch(FORMSPREE, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({
-        form: 'price-it-offer', _subject: 'Price It: real offer wanted, ' + year + ' ' + make + ' ' + model, _replyto: 'daniel.cane@hedinautomotive.co.uk',
+        form: 'price-it-offer', _subject: 'What\u2019s It Worth: real offer wanted, ' + year + ' ' + make + ' ' + model, _replyto: 'daniel.cane@hedinautomotive.co.uk',
         name, phone, car: year + ' ' + make + ' ' + model, mileage, owner_value: owner || '', mods_spent: mods || '', lead_ref: id, page_url: location.href
       }) }).catch(() => {});
     }
@@ -733,7 +804,7 @@ $('upForm').addEventListener('submit', async (e) => {
     show('sent');
   } catch (ex) {
     const msg = String((ex && (ex.code || ex.message)) || ex);
-    err.textContent = /permission/i.test(msg) ? 'You\u2019ve just sent one. Give it 10 minutes and try again.' : 'That didn\u2019t send. Check your signal and try again.';
+    err.textContent = /permission/i.test(msg) ? 'Lots of cars are coming in right now, or you\u2019ve just sent one. Give it a few minutes and try again.' : 'That didn\u2019t send. Check your signal and try again.';
     console.warn('Price It upload failed', ex);
   } finally { btn.disabled = false; btn.textContent = 'Send it for approval'; }
 });
@@ -868,4 +939,5 @@ if (TEST) {
   document.body.prepend(b);
 }
 bindNotify();
+bindSound();
 route();

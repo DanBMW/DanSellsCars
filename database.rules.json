@@ -1673,6 +1673,16 @@
           "$other": { ".validate": false }
         }
       },
+      "lastAny": {
+        ".write": "auth != null && (!data.exists() || now - data.val() > 30000)",
+        ".validate": "newData.val() === now"
+      },
+      "config": {
+        ".read": true,
+        ".write": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+        "uploads": { ".validate": "newData.isBoolean()" },
+        "$other": { ".validate": false }
+      },
       "last": {
         "$uid": {
           ".read": "auth != null && auth.uid === $uid",
@@ -1683,7 +1693,7 @@
       "pending": {
         ".read": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
         "$id": {
-          ".write": "auth != null && (((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true) || (!data.exists() && newData.child('uid').val() === auth.uid && newData.parent().parent().child('last').child(auth.uid).val() === now))",
+          ".write": "auth != null && (((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true) || (!data.exists() && newData.child('uid').val() === auth.uid && newData.parent().parent().child('last').child(auth.uid).val() === now && newData.parent().parent().child('lastAny').val() === now && root.child('pi/config/uploads').val() !== false))",
           ".validate": "!newData.exists() || (newData.hasChildren(['uid', 'ts', 'make', 'model', 'year', 'mileage', 'photos', 'thumb']) && $id.matches(/^-[A-Za-z0-9_-]{19}$/))",
           "uid": { ".validate": "newData.isString() && newData.val().length <= 128" },
           "ts": { ".validate": "newData.val() === now || newData.val() === data.val()" },

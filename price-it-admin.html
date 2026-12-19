@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Price It admin | Dan Sells</title>
+<title>What's It Worth? admin | Dan Sells</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   :root{--bg:#070b12;--card:#111a27;--line:#1f2c3d;--ink:#eef3f8;--mute:#93a6ba;--blue:#1c69d4;--gold:#ffd35c;--green:#35d07f;--red:#ff5a5a;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -51,7 +51,7 @@
 </head>
 <body>
 <header>
-  <b>Price It admin</b>
+  <b>What's It Worth? admin</b>
   <nav id="tabs">
     <button type="button" data-t="waiting" aria-pressed="true">Waiting <i id="nWait" hidden></i></button>
     <button type="button" data-t="live" aria-pressed="false">Live cars</button>
@@ -59,6 +59,7 @@
     <button type="button" data-t="day" aria-pressed="false">Today's car</button>
     <button type="button" data-t="leads" aria-pressed="false">Offer requests <i id="nLeads" hidden></i></button>
   </nav>
+  <button class="btn" type="button" id="upToggle" hidden title="Stops every new upload straight away, for example if bots find the form">Uploads: ...</button>
   <span class="who" id="who"></span>
 </header>
 <main>
@@ -103,7 +104,7 @@ async function boot() {
   $('gate').hidden = false;
   if (u && !u.isAnonymous) $('gateMsg').textContent = 'Signed in as ' + (u.email || 'this account') + ', which is not a staff login.';
 }
-$('signIn').onclick = () => staffSignIn(app, { reason: 'Price It approvals need your staff login.' }).then(start).catch(() => {});
+$('signIn').onclick = () => staffSignIn(app, { reason: 'What\u2019s It Worth? approvals need your staff login.' }).then(start).catch(() => {});
 
 let TAB = 'waiting';
 function tab(t) {
@@ -122,6 +123,13 @@ function start(u) {
   tab('waiting');
   onValue(ref(db, 'pi/pending'), (s) => drawWaiting(s.val() || {}), (e) => { $('t-waiting').textContent = 'Could not read the queue: ' + e.message; });
   onValue(ref(db, 'pi/leads'), (s) => drawLeads(s.val() || {}));
+  /* the kill switch: pi/config/uploads false stops all new uploads (database.rules.json) */
+  onValue(ref(db, 'pi/config/uploads'), (s) => {
+    const open = s.val() !== false, b = $('upToggle');
+    b.hidden = false; b.textContent = open ? 'Uploads open: tap to stop' : 'Uploads STOPPED: tap to open';
+    b.style.borderColor = open ? '' : '#d9715b';
+    b.onclick = () => { if (open && !confirm('Stop all new car uploads until you turn them back on?')) return; set(ref(db, 'pi/config/uploads'), !open).catch((e) => alert('Could not change it: ' + e.message)); };
+  });
   loadStock();
 }
 
@@ -131,7 +139,7 @@ function drawWaiting(all) {
   const box = $('t-waiting'); box.innerHTML = '';
   const ids = Object.keys(all).sort((a, b) => (all[a].ts || 0) - (all[b].ts || 0));
   const n = $('nWait'); n.hidden = !ids.length; n.textContent = ids.length;
-  document.title = (ids.length ? '(' + ids.length + ') ' : '') + 'Price It admin | Dan Sells';
+  document.title = (ids.length ? '(' + ids.length + ') ' : '') + 'What\u2019s It Worth? admin | Dan Sells';
   box.appendChild(el('h2', null, ids.length ? ids.length + ' waiting for you' : 'Nothing waiting'));
   if (!ids.length) { box.appendChild(el('div', 'empty', 'When someone puts a car up it appears here. Nothing is public until you approve it.')); return; }
   ids.forEach((id) => box.appendChild(pendingCard(id, all[id])));

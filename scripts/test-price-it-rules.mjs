@@ -80,16 +80,24 @@ await t('owner sees guesses on their car without guessing', get(ref(owner, 'pi/g
 
 console.log('\n-- uploading');
 const pending = (uid, extra) => Object.assign({ uid, ts: serverTimestamp(), make: 'Ford', model: 'Focus RS', year: 2017, mileage: 52000, thumb: jpg(1000), photos: { 0: jpg(5000), 1: jpg(5000) }, owner: 21000, mods: 6000, modlist: 'Remap, coilovers', spec: 'One owner | New tyres' }, extra || {});
-const upload = (db, uid, id, rec, more) => update(ref(db, 'pi'), Object.assign({ ['pending/' + id]: rec, ['last/' + uid]: serverTimestamp(), ['mine/' + uid + '/' + id]: { st: 'pending', ts: serverTimestamp(), title: '2017 Ford Focus RS' } }, more || {}));
+const upload = (db, uid, id, rec, more) => update(ref(db, 'pi'), Object.assign({ ['pending/' + id]: rec, ['last/' + uid]: serverTimestamp(), lastAny: serverTimestamp(), ['mine/' + uid + '/' + id]: { st: 'pending', ts: serverTimestamp(), title: '2017 Ford Focus RS' } }, more || {}));
 await t('upload without the cool-down stamp refused', set(ref(anon, 'pi/pending/' + PEND), pending('anonUid')), 'deny');
 await t('upload as someone else refused', upload(anon, 'anonUid', PEND, pending('otherUid')), 'deny');
 await t('upload with a png refused', upload(anon, 'anonUid', PEND, pending('anonUid', { photos: { 0: 'data:image/png;base64,AAAA' } })), 'deny');
 await t('upload with a huge photo refused', upload(anon, 'anonUid', PEND, pending('anonUid', { photos: { 0: jpg(400000) } })), 'deny');
 await t('upload with five photos refused', upload(anon, 'anonUid', PEND, pending('anonUid', { photos: { 0: jpg(9), 1: jpg(9), 2: jpg(9), 3: jpg(9), 4: jpg(9) } })), 'deny');
 await t('upload with an unknown field refused', upload(anon, 'anonUid', PEND, pending('anonUid', { phone: '07700900000' })), 'deny');
-await t('upload claiming to be live refused', update(ref(anon, 'pi'), { ['pending/' + PEND]: pending('anonUid'), ['last/anonUid']: serverTimestamp(), ['mine/anonUid/' + PEND]: { st: 'live', ts: 1 } }), 'deny');
+await t('upload claiming to be live refused', update(ref(anon, 'pi'), { ['pending/' + PEND]: pending('anonUid'), ['last/anonUid']: serverTimestamp(), lastAny: serverTimestamp(), ['mine/anonUid/' + PEND]: { st: 'live', ts: 1 } }), 'deny');
+await t('upload without the site-wide stamp refused', update(ref(anon, 'pi'), { ['pending/' + PEND]: pending('anonUid'), ['last/anonUid']: serverTimestamp(), ['mine/anonUid/' + PEND]: { st: 'pending', ts: serverTimestamp() } }), 'deny');
 await t('a proper upload with an offer request', upload(anon, 'anonUid', PEND, pending('anonUid'), { ['leads/' + PEND]: { uid: 'anonUid', ts: serverTimestamp(), name: 'Sam', phone: '07700 900000' } }), 'allow');
 await t('second upload inside 10 minutes refused', upload(anon, 'anonUid', '-Nsecondsecondsecond', pending('anonUid')), 'deny');
+await t('a fresh account inside 30 seconds of any upload refused (bots)', upload(other, 'otherUid', '-Nbotbotbotbotbotbotb', pending('otherUid')), 'deny');
+await t('anon cannot close uploads', set(ref(anon, 'pi/config/uploads'), false), 'deny');
+await t('Dan closes uploads', set(ref(dan, 'pi/config/uploads'), false), 'allow');
+await env.withSecurityRulesDisabled(async (c) => { await set(ref(c.database(), 'pi/lastAny'), Date.now() - 60000); });
+await t('closed: nobody can upload', upload(other, 'otherUid', '-Nclosedclosedclosed', pending('otherUid')), 'deny');
+await t('Dan opens uploads again', set(ref(dan, 'pi/config/uploads'), true), 'allow');
+await t('open again, 30 seconds later: allowed', upload(other, 'otherUid', '-Nopenopenopenopenop', pending('otherUid')), 'allow');
 await t('a lead on its own refused', set(ref(other, 'pi/leads/-Nleadleadleadleadle'), { uid: 'otherUid', ts: serverTimestamp(), name: 'X', phone: '07700900000' }), 'deny');
 await t('uploader cannot read the queue, even their own', get(ref(anon, 'pi/pending/' + PEND)), 'deny');
 await t('uploader reads their own status', get(ref(anon, 'pi/mine/anonUid')), 'allow');
