@@ -1,6 +1,6 @@
 {
   "source": "Fullpower Demonstration Log, Ruxley BMW (test drives, counts only)",
-  "updatedAt": "2026-12-19T13:20:03Z",
+  "updatedAt": "2026-12-19T15:20:03Z",
   "days": {
     "2026-11-11": {
       "TA": {
@@ -546,9 +546,9 @@
         "aviva": 1
       },
       "DC": {
-        "new": 1,
+        "new": 2,
         "used": 0,
-        "dealer": 1,
+        "dealer": 2,
         "aviva": 0
       },
       "MS": {
@@ -558,6 +558,12 @@
         "aviva": 0
       },
       "CA": {
+        "new": 1,
+        "used": 0,
+        "dealer": 1,
+        "aviva": 0
+      },
+      "TA": {
         "new": 1,
         "used": 0,
         "dealer": 1,
