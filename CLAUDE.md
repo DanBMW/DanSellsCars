@@ -3036,3 +3036,27 @@ a lender's representative example; `financeExample.show` in data.js turns it off
 - **F&I on the profit board (12 December 2026).** Dan: "use the cars sell value to calulcate estimated finance comms estimate for used cars, dont break them down on profit board, just show total profit, although break it down on the emails for will"; "yes include finance comms estimated"; "Publish it". The PC (`staff-stats/fi_estimate.py`, `publish_estimates.py`) adds `fi_products`, `fi_finance` (null: financed, no price yet) and `financed` to each car in the encrypted estimates: products at their report values (ceramic full price/discounted, warranty by length and power), finance by the car's ad APR. `scripts/profit-estimates.js` then (1) makes an estimated car's public `profit` chassis + F&I, (2) writes `profitprivate/fi/<m>/<id>` = {reg, products, finance, financed} for every car, and (3) writes `profitchallenge/fi/<m>/<dealId>` = £ for Will's entered deals: products + his own finance commission (`profitprivate/months/<m>/<dealId>/fin`) or the estimated finance. `team-board.html` adds `d.fi` to a deal (`dealTotal`); the losses-as-£0 rule applies to the total. `profits.html` shows the F&I line under each car and, on a financed deal Will has entered, a Finance commission box (blank = back to the estimate); the board picks it up on the next lockup-emails run. The `fin` field needs `database.rules.json` published (Dan publishes rules in the console). The board never shows the breakdown; Will's emails do.
 - **Ruxley used stock screen and board grouping (12 December 2026).** Dan wanted "the best earners" of the cars not sold yet: "use stars 1 star per £1k, show ageing stock too. only do this for ruxley stock, can you use the used car list of available cars from the website then get the profit info?" `staff-stats/stock_profits.py` takes the cars from `automation/hedin-stock-snapshot.json` and reads Coopers read-only (Retail Prepared, Retail Unprepared and Due/SOR, matched by reg; `used_profits.estimate` with the website price as the sold price; days from `dtPurchaseDate`). It publishes `stock-board/top.json` = {earners: [{model, colour, year, stars}], ageing: [{model, colour, year, days}]}, with no regs and no £ (the full figures stay in staff-stats `data/stock-profits.json`). Board: `#stscene` "Cars to push" (view `stock`, setting `stockboard`, `stPaint`/`stCheck`). Grouping: Dan said "all the performance related in order, then used cars then new cars". `views()` keeps the board at index 0, then used cars, new cars and the rest, with performance (units, products, CitNOW, Ruxley Way) last, so the loop reads performance, used, new; `VIEWPINS` is in the same order. Emails and pages never name a data source (Dan: "dont include mention of source data on the email").
 - **Products per unit is simply products ÷ units (10 December 2026).** A 3-unit minimum was tried and taken out the same day. Dan: "It's simply no of products/no of units to figure". `MIN_UNITS=1` in products.html, so everyone with a unit ranks on that figure alone. Finance cases count any `financed` answer starting "Yes", so "Yes - Other lender" counts.
+
+### Price It (price-it.html), the guess the price game (started 19 December 2026)
+
+Public game: a forecourt car, 30 seconds to type its retail price, then the answer and what
+everyone else guessed. People can put their own car up (any make) for the public to value;
+Dan approves each one on `price-it-admin.html` (staff sign in). Files: `price-it.html`,
+`price-it.js`, `price-it-stock.js` (car data, the daily car, pick of the week),
+`plate-blur.js` (on-phone number plate blur), `price-it-admin.html`.
+
+- **Test version.** `TEST = true` at the top of `price-it.js`: no Firebase at all, made up
+  crowd guesses, three sample owner cars, uploads stay on that phone, the email box saves
+  nothing. The page is noindex while it is on. Going live: deploy `database.rules.json`
+  (the `pi` section; `scripts/test-price-it-rules.mjs` tests it, 71 checks), set TEST false,
+  drop the noindex meta, add the page to the sitemap, and commit
+  `.github/workflows/price-it-mail.yml` + `scripts/price-it-mail.js` (held back until then).
+- **Cars.** `automation/price-it-archive.py` runs in Part 2 of `daily-refresh.py` and writes
+  `automation/price-it-cars.json`: every car in stock, the week's 20 starter cars and pick of
+  the week (chosen once each Monday), and sold cars only if they were one of a week's 20. Sold
+  cars stay playable at the price they were advertised at.
+- **Emails** (`scripts/price-it-mail.js`, hourly Action): double opt in confirm link, then one
+  Monday "new cars to price" email to confirmed addresses only. Used for nothing else; offers
+  only by hand to people who ticked the box. Every email deletes the address on unsubscribe.
+- Firebase RTDB rules do not accept `\s` in a regex: use a literal space.
+

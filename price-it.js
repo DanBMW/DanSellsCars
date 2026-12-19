@@ -1,0 +1,871 @@
+/* price-it.js - Price It, the daily car price challenge (Dan, 19 December 2026).
+ *
+ * Two kinds of car:
+ *   stock ('h' + listing id): a used car for sale on the forecourt. Real retail price to beat.
+ *          30 seconds. Today's car is the same for everybody (pickDaily, or Dan's pin at
+ *          pi/daily/<date>); Dan's pick of the week (pi/weekly/<ISO week>, otherwise the
+ *          wildest M car) has its own slot on the home screen, and any other stock car can be
+ *          played from "More from the forecourt".
+ *   crowd ('c' + push id): a car the public put up and Dan approved in price-it-admin.html.
+ *          No right answer: the crowd is the answer, beside the owner's own figure. 45 seconds,
+ *          60 if the owner said it is modified, when you also guess what the mods cost.
+ *
+ * Firebase (database.rules.json, section "pi") enforces the important parts: one guess per
+ * person per car, the clock is the server's (a start time is written when the car appears and a
+ * guess after the limit is refused), nobody sees the crowd until they have guessed, and nothing
+ * uploaded is public until Dan approves it. If Firebase cannot be reached the stock game still
+ * works on this phone alone, it just has no crowd to compare with.
+ */
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getDatabase, ref, get, set, update, push, onValue, serverTimestamp, query, orderByChild, limitToLast } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { ensureSignedIn } from './staff-auth.js';
+import { STOCK, STOCK_BY, loadStock, details, pickDaily, rankWeekly, rankStarters, isoWeek, hash, ukDate } from './price-it-stock.js';
+
+const FB_CONFIG = { apiKey: 'AIzaSyB3OT3aCyLYlQ3STi94HrgSHUZzf6v8T3E', authDomain: 'forecourt-1b6bc.firebaseapp.com', databaseURL: 'https://forecourt-1b6bc-default-rtdb.europe-west1.firebasedatabase.app', projectId: 'forecourt-1b6bc', storageBucket: 'forecourt-1b6bc.firebasestorage.app', messagingSenderId: '1073459223252', appId: '1:1073459223252:web:d65abed953fc641fc7b941' };
+const WA = '447827138197';
+const FORMSPREE = 'https://formspree.io/f/xqewleog';
+const LAUNCH = '2026-12-19';          /* Price It #1 */
+/* TEST VERSION (Dan, 19 December: "a link with some test data in, so I can send to my friend and
+   partner to test the concept"). While true, nothing touches Firebase: other players' guesses
+   are made up (fakeGuesses), three sample owner cars are shown, an upload goes live on that phone
+   only, and the email box signs nobody up. Set to false once database.rules.json is deployed. */
+const TEST = true;
+const SECS = { stock: 30, crowd: 45, modded: 60 };
+const GBP = '\u00a3';
+
+/* ---------------- small helpers ---------------- */
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const money = (n) => GBP + Math.round(n).toLocaleString('en-GB');
+const digits = (s) => parseInt(String(s || '').replace(/[^\d]/g, ''), 10) || 0;
+const ga = (name, p) => { try { window.gtag && window.gtag('event', name, p || {}); } catch (e) {} };
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+function toast(msg, ms) {
+  const t = el('div', 'toast', msg); document.body.appendChild(t);
+  setTimeout(() => t.remove(), ms || 2600);
+}
+function dayNo(date) { return Math.round((Date.parse(date) - Date.parse(LAUNCH)) / 864e5) + 1; }
+function prettyDate(date) { return new Date(date + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
+function median(a) { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+/* price fields: digits only, shown with commas, caret kept at the end */
+function moneyInput(inp) {
+  inp.addEventListener('input', () => { const n = digits(inp.value); inp.value = n ? n.toLocaleString('en-GB') : ''; });
+}
+
+/* ---------------- Firebase (optional: the stock game works without it) ---------------- */
+let app = null, db = null, uid = null, offset = 0, fbReady = null;
+function fb() {
+  if (TEST) return Promise.resolve(false);
+  if (fbReady) return fbReady;
+  fbReady = (async () => {
+    try {
+      app = initializeApp(FB_CONFIG, 'price-it');
+      db = getDatabase(app);
+      onValue(ref(db, '.info/serverTimeOffset'), (s) => { offset = s.val() || 0; });
+      const u = await ensureSignedIn(app);
+      uid = u ? u.uid : null;
+      return !!uid;
+    } catch (e) { console.warn('Price It: playing offline', e); return false; }
+  })();
+  return fbReady;
+}
+const serverNow = () => Date.now() + offset;
+
+/* Dan's pick of the week: his pin at pi/weekly/<ISO week>, otherwise the most powerful M car
+   on the forecourt (rankWeekly), so the slot is never empty when he forgets. */
+let WEEKLY = null, WEEKLY_NOTE = '';
+async function weeklyCar() {
+  await loadStock();
+  if (await fb()) {
+    try {
+      const pin = (await get(ref(db, 'pi/weekly/' + isoWeek()))).val();
+      if (pin && STOCK_BY[pin.id]) { WEEKLY_NOTE = pin.note || ''; return STOCK_BY[pin.id]; }
+    } catch (e) {}
+  }
+  WEEKLY_NOTE = '';
+  return (await rankWeekly()).auto;
+}
+async function todaysCar() {
+  await loadStock(); await details();
+  const date = ukDate();
+  if (await fb()) {
+    try {
+      const pin = (await get(ref(db, 'pi/daily/' + date))).val();
+      if (pin && STOCK_BY[pin.id]) return STOCK_BY[pin.id];
+    } catch (e) {}
+  }
+  if (!WEEKLY) WEEKLY = await weeklyCar();
+  return pickDaily(date, WEEKLY && WEEKLY.key);
+}
+
+/* ---------------- crowd cars ---------------- */
+const CROWD_BY = {};
+function crowdFromCard(key, c) {
+  const car = {
+    kind: 'crowd', key, title: [c.make, c.model].filter(Boolean).join(' '), make: c.make, model: c.model,
+    year: c.year, mileage: c.mileage, fuel: c.fuel || '', gearbox: c.gearbox || '', colour: c.colour || '',
+    owner: c.owner || 0, mods: c.mods || 0, modlist: c.modlist || '', thumb: c.thumb,
+    bits: String(c.spec || '').split('|').map((s) => s.trim()).filter(Boolean).slice(0, 8),
+    images: [c.thumb], ts: c.ts || 0
+  };
+  CROWD_BY[key] = car;
+  return car;
+}
+/* ---- test data ---- */
+function rnd(seed) { let x = hash(seed) || 1; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) % 100000) / 100000; }; }
+/* a believable crowd: most guesses near the price, people lowball a little, a few wild ones */
+function fakeGuesses(car) {
+  const r = rnd('g' + car.key), centre = car.kind === 'stock' ? car.price : (car.owner || 10000) * (0.88 + r() * 0.2);
+  const n = 14 + Math.floor(r() * 40), out = [];
+  for (let i = 0; i < n; i++) {
+    const g = (r() + r() + r() - 1.5) * 0.28, wild = r() < 0.06 ? (r() < 0.5 ? 0.55 : 1.6) : 1;
+    const p = Math.round(centre * (0.96 + g) * wild / 50) * 50;
+    const o = { p: Math.max(500, p), m: 0, me: false };
+    if (car.mods) o.m = Math.round(car.mods * (0.5 + r() * 0.9) / 50) * 50;
+    out.push(o);
+  }
+  const mine = store.get('piPlays', {})[car.key];
+  if (mine && mine.p) out.push({ p: mine.p, m: mine.m || 0, me: true });
+  return out;
+}
+function testCrowd() {
+  const picks = [
+    { make: 'Volkswagen', model: 'Golf GTI', year: 2017, mileage: 61000, fuel: 'Petrol', gearbox: 'Manual', colour: 'White', owner: 13500, spec: 'Full service history | New tyres | Heated seats', from: 'vw' },
+    { make: 'BMW', model: 'M140i', year: 2018, mileage: 48000, fuel: 'Petrol', gearbox: 'Automatic', colour: 'Black', owner: 21000, mods: 4800, modlist: 'Stage 2 remap, exhaust, coilovers, 19in wheels', spec: 'Harman Kardon | Heated seats', from: '1' },
+    { make: 'BMW', model: '320d M Sport Touring', year: 2019, mileage: 72000, fuel: 'Diesel', gearbox: 'Automatic', colour: 'Grey', owner: 15800, spec: 'One owner | Tow bar | Panoramic roof', from: '3' }
+  ];
+  /* sample photos: older forecourt cars, so no real member of the public is shown */
+  const pool = STOCK.filter((c) => c.images.length > 1).sort((a, b) => a.year - b.year || a.price - b.price);
+  const out = picks.map((c, i) => {
+    const photo = (pool[i * 3] || pool[0] || {}).images || [''];
+    return crowdFromCard('c-Ntest' + i + 'xxxxxxxxxxxxx'.slice(0, 13), Object.assign({}, c, { thumb: photo[0], ts: Date.now() - i * 36e5 }));
+  });
+  const mine = store.get('piTestCars', {});
+  Object.keys(mine).forEach((k) => out.unshift(crowdFromCard(k, mine[k])));
+  return out;
+}
+async function loadCrowd(n) {
+  if (TEST) { await loadStock(); return testCrowd(); }
+  if (!(await fb())) return [];
+  try {
+    const snap = await get(query(ref(db, 'pi/cards'), orderByChild('ts'), limitToLast(n || 60)));
+    const out = [];
+    snap.forEach((ch) => { out.push(crowdFromCard(ch.key, ch.val())); });
+    return out.reverse();
+  } catch (e) { return []; }
+}
+async function crowdCar(key) {
+  if (CROWD_BY[key]) return CROWD_BY[key];
+  if (TEST) { await loadCrowd(); return CROWD_BY[key] || null; }
+  if (!(await fb())) return null;
+  const c = (await get(ref(db, 'pi/cards/' + key))).val();
+  return c ? crowdFromCard(key, c) : null;
+}
+async function fullPhotos(car) {
+  if (car.kind !== 'crowd' || car.photosLoaded || TEST) return;
+  try {
+    const p = (await get(ref(db, 'pi/photos/' + car.key))).val();
+    const list = p ? Object.keys(p).sort().map((k) => p[k]) : [];
+    if (list.length) car.images = list;
+    car.photosLoaded = true;
+  } catch (e) {}
+}
+
+/* ---------------- routing ---------------- */
+const SCREENS = ['home', 'intro', 'play', 'reveal', 'crowd', 'upload', 'sent', 'mine'];
+let timer = null;
+function show(name) {
+  SCREENS.forEach((s) => { $('s-' + s).hidden = s !== name; });
+  document.querySelectorAll('[data-go]').forEach((b) => {
+    if (b.tagName === 'BUTTON') b.setAttribute('aria-current', b.dataset.go === name ? 'page' : 'false');
+  });
+  if (name !== 'play' && timer) { cancelAnimationFrame(timer); timer = null; }
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+}
+function go(name) {
+  if (name === 'home') return home();
+  if (name === 'crowd') return crowdScreen();
+  if (name === 'upload') return uploadScreen();
+  if (name === 'mine') return mineScreen();
+  show(name);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-go]');
+  if (!b) return;
+  e.preventDefault();
+  history.pushState({}, '', b.dataset.go === 'home' ? 'price-it.html' : 'price-it.html#' + b.dataset.go);
+  go(b.dataset.go);
+});
+window.addEventListener('popstate', route);
+
+/* ---------------- stats on this phone ---------------- */
+function stats() { return store.get('piStats', { played: 0, best: null, streak: 0, lastDaily: '', total: 0 }); }
+function recordPlay(car, p, isDaily) {
+  const plays = store.get('piPlays', {});
+  plays[car.key] = { p, at: Date.now() };
+  store.set('piPlays', plays);
+  const s = stats();
+  s.played++;
+  if (car.kind === 'stock' && p > 0) {
+    const d = Math.abs(p - car.price) / car.price;
+    if (s.best == null || d < s.best) s.best = d;
+    s.total += points(d);
+  }
+  if (isDaily) {
+    const today = ukDate(), y = ukDate(new Date(Date.now() - 864e5));
+    if (s.lastDaily !== today) { s.streak = s.lastDaily === y ? s.streak + 1 : 1; s.lastDaily = today; }
+  }
+  store.set('piStats', s);
+}
+function points(d) { return Math.max(0, Math.round(1000 * (1 - d / 0.3))); }
+function grade(p, actual) {
+  if (!p) return { label: 'Out of time', blocks: 0 };
+  const d = Math.abs(p - actual) / actual;
+  if (d <= 0.02) return { label: 'Bang on', blocks: 5 };
+  if (d <= 0.05) return { label: 'Sharp eye', blocks: 4 };
+  if (d <= 0.10) return { label: 'Close', blocks: 3 };
+  if (d <= 0.20) return { label: 'In the ballpark', blocks: 2 };
+  if (d <= 0.30) return { label: p < actual ? 'Bit of a lowball' : 'Bit punchy', blocks: 1 };
+  return { label: p < actual ? 'Lowballer' : "You'd overpay", blocks: 0 };
+}
+
+/* ---------------- home ---------------- */
+let DAILY = null;
+async function home() {
+  show('home');
+  const date = ukDate();
+  $('dayNo').textContent = '#' + dayNo(date) + ' \u00b7 ' + prettyDate(date);
+  const s = stats(), box = $('myStats');
+  box.innerHTML = '';
+  if (s.played) {
+    [['Played', s.played], ['Streak', s.streak + (s.streak === 1 ? ' day' : ' days')], ['Best', s.best == null ? 'None yet' : (s.best * 100).toFixed(1) + '% off']]
+      .forEach(([k, v]) => { const d = el('div'); d.appendChild(el('b', 'num', String(v))); d.appendChild(document.createTextNode(k)); box.appendChild(d); });
+  }
+  DAILY = await todaysCar();
+  if (DAILY) {
+    $('teaserImg').src = DAILY.images[0];
+    const played = store.get('piPlays', {})[DAILY.key];
+    $('teaserTag').textContent = played ? "You've played today's car" : "Today's car \u00b7 30 seconds";
+    /* nothing about the car until they start: the model is the first clue */
+    $('teaserTitle').textContent = played ? DAILY.year + ' ' + DAILY.title : 'Mystery car';
+    $('teaser').classList.toggle('open', !!played);
+    $('playToday').textContent = played ? "See today's result" : "Let's get started \u2192";
+  } else {
+    $('teaserTitle').textContent = 'The forecourt is restocking. Try the crowd\u2019s cars.';
+  }
+  if (!WEEKLY) WEEKLY = await weeklyCar();
+  const wk = $('weekly');
+  if (WEEKLY) {
+    wk.hidden = false;
+    $('wkImg').src = WEEKLY.images[0];
+    const wplayed = store.get('piPlays', {})[WEEKLY.key];
+    $('wkTitle').textContent = wplayed ? WEEKLY.year + ' ' + WEEKLY.title : (WEEKLY.m ? 'Something special from M' : 'Loaded with spec');
+    $('wkWhy').textContent = WEEKLY_NOTE || (WEEKLY.m ? 'The wildest M car on the forecourt this week.' : 'The most highly specified car on the forecourt this week.') + ' Think you can price it?';
+    $('weekly').classList.toggle('open', !!wplayed);
+    $('wkGo').textContent = wplayed ? 'See my result' : "Let's get started";
+    $('wkGo').onclick = () => start(WEEKLY, false);
+  } else wk.hidden = true;
+  fillGrid($('homeCrowd'), await carsToPrice(4), 'The cars are on their way.');
+}
+$('playToday').onclick = () => DAILY && start(DAILY, true);
+$('teaser').onclick = () => DAILY && start(DAILY, true);
+$('teaser').onkeydown = (e) => { if (e.key === 'Enter' && DAILY) start(DAILY, true); };
+
+function fillGrid(grid, cars, emptyText) {
+  grid.innerHTML = '';
+  if (!cars.length) { grid.appendChild(el('div', 'empty', emptyText)); return; }
+  const plays = store.get('piPlays', {});
+  cars.forEach((car) => {
+    const b = el('button', 'ccard'); b.type = 'button';
+    const mine = plays[car.key];
+    const img = el('img'); img.loading = 'lazy'; img.alt = ''; img.src = car.kind === 'crowd' ? car.thumb : car.images[0];
+    if (!mine) b.classList.add('shut');
+    const d = el('div');
+    /* unplayed cars give nothing away: no model, a blurred photo, just a hint */
+    const t = el('b', null, mine ? car.year + ' ' + car.title : (car.kind === 'crowd' ? 'Someone\u2019s car' : 'Mystery BMW'));
+    if (car.mods) t.appendChild(el('span', 'modtag', 'Modified'));
+    d.appendChild(t);
+    d.appendChild(el('span', 'num', mine ? (car.mileage || 0).toLocaleString('en-GB') + ' miles' + (car.fuel ? ' \u00b7 ' + car.fuel : '') : (car.kind === 'stock' ? 'From Dan\u2019s forecourt' : (car.fuel || 'Tap to play'))));
+    d.appendChild(el('br'));
+    const em = el('em', null, mine ? (mine.p ? 'You said ' + money(mine.p) : 'You ran out of time') : (car.kind === 'crowd' ? (car.mods ? '60 seconds \u00b7 guess both' : '45 seconds') : '30 seconds'));
+    d.appendChild(em);
+    /* played: the crowd's average next to yours (guesses are readable once you've played) */
+    if (mine) crowdGuesses(car).then((all) => { if (all.length > 1) em.textContent += ' \u00b7 crowd ' + money(trimmedMean(all.map((x) => x.p))); });
+    b.appendChild(img); b.appendChild(d);
+    b.onclick = () => start(car, false);
+    grid.appendChild(b);
+  });
+}
+
+/* ---------------- crowd screen ---------------- */
+/* Twenty BMWs to start (Dan, 19 December): until the public have put twenty cars up, the list
+   is topped up from the forecourt (rankStarters: the cheapest car at Ruxley, older cheaper cars,
+   M cars and high spec), so it never looks empty. */
+const START_WITH = 20;
+async function starters(n) {
+  if (n <= 0) return [];
+  const skip = [DAILY && DAILY.key, WEEKLY && WEEKLY.key].filter(Boolean);
+  return (await rankStarters(skip)).slice(0, n);
+}
+async function carsToPrice(limit) {
+  const [crowd] = await Promise.all([loadCrowd(60), loadStock()]);
+  const fill = await starters(START_WITH - crowd.length);
+  return crowd.concat(fill).slice(0, limit || 60);
+}
+async function crowdScreen() {
+  show('crowd');
+  const g = $('crowdGrid'); g.innerHTML = ''; g.appendChild(el('div', 'empty', 'Loading the cars\u2026'));
+  const list = await carsToPrice(60);
+  fillGrid(g, list, 'The cars are on their way.');
+  const date = ukDate(), plays = store.get('piPlays', {}), shown = new Set(list.map((c) => c.key));
+  const picks = STOCK.slice().sort((a, b) => hash(date + a.key) - hash(date + b.key))
+    .filter((c) => !shown.has(c.key) && (!DAILY || c.key !== DAILY.key) && (!WEEKLY || c.key !== WEEKLY.key)).sort((a, b) => (plays[a.key] ? 1 : 0) - (plays[b.key] ? 1 : 0)).slice(0, 12);
+  fillGrid($('stockGrid'), picks, 'The forecourt is restocking.');
+}
+
+/* ---------------- intro (deep link) ---------------- */
+function intro(car) {
+  show('intro');
+  $('introImg').src = car.kind === 'crowd' ? car.thumb : car.images[0];
+  $('introTitle').textContent = car.kind === 'crowd' ? (car.mods ? 'Modified' : 'Someone\u2019s car') : 'Mystery car';
+  const secs = car.kind === 'stock' ? SECS.stock : car.mods ? SECS.modded : SECS.crowd;
+  if (car.kind === 'crowd') {
+    $('introTag').textContent = 'Someone wants to know';
+    $('introH').innerHTML = 'What would you <em>pay for this?</em>';
+    $('introP').textContent = 'Its owner put it up to test the waters. You get ' + secs + ' seconds from the moment it appears' + (car.mods ? ' to guess what it\u2019s worth and what\u2019s been spent on the mods.' : ' to type what you think it\u2019s worth.');
+  } else {
+    $('introTag').textContent = 'Price It \u00b7 30 seconds';
+    $('introH').innerHTML = 'Your turn to be <em>put on the spot.</em>';
+    $('introP').textContent = 'A real car for sale right now. You get 30 seconds from the moment it appears to guess its retail price, the price it sells for at a dealership.';
+  }
+  $('introGo').onclick = () => play(car, false);
+  $('introTeaser').onclick = $('introGo').onclick;
+}
+
+/* ---------------- play ---------------- */
+let CUR = null;
+async function start(car, isDaily) {
+  /* already played this one: straight to the answer */
+  const local = store.get('piPlays', {})[car.key];
+  if (local) return reveal(car, local.p, local.m, isDaily);
+  if (await fb()) {
+    try {
+      const g = (await get(ref(db, 'pi/g/' + car.key + '/' + uid))).val();
+      if (g) { recordPlay(car, g.p, isDaily); return reveal(car, g.p, g.m, isDaily); }
+    } catch (e) {}
+  }
+  play(car, isDaily);
+}
+
+async function play(car, isDaily) {
+  ga('pi_start', { kind: car.kind, daily: !!isDaily });
+  history.replaceState({}, '', 'price-it.html?car=' + car.key);
+  if (car.kind === 'crowd') await fullPhotos(car);
+  const secs = car.kind === 'stock' ? SECS.stock : car.mods ? SECS.modded : SECS.crowd;
+  CUR = { car, isDaily, secs, sent: false, gi: 0 };
+  show('play');
+
+  $('pTitle').textContent = car.title;
+  if (car.mods) $('pTitle').appendChild(el('span', 'modtag', 'Modified'));
+  $('pSub').textContent = [car.year, car.body, car.colour].filter(Boolean).join(' \u00b7 ');
+  const facts = $('pFacts'); facts.innerHTML = '';
+  [['Year', car.year], ['Mileage', (car.mileage || 0).toLocaleString('en-GB') + ' miles'], ['Fuel', car.fuel], ['Gearbox', car.gearbox], ['Power', car.power], ['Colour', car.colour]]
+    .filter(([, v]) => v).slice(0, 6).forEach(([k, v]) => { const f = el('div', 'fact'); f.appendChild(el('small', null, k)); f.appendChild(el('b', 'num', String(v))); facts.appendChild(f); });
+  const bits = $('pBits'); bits.innerHTML = '';
+  (car.bits || []).forEach((b) => bits.appendChild(el('span', null, b)));
+  $('pAsk').textContent = car.kind === 'stock' ? 'What does it sell for?' : 'What\u2019s it worth?';
+  $('pAskSub').textContent = car.kind === 'stock' ? 'The retail price at a dealership' : 'What would it sell for? Be realistic';
+  $('modGuessWrap').hidden = !car.mods;
+  $('modListShow').textContent = car.modlist ? 'The mods: ' + car.modlist : '';
+  $('pHint').textContent = car.mods ? 'Two numbers this time. If the clock runs out, whatever you\u2019ve typed counts.' : 'Type your price and lock it in. If the clock runs out, whatever you\u2019ve typed counts.';
+  $('guess').value = ''; $('modGuess').value = '';
+  $('lockIn').disabled = false; $('lockIn').textContent = 'Lock it in';
+  gallery(car.images);
+  setTimeout(() => $('guess').focus({ preventScroll: true }), 150);
+
+  /* the clock: the server's start time if we have one, so a refresh does not reset it */
+  let startLocal = Date.now();
+  const starts = store.get('piStarts', {});
+  if (starts[car.key]) startLocal = starts[car.key];
+  if (await fb()) {
+    try {
+      const sref = ref(db, 'pi/s/' + car.key + '/' + uid);
+      let st = (await get(sref)).val();
+      if (!st) { await set(sref, serverTimestamp()); st = (await get(sref)).val(); }
+      if (st) startLocal = st - offset;
+    } catch (e) { console.warn('Price It: start not recorded', e); }
+  }
+  starts[car.key] = startLocal; store.set('piStarts', starts);
+  CUR.deadline = startLocal + secs * 1000;
+  tick();
+}
+
+function tick() {
+  const left = Math.max(0, CUR.deadline - Date.now()), frac = left / (CUR.secs * 1000);
+  $('ringT').textContent = Math.ceil(left / 1000);
+  $('ringArc').style.strokeDashoffset = String(201.06 * (1 - frac));
+  $('ringArc').style.stroke = left < 10000 ? '#ff5a5a' : left < 20000 && CUR.secs > 30 ? '#ffd35c' : '#3b8bff';
+  $('ring').classList.toggle('warn', left < 10000);
+  if (left <= 0) { submit(true); return; }
+  timer = requestAnimationFrame(tick);
+}
+
+function gallery(images) {
+  const img = $('galImg'), dots = $('galDots');
+  let i = 0;
+  const draw = () => {
+    img.src = images[i];
+    dots.innerHTML = '';
+    images.forEach((_, k) => dots.appendChild(el('i', k === i ? 'on' : '')));
+    $('galPrev').hidden = $('galNext').hidden = images.length < 2;
+  };
+  $('galPrev').onclick = () => { i = (i - 1 + images.length) % images.length; draw(); };
+  $('galNext').onclick = () => { i = (i + 1) % images.length; draw(); };
+  let sx = null;
+  $('gal').ontouchstart = (e) => { sx = e.touches[0].clientX; };
+  $('gal').ontouchend = (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) (dx < 0 ? $('galNext') : $('galPrev')).click(); sx = null; };
+  draw();
+}
+
+moneyInput($('guess')); moneyInput($('modGuess'));
+$('guess').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && CUR && CUR.car.mods && !digits($('modGuess').value)) { e.preventDefault(); $('modGuess').focus(); }
+});
+$('guessForm').addEventListener('submit', (e) => { e.preventDefault(); submit(false); });
+
+async function submit(timedOut) {
+  if (!CUR || CUR.sent) return;
+  let p = digits($('guess').value), m = digits($('modGuess').value);
+  if (!timedOut && !p) { $('guess').focus(); toast('Type a price first'); return; }
+  if (!timedOut && CUR.car.mods && !m) { $('modGuess').focus(); toast('And a figure for the mods'); return; }
+  if (p && p < 100) p = 0;
+  CUR.sent = true;
+  if (timer) { cancelAnimationFrame(timer); timer = null; }
+  $('lockIn').disabled = true; $('lockIn').innerHTML = '<span class="spin"></span>';
+  const { car, isDaily } = CUR;
+  if (await fb()) {
+    try {
+      const rec = { p: Math.min(p, 5000000), ts: serverTimestamp() };
+      if (car.mods && m) rec.m = Math.min(m, 2000000);
+      await set(ref(db, 'pi/g/' + car.key + '/' + uid), rec);
+    } catch (e) { console.warn('Price It: guess not saved', e); }
+  }
+  recordPlay(car, p, isDaily);
+  if (m) { const plays = store.get('piPlays', {}); plays[car.key].m = m; store.set('piPlays', plays); }
+  ga('pi_guess', { kind: car.kind, daily: !!isDaily, timed_out: !!timedOut && !p });
+  reveal(car, p, m, isDaily);
+}
+
+/* ---------------- reveal ---------------- */
+async function crowdGuesses(car) {
+  if (TEST) return fakeGuesses(car);
+  if (!(await fb())) return [];
+  try {
+    const v = (await get(ref(db, 'pi/g/' + car.key))).val() || {};
+    return Object.keys(v).map((k) => ({ p: v[k].p || 0, m: v[k].m || 0, me: k === uid })).filter((g) => g.p > 0);
+  } catch (e) { return []; }
+}
+
+/* The crowd at a glance (Dan, 19 December: "show them what others have guessed, i.e. the
+   average guess, like bitemap"). Every guess is a soft dot on one price line, so the busy part
+   glows; pins mark you, the crowd's average and (for forecourt cars) the real price. */
+function trimmedMean(vals) {
+  const v = vals.slice().sort((a, b) => a - b), cut = Math.floor(v.length * 0.1);
+  const mid = v.slice(cut, v.length - cut);
+  return mid.length ? mid.reduce((a, b) => a + b, 0) / mid.length : 0;
+}
+function strip(values, pins, label) {
+  const v = values.slice().sort((a, b) => a - b), med = median(v);
+  /* jokers (a pound, a billion) don't set the scale: they sit pinned at the ends */
+  const sane = v.filter((n) => n >= med * 0.4 && n <= med * 2.5);
+  const lo0 = sane[0] || med, hi0 = sane[sane.length - 1] || med;
+  let lo = Math.min(lo0, ...pins.map((p) => p.v || lo0)), hi = Math.max(hi0, ...pins.map((p) => p.v || hi0));
+  const pad = (hi - lo) * 0.08 || lo * 0.1 || 1000; lo = Math.max(0, lo - pad); hi += pad;
+  const x = (n) => Math.max(0, Math.min(100, ((n - lo) / (hi - lo)) * 100));
+  const wrap = el('div', 'strip');
+  wrap.appendChild(el('div', 'carsub', label));
+  const line = el('div', 'sline');
+  v.forEach((n) => { const d = el('i', 'dot'); d.style.left = x(n) + '%'; line.appendChild(d); });
+  pins.forEach((p) => {
+    if (!p.v) return;
+    const pin = el('span', 'pin ' + p.cls); pin.style.left = x(p.v) + '%';
+    pin.appendChild(el('b', null, p.label)); pin.appendChild(el('em', 'num', money(p.v)));
+    line.appendChild(pin);
+  });
+  wrap.appendChild(line);
+  const ax = el('div', 'axis'); ax.append(el('span', 'num', money(lo)), el('span', 'num', money(hi))); wrap.appendChild(ax);
+  return wrap;
+}
+function crowdLine(n) { return n + ' ' + (n === 1 ? 'guess' : 'guesses'); }
+
+function vsBox(items) {
+  const vs = el('div', 'vs');
+  items.forEach(([k, v, cls]) => { const d = el('div'); d.appendChild(el('small', null, k)); d.appendChild(el('b', 'num ' + (cls || ''), v)); vs.appendChild(d); });
+  return vs;
+}
+
+async function reveal(car, p, m, isDaily) {
+  show('reveal');
+  history.replaceState({}, '', 'price-it.html?car=' + car.key);
+  $('rImg').src = car.kind === 'crowd' ? car.thumb : car.images[0];
+  $('rTitle').textContent = car.year + ' ' + car.title;
+  $('rSub').textContent = (car.mileage || 0).toLocaleString('en-GB') + ' miles' + (car.fuel ? ' \u00b7 ' + car.fuel : '') + (car.gearbox ? ' \u00b7 ' + car.gearbox : '');
+  const crowdBox = $('rCrowd'); crowdBox.innerHTML = '<div class="carsub"><span class="spin"></span> Fetching everyone else\u2019s guesses\u2026</div>';
+  $('rVs').innerHTML = '';
+  const call = $('rCallout'); call.innerHTML = '';
+
+  if (car.kind === 'stock') {
+    const actual = car.price, g = grade(p, actual), d = p ? (p - actual) / actual : null;
+    $('rGrade').textContent = g.label;
+    $('rBig').textContent = money(actual);
+    $('rBigSub').textContent = car.sold ? 'The retail price it was advertised at before it sold' : 'The retail price it\u2019s advertised at today';
+    $('rVs').replaceWith(vsBox([
+      ['You said', p ? money(p) : 'No guess'],
+      ['Difference', d == null ? '\u2014' : (d > 0 ? '+' : '') + (d * 100).toFixed(1) + '%', d == null ? '' : Math.abs(d) <= 0.05 ? 'good' : d > 0 ? 'up' : 'down'],
+      ['Points', p ? String(points(Math.abs(d))) : '0']
+    ]));
+    const vs = document.querySelector('#s-reveal .vs'); vs.id = 'rVs';
+    const all = await crowdGuesses(car);
+    crowdBox.innerHTML = '';
+    const others = all.filter((x) => !x.me);
+    if (others.length) {
+      const myErr = p ? Math.abs(p - actual) : Infinity;
+      const beat = others.filter((x) => Math.abs(x.p - actual) > myErr).length;
+      const pct = Math.round((beat / others.length) * 100);
+      const vals = all.map((x) => x.p), avg = trimmedMean(vals), med = median(vals), cd = (avg - actual) / actual;
+      crowdBox.appendChild(el('h3', 'crowdh', 'What everyone else said'));
+      crowdBox.appendChild(vsBox([['Average guess', money(avg)], ['Middle guess', money(med)], ['Players', String(all.length)]]));
+      crowdBox.appendChild(el('p', null, (Math.abs(cd) <= 0.03 ? 'The crowd nailed it: the average guess was within 3% of the real price. ' : 'The crowd thinks it\u2019s worth ' + Math.round(Math.abs(cd) * 100) + '% ' + (cd < 0 ? 'less' : 'more') + ' than it is. ') +
+        (p ? 'You were closer than ' + pct + '% of the ' + others.length + ' other ' + (others.length === 1 ? 'player' : 'players') + '.' : '')));
+      crowdBox.appendChild(strip(vals, [{ v: actual, label: 'Real', cls: 'real' }, { v: avg, label: 'Crowd', cls: 'crowd' }, { v: p, label: 'You', cls: 'you' }], 'Every guess so far (' + crowdLine(vals.length) + ')'));
+      CUR = Object.assign(CUR || {}, { pct });
+    } else {
+      crowdBox.appendChild(el('p', 'carsub', 'You\u2019re one of the first to play this one. Check back later to see how you compare.'));
+    }
+    shareSetup(car, p, isDaily, others.length ? CUR.pct : null);
+    const t = el('b', null, car.sold ? 'This one\u2019s sold' : 'This one\u2019s for sale');
+    const ptxt = el('p', null, car.sold ? 'Someone beat you to it. Want one like it? Tell me what you\u2019re after and I\u2019ll find it.' : 'Like the look of it? Ask me anything about it, or what yours is worth against it in part exchange.');
+    const row = el('div', 'row');
+    const wa = el('a', 'btn wa', 'WhatsApp Dan');
+    wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(car.sold ? 'Hi Dan, I just played Price It on a ' + car.year + ' ' + car.title + ' that has sold. I\u2019m after something like it.' : 'Hi Dan, I just played Price It on the ' + car.year + ' ' + car.title + ' (' + car.reg + '). Is it still available?');
+    wa.target = '_blank'; wa.rel = 'noopener';
+    wa.onclick = () => ga('pi_enquire', { key: car.key });
+    row.appendChild(wa);
+    if (car.url && !car.sold) { const v = el('a', 'btn', 'See the full advert'); v.href = car.url; v.target = '_blank'; v.rel = 'noopener'; row.appendChild(v); }
+    call.appendChild(t); call.appendChild(ptxt); call.appendChild(row);
+  } else {
+    const all = await crowdGuesses(car);
+    crowdBox.innerHTML = '';
+    const med = median(all.map((x) => x.p));
+    $('rGrade').textContent = all.length > 1 ? 'The crowd says' : 'You\u2019re one of the first';
+    $('rBig').textContent = med ? money(med) : (p ? money(p) : '\u2014');
+    $('rBigSub').textContent = all.length > 1 ? 'The middle of ' + all.length + ' guesses' : 'More guesses will come in. Check back later.';
+    const dc = p && med ? (p - med) / med : null;
+    const items = [['You said', p ? money(p) : 'No guess'], ['Owner thinks', car.owner ? money(car.owner) : 'Not saying']];
+    items.push(['You v crowd', dc == null ? '\u2014' : (dc > 0 ? '+' : '') + (dc * 100).toFixed(0) + '%', dc == null ? '' : Math.abs(dc) <= 0.05 ? 'good' : dc > 0 ? 'up' : 'down']);
+    const vs = vsBox(items); $('rVs').replaceWith(vs); vs.id = 'rVs';
+    if (car.mods) {
+      const mm = median(all.filter((x) => x.m).map((x) => x.m));
+      crowdBox.appendChild(vsBox([['Your mods guess', m ? money(m) : 'No guess'], ['Crowd says', mm ? money(mm) : '\u2014'], ['Owner spent', money(car.mods)]]));
+      if (car.modlist) crowdBox.appendChild(el('p', 'carsub', 'The mods: ' + car.modlist));
+    }
+    if (all.length > 1 && med) {
+      const vals = all.map((x) => x.p), avg = trimmedMean(vals);
+      crowdBox.appendChild(el('h3', 'crowdh', 'What everyone else said'));
+      crowdBox.appendChild(vsBox([['Average guess', money(avg)], ['Middle guess', money(med)], ['Players', String(all.length)]]));
+      crowdBox.appendChild(strip(vals, [{ v: car.owner, label: 'Owner', cls: 'real' }, { v: avg, label: 'Crowd', cls: 'crowd' }, { v: p, label: 'You', cls: 'you' }], 'Every guess so far (' + crowdLine(vals.length) + ')'));
+    }
+    shareSetup(car, p, false, null, med);
+    call.appendChild(el('b', null, 'Got a car? Test the waters'));
+    call.appendChild(el('p', null, 'Put yours up, set what you think it\u2019s worth, and see what people would pay.'));
+    const row = el('div', 'row'); const b = el('button', 'btn gold', 'Put my car up'); b.type = 'button'; b.dataset.go = 'upload'; row.appendChild(b);
+    call.appendChild(row);
+  }
+  $('nextBtn').onclick = () => nextCar(car);
+}
+
+async function nextCar(after) {
+  const plays = store.get('piPlays', {});
+  const crowd = await loadCrowd(60);
+  const c = crowd.find((x) => !plays[x.key] && x.key !== after.key);
+  if (c && (after.kind === 'stock' || Math.random() < 0.5)) return intro(c);
+  await loadStock();
+  const date = ukDate();
+  const s = STOCK.filter((x) => !plays[x.key] && x.key !== after.key);
+  if (!s.length) return crowdScreen();
+  intro(s[hash(date + after.key) % s.length]);
+}
+
+function shareSetup(car, p, isDaily, pct, med) {
+  $('shareBtn').onclick = async () => {
+    let text;
+    const url = shareUrl(car.key);
+    if (car.kind === 'stock') {
+      const g = grade(p, car.price), d = p ? Math.abs(p - car.price) / car.price : null;
+      const blocks = '\ud83d\udfe9'.repeat(g.blocks) + '\u2b1b'.repeat(5 - g.blocks);
+      text = 'Price It ' + (isDaily ? '#' + dayNo(ukDate()) + ' ' : '') + '\ud83d\ude97\n' + car.year + ' ' + car.title + '\n' + blocks + '\n' +
+        (d == null ? 'Ran out of time!' : (d * 100).toFixed(1) + '% off \u00b7 ' + points(d) + ' pts') + (pct != null && p ? '\nCloser than ' + pct + '% of players' : '') + '\nCan you beat me?';
+    } else {
+      text = 'What would you pay for this ' + car.year + ' ' + car.title + '? I said ' + (p ? money(p) : 'nothing in time') + '. You\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds.';
+    }
+    ga('pi_share', { kind: car.kind });
+    try {
+      if (navigator.share) { await navigator.share({ text, url }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text + '\n' + url); toast('Copied. Paste it anywhere.'); } catch (e) { toast('Could not copy on this browser'); }
+  };
+}
+
+/* ---------------- upload ---------------- */
+const SPEC = ['Full service history', 'One owner', 'Low mileage', 'Panoramic roof', 'Leather', 'Heated seats', 'Premium sound', 'Head-up display', 'Parking cameras', 'Adaptive cruise', 'Tow bar', 'New tyres', 'Upgraded wheels', 'Warranty left'];
+let PHOTOS = [];   /* [{full, thumb}] after the plate blur */
+function uploadScreen() {
+  show('upload');
+  drawPhotos();
+  const chips = $('specChips');
+  if (!chips.children.length) SPEC.forEach((s) => {
+    const b = el('button', null, s); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    chips.appendChild(b);
+  });
+  ga('pi_upload_view');
+}
+function drawPhotos() {
+  const g = $('phGrid'); g.innerHTML = '';
+  PHOTOS.forEach((ph, i) => {
+    const d = el('div', 'ph'); const img = el('img'); img.src = ph.thumb; img.alt = 'Photo ' + (i + 1); d.appendChild(img);
+    const x = el('button', 'x', '\u00d7'); x.type = 'button'; x.setAttribute('aria-label', 'Remove photo'); x.onclick = (e) => { e.stopPropagation(); PHOTOS.splice(i, 1); drawPhotos(); };
+    const ed = el('button', 'ed', 'Blur more'); ed.type = 'button'; ed.onclick = async (e) => {
+      e.stopPropagation();
+      const r = await window.PlateBlur.edit(ph.full, { title: 'Add a blur', skipDetect: true });
+      if (r) { PHOTOS[i] = r; drawPhotos(); }
+    };
+    d.appendChild(x); d.appendChild(ed); g.appendChild(d);
+  });
+  if (PHOTOS.length < 4) {
+    const add = el('div', 'ph'); add.setAttribute('role', 'button'); add.tabIndex = 0;
+    add.innerHTML = '<span><b style="font-size:26px;display:block">+</b>' + (PHOTOS.length ? 'Add another' : 'Add photos') + '</span>';
+    add.onclick = () => $('phInput').click();
+    add.onkeydown = (e) => { if (e.key === 'Enter') $('phInput').click(); };
+    g.appendChild(add);
+  }
+}
+$('phInput').addEventListener('change', async (e) => {
+  const files = Array.from(e.target.files || []).slice(0, 4 - PHOTOS.length);
+  e.target.value = '';
+  for (let i = 0; i < files.length; i++) {
+    try {
+      const r = await window.PlateBlur.edit(files[i], { title: 'Photo ' + (PHOTOS.length + 1) + ': hide the number plate' });
+      if (r) PHOTOS.push(r);
+    } catch (err) { toast(err.message || 'That photo could not be opened'); }
+    drawPhotos();
+  }
+  if (files.length) ga('pi_photo_added', { count: PHOTOS.length });
+});
+$('uOffer').onchange = () => { $('offerFields').hidden = !$('uOffer').checked; };
+$('uModded').onchange = () => { $('modFields').hidden = !$('uModded').checked; };
+[$('uOwner'), $('uMods'), $('uMiles')].forEach(moneyInput);
+
+$('upForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = $('upErr'); err.textContent = '';
+  const make = $('uMake').value.trim(), model = $('uModel').value.trim(), year = digits($('uYear').value), mileage = digits($('uMiles').value);
+  const owner = digits($('uOwner').value), mods = $('uModded').checked ? digits($('uMods').value) : 0, modlist = $('uModded').checked ? $('uModList').value.trim() : '';
+  const thisYear = new Date().getFullYear();
+  if (!PHOTOS.length) return (err.textContent = 'Add at least one photo of the car.');
+  if (!make || !model) return (err.textContent = 'Tell us the make and model.');
+  if (year < 1950 || year > thisYear + 1) return (err.textContent = 'Check the year, it should look like 2019.');
+  if (!$('uMiles').value.trim() || mileage > 999999) return (err.textContent = 'Add the mileage.');
+  if (owner && (owner < 100 || owner > 5000000)) return (err.textContent = 'Your price looks off. Be realistic!');
+  if ($('uModded').checked && (!mods || mods > 2000000)) return (err.textContent = 'Roughly how much has gone on the mods?');
+  const offer = $('uOffer').checked, name = $('uName').value.trim(), phone = $('uPhone').value.trim();
+  if (offer && (!name || !/^[0-9 +()]{7,20}$/.test(phone))) return (err.textContent = 'For a real offer I need your first name and a mobile number.');
+  if (!$('uConsent').checked) return (err.textContent = 'Tick the box to confirm it\u2019s your car and you\u2019re happy for it to be shown.');
+
+  const btn = $('upSend'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Sending';
+  if (TEST) {
+    /* test version: the car goes live on this phone only, with made up guesses; nothing is sent */
+    const key = 'c-Nmine' + Date.now().toString(36).padStart(14, '0').slice(-14);
+    const spec = Array.from($('specChips').querySelectorAll('[aria-pressed="true"]')).map((b) => b.textContent).join(' | ');
+    const cars = store.get('piTestCars', {});
+    cars[key] = { make, model, year, mileage, fuel: $('uFuel').value, gearbox: $('uGear').value, colour: $('uColour').value.trim(), owner: owner || 0, mods: mods || 0, modlist: modlist || '', spec, thumb: PHOTOS[0].thumb, ts: Date.now() };
+    store.set('piTestCars', cars);
+    const mine = store.get('piMine', {}); mine[key] = { thumb: PHOTOS[0].thumb, title: year + ' ' + make + ' ' + model, test: true }; store.set('piMine', mine);
+    PHOTOS = []; $('upForm').reset(); $('offerFields').hidden = true; $('modFields').hidden = true;
+    $('specChips').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    btn.disabled = false; btn.textContent = 'Send it for approval';
+    toast('Test version: your car is live on this phone only, nothing was sent.', 4500);
+    show('sent'); return;
+  }
+  try {
+    if (!(await fb())) throw new Error('offline');
+    const id = push(ref(db, 'pi/pending')).key;
+    const spec = Array.from($('specChips').querySelectorAll('[aria-pressed="true"]')).map((b) => b.textContent)
+      .concat($('uSpec').value.trim() ? [$('uSpec').value.trim()] : []).join(' | ').slice(0, 300);
+    const rec = { uid, ts: serverTimestamp(), make: make.slice(0, 40), model: model.slice(0, 60), year, mileage, thumb: PHOTOS[0].thumb, photos: {} };
+    PHOTOS.forEach((ph, i) => { rec.photos[i] = ph.full; });
+    if ($('uFuel').value) rec.fuel = $('uFuel').value;
+    if ($('uGear').value) rec.gearbox = $('uGear').value;
+    if ($('uColour').value.trim()) rec.colour = $('uColour').value.trim().slice(0, 30);
+    if (spec) rec.spec = spec;
+    if (owner) rec.owner = owner;
+    if (mods) { rec.mods = mods; if (modlist) rec.modlist = modlist.slice(0, 300); }
+    const upd = {};
+    upd['pending/' + id] = rec;
+    upd['last/' + uid] = serverTimestamp();
+    upd['mine/' + uid + '/' + id] = { st: 'pending', ts: serverTimestamp(), title: (year + ' ' + make + ' ' + model).slice(0, 100) };
+    if (offer) upd['leads/' + id] = { uid, ts: serverTimestamp(), name: name.slice(0, 60), phone };
+    await update(ref(db, 'pi'), upd);
+    const mine = store.get('piMine', {}); mine[id] = { thumb: PHOTOS[0].thumb, title: year + ' ' + make + ' ' + model }; store.set('piMine', mine);
+    if (offer) {
+      /* one email for a real lead, so Dan hears about it the same day */
+      fetch(FORMSPREE, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({
+        form: 'price-it-offer', _subject: 'Price It: real offer wanted, ' + year + ' ' + make + ' ' + model, _replyto: 'daniel.cane@hedinautomotive.co.uk',
+        name, phone, car: year + ' ' + make + ' ' + model, mileage, owner_value: owner || '', mods_spent: mods || '', lead_ref: id, page_url: location.href
+      }) }).catch(() => {});
+    }
+    ga('pi_upload_sent', { photos: PHOTOS.length, offer, modded: !!mods });
+    PHOTOS = []; $('upForm').reset(); $('offerFields').hidden = true; $('modFields').hidden = true;
+    $('specChips').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    show('sent');
+  } catch (ex) {
+    const msg = String((ex && (ex.code || ex.message)) || ex);
+    err.textContent = /permission/i.test(msg) ? 'You\u2019ve just sent one. Give it 10 minutes and try again.' : 'That didn\u2019t send. Check your signal and try again.';
+    console.warn('Price It upload failed', ex);
+  } finally { btn.disabled = false; btn.textContent = 'Send it for approval'; }
+});
+$('sentPlay').onclick = () => home().then(() => DAILY && start(DAILY, true));
+
+/* ---------------- my cars ---------------- */
+const l0 = (o, k) => o[k] || {};
+async function mineScreen() {
+  show('mine');
+  const list = $('mineList'); list.innerHTML = '';
+  const local = store.get('piMine', {});
+  let remote = {};
+  if (await fb()) { try { remote = (await get(ref(db, 'pi/mine/' + uid))).val() || {}; } catch (e) {} }
+  const ids = Array.from(new Set(Object.keys(local).concat(Object.keys(remote))));
+  if (!ids.length) {
+    const d = el('div', 'empty'); d.appendChild(document.createTextNode('You haven\u2019t put a car up from this phone yet. '));
+    const b = el('button', 'btn gold', 'Put my car up'); b.type = 'button'; b.dataset.go = 'upload'; b.style.marginTop = '12px';
+    d.appendChild(el('br')); d.appendChild(b); list.appendChild(d); return;
+  }
+  for (const id of ids.reverse()) {
+    const r = remote[id] || (l0(local, id).test ? { st: 'live', car: id } : { st: 'pending' }), l = local[id] || {};
+    const card = el('div', 'mcard');
+    const img = el('img'); img.alt = ''; img.src = l.thumb || 'favicon.svg'; card.appendChild(img);
+    const body = el('div');
+    body.appendChild(el('b', null, r.title || l.title || 'Your car'));
+    body.appendChild(el('br'));
+    body.appendChild(el('span', 'pill ' + r.st, { pending: 'Waiting for approval', live: 'Live', rejected: 'Not approved', removed: 'Taken down' }[r.st] || r.st));
+    if (r.note) body.appendChild(el('p', 'carsub', r.note));
+    if (r.st === 'live' && r.car) {
+      const res = el('div', 'carsub', 'Loading guesses\u2026'); body.appendChild(res);
+      const car = await crowdCar(r.car);
+      if (car) {
+        img.src = car.thumb;
+        const all = await crowdGuesses(car);
+        res.textContent = '';
+        const med = median(all.map((x) => x.p));
+        if (all.length) {
+          body.appendChild(vsBox([['Guesses', String(all.length)], ['Crowd says', money(med)], ['You said', car.owner ? money(car.owner) : '\u2014']]));
+          if (car.mods) {
+            const mm = median(all.filter((x) => x.m).map((x) => x.m));
+            body.appendChild(vsBox([['Mods: crowd', mm ? money(mm) : '\u2014'], ['You spent', money(car.mods)], ['Range', money(Math.min(...all.map((x) => x.p))) + ' to ' + money(Math.max(...all.map((x) => x.p)))]]));
+          }
+          if (all.length > 1) body.appendChild(strip(all.map((x) => x.p), [{ v: car.owner, label: 'You', cls: 'you' }, { v: trimmedMean(all.map((x) => x.p)), label: 'Crowd', cls: 'crowd' }], 'Every guess so far (' + crowdLine(all.length) + ')'));
+        } else res.textContent = 'No guesses yet. Share it to get the ball rolling.';
+        const row = el('div', 'row'); row.style.marginTop = '10px';
+        const sh = el('button', 'btn primary', 'Share my car'); sh.type = 'button';
+        sh.onclick = async () => {
+          const url = shareUrl(car.key), text = 'What would you pay for my ' + car.year + ' ' + car.title + '? Have a guess, you\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds.';
+          ga('pi_share_mine');
+          try { if (navigator.share) return await navigator.share({ text, url }); } catch (e) { if (e && e.name === 'AbortError') return; }
+          try { await navigator.clipboard.writeText(text + '\n' + url); toast('Link copied'); } catch (e) {}
+        };
+        row.appendChild(sh); body.appendChild(row);
+      }
+    }
+    card.appendChild(body); list.appendChild(card);
+  }
+}
+
+/* ---------------- start up ---------------- */
+/* "Tell me when new cars are added" (Dan, 19 December). Double opt in: the address goes to
+   pi/subs/<random id> unconfirmed; scripts/price-it-mail.js emails a confirm link
+   (?confirm=<id>) and only confirmed addresses ever get the weekly update. Every email carries
+   ?unsub=<id>, which deletes the record. The id is the only key to it and nobody but Dan can
+   read the list. The email is held only for Price It updates; offers only if the box was ticked. */
+const SUB_ID = /^[A-Za-z0-9_-]{24,40}$/;
+function newSubId() {
+  const b = new Uint8Array(24); crypto.getRandomValues(b);
+  return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function bindNotify() {
+  document.querySelectorAll('form.notify').forEach((f) => {
+    const msg = f.querySelector('.nmsg');
+    const say = (t) => { msg.textContent = t; msg.hidden = false; };
+    if (store.get('piSub', null)) { f.querySelector('.nf').hidden = true; f.querySelector('.nchk').hidden = true; say('You\u2019re on the list. Check your inbox if you haven\u2019t confirmed yet.'); }
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = f.email.value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 100) { say('That email doesn\u2019t look right.'); return; }
+      const btn = f.querySelector('button'); btn.disabled = true;
+      if (TEST) { f.querySelector('.nf').hidden = true; f.querySelector('.nchk').hidden = true; say('Test version: this is how it will look. Nobody is signed up yet and nothing was saved.'); btn.disabled = false; return; }
+      try {
+        if (!(await fb())) throw new Error('offline');
+        const id = newSubId();
+        await set(ref(db, 'pi/subs/' + id), { email, ts: serverTimestamp(), offers: !!f.offers.checked, ok: false });
+        store.set('piSub', id);
+        f.querySelector('.nf').hidden = true; f.querySelector('.nchk').hidden = true;
+        say('Nearly done. I\u2019ve sent a link to ' + email + ': tap it to confirm. (It can take a few minutes, and check junk.)');
+        ga('pi_notify', { offers: !!f.offers.checked });
+      } catch (err) { say('That didn\u2019t go through. Try again in a minute.'); }
+      btn.disabled = false;
+    });
+  });
+}
+async function subLink(q) {
+  const c = q.get('confirm'), u = q.get('unsub');
+  const id = c || u;
+  if (!id || !SUB_ID.test(id)) return false;
+  history.replaceState({}, '', 'price-it.html');
+  try {
+    if (!(await fb())) throw new Error('offline');
+    if (c) { await update(ref(db, 'pi/subs/' + id), { ok: true }); store.set('piSub', id); toast('Confirmed. I\u2019ll email you when new cars are added.'); }
+    else { await set(ref(db, 'pi/subs/' + id), null); store.set('piSub', null); toast('Unsubscribed. Your email address has been deleted.'); }
+  } catch (e) { toast(c ? 'That link has expired. Pop your email in again below.' : 'You\u2019re already unsubscribed. Nothing is kept.'); if (u) store.set('piSub', null); }
+  return true;
+}
+
+/* share links */
+function shareUrl(key) { return 'https://dan-sells.co.uk/price-it.html?car=' + key; }
+
+async function route() {
+  const q = new URLSearchParams(location.search), key = q.get('car'), h = location.hash.replace('#', '');
+  await subLink(q);
+  if (key && /^(h[0-9]{3,9}|c-[A-Za-z0-9_-]{19})$/.test(key)) {
+    let car = null;
+    if (key[0] === 'h') { await loadStock(); car = STOCK_BY[key] || null; }
+    else car = await crowdCar(key);
+    if (car) {
+      const played = store.get('piPlays', {})[key];
+      if (played) return reveal(car, played.p, played.m, false);
+      return intro(car);
+    }
+    toast('That car has gone. Here\u2019s today\u2019s instead.');
+    history.replaceState({}, '', 'price-it.html');
+  }
+  if (['crowd', 'upload', 'mine'].includes(h)) return go(h);
+  return home();
+}
+fb();
+if (TEST) {
+  const b = el('div', 'testbar', 'Test version. Other players\u2019 guesses are made up for now, and nothing you do is sent anywhere.');
+  document.body.prepend(b);
+}
+bindNotify();
+route();

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Price It admin | Dan Sells</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{--bg:#070b12;--card:#111a27;--line:#1f2c3d;--ink:#eef3f8;--mute:#93a6ba;--blue:#1c69d4;--gold:#ffd35c;--green:#35d07f;--red:#ff5a5a;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font)}
+  header{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,11,18,.95);z-index:5;flex-wrap:wrap}
+  header b{font-size:17px}
+  header .who{margin-left:auto;color:var(--mute);font-size:13px}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav button{background:none;border:1px solid var(--line);color:var(--mute);padding:7px 12px;border-radius:999px;cursor:pointer;font:600 13.5px var(--font)}
+  nav button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  nav button i{font-style:normal;background:var(--gold);color:#111;border-radius:999px;padding:0 6px;margin-left:5px;font-size:12px}
+  main{max-width:1100px;margin:0 auto;padding:18px}
+  [hidden]{display:none !important}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--font);cursor:pointer;text-decoration:none}
+  .btn.ok{background:var(--green);border-color:var(--green);color:#062}
+  .btn.no{background:transparent;border-color:var(--red);color:var(--red)}
+  .btn.pri{background:var(--blue);border-color:var(--blue)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+  .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  @media (max-width:700px){.photos{grid-template-columns:repeat(2,1fr)}}
+  .ph{position:relative}
+  .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;cursor:zoom-in}
+  .ph button{position:absolute;left:6px;bottom:6px;font-size:12px;padding:4px 8px;border-radius:8px;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer}
+  .fields{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media (max-width:800px){.fields{grid-template-columns:1fr 1fr}}
+  .fields .w2{grid-column:span 2}.fields .w4{grid-column:1/-1}
+  label span{display:block;font-size:12px;color:var(--mute);font-weight:700;margin-bottom:3px}
+  input,select{width:100%;background:#060a10;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font:14px var(--font)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .meta{color:var(--mute);font-size:13px}
+  .warn{color:var(--gold);font-size:13px}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .item img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;margin-bottom:8px}
+  .item b{display:block}
+  .empty{color:var(--mute);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center}
+  .gate{max-width:420px;margin:60px auto;text-align:center}
+  .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(255,211,92,.15);color:var(--gold)}
+  .tag.on{background:rgba(53,208,127,.15);color:var(--green)}
+  h2{margin:4px 0 12px;font-size:20px}
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}
+  .lb img{max-width:96vw;max-height:94vh}
+</style>
+</head>
+<body>
+<header>
+  <b>Price It admin</b>
+  <nav id="tabs">
+    <button type="button" data-t="waiting" aria-pressed="true">Waiting <i id="nWait" hidden></i></button>
+    <button type="button" data-t="live" aria-pressed="false">Live cars</button>
+    <button type="button" data-t="week" aria-pressed="false">Pick of the week</button>
+    <button type="button" data-t="day" aria-pressed="false">Today's car</button>
+    <button type="button" data-t="leads" aria-pressed="false">Offer requests <i id="nLeads" hidden></i></button>
+  </nav>
+  <span class="who" id="who"></span>
+</header>
+<main>
+  <div class="gate" id="gate">
+    <h2>Staff only</h2>
+    <p class="meta">Sign in with your work email and PIN to approve cars.</p>
+    <button class="btn pri" type="button" id="signIn">Sign in</button>
+    <p class="meta" id="gateMsg"></p>
+  </div>
+  <section id="t-waiting" hidden></section>
+  <section id="t-live" hidden></section>
+  <section id="t-week" hidden></section>
+  <section id="t-day" hidden></section>
+  <section id="t-leads" hidden></section>
+</main>
+<script src="plate-blur.js"></script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getDatabase, ref, get, set, update, onValue, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { authSettled, staffSignIn } from './staff-auth.js';
+import { STOCK, STOCK_BY, loadStock, rankWeekly, isoWeek, ukDate } from './price-it-stock.js';
+
+const FB_CONFIG = { apiKey: 'AIzaSyB3OT3aCyLYlQ3STi94HrgSHUZzf6v8T3E', authDomain: 'forecourt-1b6bc.firebaseapp.com', databaseURL: 'https://forecourt-1b6bc-default-rtdb.europe-west1.firebasedatabase.app', projectId: 'forecourt-1b6bc', storageBucket: 'forecourt-1b6bc.firebasestorage.app', messagingSenderId: '1073459223252', appId: '1:1073459223252:web:d65abed953fc641fc7b941' };
+const app = initializeApp(FB_CONFIG);
+const db = getDatabase(app);
+const CREATOR = 'daniel.cane@hedinautomotive.co.uk';
+const $ = (id) => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const money = (n) => '\u00a3' + Math.round(n).toLocaleString('en-GB');
+const median = (a) => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const when = (ts) => ts ? new Date(ts).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+
+/* ---------- sign in ---------- */
+async function isStaff(u) {
+  if (!u || u.isAnonymous) return false;
+  if (u.emailVerified && String(u.email || '').toLowerCase() === CREATOR) return true;
+  try { return (await get(ref(db, 'staff/' + u.uid))).val() === true; } catch (e) { return false; }
+}
+async function boot() {
+  const u = await authSettled(app);
+  if (await isStaff(u)) return start(u);
+  $('gate').hidden = false;
+  if (u && !u.isAnonymous) $('gateMsg').textContent = 'Signed in as ' + (u.email || 'this account') + ', which is not a staff login.';
+}
+$('signIn').onclick = () => staffSignIn(app, { reason: 'Price It approvals need your staff login.' }).then(start).catch(() => {});
+
+let TAB = 'waiting';
+function tab(t) {
+  TAB = t;
+  document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === t ? 'true' : 'false'));
+  ['waiting', 'live', 'week', 'day', 'leads'].forEach((k) => { $('t-' + k).hidden = k !== t; });
+  if (t === 'live') drawLive();
+  if (t === 'week') drawWeek();
+  if (t === 'day') drawDay();
+}
+document.querySelectorAll('#tabs button').forEach((b) => { b.onclick = () => tab(b.dataset.t); });
+
+function start(u) {
+  $('gate').hidden = true;
+  $('who').textContent = u.email || '';
+  tab('waiting');
+  onValue(ref(db, 'pi/pending'), (s) => drawWaiting(s.val() || {}), (e) => { $('t-waiting').textContent = 'Could not read the queue: ' + e.message; });
+  onValue(ref(db, 'pi/leads'), (s) => drawLeads(s.val() || {}));
+  loadStock();
+}
+
+/* ---------- waiting ---------- */
+const EDITS = {};   /* pending id -> { photos: {n: dataUrl} } changed here before approving */
+function drawWaiting(all) {
+  const box = $('t-waiting'); box.innerHTML = '';
+  const ids = Object.keys(all).sort((a, b) => (all[a].ts || 0) - (all[b].ts || 0));
+  const n = $('nWait'); n.hidden = !ids.length; n.textContent = ids.length;
+  document.title = (ids.length ? '(' + ids.length + ') ' : '') + 'Price It admin | Dan Sells';
+  box.appendChild(el('h2', null, ids.length ? ids.length + ' waiting for you' : 'Nothing waiting'));
+  if (!ids.length) { box.appendChild(el('div', 'empty', 'When someone puts a car up it appears here. Nothing is public until you approve it.')); return; }
+  ids.forEach((id) => box.appendChild(pendingCard(id, all[id])));
+}
+function pendingCard(id, p) {
+  const c = el('div', 'card');
+  c.appendChild(el('div', 'meta', 'Sent ' + when(p.ts) + ' \u00b7 ref ' + id));
+  c.appendChild(el('p', 'warn', 'Check every photo: plates, faces, house numbers, anything personal. Tap Blur more to cover anything the owner missed.'));
+  const ed = EDITS[id] || (EDITS[id] = { photos: {} });
+  const photos = el('div', 'photos');
+  Object.keys(p.photos || {}).sort().forEach((k) => {
+    const src = ed.photos[k] || p.photos[k];
+    const w = el('div', 'ph'); const img = el('img'); img.src = src; img.alt = 'Photo ' + (+k + 1);
+    img.onclick = () => lightbox(img.src);
+    const b = el('button', null, 'Blur more'); b.type = 'button';
+    b.onclick = async () => {
+      const r = await window.PlateBlur.edit(ed.photos[k] || p.photos[k], { title: 'Blur anything that should not be public', skipDetect: false });
+      if (r) { ed.photos[k] = r.full; if (k === '0') ed.thumb = r.thumb; img.src = r.full; }
+    };
+    w.appendChild(img); w.appendChild(b); photos.appendChild(w);
+  });
+  c.appendChild(photos);
+  const f = el('div', 'fields');
+  const field = (key, label, val, cls, type) => {
+    const l = el('label', cls); l.appendChild(el('span', null, label));
+    const i = el('input'); i.value = val == null ? '' : val; i.dataset.k = key; if (type) i.inputMode = 'numeric';
+    l.appendChild(i); f.appendChild(l);
+  };
+  field('make', 'Make', p.make); field('model', 'Model', p.model, 'w2'); field('year', 'Year', p.year, '', 1);
+  field('mileage', 'Mileage', p.mileage, '', 1); field('fuel', 'Fuel', p.fuel); field('gearbox', 'Gearbox', p.gearbox); field('colour', 'Colour', p.colour);
+  field('owner', 'Owner thinks it\u2019s worth (\u00a3)', p.owner, '', 1); field('mods', 'Spent on mods (\u00a3)', p.mods, '', 1); field('modlist', 'The mods', p.modlist, 'w2');
+  field('spec', 'Best bits (separate with |)', p.spec, 'w4');
+  c.appendChild(f);
+  if (p.owner) c.appendChild(el('p', 'meta', 'Owner\u2019s figure looks ' + (p.owner < 300 || p.owner > 1000000 ? 'unusual, check it.' : 'sensible.')));
+  const row = el('div', 'row');
+  const ok = el('button', 'btn ok', 'Approve and go live'); ok.type = 'button';
+  const no = el('button', 'btn no', 'Reject'); no.type = 'button';
+  const note = el('input'); note.placeholder = 'Reason, shown to the owner (optional)'; note.style.maxWidth = '340px'; note.maxLength = 200;
+  const msg = el('span', 'meta');
+  ok.onclick = async () => {
+    ok.disabled = true; msg.textContent = 'Publishing\u2026';
+    try { await approve(id, p, c); msg.textContent = 'Live.'; } catch (e) { msg.textContent = 'Failed: ' + e.message; ok.disabled = false; }
+  };
+  no.onclick = async () => {
+    if (!confirm('Reject this car? The photos are deleted and the owner sees it was not approved.')) return;
+    no.disabled = true;
+    try {
+      const upd = {}; upd['pending/' + id] = null;
+      upd['mine/' + p.uid + '/' + id] = { st: 'rejected', ts: Date.now(), title: (p.year + ' ' + p.make + ' ' + p.model).slice(0, 100) };
+      if (note.value.trim()) upd['mine/' + p.uid + '/' + id].note = note.value.trim().slice(0, 200);
+      await update(ref(db, 'pi'), upd);
+    } catch (e) { msg.textContent = 'Failed: ' + e.message; no.disabled = false; }
+  };
+  row.appendChild(ok); row.appendChild(no); row.appendChild(note); row.appendChild(msg);
+  c.appendChild(row);
+  return c;
+}
+async function approve(id, p, cardEl) {
+  const v = {}; cardEl.querySelectorAll('[data-k]').forEach((i) => { v[i.dataset.k] = i.value.trim(); });
+  const num = (s) => parseInt(String(s || '').replace(/[^\d]/g, ''), 10) || 0;
+  const ed = EDITS[id] || { photos: {} };
+  const key = 'c' + id;
+  const photos = {}; Object.keys(p.photos || {}).sort().forEach((k) => { photos[k] = ed.photos[k] || p.photos[k]; });
+  const card = {
+    make: v.make.slice(0, 40), model: v.model.slice(0, 60), year: num(v.year), mileage: num(v.mileage),
+    thumb: ed.thumb || p.thumb, ts: serverTimestamp(), n: Object.keys(photos).length
+  };
+  if (!card.make || !card.model || !card.year) throw new Error('make, model and year are needed');
+  if (v.fuel) card.fuel = v.fuel.slice(0, 20);
+  if (v.gearbox) card.gearbox = v.gearbox.slice(0, 20);
+  if (v.colour) card.colour = v.colour.slice(0, 30);
+  if (v.spec) card.spec = v.spec.slice(0, 300);
+  if (num(v.owner)) card.owner = num(v.owner);
+  if (num(v.mods)) { card.mods = num(v.mods); if (v.modlist) card.modlist = v.modlist.slice(0, 300); }
+  const upd = {};
+  upd['cards/' + key] = card;
+  upd['photos/' + key] = photos;
+  upd['owner/' + key] = p.uid;
+  upd['mine/' + p.uid + '/' + id] = { st: 'live', ts: Date.now(), car: key, title: (card.year + ' ' + card.make + ' ' + card.model).slice(0, 100) };
+  upd['pending/' + id] = null;
+  await update(ref(db, 'pi'), upd);
+  delete EDITS[id];
+}
+function lightbox(src) { const d = el('div', 'lb'); const i = el('img'); i.src = src; d.appendChild(i); d.onclick = () => d.remove(); document.body.appendChild(d); }
+
+/* ---------- live ---------- */
+async function drawLive() {
+  const box = $('t-live'); box.innerHTML = '<h2>Live cars</h2>';
+  const cards = (await get(ref(db, 'pi/cards'))).val() || {};
+  const keys = Object.keys(cards).sort((a, b) => (cards[b].ts || 0) - (cards[a].ts || 0));
+  if (!keys.length) { box.appendChild(el('div', 'empty', 'No public cars yet. Until there are ten, the game tops the list up with BMWs from your forecourt.')); return; }
+  const list = el('div', 'list'); box.appendChild(list);
+  for (const k of keys) {
+    const c = cards[k], it = el('div', 'card item');
+    const img = el('img'); img.src = c.thumb; img.alt = ''; it.appendChild(img);
+    it.appendChild(el('b', null, c.year + ' ' + c.make + ' ' + c.model));
+    const g = (await get(ref(db, 'pi/g/' + k)).catch(() => null));
+    const vals = g && g.val() ? Object.values(g.val()).map((x) => x.p).filter(Boolean) : [];
+    it.appendChild(el('div', 'meta', vals.length + ' guesses' + (vals.length ? ', crowd says ' + money(median(vals)) : '') + (c.owner ? ', owner says ' + money(c.owner) : '') + (c.mods ? ', mods ' + money(c.mods) : '')));
+    const row = el('div', 'row');
+    const view = el('a', 'btn', 'Open'); view.href = 'price-it.html?car=' + k; view.target = '_blank'; row.appendChild(view);
+    const rm = el('button', 'btn no', 'Take down'); rm.type = 'button';
+    rm.onclick = async () => {
+      if (!confirm('Take this car down? Its photos are deleted from the site.')) return;
+      const owner = (await get(ref(db, 'pi/owner/' + k))).val();
+      const upd = {}; upd['cards/' + k] = null; upd['photos/' + k] = null;
+      if (owner) upd['mine/' + owner + '/' + k.slice(1)] = { st: 'removed', ts: Date.now(), title: (c.year + ' ' + c.make + ' ' + c.model).slice(0, 100) };
+      await update(ref(db, 'pi'), upd); drawLive();
+    };
+    row.appendChild(rm); it.appendChild(row); list.appendChild(it);
+  }
+}
+
+/* ---------- pick of the week ---------- */
+async function drawWeek() {
+  const box = $('t-week'); box.innerHTML = '<h2>Dan\u2019s pick of the week</h2>';
+  const thisW = isoWeek(), nextW = isoWeek(ukDate(new Date(Date.now() + 7 * 864e5)));
+  const [r, curA, curB] = await Promise.all([rankWeekly(), get(ref(db, 'pi/weekly/' + thisW)), get(ref(db, 'pi/weekly/' + nextW))]);
+  const a = curA.val(), b = curB.val();
+  const say = (w, pin) => 'Week ' + w.slice(-2) + ': ' + (pin && STOCK_BY[pin.id] ? STOCK_BY[pin.id].year + ' ' + STOCK_BY[pin.id].title + ' (your pick)' : (r.auto ? r.auto.year + ' ' + r.auto.title + ' (automatic: most powerful M car)' : 'none'));
+  box.appendChild(el('p', 'meta', say(thisW, a)));
+  box.appendChild(el('p', 'meta', say(nextW, b)));
+  const noteL = el('label'); noteL.appendChild(el('span', null, 'Your line on the home page (optional)'));
+  const note = el('input'); note.maxLength = 140; note.placeholder = 'e.g. 600 hp and every option ticked. Go on then.'; noteL.appendChild(note); box.appendChild(noteL);
+  const section = (title, items) => {
+    box.appendChild(el('h2', null, title));
+    const list = el('div', 'list');
+    items.forEach(({ car, why }) => {
+      const it = el('div', 'card item');
+      const img = el('img'); img.src = car.images[0]; img.alt = ''; it.appendChild(img);
+      it.appendChild(el('b', null, car.year + ' ' + car.title));
+      it.appendChild(el('div', 'meta', why + ' \u00b7 ' + money(car.price) + ' \u00b7 ' + car.mileage.toLocaleString('en-GB') + ' miles'));
+      const row = el('div', 'row');
+      [[thisW, 'Pin this week'], [nextW, 'Pin next week']].forEach(([w, label]) => {
+        const btn = el('button', 'btn pri', label); btn.type = 'button';
+        btn.onclick = async () => {
+          const rec = { id: car.key, ts: serverTimestamp() }; if (note.value.trim()) rec.note = note.value.trim();
+          await set(ref(db, 'pi/weekly/' + w), rec); drawWeek();
+        };
+        row.appendChild(btn);
+      });
+      it.appendChild(row); list.appendChild(it);
+    });
+    box.appendChild(list);
+  };
+  section('The wildest M cars', r.m);
+  section('The most spec', r.spec);
+}
+
+/* ---------- today's car ---------- */
+async function drawDay() {
+  const box = $('t-day'); box.innerHTML = '<h2>Today\u2019s car</h2>';
+  await loadStock();
+  box.appendChild(el('p', 'meta', 'Picked automatically every day, the same car for everyone. Pin one here to choose it yourself (for example a car you want to push).'));
+  const f = el('div', 'fields');
+  const dl = el('label'); dl.appendChild(el('span', null, 'Date')); const d = el('input'); d.type = 'date'; d.value = ukDate(); dl.appendChild(d); f.appendChild(dl);
+  const rl = el('label', 'w2'); rl.appendChild(el('span', null, 'Reg')); const reg = el('input'); reg.placeholder = 'e.g. LX76FMG'; rl.appendChild(reg); f.appendChild(rl);
+  box.appendChild(f);
+  const row = el('div', 'row'); const go = el('button', 'btn pri', 'Pin it'); go.type = 'button'; const msg = el('span', 'meta'); row.appendChild(go); row.appendChild(msg); box.appendChild(row);
+  go.onclick = async () => {
+    const car = STOCK.find((c) => c.reg === reg.value.replace(/\s/g, '').toUpperCase());
+    if (!car) { msg.textContent = 'That reg is not in the used stock list.'; return; }
+    await set(ref(db, 'pi/daily/' + d.value), { id: car.key, ts: serverTimestamp() });
+    msg.textContent = 'Pinned: ' + car.year + ' ' + car.title + ' for ' + d.value + '.';
+  };
+}
+
+/* ---------- leads ---------- */
+function drawLeads(all) {
+  const box = $('t-leads'); box.innerHTML = '<h2>Offer requests</h2>';
+  const ids = Object.keys(all).sort((a, b) => (all[b].ts || 0) - (all[a].ts || 0));
+  const n = $('nLeads'); n.hidden = !ids.length; n.textContent = ids.length;
+  if (!ids.length) { box.appendChild(el('div', 'empty', 'People who tick "Want a real offer too?" when they put their car up appear here. You also get an email for each one.')); return; }
+  ids.forEach((id) => {
+    const l = all[id], c = el('div', 'card');
+    c.appendChild(el('b', null, l.name));
+    const tel = el('a', null, ' ' + l.phone); tel.href = 'tel:' + l.phone.replace(/[^\d+]/g, ''); c.appendChild(tel);
+    c.appendChild(el('div', 'meta', 'Sent ' + when(l.ts) + ' \u00b7 car ref ' + id));
+    const row = el('div', 'row');
+    const wa = el('a', 'btn ok', 'WhatsApp'); wa.target = '_blank'; wa.rel = 'noopener';
+    wa.href = 'https://wa.me/' + l.phone.replace(/[^\d]/g, '').replace(/^0/, '44') + '?text=' + encodeURIComponent('Hi ' + l.name + ', it\u2019s Dan from Price It. Thanks for putting your car up, I\u2019ll get you a real offer on it.');
+    const done = el('button', 'btn no', 'Done, delete'); done.type = 'button';
+    done.onclick = async () => { if (confirm('Delete this offer request? Their name and number are removed.')) await set(ref(db, 'pi/leads/' + id), null); };
+    row.appendChild(wa); row.appendChild(done); c.appendChild(row); box.appendChild(c);
+  });
+}
+
+boot();
+</script>
+</body>
+</html>

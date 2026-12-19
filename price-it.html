@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Price It | Guess the car's price in 30 seconds | Dan Sells</title>
+<meta name="description" content="Your turn to be put on the spot. A real car, 30 seconds, guess the price it would sell for at a dealership. Then put your own car up and see what people would pay.">
+<!-- test version: kept out of search until TEST is false in price-it.js -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://dan-sells.co.uk/price-it.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Price It: can you guess what this car sells for?">
+<meta property="og:description" content="One real car. 30 seconds. Type your price, then see how close you were and how you did against everyone else.">
+<meta property="og:url" content="https://dan-sells.co.uk/price-it.html">
+<meta property="og:image" content="https://dan-sells.co.uk/x1-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XZL1RF6SV6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XZL1RF6SV6');
+</script>
+<style>
+  :root{
+    --bg:#070b12; --bg2:#0c121c; --card:#111a27; --line:#1f2c3d; --ink:#eef3f8; --mute:#93a6ba; --dim:#62768b;
+    --blue:#1c69d4; --blue2:#3b8bff; --gold:#ffd35c; --green:#35d07f; --red:#ff5a5a;
+    --r:18px; --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;background:radial-gradient(1200px 600px at 80% -10%, rgba(28,105,212,.22), transparent 60%), radial-gradient(900px 500px at -10% 110%, rgba(255,211,92,.07), transparent 60%), var(--bg)}
+  a{color:var(--blue2)}
+  button{font:inherit;color:inherit}
+  [hidden]{display:none !important}
+  .num{font-variant-numeric:tabular-nums}
+
+  .top{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:16px 20px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:.02em}
+  .brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),#0a3c8a);display:grid;place-items:center;font-size:17px;box-shadow:0 6px 20px rgba(28,105,212,.4)}
+  .brand small{display:block;font-weight:600;color:var(--mute);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+  .nav{display:flex;gap:6px}
+  .nav button{background:none;border:1px solid transparent;color:var(--mute);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600}
+  .nav button[aria-current="page"],.nav button:hover{color:var(--ink);border-color:var(--line);background:rgba(255,255,255,.03)}
+  @media (max-width:640px){ .nav{display:none} }
+
+  main{max-width:1080px;margin:0 auto;padding:6px 20px 120px}
+  .screen{animation:in .35s ease both}
+  .hero > *, .play > *, .reveal > *, .weekly > *, .band > *{min-width:0}
+  main{overflow-x:hidden}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;color:var(--ink);transition:transform .12s ease, background .2s}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:linear-gradient(180deg,#2a78e6,var(--blue));border-color:#2a78e6;box-shadow:0 10px 30px rgba(28,105,212,.35)}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#111}
+  .btn.ghost{background:transparent}
+  .btn.wa{background:#1fae5b;border-color:#1fae5b}
+  .btn.block{width:100%}
+  .btn[disabled]{opacity:.55;cursor:default}
+
+  /* home */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:18px 0 10px}
+  @media (max-width:860px){ .hero{grid-template-columns:1fr;gap:22px} }
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:rgba(255,211,92,.08);border:1px solid rgba(255,211,92,.25);padding:6px 11px;border-radius:999px}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.025em;margin:16px 0 14px;font-weight:850}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:#c3d0dd;font-size:17.5px;max-width:540px;margin:0 0 8px}
+  .sig{color:var(--mute);font-size:14px;margin:6px 0 22px}
+  .ctas{display:flex;flex-wrap:wrap;gap:10px}
+  .ctas .btn{flex:1 1 220px}
+  .stats{display:flex;gap:18px;margin-top:20px;color:var(--mute);font-size:14px;flex-wrap:wrap}
+  .stats b{color:var(--ink);font-size:18px;display:block}
+  .teaser{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);aspect-ratio:4/3;box-shadow:0 30px 80px rgba(0,0,0,.45);cursor:pointer}
+  .teaser img{width:100%;height:100%;object-fit:cover;filter:blur(26px) saturate(1.1) brightness(.7);transform:scale(1.2)}
+  .teaser.open img{filter:none;transform:none}
+  .teaser.open .q{display:none}
+  .teaser .over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(180deg,transparent 30%,rgba(5,8,13,.9))}
+  .teaser .q{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:92px;font-weight:900;color:rgba(255,255,255,.85);text-shadow:0 10px 40px rgba(0,0,0,.5)}
+  .teaser .tag{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .teaser .tt{font-size:22px;font-weight:800;margin-top:4px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 0}
+  @media (max-width:700px){ .steps{grid-template-columns:1fr} }
+  .step{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  .step i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(28,105,212,.18);color:var(--blue2);font-weight:800;margin-bottom:8px}
+  .step b{display:block;margin-bottom:4px}
+  .step span{color:var(--mute);font-size:14.5px}
+  .band{margin-top:34px;border-radius:24px;padding:26px;border:1px solid rgba(255,211,92,.25);background:linear-gradient(135deg,rgba(255,211,92,.10),rgba(28,105,212,.08));display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+  @media (max-width:700px){ .band{grid-template-columns:1fr} }
+  .notify{margin-top:34px;border-radius:24px;padding:26px;border:1px solid var(--line);background:var(--card);display:grid;gap:14px}
+  .notify h2{margin:0 0 6px;font-size:22px}
+  .notify p{margin:0;color:var(--mut)}
+  .nf{display:flex;gap:10px;flex-wrap:wrap}
+  .nf input{flex:1 1 220px;min-width:0;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font-size:16px}
+  .nf .btn{flex:0 0 auto}
+  .nchk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut)}
+  .nchk input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}
+  .notify .nsmall{font-size:12.5px;line-height:1.5}
+  .notify .nsmall a{color:inherit}
+  .notify .nmsg{color:var(--ink);font-weight:700}
+  .band h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
+  .band p{margin:0;color:#c9d5e1}
+  h2.sec{font-size:24px;margin:40px 0 14px;letter-spacing:-.01em}
+  .weekly{margin-top:34px;display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .weekly .wimg{position:relative;overflow:hidden;min-height:240px}
+  .weekly img{width:100%;height:100%;min-height:240px;object-fit:cover;display:block;filter:blur(26px) brightness(.7);transform:scale(1.2)}
+  .weekly .wimg b{position:absolute;inset:0;display:grid;place-items:center;font-size:84px;font-weight:900;color:rgba(255,255,255,.85)}
+  .weekly.open img{filter:none;transform:none}
+  .weekly.open .wimg b{display:none}
+  .weekly > div{padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px}
+  .weekly h2{margin:8px 0 0;font-size:26px;letter-spacing:-.01em;line-height:1.15}
+  .weekly p{margin:0 0 12px;color:#c3d0dd}
+  @media (max-width:760px){ .weekly{grid-template-columns:1fr} }
+
+  /* play */
+  .play{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:start}
+  @media (max-width:900px){ .play{grid-template-columns:1fr} }
+  .gal{position:relative;border-radius:22px;overflow:hidden;background:#0a0f17;border:1px solid var(--line);aspect-ratio:4/3}
+  .gal img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+  .gal .arr{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(5,8,13,.6);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+  .gal .arr.l{left:10px}.gal .arr.r{right:10px}
+  .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}
+  .dots i.on{background:#fff}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+  .cartitle{font-size:24px;font-weight:800;line-height:1.15;margin:0 0 4px;letter-spacing:-.01em}
+  .carsub{color:var(--mute);margin:0 0 14px;font-size:14.5px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+  .fact{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+  .fact small{display:block;color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+  .fact b{font-size:15.5px}
+  .bits{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+  .bits span{font-size:13px;background:rgba(28,105,212,.14);color:#bcd5ff;border:1px solid rgba(59,139,255,.25);padding:5px 9px;border-radius:999px}
+  .timerrow{display:flex;align-items:center;gap:14px;margin:4px 0 12px}
+  .ring{position:relative;width:74px;height:74px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .t{position:absolute;inset:0;display:grid;place-items:center;font-weight:850;font-size:24px}
+  .ring.warn .t{color:var(--red)}
+  .ring.warn{animation:pulse 1s ease infinite}
+  @keyframes pulse{50%{transform:scale(1.06)}}
+  .timerrow p{margin:0;color:var(--mute);font-size:14px}
+  .timerrow p b{color:var(--ink);display:block;font-size:16px}
+  .price{display:flex;align-items:center;background:#060a10;border:2px solid var(--line);border-radius:16px;padding:6px 16px;transition:border-color .2s}
+  .price:focus-within{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(59,139,255,.15)}
+  .price span{font-size:32px;font-weight:800;color:var(--mute)}
+  .price input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:800 34px/1.2 var(--font);padding:8px 6px;font-variant-numeric:tabular-nums}
+  .hint{color:var(--dim);font-size:13px;margin:8px 2px 14px}
+  .modq{margin:14px 2px 8px;color:var(--mute);font-size:14px}
+  .modq b{display:block;color:var(--ink);font-size:16px}
+  .mods .form{grid-template-columns:1fr 1.4fr}
+  @media (max-width:640px){ .mods .form{grid-template-columns:1fr} }
+  .modtag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#111;background:var(--gold);border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+
+  /* reveal */
+  .reveal{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
+  @media (max-width:900px){ .reveal{grid-template-columns:1fr} }
+  .rcar{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .rcar img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+  .rcar div{padding:14px 16px}
+  .grade{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .big{font-size:clamp(44px,8vw,68px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:6px 0 4px}
+  .vs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:16px 0}
+  .crowdh{margin:18px 0 0;font-size:18px}
+  .testbar{background:#ffd35c;color:#1a1300;font-weight:700;font-size:13px;text-align:center;padding:8px 14px}
+  .strip{margin:14px 0 6px}
+  .sline{position:relative;height:118px;margin-top:8px;border-bottom:2px solid var(--line)}
+  .sline .dot{position:absolute;bottom:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:rgba(77,148,216,.28);box-shadow:0 0 12px rgba(77,148,216,.35)}
+  .sline .pin{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:11.5px;line-height:1.2;white-space:nowrap}
+  .sline .pin::after{content:'';width:2px;height:22px;margin-top:3px;background:currentColor}
+  .sline .pin b{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+  .sline .pin em{font-style:normal;font-weight:700;color:var(--ink)}
+  .sline .pin.you{color:#ffd35c}
+  .sline .pin.you::after{height:52px}
+  .sline .pin.crowd{color:#7fb6ff}
+  .sline .pin.crowd::after{height:84px}
+  .sline .pin.real{color:#4fd18b}
+  .vs div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .vs small{display:block;color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+  .vs b{font-size:19px}
+  .up{color:var(--red)} .down{color:var(--blue2)} .good{color:var(--green)}
+  .chart{margin:8px 0 4px}
+  .bars{display:flex;align-items:flex-end;gap:5px;height:120px;padding:0 2px;border-bottom:1px solid var(--line)}
+  .bars div{flex:1;background:linear-gradient(180deg,#2e4f78,#1b2f49);border-radius:6px 6px 0 0;min-height:3px;position:relative}
+  .bars div.me{background:linear-gradient(180deg,var(--gold),#c79a1a)}
+  .bars div.ans{box-shadow:inset 0 0 0 2px var(--green)}
+  .axis{display:flex;justify-content:space-between;color:var(--dim);font-size:11.5px;margin-top:6px}
+  .legend{display:flex;gap:14px;color:var(--mute);font-size:12.5px;margin-top:8px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .callout{margin-top:16px;border-radius:18px;padding:16px;background:linear-gradient(135deg,rgba(28,105,212,.16),rgba(28,105,212,.04));border:1px solid rgba(59,139,255,.3)}
+  .callout b{display:block;font-size:17px;margin-bottom:4px}
+  .callout p{margin:0 0 12px;color:#c3d0dd;font-size:14.5px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row .btn{flex:1 1 180px}
+
+  /* crowd grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+  .ccard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;padding:0;transition:transform .15s, border-color .2s}
+  .ccard:hover{transform:translateY(-2px);border-color:#2f4560}
+  .ccard .imw{overflow:hidden}
+  .ccard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#0a0f17}
+  .ccard.shut img{filter:blur(18px) brightness(.75);transform:scale(1.2)}
+  .ccard div{padding:12px 14px}
+  .ccard b{display:block;font-size:16px}
+  .ccard span{color:var(--mute);font-size:13.5px}
+  .ccard em{font-style:normal;display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--gold)}
+  .empty{grid-column:1/-1;color:var(--mute);background:rgba(255,255,255,.02);border:1px dashed var(--line);border-radius:18px;padding:26px;text-align:center}
+
+  /* upload */
+  .form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){ .form{grid-template-columns:1fr} }
+  .form .full{grid-column:1/-1}
+  label.f{display:block}
+  label.f span{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 0 6px}
+  label.f span em{font-style:normal;color:var(--dim);font-weight:600}
+  .in{width:100%;background:#060a10;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--ink);font:16px var(--font);outline:0}
+  .in:focus{border-color:var(--blue2)}
+  select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media (max-width:640px){ .photos{grid-template-columns:repeat(2,1fr)} }
+  .ph{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:1.5px dashed #2c3e54;background:#0a0f17;display:grid;place-items:center;color:var(--mute);font-size:13.5px;text-align:center;cursor:pointer}
+  .ph img{width:100%;height:100%;object-fit:cover}
+  .ph .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-weight:800}
+  .ph .ed{position:absolute;left:6px;bottom:6px;border:0;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;font-size:12px;padding:4px 8px;cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips button{border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--mute);padding:7px 11px;border-radius:999px;cursor:pointer;font-size:13.5px}
+  .chips button[aria-pressed="true"]{background:rgba(28,105,212,.2);border-color:var(--blue2);color:#dbe8ff}
+  .note{font-size:13.5px;color:var(--mute);background:rgba(53,208,127,.07);border:1px solid rgba(53,208,127,.25);border-radius:12px;padding:10px 12px}
+  .note b{color:var(--green)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#c3d0dd}
+  .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--blue)}
+  .err{color:var(--red);font-size:14px;min-height:20px}
+  .lead{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(255,255,255,.02)}
+
+  .mine{display:grid;gap:12px}
+  .mcard{display:grid;grid-template-columns:120px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+  .mcard img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+  .pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+  .pill.pending{background:rgba(255,211,92,.12);color:var(--gold)}
+  .pill.live{background:rgba(53,208,127,.12);color:var(--green)}
+  .pill.rejected,.pill.removed{background:rgba(255,90,90,.12);color:var(--red)}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16202e;border:1px solid var(--line);padding:12px 16px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5);z-index:50;font-size:14.5px}
+  .tabbar{position:fixed;left:0;right:0;bottom:0;display:none;background:rgba(7,11,18,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:40}
+  .tabbar button{flex:1;background:none;border:0;color:var(--mute);font-size:11.5px;font-weight:700;padding:6px 2px;cursor:pointer}
+  .tabbar button b{display:block;font-size:19px;line-height:1.2}
+  .tabbar button[aria-current="page"]{color:var(--ink)}
+  @media (max-width:640px){ .tabbar{display:flex} }
+  footer{max-width:1080px;margin:0 auto;padding:10px 20px 100px;color:var(--dim);font-size:12.5px}
+  footer a{color:var(--mute)}
+  .spin{width:22px;height:22px;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="price-it.html" data-go="home"><span class="mark">£</span><span>PRICE IT<small>by Dan Sells</small></span></a>
+  <nav class="nav" aria-label="Price It">
+    <button type="button" data-go="home">Today's car</button>
+    <button type="button" data-go="crowd">Cars to price</button>
+    <button type="button" data-go="upload">Put my car up</button>
+    <button type="button" data-go="mine">My cars</button>
+  </nav>
+</header>
+
+<main id="app">
+  <!-- HOME -->
+  <section class="screen" id="s-home" hidden>
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Daily car challenge <span id="dayNo" class="num"></span></span>
+        <h1>Your turn to be <em>put on the spot.</em></h1>
+        <p class="lede">People ask me what their car is worth while I'm stood outside, and of course I say I need to do some research. They expect me to know on the spot.</p>
+        <p class="lede">So now it's your turn. Guess the retail value of these cars, the price they'd sell for at a dealership. You get <b>30 seconds</b>, then you're told the answer.</p>
+        <p class="sig">Dan, BMW sales executive</p>
+        <div class="ctas">
+          <button class="btn primary" type="button" id="playToday">Let's get started <span aria-hidden="true">&rarr;</span></button>
+          <button class="btn" type="button" data-go="upload">Put my car up</button>
+        </div>
+        <div class="stats" id="myStats"></div>
+      </div>
+      <div class="teaser" id="teaser" role="button" tabindex="0" aria-label="Play today's car">
+        <img id="teaserImg" alt="">
+        <div class="q">?</div>
+        <div class="over">
+          <div class="tag" id="teaserTag">Today's car</div>
+          <div class="tt" id="teaserTitle">Loading&hellip;</div>
+        </div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><i>1</i><b>See the car</b><span>Real photos, the year, the mileage and the best bits of the spec.</span></div>
+      <div class="step"><i>2</i><b>30 seconds on the clock</b><span>The timer starts the moment the car appears. Type the price you think it sells for. The public's cars give you longer.</span></div>
+      <div class="step"><i>3</i><b>The answer</b><span>See how close you were, and how you did against everyone else who played.</span></div>
+    </div>
+    <div class="weekly" id="weekly" hidden>
+      <div class="wimg"><img id="wkImg" alt=""><b aria-hidden="true">?</b></div>
+      <div>
+        <span class="eyebrow">Dan's pick of the week</span>
+        <h2 id="wkTitle"></h2>
+        <p id="wkWhy"></p>
+        <button class="btn primary" type="button" id="wkGo">Let's get started</button>
+      </div>
+    </div>
+    <div class="band">
+      <div>
+        <h2>Test the waters with your own car</h2>
+        <p>Put your car up, set what you think it's worth (be realistic!), and let the public guess. A chance to see what people might actually pay for it.</p>
+      </div>
+      <button class="btn gold" type="button" data-go="upload">Put my car up</button>
+    </div>
+    <h2 class="sec">Cars to price</h2>
+    <div class="grid" id="homeCrowd"></div>
+    <div style="margin-top:14px"><button class="btn ghost" type="button" data-go="crowd">See them all</button></div>
+    <form class="notify" novalidate>
+      <div>
+        <h2>Tell me when new cars are added</h2>
+        <p>Twenty new cars every Monday, plus the public's cars as they go live. One email when there's something new to price.</p>
+      </div>
+      <div class="nf">
+        <input type="email" name="email" placeholder="Your email address" autocomplete="email" maxlength="100" required aria-label="Your email address">
+        <button class="btn primary" type="submit">Notify me</button>
+      </div>
+      <label class="nchk"><input type="checkbox" name="offers"> Also send me Dan's car offers now and then (optional)</label>
+      <p class="nsmall">Your email is used only to tell you about new cars in Price It. No marketing unless you tick the box above. Every email has a one tap unsubscribe that deletes your address. <a href="privacy.html">Privacy</a></p>
+      <p class="nmsg" role="status" hidden></p>
+    </form>
+  </section>
+
+  <!-- INTRO for a deep-linked car -->
+  <section class="screen" id="s-intro" hidden>
+    <div class="hero">
+      <div>
+        <span class="eyebrow" id="introTag">Someone wants to know</span>
+        <h1 id="introH">What would you <em>pay for this?</em></h1>
+        <p class="lede" id="introP">You get 30 seconds from the moment the car appears. Type the price you think it's worth.</p>
+        <div class="ctas" style="margin-top:18px">
+          <button class="btn primary" type="button" id="introGo">Let's get started</button>
+        </div>
+      </div>
+      <div class="teaser" id="introTeaser" role="button" tabindex="0">
+        <img id="introImg" alt="">
+        <div class="q">?</div>
+        <div class="over"><div class="tag">30 seconds</div><div class="tt" id="introTitle"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section class="screen" id="s-play" hidden>
+    <div class="play">
+      <div>
+        <div class="gal" id="gal">
+          <img id="galImg" alt="">
+          <button class="arr l" type="button" id="galPrev" aria-label="Previous photo">&lsaquo;</button>
+          <button class="arr r" type="button" id="galNext" aria-label="Next photo">&rsaquo;</button>
+          <div class="dots" id="galDots"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 class="cartitle" id="pTitle"></h2>
+        <p class="carsub" id="pSub"></p>
+        <div class="facts" id="pFacts"></div>
+        <div class="bits" id="pBits"></div>
+        <div class="timerrow">
+          <div class="ring" id="ring">
+            <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
+              <circle cx="37" cy="37" r="32" fill="none" stroke="#1f2c3d" stroke-width="7"/>
+              <circle id="ringArc" cx="37" cy="37" r="32" fill="none" stroke="#3b8bff" stroke-width="7" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="0"/>
+            </svg>
+            <div class="t num" id="ringT"></div>
+          </div>
+          <p><b id="pAsk">What does it sell for?</b><span id="pAskSub">The retail price at a dealership</span></p>
+        </div>
+        <form id="guessForm" autocomplete="off">
+          <label class="price" for="guess"><span>&pound;</span><input id="guess" inputmode="numeric" enterkeyhint="next" placeholder="0" aria-label="Your price in pounds" maxlength="9"></label>
+          <div id="modGuessWrap" hidden>
+            <p class="modq"><b>And what's been spent on mods?</b><span id="modListShow"></span></p>
+            <label class="price" for="modGuess"><span>&pound;</span><input id="modGuess" inputmode="numeric" enterkeyhint="done" placeholder="0" aria-label="Spent on mods, in pounds" maxlength="9"></label>
+          </div>
+          <p class="hint" id="pHint">Type your price and lock it in. If the clock runs out, whatever you've typed counts.</p>
+          <button class="btn primary block" type="submit" id="lockIn">Lock it in</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVEAL -->
+  <section class="screen" id="s-reveal" hidden>
+    <div class="reveal">
+      <div>
+        <div class="rcar"><img id="rImg" alt=""><div><b id="rTitle"></b><br><span class="carsub" id="rSub"></span></div></div>
+      </div>
+      <div class="panel">
+        <div class="grade" id="rGrade"></div>
+        <div class="big num" id="rBig"></div>
+        <div class="carsub" id="rBigSub"></div>
+        <div class="vs" id="rVs"></div>
+        <div id="rCrowd"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn primary" type="button" id="shareBtn">Share my result</button>
+          <button class="btn" type="button" id="nextBtn">Next car <span aria-hidden="true">&rarr;</span></button>
+        </div>
+        <div class="callout" id="rCallout"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CROWD -->
+  <section class="screen" id="s-crowd" hidden>
+    <h1 style="font-size:clamp(30px,5vw,44px)">Cars to price</h1>
+    <p class="lede">BMWs from my forecourt, and real cars put up by their owners. Nothing is shown until you start. You get 30 seconds on mine, 45 seconds on the public's, a full minute on modified ones, where you guess what's been spent on the mods too. Then see what everyone else said, and what the owner thinks.</p>
+    <div class="grid" id="crowdGrid" style="margin-top:18px"></div>
+    <h2 class="sec">More from the forecourt</h2>
+    <p class="lede" style="margin-top:-6px">Cars for sale right now. Every one has a real retail price to beat.</p>
+    <div class="grid" id="stockGrid" style="margin-top:14px"></div>
+    <form class="notify" novalidate>
+      <div>
+        <h2>Tell me when new cars are added</h2>
+        <p>Twenty new cars every Monday, plus the public's cars as they go live. One email when there's something new to price.</p>
+      </div>
+      <div class="nf">
+        <input type="email" name="email" placeholder="Your email address" autocomplete="email" maxlength="100" required aria-label="Your email address">
+        <button class="btn primary" type="submit">Notify me</button>
+      </div>
+      <label class="nchk"><input type="checkbox" name="offers"> Also send me Dan's car offers now and then (optional)</label>
+      <p class="nsmall">Your email is used only to tell you about new cars in Price It. No marketing unless you tick the box above. Every email has a one tap unsubscribe that deletes your address. <a href="privacy.html">Privacy</a></p>
+      <p class="nmsg" role="status" hidden></p>
+    </form>
+  </section>
+
+  <!-- UPLOAD -->
+  <section class="screen" id="s-upload" hidden>
+    <span class="eyebrow">Test the waters</span>
+    <h1 style="font-size:clamp(30px,5vw,46px)">Put your car up. <em>See what people would pay.</em></h1>
+    <p class="lede">Any car is welcome, modified ones especially. Set what you think it's worth (be realistic!) and let the public guess. Have some fun with it.</p>
+    <div class="note" style="margin:14px 0 18px"><b>Your number plate is blurred automatically.</b> You'll see it on each photo before anything is sent, and you can add a blur anywhere else too. I check every car myself before it goes live.</div>
+    <form id="upForm" class="form" novalidate>
+      <div class="full">
+        <label class="f"><span>Photos <em>(1 to 4: front three quarter first works best, then side, back, inside)</em></span></label>
+        <div class="photos" id="phGrid"></div>
+        <input type="file" id="phInput" accept="image/*" multiple hidden>
+      </div>
+      <label class="f"><span>Make</span><input class="in" id="uMake" list="makes" maxlength="40" placeholder="e.g. BMW" required></label>
+      <label class="f"><span>Model</span><input class="in" id="uModel" maxlength="60" placeholder="e.g. 320d M Sport Touring" required></label>
+      <label class="f"><span>Year</span><input class="in" id="uYear" inputmode="numeric" maxlength="4" placeholder="e.g. 2019" required></label>
+      <label class="f"><span>Mileage</span><input class="in" id="uMiles" inputmode="numeric" maxlength="7" placeholder="e.g. 48,000" required></label>
+      <label class="f"><span>Fuel <em>(optional)</em></span><select class="in" id="uFuel"><option value="">Choose</option><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Plug-in hybrid</option><option>Electric</option></select></label>
+      <label class="f"><span>Gearbox <em>(optional)</em></span><select class="in" id="uGear"><option value="">Choose</option><option>Automatic</option><option>Manual</option></select></label>
+      <label class="f"><span>Colour <em>(optional)</em></span><input class="in" id="uColour" maxlength="30" placeholder="e.g. Portimao Blue"></label>
+      <label class="f"><span>What do you think it's worth? <em>(be realistic)</em></span><span class="price" style="padding:2px 12px"><span style="font-size:22px">&pound;</span><input id="uOwner" inputmode="numeric" maxlength="9" placeholder="Your price" style="font-size:22px"></span></label>
+      <div class="full mods">
+        <label class="check"><input type="checkbox" id="uModded"> <span><b>Is it modified?</b> Tell us what's been spent and people will guess that too.</span></label>
+        <div class="form" id="modFields" hidden style="margin-top:12px">
+          <label class="f"><span>Roughly spent on mods</span><span class="price" style="padding:2px 12px"><span style="font-size:22px">&pound;</span><input id="uMods" inputmode="numeric" maxlength="9" placeholder="e.g. 4,500" style="font-size:22px"></span></label>
+          <label class="f"><span>The mods</span><input class="in" id="uModList" maxlength="300" placeholder="e.g. Remap, coilovers, 19&quot; forged wheels, wrap"></label>
+        </div>
+      </div>
+      <div class="full">
+        <label class="f"><span>The best bits <em>(optional: tap any that apply, or add your own)</em></span></label>
+        <div class="chips" id="specChips"></div>
+        <input class="in" id="uSpec" maxlength="160" placeholder="Anything else worth shouting about? Full service history, new tyres..." style="margin-top:10px">
+      </div>
+      <div class="full lead">
+        <label class="check"><input type="checkbox" id="uOffer"> <span><b>Want a real offer too?</b> I'll give you a genuine part exchange price, no obligation.</span></label>
+        <div class="form" id="offerFields" hidden style="margin-top:12px">
+          <label class="f"><span>First name</span><input class="in" id="uName" maxlength="60" autocomplete="given-name"></label>
+          <label class="f"><span>Mobile</span><input class="in" id="uPhone" inputmode="tel" maxlength="20" autocomplete="tel"></label>
+        </div>
+      </div>
+      <label class="check full"><input type="checkbox" id="uConsent"> <span>It's my car (or I have the owner's permission), and I'm happy for these photos and details to be shown publicly once approved. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></span></label>
+      <p class="err full" id="upErr" role="alert"></p>
+      <div class="full"><button class="btn gold block" type="submit" id="upSend">Send it for approval</button></div>
+    </form>
+    <datalist id="makes"><option>Abarth</option><option>Alfa Romeo</option><option>Aston Martin</option><option>Audi</option><option>Bentley</option><option>BMW</option><option>BYD</option><option>Citroen</option><option>Cupra</option><option>Dacia</option><option>DS</option><option>Ferrari</option><option>Fiat</option><option>Ford</option><option>Genesis</option><option>Honda</option><option>Hyundai</option><option>Jaguar</option><option>Jeep</option><option>Kia</option><option>Lamborghini</option><option>Land Rover</option><option>Lexus</option><option>Lotus</option><option>Maserati</option><option>Mazda</option><option>McLaren</option><option>Mercedes-Benz</option><option>MG</option><option>MINI</option><option>Mitsubishi</option><option>Nissan</option><option>Peugeot</option><option>Polestar</option><option>Porsche</option><option>Renault</option><option>Rolls-Royce</option><option>Seat</option><option>Skoda</option><option>Smart</option><option>Subaru</option><option>Suzuki</option><option>Tesla</option><option>Toyota</option><option>Vauxhall</option><option>Volkswagen</option><option>Volvo</option></datalist>
+  </section>
+
+  <!-- SENT -->
+  <section class="screen" id="s-sent" hidden>
+    <span class="eyebrow">Sent</span>
+    <h1 style="font-size:clamp(30px,5vw,46px)">Nice one. <em>It's with me now.</em></h1>
+    <p class="lede">I check every car before it goes live, usually the same day. Once it's approved you'll find it under My cars on this phone, with a link to share so friends can put a price on it too.</p>
+    <div class="ctas" style="margin-top:18px">
+      <button class="btn primary" type="button" data-go="mine">My cars</button>
+      <button class="btn" type="button" id="sentPlay">Price today's car meanwhile</button>
+    </div>
+  </section>
+
+  <!-- MINE -->
+  <section class="screen" id="s-mine" hidden>
+    <h1 style="font-size:clamp(30px,5vw,44px)">My cars</h1>
+    <p class="lede">What the public thinks your car is worth, against what you think. Saved on this phone.</p>
+    <div class="mine" id="mineList" style="margin-top:18px"></div>
+  </section>
+</main>
+
+<footer>
+  Prices in the game are the advertised retail price on the day. Price It is just for fun: nothing here is a valuation or an offer. Photos of the public's cars are checked before they appear. <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="index.html">dan-sells.co.uk</a>
+</footer>
+
+<nav class="tabbar" aria-label="Price It">
+  <button type="button" data-go="home"><b>&#9201;</b>Today</button>
+  <button type="button" data-go="crowd"><b>&#128663;</b>Cars</button>
+  <button type="button" data-go="upload"><b>&#65291;</b>My car up</button>
+  <button type="button" data-go="mine"><b>&#9733;</b>My cars</button>
+</nav>
+
+<script src="plate-blur.js"></script>
+<script type="module" src="price-it.js"></script>
+</body>
+</html>

@@ -1615,6 +1615,145 @@
         }
       }
     },
+    "pi": {
+      "daily": {
+        ".read": true,
+        "$date": {
+          ".write": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+          ".validate": "$date.matches(/^20[0-9]{2}-[01][0-9]-[0-3][0-9]$/) && (!newData.exists() || (newData.hasChildren(['id', 'ts']) && newData.child('id').val().matches(/^h[0-9]{3,9}$/)))",
+          "id": {},
+          "ts": { ".validate": "newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      },
+      "weekly": {
+        ".read": true,
+        "$week": {
+          ".write": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+          ".validate": "$week.matches(/^20[0-9]{2}-W[0-5][0-9]$/) && (!newData.exists() || (newData.hasChildren(['id', 'ts']) && newData.child('id').val().matches(/^h[0-9]{3,9}$/)))",
+          "id": {},
+          "ts": { ".validate": "newData.val() === now" },
+          "note": { ".validate": "newData.isString() && newData.val().length <= 140" },
+          "$other": { ".validate": false }
+        }
+      },
+      "s": {
+        "$car": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && $car.matches(/^(h[0-9]{3,9}|c-[A-Za-z0-9_-]{19})$/) && ($car.beginsWith('h') || root.child('pi/cards').child($car).exists())",
+            ".validate": "newData.val() === now"
+          }
+        }
+      },
+      "g": {
+        "$car": {
+          ".read": "auth != null && (data.child(auth.uid).exists() || root.child('pi/owner').child($car).val() === auth.uid || (auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('pi/s').child($car).child($uid).exists() && (now - root.child('pi/s').child($car).child($uid).val() <= 33000 || (!$car.beginsWith('h') && now - root.child('pi/s').child($car).child($uid).val() <= 63000))",
+            ".validate": "newData.hasChildren(['p', 'ts'])",
+            "p": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000000" },
+            "m": { ".validate": "!$car.beginsWith('h') && newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000000" },
+            "ts": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        }
+      },
+      "subs": {
+        ".read": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+        "$id": {
+          ".write": "auth != null && (((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true) || (!data.exists() && newData.exists() && newData.child('ok').val() !== true) || (data.exists() && !newData.exists()) || (data.exists() && newData.exists() && newData.child('email').val() === data.child('email').val() && newData.child('ts').val() === data.child('ts').val() && newData.child('offers').val() === data.child('offers').val() && newData.child('ok').val() === true))",
+          ".validate": "!newData.exists() || (newData.hasChildren(['email', 'ts', 'offers']) && $id.matches(/^[A-Za-z0-9_-]{24,40}$/))",
+          "email": { ".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^@ ]+@[^@ ]+\\.[^@ ]+$/)" },
+          "ts": { ".validate": "newData.val() === now || newData.val() === data.val()" },
+          "offers": { ".validate": "newData.isBoolean()" },
+          "ok": { ".validate": "newData.isBoolean()" },
+          "asked": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      },
+      "last": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid && (!data.exists() || now - data.val() > 600000)",
+          ".validate": "newData.val() === now"
+        }
+      },
+      "pending": {
+        ".read": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+        "$id": {
+          ".write": "auth != null && (((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true) || (!data.exists() && newData.child('uid').val() === auth.uid && newData.parent().parent().child('last').child(auth.uid).val() === now))",
+          ".validate": "!newData.exists() || (newData.hasChildren(['uid', 'ts', 'make', 'model', 'year', 'mileage', 'photos', 'thumb']) && $id.matches(/^-[A-Za-z0-9_-]{19}$/))",
+          "uid": { ".validate": "newData.isString() && newData.val().length <= 128" },
+          "ts": { ".validate": "newData.val() === now || newData.val() === data.val()" },
+          "make": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "model": { ".validate": "newData.isString() && newData.val().length <= 60" },
+          "year": { ".validate": "newData.isNumber() && newData.val() >= 1950 && newData.val() <= 2030" },
+          "mileage": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999999" },
+          "fuel": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "gearbox": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "colour": { ".validate": "newData.isString() && newData.val().length <= 30" },
+          "spec": { ".validate": "newData.isString() && newData.val().length <= 300" },
+          "owner": { ".validate": "newData.isNumber() && newData.val() >= 100 && newData.val() <= 5000000" },
+          "mods": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 2000000" },
+          "modlist": { ".validate": "newData.isString() && newData.val().length <= 300" },
+          "thumb": { ".validate": "newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 62000" },
+          "photos": {
+            "$n": { ".validate": "$n.matches(/^[0-3]$/) && newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 340000" }
+          },
+          "$other": { ".validate": false }
+        }
+      },
+      "leads": {
+        ".read": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+        "$id": {
+          ".write": "auth != null && (((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true) || (!data.exists() && newData.child('uid').val() === auth.uid && newData.parent().parent().child('last').child(auth.uid).val() === now))",
+          ".validate": "!newData.exists() || newData.hasChildren(['uid', 'ts', 'name', 'phone'])",
+          "uid": { ".validate": "newData.isString() && newData.val().length <= 128" },
+          "ts": { ".validate": "newData.val() === now || ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)" },
+          "name": { ".validate": "newData.isString() && newData.val().length <= 60" },
+          "phone": { ".validate": "newData.isString() && newData.val().matches(/^[0-9 +()]{7,20}$/)" },
+          "email": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "$other": { ".validate": false }
+        }
+      },
+      "mine": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid === $uid || (auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+          "$id": {
+            ".write": "auth != null && (((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true) || (auth.uid === $uid && !data.exists() && newData.child('st').val() === 'pending'))",
+            ".validate": "!newData.exists() || newData.hasChildren(['st', 'ts'])",
+            "st": { ".validate": "newData.isString() && newData.val().matches(/^(pending|live|rejected|removed)$/)" },
+            "ts": { ".validate": "newData.isNumber()" },
+            "car": { ".validate": "newData.isString() && newData.val().matches(/^c-[A-Za-z0-9_-]{19}$/)" },
+            "title": { ".validate": "newData.isString() && newData.val().length <= 100" },
+            "note": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "$other": { ".validate": false }
+          }
+        }
+      },
+      "cards": {
+        ".read": true,
+        ".indexOn": ["ts"],
+        "$car": {
+          ".write": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+          ".validate": "!newData.exists() || (newData.hasChildren(['make', 'model', 'year', 'mileage', 'thumb', 'ts']) && $car.matches(/^c-[A-Za-z0-9_-]{19}$/))"
+        }
+      },
+      "photos": {
+        ".read": true,
+        "$car": {
+          ".write": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)"
+        }
+      },
+      "owner": {
+        "$car": {
+          ".read": "auth != null && (data.val() === auth.uid || (auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+          ".write": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)"
+        }
+      }
+    },
     "staff": {
       "$uid": {
         ".read": "auth != null && auth.uid === $uid"

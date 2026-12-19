@@ -8,7 +8,8 @@ Same five parts, same order, same separate commits as the old scheduled task,
 so a problem in a later part never costs an earlier one:
 
   1  stock-snapshot.py            (Ruxley list)           -> commit 1
-  2  group-stock.py, car-details.py, car-descriptions.py, stock-images.py -> commits
+  2  group-stock.py, car-details.py, car-descriptions.py, stock-images.py,
+     price-it-archive.py                                     -> commits
   3  finance-post.py --count 3                            -> commit 3
   4  stock-finance.py (about 40 min)                      -> commit 4
   5  new-stock.py                                         -> commit 5
@@ -323,8 +324,14 @@ def main():
         rc, out = script('stock-images.py', timeout=1800)
         if rc != 0:
             REPORT.append('stock-images failed: ' + tail(out))
+    # Price It keeps every car it featured, sold or not (price-it-archive.py)
+    if os.path.exists(os.path.join(HERE, 'price-it-archive.py')):
+        rc, out = script('price-it-archive.py', timeout=1800)
+        if rc != 0:
+            REPORT.append('price-it archive failed, file left as it was: ' + tail(out))
     commit_push(['automation/hedin-group-stock.json', 'automation/car-details.json',
-                 'automation/hedin-stock-snapshot.json', 'automation/sold-archive.json'],
+                 'automation/hedin-stock-snapshot.json', 'automation/sold-archive.json',
+                 'automation/price-it-cars.json'],
                 'Daily group stock, details and images')
     if desc_ok:
         commit_push(['automation/car-descriptions.json'], 'Daily car descriptions')
