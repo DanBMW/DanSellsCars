@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-19T06:01:52.791Z",
+  "captured": "2026-12-19T08:01:53.236Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -6553,61 +6553,6 @@
       "condition": "Average",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--uH36Nbo4--/c_fill,h_300,w_300/v1787130928/Live/Appraisals/9431434/7f51512d-d679-4acd-a4cb-43d5d4ec8472.jpg",
       "droppedAt": "2026-11-20T06:01:56.434Z"
-    },
-    {
-      "registration": "EO66KKD",
-      "appraisedAt": "2026-08-18T16:05:37.610Z",
-      "make": "VAUXHALL",
-      "model": "Corsa",
-      "status": "Returned",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--jNQxCqS_--/c_fill,h_300,w_300/v1787069148/Live/Appraisals/9430870/b993b79b-3214-482e-bdda-8ec522b290f4.jpg",
-      "droppedAt": "2026-11-19T06:02:07.115Z"
-    },
-    {
-      "registration": "SF69WBT",
-      "appraisedAt": "2026-08-18T15:21:34.675Z",
-      "make": "BMW",
-      "model": "X1",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-19T06:02:07.115Z"
-    },
-    {
-      "registration": "S33DEF",
-      "appraisedAt": "2026-08-18T13:36:38.121Z",
-      "make": "BMW",
-      "model": "X3",
-      "status": "Expired",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--a9d6j7aN--/c_fill,h_300,w_300/v1787060200/Live/Appraisals/9430219/e3e0f202-e0f6-44a5-8919-b35a4322669e.png",
-      "droppedAt": "2026-11-19T06:02:07.115Z"
-    },
-    {
-      "registration": "LS71RZA",
-      "appraisedAt": "2026-08-18T11:51:33.365Z",
-      "make": "BMW",
-      "model": "4 Series Gran Coupe",
-      "status": "Expired",
-      "price": null,
-      "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--z8tna__0--/c_fill,h_300,w_300/v1787054022/Live/Appraisals/9429820/09e52d76-b634-4096-b996-062b220b9cb2.jpg",
-      "droppedAt": "2026-11-19T06:02:07.115Z"
-    },
-    {
-      "registration": "YG68MOE",
-      "appraisedAt": "2026-08-18T08:36:24.740Z",
-      "make": "BMW",
-      "model": "3 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--dgG2ei4v--/c_fill,h_300,w_300/v1787042188/Live/Appraisals/9429025/346c4f87-61a4-4895-a4ad-3d9157042376.png",
-      "droppedAt": "2026-11-19T06:02:07.115Z"
     }
   ]
 }
