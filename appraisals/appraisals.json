@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-18T18:02:05.272Z",
+  "captured": "2026-12-19T06:01:52.791Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -309,7 +309,7 @@
       "appraisedAt": "2026-12-11T15:48:31.719Z",
       "make": "FORD",
       "model": "Kuga",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
@@ -319,7 +319,7 @@
       "appraisedAt": "2026-12-11T15:35:28.938Z",
       "make": "BMW",
       "model": "X1",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Fair",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--LJbI0dVl--/c_fill,h_300,w_300/v1797003335/Live/Appraisals/9695821/08576828-a36b-40e9-b2fa-0fe5341a8471.png"
@@ -349,7 +349,7 @@
       "appraisedAt": "2026-12-11T13:38:18.248Z",
       "make": "VOLKSWAGEN",
       "model": "Tiguan",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--qwzn9yHc--/c_fill,h_300,w_300/v1796996312/Live/Appraisals/9695436/7b6ec324-56fc-4374-869a-bce2e9218779.jpg"
@@ -379,7 +379,7 @@
       "appraisedAt": "2026-12-11T09:08:17.952Z",
       "make": "BMW",
       "model": "4 Series",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--GuBRMP_f--/c_fill,h_300,w_300/v1796980099/Live/Appraisals/9694570/e68d9c97-f5d3-4bde-ab4a-b2973c77739f.png"
@@ -4593,7 +4593,8 @@
       "status": "Returned",
       "price": null,
       "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--wTKhddIg--/c_fill,h_300,w_300/v1789737435/Live/Appraisals/9514427/c47972ad-b02d-4005-b190-f682ee6958ab.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--wTKhddIg--/c_fill,h_300,w_300/v1789737435/Live/Appraisals/9514427/c47972ad-b02d-4005-b190-f682ee6958ab.jpg",
+      "droppedAt": "2026-12-19T06:01:52.789Z"
     },
     {
       "registration": "BM15LYN",
@@ -4603,7 +4604,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--OUCaAHQB--/c_fill,h_300,w_300/v1789733800/Live/Appraisals/9514144/f5348829-40bf-4ccf-8964-11d04e82390a.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--OUCaAHQB--/c_fill,h_300,w_300/v1789733800/Live/Appraisals/9514144/f5348829-40bf-4ccf-8964-11d04e82390a.jpg",
+      "droppedAt": "2026-12-19T06:01:52.789Z"
     },
     {
       "registration": "LM72HVO",
@@ -4613,7 +4615,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--UaEC0Mvk--/c_fill,h_300,w_300/v1789733339/Live/Appraisals/9514110/9e6b2a5f-71ce-4edd-b9b8-4252707467b6.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--UaEC0Mvk--/c_fill,h_300,w_300/v1789733339/Live/Appraisals/9514110/9e6b2a5f-71ce-4edd-b9b8-4252707467b6.jpg",
+      "droppedAt": "2026-12-19T06:01:52.789Z"
     },
     {
       "registration": "LX73HZM",
@@ -4623,7 +4626,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--izfAQjke--/c_fill,h_300,w_300/v1789730176/Live/Appraisals/9513868/2157170d-80f5-4498-b082-7718357b40a2.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--izfAQjke--/c_fill,h_300,w_300/v1789730176/Live/Appraisals/9513868/2157170d-80f5-4498-b082-7718357b40a2.jpg",
+      "droppedAt": "2026-12-19T06:01:52.789Z"
     },
     {
       "registration": "GC21ORG",
@@ -4633,7 +4637,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--BhPrrI8_--/c_fill,h_300,w_300/v1789729150/Live/Appraisals/9513771/e030cea5-cfa2-4a19-9860-f1c2cf7fc098.png"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--BhPrrI8_--/c_fill,h_300,w_300/v1789729150/Live/Appraisals/9513771/e030cea5-cfa2-4a19-9860-f1c2cf7fc098.png",
+      "droppedAt": "2026-12-19T06:01:52.789Z"
     },
     {
       "registration": "LV73SRZ",
@@ -4643,7 +4648,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-19T06:01:52.789Z"
     },
     {
       "registration": "GX65MTF",
@@ -4653,7 +4659,8 @@
       "status": "Returned",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--M-Izwl8u--/c_fill,h_300,w_300/v1789726120/Live/Appraisals/9513482/45912614-142e-4b73-8e07-0d142e66fa6c.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--M-Izwl8u--/c_fill,h_300,w_300/v1789726120/Live/Appraisals/9513482/45912614-142e-4b73-8e07-0d142e66fa6c.jpg",
+      "droppedAt": "2026-12-19T06:01:52.789Z"
     },
     {
       "registration": "YP25NRV",
@@ -4663,7 +4670,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--93PGLZx7--/c_fill,h_300,w_300/v1789722511/Live/Appraisals/9513179/e0b24af9-7046-46d2-8361-d21e4fd00780.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--93PGLZx7--/c_fill,h_300,w_300/v1789722511/Live/Appraisals/9513179/e0b24af9-7046-46d2-8361-d21e4fd00780.jpg",
+      "droppedAt": "2026-12-19T06:01:52.789Z"
     },
     {
       "registration": "YS73ODX",
