@@ -142,7 +142,7 @@
    "series": "X5",
    "year": "2026",
    "reg": "LV26WWS",
-   "mileage": "3,000 miles",
+   "mileage": "6,694 miles",
    "colour": "Black",
    "fuel": "Plug-in hybrid",
    "fuelGroup": "Plug-in hybrid",
@@ -627,7 +627,7 @@
    "gearbox": "Automatic",
    "seats": "5",
    "price": "£18,995",
-   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a25f6d-da16-7efb-9d3d-bc0d5a9122f9-preview.jpg"
+   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a28bf0-2a8e-7fab-84b9-9f93b85cb466-preview.jpg"
   },
   "265085": {
    "id": "265085",
@@ -900,180 +900,145 @@
    "seats": "5",
    "price": "£25,495",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a28459-aee8-7fed-8000-8f090f1cbfe2-preview.jpg"
-  }
- },
- "sold": {
-  "254946": {
-   "id": "254946",
-   "model": "BMW M340d xDrive Saloon",
-   "series": "3 Series",
+  },
+  "266339": {
+   "id": "266339",
+   "model": "BMW M4 Competition M xDrive Coupe",
+   "series": "4 Series",
+   "year": "2026",
+   "reg": "LY26GXO",
+   "mileage": "3,194 miles",
+   "colour": "Grey",
+   "fuel": "Petrol",
+   "fuelGroup": "Petrol",
+   "body": "Coupe",
+   "power": "530 hp",
+   "gearbox": "Automatic",
+   "seats": "4",
+   "price": "£71,995",
+   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a28a5b-e51e-76cf-85de-404e871c06ce-preview.jpg"
+  },
+  "266337": {
+   "id": "266337",
+   "model": "BMW i4 eDrive40 M Sport",
+   "series": "i4",
    "year": "2023",
-   "reg": "LV73VOB",
-   "mileage": "25,779 miles",
-   "colour": "Black",
-   "fuel": "Diesel (mild hybrid)",
-   "fuelGroup": "Diesel",
-   "body": "Saloon",
+   "reg": "PJ73OYK",
+   "mileage": "26,633 miles",
+   "colour": "Grey",
+   "fuel": "Electric",
+   "fuelGroup": "Electric",
+   "body": "Coupe",
    "power": "339 hp",
    "gearbox": "Automatic",
    "seats": "5",
-   "price": "£37,000",
-   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a143c8-cf94-773a-aad3-10195d61ec7e-preview.jpg",
-   "first_missing": "2026-11-18",
-   "runs_missing": 123
+   "price": "£28,995",
+   "image": null
   },
-  "254948": {
-   "id": "254948",
-   "model": "BMW X5 xDrive50e M Sport",
-   "series": "X5",
-   "year": "2025",
-   "reg": "LV25UXT",
-   "mileage": "7,299 miles",
-   "colour": "Grey",
-   "fuel": "Plug-in hybrid",
-   "fuelGroup": "Plug-in hybrid",
-   "body": "SUV",
-   "power": "488 hp",
-   "gearbox": "Automatic",
-   "seats": "5",
-   "price": "£62,000",
-   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a138c3-215c-78f1-ac54-ffb22bd47cbd-preview.jpg",
-   "first_missing": "2026-11-18",
-   "runs_missing": 123
-  },
-  "245526": {
-   "id": "245526",
-   "model": "BMW 320i M Sport Saloon",
-   "series": "3 Series",
-   "year": "2025",
-   "reg": "LX75FWO",
-   "mileage": "4,087 miles",
-   "colour": "White",
-   "fuel": "Petrol",
-   "fuelGroup": "Petrol",
-   "body": "Saloon",
-   "power": "182 hp",
-   "gearbox": "Automatic",
-   "seats": "5",
-   "price": "£32,875",
-   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/019ff095-a915-7bef-bf00-44b351bb8d89-preview.jpg",
-   "first_missing": "2026-11-18",
-   "runs_missing": 123
-  },
-  "252731": {
-   "id": "252731",
-   "model": "BMW 320i M Sport Saloon",
-   "series": "3 Series",
+  "266342": {
+   "id": "266342",
+   "model": "BMW 120 M Sport",
+   "series": "1 Series",
    "year": "2026",
-   "reg": "YG26FPL",
-   "mileage": "5,405 miles",
-   "colour": "Red",
-   "fuel": "Petrol",
-   "fuelGroup": "Petrol",
-   "body": "Saloon",
-   "power": "182 hp",
-   "gearbox": "Automatic",
-   "seats": "5",
-   "price": "£31,995",
-   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0d6ab-e802-7ec9-93cf-227252bb6841-preview.jpg",
-   "first_missing": "2026-11-18",
-   "runs_missing": 123
-  },
-  "247742": {
-   "id": "247742",
-   "model": "BMW X3 20 xDrive M Sport",
-   "series": "X3",
-   "year": "2026",
-   "reg": "LX26FYF",
-   "mileage": "4,348 miles",
+   "reg": "LV26OCU",
+   "mileage": "4,729 miles",
    "colour": "Grey",
    "fuel": "Petrol (mild hybrid)",
    "fuelGroup": "Petrol",
-   "body": "SUV",
-   "power": "207 hp",
-   "gearbox": "Automatic",
-   "seats": "5",
-   "price": "£45,900",
-   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a185d7-f824-7ce5-ba1f-904c46fefe30-preview.jpg",
-   "first_missing": "2026-11-18",
-   "runs_missing": 123
-  },
-  "259391": {
-   "id": "259391",
-   "model": "BMW X3 M50",
-   "series": "X3",
-   "year": "2026",
-   "reg": "EK26UOT",
-   "mileage": "4,824 miles",
-   "colour": "Black",
-   "fuel": "Petrol (mild hybrid)",
-   "fuelGroup": "Petrol",
-   "body": "SUV",
-   "power": "398 hp",
-   "gearbox": "Automatic",
-   "seats": "5",
-   "price": "£56,000",
-   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1aa92-fb12-7202-bd14-71e6adc89725-preview.jpg",
-   "first_missing": "2026-11-18",
-   "runs_missing": 123
-  },
-  "259385": {
-   "id": "259385",
-   "model": "BMW X1 sDrive20i M Sport",
-   "series": "X1",
-   "year": "2023",
-   "reg": "LV73OGD",
-   "mileage": "8,969 miles",
-   "colour": "Grey",
-   "fuel": "Petrol (mild hybrid)",
-   "fuelGroup": "Petrol",
-   "body": "SUV",
+   "body": "Hatchback",
    "power": "170 hp",
    "gearbox": "Automatic",
    "seats": "5",
-   "price": "£29,000",
-   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1cfb4-0f49-7160-afbb-129bbb02ca20-preview.jpg",
-   "first_missing": "2026-11-18",
-   "runs_missing": 123
+   "price": "£24,995",
+   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a28a6c-7372-7508-a60a-b7aa8a183a8d-preview.jpg"
   },
-  "260131": {
-   "id": "260131",
-   "model": "BMW 118i M Sport",
-   "series": "1 Series",
-   "year": "2023",
-   "reg": "PK23HZE",
-   "mileage": "54,727 miles",
-   "colour": "Grey",
-   "fuel": "Petrol",
-   "fuelGroup": "Petrol",
-   "body": "Hatchback",
-   "power": "135 hp",
+  "266343": {
+   "id": "266343",
+   "model": "BMW X3 30e xDrive M Sport",
+   "series": "X3",
+   "year": "2026",
+   "reg": "LX26FUE",
+   "mileage": "4,986 miles",
+   "colour": "Red",
+   "fuel": "Plug-in hybrid",
+   "fuelGroup": "Plug-in hybrid",
+   "body": "SUV",
+   "power": "298 hp",
    "gearbox": "Automatic",
    "seats": "5",
-   "price": "£18,000",
-   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1ce2c-2573-7c64-9175-b8bdea22d11d-preview.jpg",
-   "first_missing": "2026-11-18",
-   "runs_missing": 123
+   "price": "£46,495",
+   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a28a5b-f1de-74bf-b45e-1ac60a3b5b7f-preview.jpg"
   },
-  "242784": {
-   "id": "242784",
-   "model": "BMW iX xDrive45 M Sport",
-   "series": "iX",
+  "266344": {
+   "id": "266344",
+   "model": "BMW X5 xDrive40d M Sport",
+   "series": "X5",
    "year": "2026",
-   "reg": "LV26NXM",
-   "mileage": "3,857 miles",
+   "reg": "LY26CVF",
+   "mileage": "3,559 miles",
+   "colour": "Black",
+   "fuel": "Diesel (mild hybrid)",
+   "fuelGroup": "Diesel",
+   "body": "SUV",
+   "power": "351 hp",
+   "gearbox": "Automatic",
+   "seats": "5",
+   "price": "£64,995",
+   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a28a6c-72dc-71e5-9542-0706067692eb-preview.jpg"
+  },
+  "266340": {
+   "id": "266340",
+   "model": "BMW iX2 xDrive30 M Sport",
+   "series": "iX2",
+   "year": "2024",
+   "reg": "BW24PNX",
+   "mileage": "8,195 miles",
+   "colour": "Grey",
+   "fuel": "Electric",
+   "fuelGroup": "Electric",
+   "body": "SUV",
+   "power": "313 hp",
+   "gearbox": "Automatic",
+   "seats": "5",
+   "price": "£32,750",
+   "image": null
+  },
+  "266341": {
+   "id": "266341",
+   "model": "BMW iX1 xDrive30 M Sport",
+   "series": "iX1",
+   "year": "2023",
+   "reg": "FM73UGX",
+   "mileage": "24,696 miles",
    "colour": "Silver",
    "fuel": "Electric",
    "fuelGroup": "Electric",
    "body": "SUV",
-   "power": "407 hp",
+   "power": "313 hp",
    "gearbox": "Automatic",
    "seats": "5",
-   "price": "£53,500",
-   "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/019f6c86-1fcc-7ce6-b3db-a8576c287470-preview.jpg",
-   "first_missing": "2026-11-18",
-   "runs_missing": 121
+   "price": "£28,495",
+   "image": null
   },
+  "266338": {
+   "id": "266338",
+   "model": "BMW iX M60",
+   "series": "iX",
+   "year": "2023",
+   "reg": "GN73DRZ",
+   "mileage": "20,388 miles",
+   "colour": "Grey",
+   "fuel": "Electric",
+   "fuelGroup": "Electric",
+   "body": "SUV",
+   "power": "619 hp",
+   "gearbox": "Automatic",
+   "seats": "5",
+   "price": "£52,995",
+   "image": null
+  }
+ },
+ "sold": {
   "237425": {
    "id": "237425",
    "model": "BMW X7 xDrive40d M Sport",
@@ -1091,7 +1056,7 @@
    "price": "£66,490",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/019ea788-ac8e-7349-92d0-39669cbb9211-preview.jpg",
    "first_missing": "2026-11-21",
-   "runs_missing": 110
+   "runs_missing": 111
   },
   "261593": {
    "id": "261593",
@@ -1110,7 +1075,7 @@
    "price": "£25,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1ea4f-be6e-7581-8927-8c2be1114bf1-preview.jpg",
    "first_missing": "2026-11-21",
-   "runs_missing": 110
+   "runs_missing": 111
   },
   "261836": {
    "id": "261836",
@@ -1129,7 +1094,7 @@
    "price": "£35,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1ec91-75cc-7132-ae75-442bd7916174-preview.jpg",
    "first_missing": "2026-11-21",
-   "runs_missing": 110
+   "runs_missing": 111
   },
   "258115": {
    "id": "258115",
@@ -1148,7 +1113,7 @@
    "price": "£67,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1f234-5481-7c41-ae87-1fd939185500-preview.jpg",
    "first_missing": "2026-11-22",
-   "runs_missing": 106
+   "runs_missing": 107
   },
   "259392": {
    "id": "259392",
@@ -1167,7 +1132,7 @@
    "price": "£40,750",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1c022-11ba-77c5-93ef-d0f85fe771d8-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 92
+   "runs_missing": 93
   },
   "244796": {
    "id": "244796",
@@ -1186,7 +1151,7 @@
    "price": "£27,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/019fcc81-2985-79a2-b578-b88056fb3235-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 91
+   "runs_missing": 92
   },
   "247404": {
    "id": "247404",
@@ -1205,7 +1170,7 @@
    "price": "£18,749",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0465d-d1d9-7325-a2a5-f379345fe8af-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 91
+   "runs_missing": 92
   },
   "257457": {
    "id": "257457",
@@ -1224,7 +1189,7 @@
    "price": "£18,750",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a16d39-8ed0-722b-8175-3e067e879e86-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 91
+   "runs_missing": 92
   },
   "258483": {
    "id": "258483",
@@ -1243,7 +1208,7 @@
    "price": "£19,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1c97a-23f4-7306-8a18-6177f393d41a-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 91
+   "runs_missing": 92
   },
   "259386": {
    "id": "259386",
@@ -1262,7 +1227,7 @@
    "price": "£49,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1ce16-0c4a-7a1a-84f3-3b013630fda8-preview.jpg",
    "first_missing": "2026-11-26",
-   "runs_missing": 91
+   "runs_missing": 92
   },
   "252930": {
    "id": "252930",
@@ -1281,7 +1246,7 @@
    "price": "£40,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0f51a-ed3b-794a-9f42-c8157e7c24a2-preview.jpg",
    "first_missing": "2026-11-30",
-   "runs_missing": 75
+   "runs_missing": 76
   },
   "251470": {
    "id": "251470",
@@ -1300,7 +1265,7 @@
    "price": "£32,695",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0ce9a-0511-74de-ad58-69e18fdb1f84-preview.jpg",
    "first_missing": "2026-11-30",
-   "runs_missing": 75
+   "runs_missing": 76
   },
   "241288": {
    "id": "241288",
@@ -1319,7 +1284,7 @@
    "price": "£64,750",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a14024-d902-7038-b383-8e9d2622587d-preview.jpg",
    "first_missing": "2026-11-30",
-   "runs_missing": 75
+   "runs_missing": 76
   },
   "263035": {
    "id": "263035",
@@ -1338,7 +1303,7 @@
    "price": "£42,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a22b9f-0d52-7d98-a498-f48c75b6afdf-preview.jpg",
    "first_missing": "2026-11-30",
-   "runs_missing": 74
+   "runs_missing": 75
   },
   "247769": {
    "id": "247769",
@@ -1357,7 +1322,7 @@
    "price": "£34,395",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a04309-45ba-7cd8-bb15-a6745126a444-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "252730": {
    "id": "252730",
@@ -1376,7 +1341,7 @@
    "price": "£45,495",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a115bc-a2f7-7045-9081-c56e2728f141-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "250260": {
    "id": "250260",
@@ -1395,7 +1360,7 @@
    "price": "£25,770",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0a588-42c7-7cd1-858a-68f8e0de5a07-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "249630": {
    "id": "249630",
@@ -1414,7 +1379,7 @@
    "price": "£43,749",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0899d-0acd-7a9c-828b-b766faffb58f-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "248440": {
    "id": "248440",
@@ -1433,7 +1398,7 @@
    "price": "£43,895",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a08fcd-c361-779a-b4cb-3afb52c3066e-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "247223": {
    "id": "247223",
@@ -1452,7 +1417,7 @@
    "price": "£29,395",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a0428e-5567-7d5f-8ec1-7fe4453c66e8-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "259390": {
    "id": "259390",
@@ -1471,7 +1436,7 @@
    "price": "£46,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1c00e-d5b2-7bf7-bc28-8390a98650ca-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "254664": {
    "id": "254664",
@@ -1490,7 +1455,7 @@
    "price": "£67,895",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a134cc-3658-710b-9771-1d3b59697602-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "260132": {
    "id": "260132",
@@ -1509,7 +1474,7 @@
    "price": "£30,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1e7f9-d4b8-7c81-a156-f9bf0d26db14-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "260154": {
    "id": "260154",
@@ -1528,7 +1493,7 @@
    "price": "£29,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1bfd3-5979-7eeb-916c-fa888bc20190-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "261589": {
    "id": "261589",
@@ -1547,7 +1512,7 @@
    "price": "£32,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1e500-8da4-7011-a175-51351c5d47a3-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "254949": {
    "id": "254949",
@@ -1566,7 +1531,7 @@
    "price": "£65,740",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a142ad-821b-7241-8b82-3cd22b55bf48-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "263032": {
    "id": "263032",
@@ -1585,7 +1550,7 @@
    "price": "£26,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a22c43-e10e-766a-928a-5f91e01ea51f-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "263029": {
    "id": "263029",
@@ -1604,7 +1569,7 @@
    "price": "£20,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a22c87-7915-74a3-ba69-7d7bfdf46b04-preview.jpg",
    "first_missing": "2026-12-09",
-   "runs_missing": 40
+   "runs_missing": 41
   },
   "255738": {
    "id": "255738",
@@ -1623,7 +1588,7 @@
    "price": "£37,499",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1615c-17fe-7073-9526-e7ad3e69c141-preview.jpg",
    "first_missing": "2026-12-12",
-   "runs_missing": 25
+   "runs_missing": 26
   },
   "261591": {
    "id": "261591",
@@ -1642,7 +1607,7 @@
    "price": "£32,250",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a1f4cc-cd4b-7e52-aba7-ff889b23a198-preview.jpg",
    "first_missing": "2026-12-12",
-   "runs_missing": 25
+   "runs_missing": 26
   },
   "263491": {
    "id": "263491",
@@ -1661,7 +1626,7 @@
    "price": "£26,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a24053-a2bf-742a-b97a-45304036dd02-preview.jpg",
    "first_missing": "2026-12-12",
-   "runs_missing": 25
+   "runs_missing": 26
   },
   "262115": {
    "id": "262115",
@@ -1680,7 +1645,7 @@
    "price": "£33,500",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a23565-1e78-7037-bb47-abfacfdf159a-preview.jpg",
    "first_missing": "2026-12-14",
-   "runs_missing": 18
+   "runs_missing": 19
   },
   "263031": {
    "id": "263031",
@@ -1699,7 +1664,7 @@
    "price": "£25,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a25660-dddd-70b7-9995-8b60c7be8d48-preview.jpg",
    "first_missing": "2026-12-14",
-   "runs_missing": 18
+   "runs_missing": 19
   },
   "264502": {
    "id": "264502",
@@ -1718,7 +1683,7 @@
    "price": "£24,950",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a24093-7b55-71fb-b1eb-3711d3383c45-preview.jpg",
    "first_missing": "2026-12-14",
-   "runs_missing": 18
+   "runs_missing": 19
   },
   "255411": {
    "id": "255411",
@@ -1737,7 +1702,7 @@
    "price": "£32,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a18b07-8b55-7b1f-a779-93fedfc986bc-preview.jpg",
    "first_missing": "2026-12-16",
-   "runs_missing": 11
+   "runs_missing": 12
   },
   "261590": {
    "id": "261590",
@@ -1756,7 +1721,7 @@
    "price": "£28,750",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a21bd4-7e63-742a-ac98-dee700d7bbda-preview.jpg",
    "first_missing": "2026-12-16",
-   "runs_missing": 11
+   "runs_missing": 12
   },
   "249568": {
    "id": "249568",
@@ -1775,7 +1740,7 @@
    "price": "£60,999",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a08fee-abd6-746c-9c16-b22ddc253c34-preview.jpg",
    "first_missing": "2026-12-16",
-   "runs_missing": 11
+   "runs_missing": 12
   },
   "263550": {
    "id": "263550",
@@ -1794,7 +1759,7 @@
    "price": "£17,995",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a245ee-5f4e-7ae0-a12f-4dfe2e2e6594-preview.jpg",
    "first_missing": "2026-12-16",
-   "runs_missing": 11
+   "runs_missing": 12
   },
   "263278": {
    "id": "263278",
@@ -1813,7 +1778,7 @@
    "price": "£26,750",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a25dc1-b834-7112-8e0b-0d927c8dc16f-preview.jpg",
    "first_missing": "2026-12-18",
-   "runs_missing": 3
+   "runs_missing": 4
   },
   "259799": {
    "id": "259799",
@@ -1832,10 +1797,10 @@
    "price": "£17,000",
    "image": "https://cdne-cdn-prod-polaris-prod.azureedge.net/vehicles/01a2740d-1d3d-7327-9c00-ac8498190a6f-preview.jpg",
    "first_missing": "2026-12-18",
-   "runs_missing": 1
+   "runs_missing": 2
   }
  },
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "confirm_runs": 1,
  "keep_days": 30,
  "show_days": 7
