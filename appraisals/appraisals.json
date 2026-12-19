@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-19T12:02:04.947Z",
+  "captured": "2026-12-19T14:02:11.454Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "GL23UCW",
+      "appraisedAt": "2026-12-19T12:12:03.767Z",
+      "make": "TESLA",
+      "model": "Model Y",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--1yQD_eeD--/c_fill,h_300,w_300/v1797682324/Live/Appraisals/9707716/91978391-6f62-48f5-8d22-976097f8e069.png"
+    },
     {
       "registration": "LW21JPO",
       "appraisedAt": "2026-12-19T11:11:23.681Z",
