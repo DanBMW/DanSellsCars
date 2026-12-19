@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-19T10:02:15.934Z",
+  "captured": "2026-12-19T12:02:04.947Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LW21JPO",
+      "appraisedAt": "2026-12-19T11:11:23.681Z",
+      "make": "MERCEDES-BENZ",
+      "model": "GLC",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--k8WqOyHE--/c_fill,h_300,w_300/v1797678722/Live/Appraisals/9707472/8b7582e2-2ec5-4f2a-a079-51223c7ad39b.jpg"
+    },
+    {
+      "registration": "LX24HTD",
+      "appraisedAt": "2026-12-19T10:01:26.761Z",
+      "make": "BMW",
+      "model": "3 Series",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--hOywunDX--/c_fill,h_300,w_300/v1797674604/Live/Appraisals/9707226/b0aac2e9-c914-4104-8a53-41ca6d412461.jpg"
+    },
     {
       "registration": "Y19PJC",
       "appraisedAt": "2026-12-19T09:34:21.122Z",
@@ -543,16 +563,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "LX24HTD",
-      "appraisedAt": "2026-12-07T10:56:45.277Z",
-      "make": "BMW",
-      "model": "3 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--SBH7Gm6s--/c_fill,h_300,w_300/v1796641006/Live/Appraisals/9688183/7c4fae94-622c-427d-8974-edd3c1c25ec4.jpg"
     },
     {
       "registration": "OW67AAE",
