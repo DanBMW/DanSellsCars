@@ -512,6 +512,7 @@
         };
         function close(result) {
           window.removeEventListener('resize', place);
+          wrap.dispatchEvent(new Event('pb-close'));
           document.documentElement.style.overflow = '';
           if (wrap.parentNode) wrap.parentNode.removeChild(wrap);
           resolve(result);
@@ -528,7 +529,12 @@
           });
         };
         window.addEventListener('resize', place);
-        requestAnimationFrame(function () { place(); say(); });
+        /* the message goes in first: it pushes the photo down, and the boxes must be laid over
+           the photo where it ends up (they were landing ~20px below the plate). Any later
+           change to the stage's size moves them with it. */
+        say();
+        requestAnimationFrame(function () { place(); });
+        if (window.ResizeObserver) { var ro = new ResizeObserver(function () { place(); }); ro.observe(stage); ro.observe(view); wrap.addEventListener('pb-close', function () { ro.disconnect(); }); }
         view.onload = place;
       });
     });

@@ -1380,6 +1380,7 @@ async function route() {
   if (q.get('beat') && !key) {
     const ch = readBeat(q.get('beat'));
     if (ch) return beatScreen(ch);
+    toast('That challenge link didn\u2019t work. Here\u2019s today\u2019s car instead.', 4000);
     history.replaceState({}, '', 'price-it.html');
   }
   if (key && /^(h[0-9]{3,9}|c-[A-Za-z0-9_-]{19})$/.test(key)) {

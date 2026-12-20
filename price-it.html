@@ -423,6 +423,12 @@
   .brow.won{border-color:rgba(214,180,106,.6)}
   .bpts{text-align:right}.bpts b{font-size:18px;color:var(--ink)}.brow.won .bpts b{color:var(--gold)}
   @media (max-width:640px){ .bgrid{grid-template-columns:1fr 1fr;gap:16px 12px} }
+
+  @media (max-width:380px){ .eyebrow{display:block;line-height:1.7} .eyebrow::after{display:none} }
+
+  /* My cars on a phone: photo on top, figures below, nothing off the edge */
+  .mcard > *{min-width:0}
+  @media (max-width:640px){ .mcard{grid-template-columns:1fr} .mcard img{width:100%;max-height:220px} .mcard .vs{grid-template-columns:repeat(3,minmax(0,1fr))} }
 </style>
 </head>
 <body>

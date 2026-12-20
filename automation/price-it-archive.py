@@ -167,6 +167,8 @@ def model_key(m):
     words = re.findall(r'[a-z0-9]+', t)
     if len(words) >= 2 and re.fullmatch(r'\d{3}', words[0]) and words[1].startswith(words[0]):
         words = words[1:]   # '218 218i' -> '218i'
+    if words and re.fullmatch(r'[a-z]*\d+[a-z]?i', words[0]):
+        words[0] = words[0][:-1]   # 'm135i' and 'm135' are the same car
     return ' '.join(words[:2])
 
 
@@ -274,7 +276,10 @@ def main():
     for w in sorted(weeks)[-6:]:
         recent |= set(weeks[w]) | ({picks[w]} if picks.get(w) else set())
     if week not in weeks:
-        pick, _ = choose_week({k: v for k, v in cars.items() if k not in recent}) or (None, None)
+        # and a different model from the last four picks, so it isn't an M5 every week
+        old_picks = {model_key(cars[p]['model']) for p in [picks[w] for w in sorted(picks)[-4:]] if p in cars}
+        pool = {k: v for k, v in cars.items() if k not in recent and model_key(v['model']) not in old_picks}
+        pick, _ = choose_week(pool or {k: v for k, v in cars.items() if k not in recent})
         weeks[week], picks[week] = [], pick
         for _ in range(MONDAY_EXTRA):
             cid = extra_car(cars, recent | set(weeks[week]) | {pick}, len(weeks[week]), set(weeks[week]) | {pick})
