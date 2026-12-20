@@ -80,7 +80,7 @@ async function main() {
     if (s.asked || confirms >= CONFIRM_CAP) continue;
     if (recentlyAsked.has(s.email)) { if (!DRY) await db.ref('pi/subs/' + id).remove(); purged++; continue; }
     await send(s.email, mail(id, 'Confirm your What\u2019s The Price? updates', [
-      'Hi,', 'Tap below to confirm and I\u2019ll email you when new cars are added to What\u2019s The Price? Twenty new ones every Monday.',
+      'Hi,', 'Tap below to confirm and I\u2019ll email you when new cars are added to What\u2019s The Price? There\u2019s a new car every day and one catch up email a week, on Monday.',
       'If this wasn\u2019t you, ignore this email: nothing happens and your address is deleted within a week.'
     ], 'Yes, keep me posted', SITE + '?confirm=' + id));
     recentlyAsked.add(s.email);
@@ -105,7 +105,7 @@ async function main() {
       crowd = Object.keys(cards).length;
     } catch (e) {}
     if (ready) {
-      const lines = ['Hi,', 'There are twenty new cars to price this week, all from the forecourt. One of them is my pick of the week.'];
+      const lines = ['Hi,', 'Twenty new cars to price this week, with another one added every day, all from the forecourt. One of them is my pick of the week. Catch up on any you missed last week too.'];
       if (crowd) lines.push(crowd === 1 ? 'Plus one new car put up by its owner. See if you can guess what it\u2019s worth.' : 'Plus ' + crowd + ' new cars put up by their owners. See if you can guess what they\u2019re worth.');
       lines.push('Thirty seconds each. No peeking.');
       for (const id of confirmed) {

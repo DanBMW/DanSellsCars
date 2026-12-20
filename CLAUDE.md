@@ -3069,6 +3069,8 @@ Dan approves each one on `price-it-admin.html` (staff sign in). Files: `price-it
   phone (header badge); "Challenge a mate" shares dan-sells.co.uk/price (price/index.html, a
   redirect that tags Instagram or share traffic; /worth is the same, kept from the first name). Owners share their approved car with a story
   sized picture made on the phone (storyImage) and the car's link copied for the link sticker.
+- One extra car a day (extra_car in price-it-archive.py, first run of each London day, taking turns
+  M car, high spec, older): 20 on Monday, 26 by Sunday. Emails stay weekly (Monday catch up).
 - Cars still "in preparation" (only Hedin's 4 bannered photos) are never picked: 5+ photos needed.
 - Firebase RTDB rules do not accept `\s` in a regex: use a literal space.
 

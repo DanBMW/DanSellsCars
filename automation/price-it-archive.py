@@ -157,6 +157,34 @@ def choose_week(cars):
     return pick, chosen
 
 
+def model_key(m):
+    """'BMW XM 3.0 50e 25.7kWh Auto xDrive Euro 6 (s/s) 5dr' and 'BMW XM 50e' are the same car:
+    drop the brand, engine sizes, battery sizes and the boilerplate, keep the first two words."""
+    t = (m or '').lower().replace('bmw', ' ')
+    t = re.sub(r'\([^)]*\)|\b\d+\.\d+(kwh)?\b|\b\d+dr\b|\beuro \d\b', ' ', t)
+    t = re.sub(r'\b(auto|dct|mht|steptronic|hybrid|s/s)\b', ' ', t)
+    words = re.findall(r'[a-z0-9]+', t)
+    if len(words) >= 2 and re.fullmatch(r'\d{3}', words[0]) and words[1].startswith(words[0]):
+        words = words[1:]   # '218 218i' -> '218i'
+    return ' '.join(words[:2])
+
+
+def extra_car(cars, used, n):
+    seen = {model_key(cars[c]['model']) for c in used if c in cars}
+    ok = [(cid, c) for cid, c in cars.items() if cid not in used and model_key(c['model']) not in seen
+          and not c.get('sold') and not c.get('dead') and len(c.get('images') or []) >= MIN_PHOTOS]
+    if not ok:
+        return None
+    kind = n % 3
+    if kind == 0:
+        pool = sorted([x for x in ok if is_m(x[1]['model'])], key=lambda x: (-x[1].get('hp', 0), -x[1]['price']))
+    elif kind == 1:
+        pool = sorted([x for x in ok if not is_m(x[1]['model']) and x[1].get('spec')], key=lambda x: (-x[1]['spec'], -x[1]['price']))
+    else:
+        pool = sorted(ok, key=lambda x: (x[1].get('year') or 9999, x[1]['price']))
+    return (pool or ok)[0][0]
+
+
 def main():
     today = datetime.now(ZoneInfo('Europe/London')).date().isoformat()
     arch = load(OUT, {'updated': '', 'cars': {}})
@@ -203,7 +231,21 @@ def main():
     if week not in weeks:
         pick, ten = choose_week(cars)
         weeks[week], picks[week] = ten, pick
+        arch.setdefault('added', {})['_week_start_' + week] = today   # the Monday pick counts as that day's cars
         print('week %s: pick %s, cars %s' % (week, pick, ', '.join(ten)))
+    # one more car every day (Dan, 20 December: "automatically add 1 car extra a day"): the
+    # first run of each day adds a car not yet in this week's list, taking turns between an M
+    # car, a high spec car and an older or cheaper one, so by Sunday there are 26
+    added = arch.setdefault('added', {})
+    if weeks.get(week) and today not in added and added.get('_week_start_' + week) != today:
+        n = len([d for d in added if not d.startswith('_') and iso_week(datetime.fromisoformat(d).date()) == week])
+        cid = extra_car(cars, set(weeks[week]) | {picks.get(week)}, n)
+        if cid:
+            weeks[week].append(cid)
+            added[today] = cid
+            print('added today: %s %s' % (cid, cars[cid]['model']))
+    for d in [d for d in added if not d.startswith('_') and d < (datetime.fromisoformat(today) - timedelta(days=60)).date().isoformat()]:
+        del added[d]
     featured = {cid for ten in weeks.values() for cid in ten} | {p for p in picks.values() if p}
     dropped = 0
     for cid in [k for k, v in cars.items() if v.get('sold') and k not in featured]:

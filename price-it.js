@@ -442,7 +442,8 @@ function fillGrid(grid, cars, emptyText) {
    M cars and high spec), so it never looks empty. */
 const START_WITH = 20;
 async function starters(n) {
-  if (n <= 0) return [];
+  /* the archive's list for the week is used whole: 20 on Monday plus one a day */
+  n = Math.max(n, 40);
   const skip = [DAILY && DAILY.key, WEEKLY && WEEKLY.key].filter(Boolean);
   return (await rankStarters(skip)).slice(0, n);
 }
