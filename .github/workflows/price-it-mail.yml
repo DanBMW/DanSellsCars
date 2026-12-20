@@ -4,7 +4,13 @@ name: price-it-mail
 # confirmed addresses only. scripts/price-it-mail.js decides what is due and sends each email
 # once. Pushes nothing to main.
 
+# Also started by every push to main: a scheduled workflow fires when GitHub gets round to it,
+# which on this repo has been hours (see new-car-quotes.yml), and Dan's approval alert should
+# come within the hour. Dan's PC pushes at :02 (eVA) and :30 (Sales Docs) every hour. The script
+# sends each email once, so extra runs send nothing. Pushes made with GITHUB_TOKEN start nothing.
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '37 7-21 * * *'
   workflow_dispatch:
