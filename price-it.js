@@ -228,7 +228,7 @@ async function fullPhotos(car) {
 }
 
 /* ---------------- routing ---------------- */
-const SCREENS = ['home', 'intro', 'play', 'reveal', 'crowd', 'upload', 'sent', 'mine', 'beat'];
+const SCREENS = ['home', 'intro', 'play', 'reveal', 'crowd', 'upload', 'sent', 'mine', 'beat', 'spot'];
 let timer = null;
 function show(name) {
   SCREENS.forEach((s) => { $('s-' + s).hidden = s !== name; });
@@ -238,6 +238,7 @@ function show(name) {
     if (b.tagName === 'BUTTON') b.setAttribute('aria-current', b.dataset.go === name ? 'page' : 'false');
   });
   if (name !== 'play' && timer) { cancelAnimationFrame(timer); timer = null; }
+  if (name !== 'spot' && SPOT) spotStop();
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
 }
 function go(name) {
@@ -246,6 +247,7 @@ function go(name) {
   if (name === 'crowd') return crowdScreen();
   if (name === 'upload') return uploadScreen();
   if (name === 'mine') return mineScreen();
+  if (name === 'spot') return spotScreen();
   show(name);
 }
 document.addEventListener('click', (e) => {
@@ -789,6 +791,7 @@ async function home() {
     box.appendChild(tl);
   }
   drawStreak();
+  $('spotLink').hidden = !spotNext();
   liveCarNudge();
   DAILY = await todaysCar();
   if (DAILY) {
@@ -1194,6 +1197,7 @@ async function reveal(car, p, m, isDaily) {
     call.appendChild(row);
   }
   drawDay();
+  spotOffer();
   prepareNext(car);
 }
 
@@ -1247,6 +1251,97 @@ function shareSetup(car, p, isDaily, pct, med) {
     try { await navigator.clipboard.writeText(text + '\n' + url); toast('Copied. Paste it anywhere.'); } catch (e) { toast('Could not copy on this browser'); }
   };
 }
+
+/* ---------------- Spot the difference (Dan, 21 December: "a few spot the differences that people
+   can do or skip") ----------------
+   A bonus round between cars: two photos of a forecourt car, five changes made to the bottom one.
+   Tap where it's different (either photo). 90 seconds, 50 points a find, and a bonus for finding
+   all five with time left. A wrong tap costs 3 seconds so tapping everywhere doesn't pay. The
+   photos are made by hand in price-it-spot/ (x, y and r are fractions of the photo's width/height). */
+const SPOTS = [
+  { id: '237099', title: 'the M3', diffs: [[0.2695, 0.7569, 0.0352], [0.4914, 0.5958, 0.0352], [0.9, 0.1361, 0.043], [0.543, 0.1944, 0.0352], [0.0977, 0.5764, 0.0352]] },
+  { id: '236110', title: 'the white X5', diffs: [[0.5445, 0.1319, 0.0352], [0.7773, 0.7153, 0.0352], [0.2656, 0.4597, 0.0352], [0.2203, 0.7222, 0.0586], [0.7148, 0.5417, 0.0312]] },
+  { id: '250724', title: 'the blue X5', diffs: [[0.4984, 0.4819, 0.0352], [0.7125, 0.5458, 0.0312], [0.2742, 0.4569, 0.0352], [0.9008, 0.1375, 0.043], [0.8172, 0.7153, 0.0547]] }
+];
+const SPOT_SECS = 90;
+let SPOT = null;
+function spotNext() { const done = store.get('piSpot', {}); return SPOTS.find((x) => done[x.id] == null) || null; }
+/* offered on the reveal once you've priced a few cars today, until you play or skip it */
+function spotOffer() {
+  const box = $('rSpot'), nx = spotNext(), d = myDay();
+  if (!nx || BEAT || d.cars.length < 3 || store.get('piSpotSkip', '') === ukDate()) { box.hidden = true; return; }
+  box.innerHTML = '';
+  const t = el('div'); t.appendChild(el('b', null, '\ud83d\udd0d Fancy a breather?'));
+  t.appendChild(el('span', null, 'Spot 5 differences on ' + nx.title + '. Up to 450 points. Totally optional.'));
+  const row = el('div', 'row');
+  const go1 = el('button', 'btn gold', 'Have a go'); go1.type = 'button';
+  go1.onclick = () => { history.pushState({}, '', 'price-it.html#spot'); spotScreen(); };
+  const sk = el('button', 'btn ghost', 'Skip'); sk.type = 'button';
+  sk.onclick = () => { store.set('piSpotSkip', ukDate()); box.hidden = true; ga('pi_spot_skip_offer'); };
+  row.append(go1, sk); box.append(t, row); box.hidden = false;
+}
+function spotMark(found, i, cls) {
+  const [x, y] = SPOT.p.diffs[i];
+  ['spA', 'spB'].forEach((id) => { const m = el('i', 'spmark ' + (cls || '')); m.style.left = x * 100 + '%'; m.style.top = y * 100 + '%'; $(id).appendChild(m); });
+}
+function spotScreen() {
+  const p = spotNext();
+  show('spot');
+  if (!p) { $('spTitle').textContent = 'You\u2019ve done them all'; $('spSub').textContent = 'More spot the differences are coming. Back to the cars?'; $('spPlay').hidden = true; $('spDone').hidden = false; $('spDoneMsg').textContent = ''; return; }
+  SPOT = { p, found: [], end: 0, raf: null, over: false };
+  $('spTitle').innerHTML = 'Spot the 5 differences on <em>' + p.title + '</em>';
+  $('spSub').textContent = 'The bottom photo has 5 changes. Tap where they are. ' + SPOT_SECS + ' seconds, 50 points for each one. Wrong taps cost 3 seconds.';
+  $('spPlay').hidden = false; $('spDone').hidden = true;
+  ['spA', 'spB'].forEach((id, k) => { const box = $(id); box.innerHTML = ''; const im = el('img'); im.alt = k ? 'The changed photo' : 'The original photo'; im.src = 'price-it-spot/' + p.id + '-' + (k ? 'b' : 'a') + '.jpg'; im.draggable = false; box.appendChild(im); });
+  $('spFound').textContent = '0 / 5';
+  const startClock = () => { if (!SPOT || SPOT.end) return; SPOT.end = Date.now() + SPOT_SECS * 1000; spotTick(); };
+  const b = $('spB').querySelector('img'); if (b.complete) startClock(); else { b.onload = startClock; b.onerror = startClock; }
+  ga('pi_spot_start', { id: p.id });
+}
+function spotTick() {
+  if (!SPOT || SPOT.over) return;
+  const left = Math.max(0, SPOT.end - Date.now()), sec = Math.ceil(left / 1000);
+  $('spTime').textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  $('spTime').classList.toggle('low', sec <= 15);
+  if (!left) return spotFinish();
+  SPOT.raf = requestAnimationFrame(spotTick);
+}
+function spotStop() { if (SPOT && SPOT.raf) cancelAnimationFrame(SPOT.raf); SPOT = null; }
+function spotTap(e) {
+  if (!SPOT || SPOT.over || !SPOT.end) return;
+  const box = e.currentTarget, r = box.getBoundingClientRect();
+  const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  /* phones: at least a fingertip's reach around each change */
+  const hit = SPOT.p.diffs.findIndex(([x, y, rr], i) => !SPOT.found.includes(i) && Math.hypot((fx - x) * r.width, (fy - y) * r.height) <= Math.max(rr * r.width * 1.25, 26));
+  if (hit >= 0) {
+    SPOT.found.push(hit); spotMark(true, hit); SFX.result(4, true);
+    $('spFound').textContent = SPOT.found.length + ' / 5';
+    if (SPOT.found.length === 5) spotFinish();
+  } else {
+    SPOT.end -= 3000;
+    const x = el('i', 'spmiss'); x.style.left = fx * 100 + '%'; x.style.top = fy * 100 + '%'; box.appendChild(x); setTimeout(() => x.remove(), 650);
+    try { navigator.vibrate && navigator.vibrate(40); } catch (er) {}
+  }
+}
+function spotFinish() {
+  if (!SPOT || SPOT.over) return;
+  SPOT.over = true; if (SPOT.raf) cancelAnimationFrame(SPOT.raf);
+  const n = SPOT.found.length, secsLeft = Math.max(0, Math.round((SPOT.end - Date.now()) / 1000));
+  SPOT.p.diffs.forEach((d, i) => { if (!SPOT.found.includes(i)) spotMark(false, i, 'missed'); });
+  const pts = n * 50 + (n === 5 ? Math.min(200, secsLeft * 3) : 0);
+  const done = store.get('piSpot', {}); done[SPOT.p.id] = n; store.set('piSpot', done);
+  if (pts) addPoints(pts);
+  $('spDoneMsg').innerHTML = (n === 5 ? '\ud83c\udf89 All 5, with ' + secsLeft + ' seconds to spare.' : n ? 'You found ' + n + ' of 5. The ones you missed are circled.' : 'None this time. They\u2019re circled now, have a look.') +
+    (pts ? ' <b>+' + pts + ' points</b>.' : '');
+  $('spTime').textContent = n === 5 ? 'Done' : 'Time';
+  $('spDone').hidden = false;
+  ga('pi_spot_done', { id: SPOT.p.id, found: n });
+}
+$('spA').addEventListener('click', spotTap);
+$('spB').addEventListener('click', spotTap);
+$('spSkip').onclick = () => { if (SPOT && !SPOT.over) { const done = store.get('piSpot', {}); done[SPOT.p.id] = 0; store.set('piSpot', done); ga('pi_spot_skip', { id: SPOT.p.id }); } spotStop(); nextCar(null); };
+$('spNext').onclick = () => { spotStop(); nextCar(null); };
+$('spotLink').onclick = () => { history.pushState({}, '', 'price-it.html#spot'); spotScreen(); };
 
 /* ---------------- upload ---------------- */
 const SPEC = ['Full service history', 'One owner', 'Low mileage', 'Panoramic roof', 'Leather', 'Heated seats', 'Premium sound', 'Head-up display', 'Parking cameras', 'Adaptive cruise', 'Tow bar', 'New tyres', 'Upgraded wheels', 'Warranty left'];
@@ -1623,7 +1718,7 @@ async function route() {
     toast('That car has gone. Here\u2019s today\u2019s instead.');
     history.replaceState({}, '', 'price-it.html');
   }
-  if (['crowd', 'upload', 'mine'].includes(h)) return go(h);
+  if (['crowd', 'upload', 'mine', 'spot'].includes(h)) return go(h);
   return home();
 }
 fb();

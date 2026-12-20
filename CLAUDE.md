@@ -3090,3 +3090,7 @@ Dan approves each one on `price-it-admin.html` (staff sign in). Files: `price-it
 - Cars still "in preparation" (only Hedin's 4 bannered photos) are never picked: 5+ photos needed.
 - Firebase RTDB rules do not accept `\s` in a regex: use a literal space.
 
+## What's The Price: engagement extras (21 Dec 2026)
+
+- Reveal: "closer than N% of people" headline (only from 10 other guesses; under 20% shows a gentle nudge instead), crowd-bias line ("8 in 10 guessed too low"), titles by points (TITLES in price-it.js; level-up toast once per title, piTitle), a "Your day so far" card with a Wordle-style share (piDay, rank on today's car), streak line and next-car countdown (UK midnight) on home.
+- Spot the difference: optional bonus round, screen s-spot, photos in price-it-spot/<stock id>-a.jpg / -b.jpg (1280x720), the 5 changes listed in SPOTS in price-it.js as [x, y, r] fractions. Offered on the reveal after 3 cars a day (Skip hides it for the day), and from a home link. Done/skipped puzzles are kept in piSpot on the phone. To add one: make a b photo with 5 edits, add its entry to SPOTS.
