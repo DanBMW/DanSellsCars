@@ -42,6 +42,7 @@ UA = 'Mozilla/5.0 (compatible; dan-sells-stock/1.0)'
 MIN_SHARE = 0.6
 MAX_IMAGES = 6
 WEEK_SIZE = 20
+MONDAY_EXTRA = 3
 MIN_PHOTOS = 5
 # keep in step with isMCar in price-it-stock.js
 M_CAR = re.compile(r'(^|\s)(XM|M[2-8]|M\d{2,3}[ide]?|X[3-7]\s?M\d{0,2}[ide]?)(\s|$)', re.I)
@@ -169,8 +170,8 @@ def model_key(m):
     return ' '.join(words[:2])
 
 
-def extra_car(cars, used, n):
-    seen = {model_key(cars[c]['model']) for c in used if c in cars}
+def extra_car(cars, used, n, week_ids=None):
+    seen = {model_key(cars[c]['model']) for c in (used if week_ids is None else week_ids) if c in cars}
     ok = [(cid, c) for cid, c in cars.items() if cid not in used and model_key(c['model']) not in seen
           and not c.get('sold') and not c.get('dead') and len(c.get('images') or []) >= MIN_PHOTOS]
     if not ok:
@@ -185,8 +186,44 @@ def extra_car(cars, used, n):
     return (pool or ok)[0][0]
 
 
+CARDS = os.path.join(os.path.dirname(HERE), 'price-it-cards')
+
+
+def cards(cars, weeks, picks, week):
+    order = sorted(weeks)
+    keep = set()
+    for w in order[-2:]:
+        keep |= set(weeks[w]) | ({picks.get(w)} if picks.get(w) else set())
+    keep = {k for k in keep if k in cars and not cars[k].get('dead')}
+    os.makedirs(CARDS, exist_ok=True)
+    made = 0
+    for cid in keep:
+        path = os.path.join(CARDS, cid + '.jpg')
+        if not os.path.exists(path):
+            rec = cars[cid]
+            url = rec.get('image') if (rec.get('image') or '').endswith('-preview.jpg') else (CDN + rec['images'][0] + '-preview.jpg' if rec.get('images') else None)
+            try:
+                data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30).read() if url else b''
+                if data[:2] == b'\xff\xd8' and len(data) < 400000:
+                    open(path, 'wb').write(data)
+                    made += 1
+            except Exception as e:
+                print('card failed for %s: %s' % (cid, e))
+        rec_ok = os.path.exists(path)
+        cars[cid]['card'] = True if rec_ok else None
+        if not rec_ok:
+            cars[cid].pop('card', None)
+    for cid, rec in cars.items():
+        if cid not in keep:
+            rec.pop('card', None)
+    for f in os.listdir(CARDS):
+        if f.endswith('.jpg') and f[:-4] not in keep:
+            os.remove(os.path.join(CARDS, f))
+    return made
+
+
 def main():
-    today = datetime.now(ZoneInfo('Europe/London')).date().isoformat()
+    today = os.environ.get('PRICE_IT_TODAY') or datetime.now(ZoneInfo('Europe/London')).date().isoformat()   # override for testing only
     arch = load(OUT, {'updated': '', 'cars': {}})
     cars = arch.setdefault('cars', {})
     details = load(DETAILS, {})
@@ -228,18 +265,25 @@ def main():
 
     week = iso_week(datetime.fromisoformat(today).date())
     weeks, picks = arch.setdefault('weeks', {}), arch.setdefault('weekly_pick', {})
+    # new cars drip in (Dan, 20 December: "don't do 20 every Monday, do one a day and 3 extra on
+    # Mondays"): Monday's first run starts the week's list with 3 cars, and the first run of
+    # every day (Monday included) adds one more, so 4 on Monday and 10 by Sunday. The game shows
+    # this week's and last week's lists together, newest first, so there's always plenty to play.
+    # A car is never reused within six weeks, and a model is not repeated within the week.
+    recent = set()
+    for w in sorted(weeks)[-6:]:
+        recent |= set(weeks[w]) | ({picks[w]} if picks.get(w) else set())
     if week not in weeks:
-        pick, ten = choose_week(cars)
-        weeks[week], picks[week] = ten, pick
-        arch.setdefault('added', {})['_week_start_' + week] = today   # the Monday pick counts as that day's cars
-        print('week %s: pick %s, cars %s' % (week, pick, ', '.join(ten)))
-    # one more car every day (Dan, 20 December: "automatically add 1 car extra a day"): the
-    # first run of each day adds a car not yet in this week's list, taking turns between an M
-    # car, a high spec car and an older or cheaper one, so by Sunday there are 26
+        pick, _ = choose_week({k: v for k, v in cars.items() if k not in recent}) or (None, None)
+        weeks[week], picks[week] = [], pick
+        for _ in range(MONDAY_EXTRA):
+            cid = extra_car(cars, recent | set(weeks[week]) | {pick}, len(weeks[week]), set(weeks[week]) | {pick})
+            if cid:
+                weeks[week].append(cid)
+        print('week %s: pick %s, Monday extras %s' % (week, pick, ', '.join(weeks[week])))
     added = arch.setdefault('added', {})
-    if weeks.get(week) and today not in added and added.get('_week_start_' + week) != today:
-        n = len([d for d in added if not d.startswith('_') and iso_week(datetime.fromisoformat(d).date()) == week])
-        cid = extra_car(cars, set(weeks[week]) | {picks.get(week)}, n)
+    if today not in added:
+        cid = extra_car(cars, recent | set(weeks[week]) | {picks.get(week)}, len(weeks[week]), set(weeks[week]) | {picks.get(week)})
         if cid:
             weeks[week].append(cid)
             added[today] = cid
@@ -251,6 +295,11 @@ def main():
     for cid in [k for k, v in cars.items() if v.get('sold') and k not in featured]:
         del cars[cid]
         dropped += 1
+
+    # small same-site copies of the cars' main photos for the last two weeks' lists (Dan, 20
+    # December: "can you beat my score?"). The photo site doesn't allow other sites to draw its
+    # pictures, so the share picture made on the phone needs these. ~70KB each, about 30 at a time.
+    cards_made = cards(cars, weeks, picks, week)
 
     # weekly photo check on sold cars
     checked = 0
@@ -273,6 +322,7 @@ def main():
         json.dump(arch, f, ensure_ascii=False, separators=(',', ':'))
     os.replace(tmp, OUT)
     sold = sum(1 for v in cars.values() if v.get('sold'))
+    print('cards: %d new' % cards_made)
     print('price-it cars: %d live, %d sold kept (%d new today, %d never featured dropped), %d photo checks' % (len(live), sold, newly, dropped, checked))
     return 0
 

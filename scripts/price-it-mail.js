@@ -105,7 +105,7 @@ async function main() {
       crowd = Object.keys(cards).length;
     } catch (e) {}
     if (ready) {
-      const lines = ['Hi,', 'Twenty new cars to price this week, with another one added every day, all from the forecourt. One of them is my pick of the week. Catch up on any you missed last week too.'];
+      const lines = ['Hi,', 'New cars to price this week: four from the forecourt today, then a new one every day. My pick of the week is in there too. Catch up on any you missed last week while you\u2019re at it.'];
       if (crowd) lines.push(crowd === 1 ? 'Plus one new car put up by its owner. See if you can guess what it\u2019s worth.' : 'Plus ' + crowd + ' new cars put up by their owners. See if you can guess what they\u2019re worth.');
       lines.push('Thirty seconds each. No peeking.');
       for (const id of confirmed) {
@@ -117,11 +117,32 @@ async function main() {
       }
     } else console.log('this week\u2019s cars are not in yet; weekly update waits');
   }
+  /* 4: tell Dan when a car is waiting for approval (Dan, 20 December: "how will I see cars for
+     approval?"). One email per car, to Dan's own inbox, pointing at the admin page. */
+  let told = 0;
+  try {
+    const pend = (await db.ref('pi/pending').once('value')).val() || {};
+    const done = (await db.ref('pi/mail/told').once('value')).val() || {};
+    const fresh = Object.keys(pend).filter((k) => !done[k]);
+    if (fresh.length && process.env.GMAIL_USER) {
+      const names = fresh.map((k) => { const r = pend[k] || {}; return '- ' + [r.year, r.make, r.model].filter(Boolean).join(' ') + (r.mileage ? ', ' + Number(r.mileage).toLocaleString('en-GB') + ' miles' : '') + (r.mods ? ', modified' : ''); });
+      const n = Object.keys(pend).length;
+      const subject = fresh.length === 1 ? 'A car is waiting for approval on What\u2019s The Price?' : fresh.length + ' cars are waiting for approval on What\u2019s The Price?';
+      const text = ['New on What\u2019s The Price?, waiting for you to check:', '', ...names, '', n + ' waiting in total.', '', 'Approve or turn down: https://dan-sells.co.uk/price-it-admin.html (sign in with your staff login, then Waiting).'].join('\n');
+      if (DRY) console.log('[dry] to Dan |', subject);
+      else await tx.sendMail({ from, to: process.env.GMAIL_USER, subject, text });
+      if (!DRY) { const upd = {}; fresh.forEach((k) => { upd[k] = NOW; }); await db.ref('pi/mail/told').update(upd); }
+      told = fresh.length;
+    }
+    /* forget cars that have been dealt with */
+    if (!DRY) { const upd = {}; Object.keys(done).filter((k) => !pend[k]).forEach((k) => { upd[k] = null; }); if (Object.keys(upd).length) await db.ref('pi/mail/told').update(upd); }
+  } catch (e) { console.log('approval alert skipped:', e.message); }
+
   /* sent markers older than five weeks are no use */
   const marks = (await db.ref('pi/mail').once('value')).val() || {};
-  for (const w of Object.keys(marks)) if (w < isoWeek(london(NOW - 35 * DAY).date) && !DRY) await db.ref('pi/mail/' + w).remove();
+  for (const w of Object.keys(marks)) if (/^\d{4}-W\d\d$/.test(w) && w < isoWeek(london(NOW - 35 * DAY).date) && !DRY) await db.ref('pi/mail/' + w).remove();
 
-  console.log(`Price It mail: ${confirms} confirm emails, ${updates} weekly updates, ${purged} unconfirmed deleted, ${ids.filter((i) => subs[i] && subs[i].ok).length} confirmed on the list`);
+  console.log(`Price It mail: ${told} approval alerts to Dan, ${confirms} confirm emails, ${updates} weekly updates, ${purged} unconfirmed deleted, ${ids.filter((i) => subs[i] && subs[i].ok).length} confirmed on the list`);
   await admin.app().delete();
 }
 

@@ -17,8 +17,15 @@
  * works on this phone alone, it just has no crowd to compare with.
  */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getDatabase, ref, get, set, update, push, onValue, serverTimestamp, query, orderByChild, limitToLast } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { getDatabase, ref, get as rawGet, set as rawSet, update as rawUpdate, push, onValue, serverTimestamp, query, orderByChild, limitToLast } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 import { ensureSignedIn } from './staff-auth.js';
+/* Busy days (adverts): if the database is slow or full, the game carries on rather than wait.
+   Every read and write gives up after a few seconds; callers already fall back to playing on
+   the phone alone (the guess still counts here, it just isn't shared). */
+const within = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timed out')), ms))]);
+const get = (r) => within(rawGet(r), 8000);
+const set = (r, v) => within(rawSet(r, v), 8000);
+const update = (r, v) => within(rawUpdate(r, v), 10000);
 import { STOCK, STOCK_BY, loadStock, details, pickDaily, rankWeekly, rankStarters, isoWeek, hash, ukDate } from './price-it-stock.js';
 
 const FB_CONFIG = { apiKey: 'AIzaSyB3OT3aCyLYlQ3STi94HrgSHUZzf6v8T3E', authDomain: 'forecourt-1b6bc.firebaseapp.com', databaseURL: 'https://forecourt-1b6bc-default-rtdb.europe-west1.firebasedatabase.app', projectId: 'forecourt-1b6bc', storageBucket: 'forecourt-1b6bc.firebasestorage.app', messagingSenderId: '1073459223252', appId: '1:1073459223252:web:d65abed953fc641fc7b941' };
@@ -111,7 +118,7 @@ function fb() {
       app = initializeApp(FB_CONFIG, 'price-it');
       db = getDatabase(app);
       onValue(ref(db, '.info/serverTimeOffset'), (s) => { offset = s.val() || 0; });
-      const u = await ensureSignedIn(app);
+      const u = await within(ensureSignedIn(app), 8000);
       uid = u ? u.uid : null;
       return !!uid;
     } catch (e) { console.warn('Price It: playing offline', e); return false; }
@@ -221,7 +228,7 @@ async function fullPhotos(car) {
 }
 
 /* ---------------- routing ---------------- */
-const SCREENS = ['home', 'intro', 'play', 'reveal', 'crowd', 'upload', 'sent', 'mine'];
+const SCREENS = ['home', 'intro', 'play', 'reveal', 'crowd', 'upload', 'sent', 'mine', 'beat'];
 let timer = null;
 function show(name) {
   SCREENS.forEach((s) => { $('s-' + s).hidden = s !== name; });
@@ -234,6 +241,7 @@ function show(name) {
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
 }
 function go(name) {
+  BEAT = null;
   if (name === 'home') return home();
   if (name === 'crowd') return crowdScreen();
   if (name === 'upload') return uploadScreen();
@@ -392,17 +400,16 @@ async function shareImage(car, fmt) {
 function carShareText(car) {
   return 'Guess what my ' + car.year + ' ' + car.title + ' is worth. You\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds \ud83d\udc40';
 }
-function shareCar(car) {
-  const url = 'https://dan-sells.co.uk/price-it.html?car=' + car.key + '&utm_source=share&utm_medium=owner';
-  const text = carShareText(car);
-  ga('pi_share_mine');
+/* One share sheet for both pictures (an owner's car, and "Can you beat my score?"): Story or
+   Post, a preview, Share it, Copy the link. o = { title, ev, text, url, fname, make(fmt), extra } */
+function openShareSheet(o) {
   const sheet = el('div', 'sheet'), card = el('div', 'sheetcard');
   const prev = el('img', 'sheetprev'); prev.alt = 'Your share picture';
   const tabs = el('div', 'sheettabs'), hint = el('p', 'sheethint');
   const go = el('button', 'btn primary', 'Getting your picture ready\u2026'); go.type = 'button'; go.disabled = true;
   const copy = el('button', 'btn', 'Copy the link'); copy.type = 'button';
   const close = el('button', 'sheetx', '\u00d7'); close.type = 'button'; close.setAttribute('aria-label', 'Close');
-  const files = {}, urls = {}; let fmt = 'story';
+  let files = {}, urls = {}, fmt = 'story', gen = 0;
   const HINT = { story: 'For Instagram, TikTok and Snapchat stories, and WhatsApp status.', post: 'For your Instagram feed, Facebook, X and WhatsApp.' };
   const tab = (f, label) => { const b = el('button', 'sheettab', label); b.type = 'button'; b.onclick = () => pick(f); b.dataset.f = f; tabs.appendChild(b); };
   tab('story', 'Story'); tab('post', 'Post');
@@ -413,30 +420,245 @@ function shareCar(car) {
   }
   const shut = () => { sheet.remove(); Object.values(urls).forEach((u) => URL.revokeObjectURL(u)); };
   close.onclick = shut; sheet.onclick = (e) => { if (e.target === sheet) shut(); };
-  copy.onclick = async () => { try { await navigator.clipboard.writeText(text + ' ' + url); toast('Link copied'); } catch (e) {} };
+  const txt = () => (typeof o.text === 'function' ? o.text() : o.text), link = () => (typeof o.url === 'function' ? o.url() : o.url);
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(txt() + ' ' + link()); toast('Link copied'); } catch (e) {} };
   go.onclick = async () => {
     const file = files[fmt]; if (!file) return;
-    ga('pi_share_mine_' + fmt);
+    ga(o.ev + '_' + fmt);
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       /* stories take the link as a sticker, so it's copied ready to paste */
-      try { await navigator.clipboard.writeText(url); } catch (e) {}
-      try { await navigator.share({ files: [file], text: text + ' ' + url }); toast(fmt === 'story' ? 'Your link is copied. Add it with the link sticker.' : 'Shared. Good luck!', 5000); }
+      try { await navigator.clipboard.writeText(link()); } catch (e) {}
+      try { await navigator.share({ files: [file], text: txt() + ' ' + link() }); toast(fmt === 'story' ? 'Your link is copied. Add it with the link sticker.' : 'Shared. Good luck!', 5000); }
       catch (e) { if (!e || e.name !== 'AbortError') toast('That didn\u2019t share. Press and hold the picture to save it instead.'); }
       return;
     }
     /* computers: save the picture and copy the link */
     const a = document.createElement('a'); a.href = urls[fmt]; a.download = file.name; a.click();
-    try { await navigator.clipboard.writeText(text + ' ' + url); } catch (e) {}
+    try { await navigator.clipboard.writeText(txt() + ' ' + link()); } catch (e) {}
     toast('Picture saved and link copied.', 4000);
   };
-  card.append(close, el('h3', null, 'Share your car'), tabs, prev, hint, go, copy);
-  sheet.appendChild(card); document.body.appendChild(sheet); pick('story');
-  Promise.all(['story', 'post'].map(async (f) => {
-    const blob = await shareImage(car, f);
-    files[f] = new File([blob], 'my-car-whats-the-price-' + f + '.jpg', { type: 'image/jpeg' });
-    urls[f] = URL.createObjectURL(blob); if (f === fmt) prev.src = urls[f];
-  })).then(() => { go.disabled = false; go.textContent = 'Share it'; })
-    .catch(() => { go.remove(); hint.textContent = 'The picture couldn\u2019t be made on this phone, but you can still share the link.'; });
+  function make() {
+    const me = ++gen; go.disabled = true; go.textContent = 'Getting your picture ready\u2026';
+    const nf = {}, nu = {};
+    Promise.all(['story', 'post'].map(async (f) => {
+      const blob = await o.make(f);
+      nf[f] = new File([blob], o.fname + '-' + f + '.jpg', { type: 'image/jpeg' }); nu[f] = URL.createObjectURL(blob);
+    })).then(() => {
+      if (me !== gen) return Object.values(nu).forEach((u) => URL.revokeObjectURL(u));
+      Object.values(urls).forEach((u) => URL.revokeObjectURL(u)); files = nf; urls = nu; prev.src = urls[fmt];
+      go.disabled = false; go.textContent = 'Share it';
+    }).catch(() => { if (me === gen) { go.hidden = true; hint.textContent = 'The picture couldn\u2019t be made on this phone, but you can still share the link.'; } });
+  }
+  card.append(close, el('h3', null, o.title));
+  if (o.extra) card.appendChild(o.extra);
+  card.append(tabs, prev, hint, go, copy);
+  sheet.appendChild(card); document.body.appendChild(sheet); pick('story'); make();
+  return { remake: make };
+}
+function shareCar(car) {
+  ga('pi_share_mine');
+  openShareSheet({
+    title: 'Share your car', ev: 'pi_share_mine', fname: 'my-car-whats-the-price',
+    text: carShareText(car), url: 'https://dan-sells.co.uk/price-it.html?car=' + car.key + '&utm_source=share&utm_medium=owner',
+    make: (f) => shareImage(car, f)
+  });
+}
+
+/* ---------------- "Can you beat my score?" ----------------
+   Dan, 20 December: "a 'can you beat my score?' shareable page with multiple cars and £??? on
+   them, guess the car prices, the nearer you are the more points you score". A challenge is the
+   last five forecourt cars you priced (three at least) and your points on each, carried in the
+   link itself (dan-sells.co.uk/beat/?c=...), so nothing is stored. Whoever opens it sees the
+   cars with £??? on them and your score, plays the same cars (30 seconds each, up to 1,000
+   points a car), then sees who won, car by car, and can send it straight back. */
+const BEAT_MAX = 5;
+function b64e(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function b64d(s) { return decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/')))); }
+const cleanName = (s) => String(s || '').replace(/[<>"{}\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
+function carPoints(car) {
+  const pl = store.get('piPlays', {})[car.key];
+  if (!pl) return null;
+  return pl.p ? points(Math.abs(pl.p - car.price) / car.price) : 0;
+}
+async function myBeatCars() {
+  await loadStock();
+  const plays = store.get('piPlays', {});
+  return Object.keys(plays).filter((k) => k[0] === 'h' && STOCK_BY[k])
+    .sort((a, b) => (plays[b].at || 0) - (plays[a].at || 0)).slice(0, BEAT_MAX).map((k) => STOCK_BY[k]);
+}
+function beatLink(cars, name) {
+  const code = b64e(JSON.stringify({ n: cleanName(name), c: cars.map((c) => c.id), s: cars.map((c) => carPoints(c) || 0) }));
+  return 'https://dan-sells.co.uk/beat/?c=' + code;
+}
+function readBeat(code) {
+  try {
+    const o = JSON.parse(b64d(code));
+    if (!o || !Array.isArray(o.c) || !Array.isArray(o.s) || o.c.length !== o.s.length || o.c.length < 1 || o.c.length > BEAT_MAX) return null;
+    if (!o.c.every((id) => /^[0-9]{3,9}$/.test(String(id)))) return null;
+    const s = o.s.map((v) => Math.max(0, Math.min(1000, Math.round(Number(v) || 0))));
+    return { name: cleanName(o.n), ids: o.c.map(String), scores: s };
+  } catch (e) { return null; }
+}
+const sum = (a) => a.reduce((x, y) => x + y, 0);
+
+async function shareBeat(cars) {
+  cars = cars || await myBeatCars();
+  if (cars.length < 3) {
+    toast('Price ' + (3 - cars.length) + ' more ' + (cars.length === 2 ? 'car' : 'cars') + ' from the forecourt first, then challenge your mates.', 4500);
+    return;
+  }
+  const total = sum(cars.map((c) => carPoints(c) || 0));
+  ga('pi_beat_make', { points: total, cars: cars.length });
+  const wrap = el('label', 'sheetname'); wrap.appendChild(el('span', null, 'Your name on it (optional)'));
+  const inp = el('input'); inp.type = 'text'; inp.maxLength = 18; inp.autocomplete = 'given-name'; inp.placeholder = 'e.g. Sam'; inp.value = store.get('piName', '');
+  wrap.appendChild(inp);
+  let t = null;
+  const sh = openShareSheet({
+    title: 'Can you beat my score?', ev: 'pi_beat_share', fname: 'can-you-beat-my-score', extra: wrap,
+    text: () => 'I scored ' + total.toLocaleString('en-GB') + ' on What\u2019s The Price? Guess what these ' + cars.length + ' cars sell for. The nearer you are, the more points you score. Can you beat me? \ud83d\udc40',
+    url: () => beatLink(cars, inp.value),
+    make: (f) => beatImage(cars, total, cleanName(inp.value), f)
+  });
+  inp.oninput = () => { store.set('piName', cleanName(inp.value)); clearTimeout(t); t = setTimeout(() => sh.remake(), 450); };
+}
+/* the old "Challenge a mate" buttons now make a proper challenge */
+/* the old "Challenge a mate" buttons now make a proper challenge */
+async function challenge() { return shareBeat(); }
+
+/* the picture: a pinboard of the cars, each with a £??? tag, and the score to beat */
+async function beatImage(cars, total, name, fmt) {
+  try { await Promise.all(['400 90px Sentient', 'italic 400 90px Sentient', '500 40px Satoshi', '700 40px Satoshi'].map((f) => document.fonts.load(f))); } catch (e) {}
+  const imgs = await Promise.all(cars.map((c) => (c.card ? loadImg(c.card).catch(() => null) : Promise.resolve(null))));
+  const story = fmt === 'story', W = 1080, H = story ? 1920 : 1350;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), serif = '"Sentient", Georgia, serif', sans = '"Satoshi", system-ui, sans-serif';
+  x.fillStyle = '#0a0c0f'; x.fillRect(0, 0, W, H);
+  const g = x.createRadialGradient(W * 0.2, H * 0.55, 40, W * 0.2, H * 0.55, 1000);
+  g.addColorStop(0, 'rgba(21,89,207,.26)'); g.addColorStop(1, 'rgba(10,12,15,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(236,233,225,.14)'; x.lineWidth = 2; x.strokeRect(36, 36, W - 72, H - 72);
+  const L = story
+    ? { mark: 150, h1: 320, h2: 420, hs: 100, score: 570, grid: 680, gw: 820, cols: 2, tile: 300, foot: 1650, url: 1690 }
+    : { mark: 92, h1: 222, h2: 0, hs: 70, score: 330, grid: 400, gw: 960, cols: 3, tile: 250, foot: 1190, url: 1216 };
+  /* header */
+  x.textAlign = 'left'; x.textBaseline = 'middle'; x.font = '400 46px ' + serif;
+  const nameW = x.measureText('What\u2019s The Price?').width, mx = (W - (86 + nameW)) / 2;
+  drawMark(x, mx + 36, L.mark, 78);
+  x.fillStyle = '#ece9e1'; x.fillText('What\u2019s The Price?', mx + 86, L.mark - 8);
+  x.fillStyle = '#847f75'; x.font = '500 20px ' + sans; x.fillText('D A N   S E L L S', mx + 88, L.mark + 30);
+  /* the question */
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#ece9e1';
+  if (story) {
+    x.font = '400 ' + L.hs + 'px ' + serif; x.fillText('Can you beat', W / 2, L.h1);
+    x.font = 'italic 400 ' + L.hs + 'px ' + serif; x.fillText('my score?', W / 2, L.h2);
+  } else {
+    const a = 'Can you beat ', b = 'my score?';
+    x.font = '400 ' + L.hs + 'px ' + serif; const aw = x.measureText(a).width; x.font = 'italic 400 ' + L.hs + 'px ' + serif; const bw = x.measureText(b).width;
+    x.textAlign = 'left'; x.font = '400 ' + L.hs + 'px ' + serif; x.fillText(a, (W - aw - bw) / 2, L.h1);
+    x.font = 'italic 400 ' + L.hs + 'px ' + serif; x.fillText(b, (W - aw - bw) / 2 + aw, L.h1); x.textAlign = 'center';
+  }
+  /* the score */
+  x.fillStyle = '#d6b46a'; x.font = '700 ' + (story ? 46 : 38) + 'px ' + sans;
+  x.fillText((name ? name + ' scored ' : 'I scored ') + total.toLocaleString('en-GB') + ' points', W / 2, L.score);
+  x.fillStyle = '#b9b5ab'; x.font = '500 ' + (story ? 30 : 26) + 'px ' + sans;
+  x.fillText('out of ' + (cars.length * 1000).toLocaleString('en-GB') + ' on these ' + cars.length + ' cars', W / 2, L.score + (story ? 48 : 40));
+  /* the pinboard: prints tipped this way and that, each with a gold £??? tag */
+  const n = cars.length, cols = L.cols, rows = Math.ceil(n / cols), tw = L.tile, th = Math.round(tw * 0.78);
+  const gapX = (L.gw - cols * tw) / Math.max(1, cols - 1), gapY = story ? 60 : 36;
+  const tilts = [-4, 3, -2, 4, -3, 2];
+  for (let i = 0; i < n; i++) {
+    const r = Math.floor(i / cols), inRow = Math.min(cols, n - r * cols), col = i % cols;
+    const rowW = inRow * tw + (inRow - 1) * gapX, x0 = (W - rowW) / 2 + col * (tw + gapX), y0 = L.grid + r * (th + gapY);
+    x.save(); x.translate(x0 + tw / 2, y0 + th / 2); x.rotate(tilts[i % tilts.length] * Math.PI / 180);
+    x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 30; x.shadowOffsetY = 14;
+    x.fillStyle = '#ece9e1'; x.fillRect(-tw / 2, -th / 2, tw, th); x.shadowColor = 'transparent';
+    const pad = 14, pw = tw - pad * 2, ph = th - pad - 50;
+    x.save(); x.beginPath(); x.rect(-pw / 2, -th / 2 + pad, pw, ph); x.clip();
+    const im = imgs[i];
+    if (im) { const sc = Math.max(pw / im.width, ph / im.height); x.drawImage(im, -im.width * sc / 2, -th / 2 + pad + (ph - im.height * sc) / 2, im.width * sc, im.height * sc); }
+    else { x.fillStyle = '#14181d'; x.fillRect(-pw / 2, -th / 2 + pad, pw, ph); drawMark(x, 0, -th / 2 + pad + ph / 2, 90); }
+    x.restore();
+    x.fillStyle = '#14181d'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.font = 'italic 400 ' + (story ? 26 : 21) + 'px ' + serif;
+    let cap = cars[i].year + ' ' + cars[i].title; while (x.measureText(cap).width > pw - 6 && cap.length > 6) cap = cap.slice(0, -2).trim() + '\u2026';
+    x.fillText(cap, -pw / 2 + 2, th / 2 - 26);
+    /* the tag */
+    const gw = story ? 150 : 118, gh = story ? 70 : 56;
+    x.save(); x.translate(tw / 2 - gw + 30, -th / 2 + 10); x.rotate(12 * Math.PI / 180);
+    x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 14; x.shadowOffsetY = 6;
+    x.fillStyle = '#d6b46a'; x.beginPath(); x.moveTo(0, 0); x.lineTo(gh * 0.45, -gh / 2); x.lineTo(gw, -gh / 2); x.lineTo(gw, gh / 2); x.lineTo(gh * 0.45, gh / 2); x.closePath(); x.fill();
+    x.shadowColor = 'transparent'; x.fillStyle = '#0a0c0f'; x.beginPath(); x.arc(gh * 0.36, 0, 6, 0, Math.PI * 2); x.fill();
+    x.textAlign = 'center'; x.font = '400 ' + (story ? 40 : 32) + 'px ' + serif; x.fillText('\u00a3???', gh * 0.45 + (gw - gh * 0.45) / 2 + 2, 2);
+    x.restore(); x.restore();
+  }
+  /* the rules, and where to go */
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#ece9e1'; x.font = '500 ' + (story ? 38 : 32) + 'px ' + sans;
+  x.fillText('Guess the prices. The nearer you are,', W / 2, L.foot - (story ? 50 : 42));
+  x.fillText('the more points you score!', W / 2, L.foot);
+  const bw = story ? 620 : 540, bh = story ? 100 : 84, by = L.url + (story ? 30 : 20);
+  x.fillStyle = '#1559cf'; x.fillRect((W - bw) / 2, by, bw, bh);
+  x.fillStyle = '#ffffff'; x.font = '700 ' + (story ? 40 : 34) + 'px ' + sans; x.textBaseline = 'middle'; x.fillText('dan-sells.co.uk/price', W / 2, by + bh / 2 + 2);
+  return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.9));
+}
+
+/* the landing page a challenge opens on */
+let BEAT = null;   /* { name, scores, cars, ids } while a challenge is being played */
+async function beatScreen(ch) {
+  await loadStock();
+  const cars = ch.ids.map((id) => STOCK_BY['h' + id]).filter(Boolean);
+  const scores = ch.ids.map((id, i) => (STOCK_BY['h' + id] ? ch.scores[i] : null)).filter((v) => v != null);
+  if (cars.length < 1) { toast('Those cars have gone. Here\u2019s today\u2019s instead.'); return home(); }
+  BEAT = { name: ch.name, cars, scores };
+  ga('pi_beat_open', { cars: cars.length });
+  const done = cars.every((c) => carPoints(c) != null);
+  if (done) return beatResult();
+  show('beat');
+  const who = ch.name || 'your mate';
+  $('bTitle').innerHTML = '';
+  $('bTitle').append(document.createTextNode('Can you beat '), el('em', null, ch.name ? ch.name + '\u2019s' : 'my'), document.createTextNode(' score?'));
+  $('bScore').textContent = sum(scores).toLocaleString('en-GB');
+  $('bScoreSub').textContent = 'points ' + (ch.name ? ch.name + ' scored' : 'to beat') + ', out of ' + (cars.length * 1000).toLocaleString('en-GB');
+  $('bLede').textContent = 'Here are the ' + cars.length + ' cars ' + who + ' priced, all from my forecourt. You get 30 seconds on each. Guess the retail price: the nearer you are, the more points you score, up to 1,000 a car.';
+  const grid = $('bGrid'); grid.replaceChildren();
+  cars.forEach((car, i) => {
+    const t = el('div', 'btile'), im = el('img'); im.src = car.images[0]; im.alt = ''; im.loading = i > 1 ? 'lazy' : 'eager';
+    const tag = el('span', 'btag', '\u00a3???');
+    const cap = el('p', null, 'Car ' + (i + 1));
+    const mine = carPoints(car); if (mine != null) { cap.textContent = 'Car ' + (i + 1) + ' \u00b7 you\u2019ve priced this one'; t.classList.add('done'); }
+    t.append(im, tag, cap); grid.appendChild(t);
+  });
+  $('bGo').onclick = () => beatNext();
+  $('bGo').innerHTML = (cars.some((c) => carPoints(c) != null) ? 'Carry on' : 'Take the challenge') + ' <span aria-hidden="true">&rarr;</span>';
+}
+function beatNext() {
+  const next = BEAT && BEAT.cars.find((c) => carPoints(c) == null);
+  return next ? start(next, false) : beatResult();
+}
+function beatResult() {
+  if (!BEAT) return home();
+  show('beat');
+  history.replaceState({}, '', 'price-it.html');
+  const mine = BEAT.cars.map((c) => carPoints(c) || 0), me = sum(mine), them = sum(BEAT.scores);
+  const who = BEAT.name || 'Your mate', win = me > them, draw = me === them;
+  ga('pi_beat_done', { win, me, them });
+  $('bTitle').innerHTML = '';
+  $('bTitle').append(document.createTextNode(win ? 'You beat ' : draw ? 'Dead level with ' : 'So close. '), el('em', null, win || draw ? (BEAT.name || 'them') + '.' : who + ' wins.'));
+  $('bScore').textContent = me.toLocaleString('en-GB') + ' v ' + them.toLocaleString('en-GB');
+  $('bScoreSub').textContent = 'your points v ' + (BEAT.name ? BEAT.name + '\u2019s' : 'theirs') + ', out of ' + (BEAT.cars.length * 1000).toLocaleString('en-GB');
+  $('bLede').textContent = win ? 'Nice work. Send them the same cars back and let them try to win it back.' : draw ? 'Same score to the point. Send it back for a decider.' : 'Send it back with your score and see if they can do it twice.';
+  if (!BEAT.heard) { BEAT.heard = true; SFX.result(win ? 5 : draw ? 3 : 1, true); }
+  const grid = $('bGrid'); grid.replaceChildren();
+  const tbl = el('div', 'btable');
+  BEAT.cars.forEach((car, i) => {
+    const pl = store.get('piPlays', {})[car.key] || {};
+    const row = el('div', 'brow' + (mine[i] > BEAT.scores[i] ? ' won' : mine[i] < BEAT.scores[i] ? ' lost' : ''));
+    const im = el('img'); im.src = car.images[0]; im.alt = '';
+    const d = el('div'); d.append(el('b', null, car.year + ' ' + car.title), el('span', null, 'Real price ' + money(car.price) + ' \u00b7 you said ' + (pl.p ? money(pl.p) : 'nothing')));
+    const pts = el('div', 'bpts'); pts.append(el('b', 'num', mine[i].toLocaleString('en-GB')), el('span', 'num', 'v ' + BEAT.scores[i].toLocaleString('en-GB')));
+    row.append(im, d, pts); row.onclick = () => reveal(car, pl.p, pl.m, false); tbl.appendChild(row);
+  });
+  grid.appendChild(tbl);
+  $('bGo').innerHTML = 'Send it back: beat my ' + me.toLocaleString('en-GB') + ' <span aria-hidden="true">&rarr;</span>';
+  $('bGo').onclick = () => shareBeat(BEAT.cars);
 }
 /* back on the home page: if one of your cars has gone live, say so with the share button */
 async function liveCarNudge() {
@@ -456,14 +678,6 @@ async function liveCarNudge() {
 }
 
 /* "Challenge a mate": the short link, with your points in the message */
-async function challenge() {
-  const t = stats().total || 0;
-  const url = 'https://dan-sells.co.uk/price/?utm_source=share&utm_medium=friend';
-  const text = t ? 'I\u2019m on ' + t.toLocaleString('en-GB') + ' points on What\u2019s The Price? Guess what real cars sell for, 30 seconds each. Bet you can\u2019t beat me.' : 'Try this: guess what real cars sell for, 30 seconds each. Bet you can\u2019t get closer than me.';
-  ga('pi_challenge', { points: t });
-  try { if (navigator.share) { await navigator.share({ title: 'What\u2019s The Price?', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Link copied. Send it to someone.'); } catch (e) { toast(url); }
-}
 document.addEventListener('click', (e) => { if (e.target.closest('[data-challenge]')) { e.preventDefault(); challenge(); } });
 
 function points(d) { return Math.max(0, Math.round(1000 * (1 - d / 0.3))); }
@@ -611,7 +825,8 @@ async function start(car, isDaily) {
 async function play(car, isDaily) {
   ga('pi_start', { kind: car.kind, daily: !!isDaily });
   /* "Car 3 of 20" while working through the list */
-  queue(car).then((q) => { const c = $('pCount'); if (isDaily || !q.total) { c.hidden = true; return; } c.textContent = 'Car ' + Math.min(q.done + (q.inList ? 0 : 1), q.total) + ' of ' + q.total; c.hidden = false; }).catch(() => {});
+  if (BEAT && BEAT.cars.includes(car)) { const c = $('pCount'); c.textContent = 'Challenge \u00b7 car ' + (BEAT.cars.indexOf(car) + 1) + ' of ' + BEAT.cars.length; c.hidden = false; }
+  else queue(car).then((q) => { const c = $('pCount'); if (isDaily || !q.total) { c.hidden = true; return; } c.textContent = 'Car ' + Math.min(q.done + (q.inList ? 0 : 1), q.total) + ' of ' + q.total; c.hidden = false; }).catch(() => {});
   history.replaceState({}, '', 'price-it.html?car=' + car.key);
   if (car.kind === 'crowd') await fullPhotos(car);
   const secs = car.kind === 'stock' ? SECS.stock : car.mods ? SECS.modded : SECS.crowd;
@@ -885,6 +1100,14 @@ async function queue(after) {
   return { next: left[0] || null, left: left.length, total: list.length, done: list.length - left.length, inList };
 }
 async function prepareNext(after) {
+  if (BEAT && BEAT.cars.includes(after)) {
+    const next = BEAT.cars.find((c) => carPoints(c) == null), left = BEAT.cars.filter((c) => carPoints(c) == null).length;
+    if (next) { const im = new Image(); im.src = next.images[0]; }
+    $('nextBtn').innerHTML = (next ? 'Next challenge car' : 'See who won') + ' <span aria-hidden="true">&rarr;</span>';
+    $('nextLeft').textContent = next ? left + (left === 1 ? ' car' : ' cars') + ' left in the challenge' : 'That\u2019s all ' + BEAT.cars.length;
+    $('nextBtn').onclick = () => beatNext();
+    return;
+  }
   const q = await queue(after);
   if (q.next) { const im = new Image(); im.src = q.next.kind === 'crowd' ? q.next.thumb : q.next.images[0]; }
   $('nextBtn').innerHTML = q.next ? 'Ready for the next one <span aria-hidden="true">&rarr;</span>' : 'See all the cars <span aria-hidden="true">&rarr;</span>';
@@ -1154,6 +1377,11 @@ function shareUrl(key) { return 'https://dan-sells.co.uk/price-it.html?car=' + k
 async function route() {
   const q = new URLSearchParams(location.search), key = q.get('car'), h = location.hash.replace('#', '');
   await subLink(q);
+  if (q.get('beat') && !key) {
+    const ch = readBeat(q.get('beat'));
+    if (ch) return beatScreen(ch);
+    history.replaceState({}, '', 'price-it.html');
+  }
   if (key && /^(h[0-9]{3,9}|c-[A-Za-z0-9_-]{19})$/.test(key)) {
     let car = null;
     if (key[0] === 'h') { await loadStock(); car = STOCK_BY[key] || null; }
@@ -1178,5 +1406,6 @@ bindNotify();
 bindSound();
 drawPoints(false);
 route();
+
 
 

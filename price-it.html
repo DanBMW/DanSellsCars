@@ -401,6 +401,28 @@
   .sheetprev.post{height:min(40dvh,350px);aspect-ratio:4/5}
   .sheethint{margin:0;text-align:center;font-size:13.5px;color:var(--mute)}
   @media (min-width:641px){ .sheet{align-items:center} }
+
+  /* ---- Can you beat my score? ---- */
+  .sheetname{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+  .sheetname input{background:#14181d;border:1px solid var(--line);color:var(--ink);padding:11px 12px;font:16px var(--font);border-radius:2px}
+  .bscore{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+  .bscore b{font-family:var(--serif);font-weight:400;font-size:clamp(44px,9vw,64px);color:var(--gold);line-height:1}
+  .bscore span{color:var(--mute);font-size:14px}
+  .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-top:18px}
+  .btile{position:relative;background:#ece9e1;padding:8px 8px 0;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .btile:nth-child(odd){transform:rotate(-1.6deg)} .btile:nth-child(even){transform:rotate(1.4deg)}
+  .btile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#14181d}
+  .btile p{margin:0;padding:7px 2px 8px;color:#14181d;font-family:var(--serif);font-style:italic;font-size:14px}
+  .btile.done{opacity:.6}
+  .btag{position:absolute;top:-8px;right:-6px;background:#d6b46a;color:#0a0c0f;font-family:var(--serif);font-size:19px;padding:4px 10px 4px 20px;transform:rotate(10deg);clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .btable{display:flex;flex-direction:column;gap:8px;grid-column:1/-1}
+  .brow{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);padding:8px;cursor:pointer;background:var(--card)}
+  .brow img{width:64px;height:48px;object-fit:cover}
+  .brow b{display:block;font-weight:500;font-size:14.5px}
+  .brow span{color:var(--mute);font-size:12.5px}
+  .brow.won{border-color:rgba(214,180,106,.6)}
+  .bpts{text-align:right}.bpts b{font-size:18px;color:var(--ink)}.brow.won .bpts b{color:var(--gold)}
+  @media (max-width:640px){ .bgrid{grid-template-columns:1fr 1fr;gap:16px 12px} }
 </style>
 </head>
 <body>
@@ -441,7 +463,7 @@
         </div>
         <div class="stats" id="myStats"></div>
         <div class="livecar" id="liveCar" hidden></div>
-        <button class="btn-link" type="button" data-challenge>Send it to a mate and see who's closer &rarr;</button>
+        <button class="btn-link" type="button" data-challenge>Can you beat my score? Challenge a mate &rarr;</button>
       </div>
       <div class="teaser" id="teaser" role="button" tabindex="0" aria-label="Play today's car">
         <img id="teaserImg" alt="">
@@ -479,7 +501,7 @@
     <form class="notify" novalidate>
       <div>
         <h2>A weekly catch up</h2>
-        <p>Twenty new cars every Monday and another one every day, plus the public's cars as they go live. One email a week, on Monday, so you can catch up.</p>
+        <p>A new car every day, with three extra on Mondays, plus the public's cars as they go live. One email a week, on Monday, so you can catch up.</p>
       </div>
       <div class="nf">
         <input type="email" name="email" placeholder="Your email address" autocomplete="email" maxlength="100" required aria-label="Your email address">
@@ -565,7 +587,7 @@
         <div id="rCrowd"></div>
         <div class="row" style="margin-top:14px">
           <button class="btn" type="button" id="shareBtn">Share my result</button>
-          <button class="btn" type="button" data-challenge>Challenge a mate</button>
+          <button class="btn" type="button" data-challenge>Can you beat me?</button>
         </div>
         <div class="nextbar"><button class="btn primary block" type="button" id="nextBtn">Ready for the next one <span aria-hidden="true">&rarr;</span></button><small id="nextLeft"></small></div>
         <div class="callout" id="rCallout"></div>
@@ -574,6 +596,18 @@
   </section>
 
   <!-- CROWD -->
+  <section class="screen" id="s-beat" hidden>
+    <span class="eyebrow">A challenge</span>
+    <h1 id="bTitle" style="font-size:clamp(32px,6vw,50px)">Can you beat my score?</h1>
+    <div class="bscore"><b class="num" id="bScore"></b><span id="bScoreSub"></span></div>
+    <p class="lede" id="bLede"></p>
+    <div id="bGrid" class="bgrid"></div>
+    <div class="ctas" style="margin-top:20px">
+      <button class="btn primary" type="button" id="bGo">Take the challenge</button>
+      <button class="btn" type="button" data-go="home">Just play</button>
+    </div>
+  </section>
+
   <section class="screen" id="s-crowd" hidden>
     <h1 style="font-size:clamp(30px,5vw,44px)">Cars to price</h1>
     <p class="lede">BMWs from my forecourt, and real cars put up by their owners. Nothing is shown until you start. You get 30 seconds on mine, 45 seconds on the public's, a full minute on modified ones, where you guess what's been spent on the mods too. Then see what everyone else said, and what the owner thinks.</p>
@@ -584,7 +618,7 @@
     <form class="notify" novalidate>
       <div>
         <h2>A weekly catch up</h2>
-        <p>Twenty new cars every Monday and another one every day, plus the public's cars as they go live. One email a week, on Monday, so you can catch up.</p>
+        <p>A new car every day, with three extra on Mondays, plus the public's cars as they go live. One email a week, on Monday, so you can catch up.</p>
       </div>
       <div class="nf">
         <input type="email" name="email" placeholder="Your email address" autocomplete="email" maxlength="100" required aria-label="Your email address">

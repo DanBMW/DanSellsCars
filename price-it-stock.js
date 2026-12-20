@@ -78,7 +78,7 @@ function fromArchive(arch) {
       kind: 'stock', key: 'h' + id, id, price: a.price, title: niceTitle(a.model) || 'BMW', make: a.brand || 'BMW',
       year: a.year, mileage: a.mileage, hp: a.hp || 0, fuel: a.fuel, gearbox: a.gearbox, colour: a.colour, power: a.power, body: a.body,
       images: (a.image ? [a.image] : []).concat(gal.filter((u) => u !== a.image)).slice(0, 7),
-      url: a.url || '', reg: a.reg || '', bits: a.bits || [], spec: a.spec || 0, site: a.site || 'group', sold: a.sold || null
+      card: a.card ? 'price-it-cards/' + id + '.jpg' : '', url: a.url || '', reg: a.reg || '', bits: a.bits || [], spec: a.spec || 0, site: a.site || 'group', sold: a.sold || null
     };
     car.m = isMCar(car.title);
     STOCK.push(car); STOCK_BY[car.key] = car;
@@ -172,8 +172,14 @@ export async function rankStarters(skip) {
   /* price-it-archive.py picks the week's ten on Monday morning and keeps them even once they
      sell; this list is only worked out here when that file has not been written yet */
   await loadStock();
-  const ten = ARCH && ARCH.weeks && ARCH.weeks[isoWeek()];
-  if (ten && ten.length) return ten.map((id) => STOCK_BY['h' + id]).filter(Boolean);
+  /* new cars drip in, one a day and three extra on Mondays (Dan, 20 December), so the list is
+     this week's and last week's together, the newest first */
+  if (ARCH && ARCH.weeks && ARCH.weeks[isoWeek()]) {
+    const wk = Object.keys(ARCH.weeks).filter((w) => w <= isoWeek()).sort().slice(-2).reverse();
+    const seen = new Set(), list = [];
+    wk.forEach((w) => ARCH.weeks[w].slice().reverse().forEach((id) => { const c = STOCK_BY['h' + id]; if (c && !seen.has(c.key)) { seen.add(c.key); list.push(c); } }));
+    if (list.length) return list;
+  }
   const r = await rankWeekly(), seen = new Set(skip || []), out = [];
   const add = (c, why) => { if (c && !seen.has(c.key)) { seen.add(c.key); out.push(Object.assign(c, { why })); return true; } return false; };
   const ok = forSale().filter(hasPhotos);

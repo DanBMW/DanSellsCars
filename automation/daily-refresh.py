@@ -331,7 +331,7 @@ def main():
             REPORT.append('price-it archive failed, file left as it was: ' + tail(out))
     commit_push(['automation/hedin-group-stock.json', 'automation/car-details.json',
                  'automation/hedin-stock-snapshot.json', 'automation/sold-archive.json',
-                 'automation/price-it-cars.json'],
+                 'automation/price-it-cars.json', 'price-it-cards'],
                 'Daily group stock, details and images')
     if desc_ok:
         commit_push(['automation/car-descriptions.json'], 'Daily car descriptions')

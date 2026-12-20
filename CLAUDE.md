@@ -3069,8 +3069,22 @@ Dan approves each one on `price-it-admin.html` (staff sign in). Files: `price-it
   phone (header badge); "Challenge a mate" shares dan-sells.co.uk/price (price/index.html, a
   redirect that tags Instagram or share traffic; /worth is the same, kept from the first name). Owners share their approved car with a story
   sized picture made on the phone (storyImage) and the car's link copied for the link sticker.
-- One extra car a day (extra_car in price-it-archive.py, first run of each London day, taking turns
-  M car, high spec, older): 20 on Monday, 26 by Sunday. Emails stay weekly (Monday catch up).
+- New cars drip in (Dan, 20 December): Monday's first run starts the week with 3 cars
+  (MONDAY_EXTRA) and every day's first run adds 1 (extra_car, taking turns M car / high spec /
+  older), so 4 on Monday, 10 by Sunday. No car reused within six weeks, no model twice in a
+  week, a fresh pick of the week each week. The game lists this week's and last week's cars,
+  newest first (rankStarters). Emails stay weekly (Monday catch up). PRICE_IT_TODAY=YYYY-MM-DD
+  fakes the date for testing the archive (restore price-it-cars.json afterwards).
+- "Can you beat my score?": the last 5 forecourt cars you priced (3 at least) and your points on
+  each ride in the link (dan-sells.co.uk/beat/?c=<base64 JSON {n,c,s}>, beat/index.html forwards
+  to price-it.html?beat=). The friend plays the same cars and sees who won car by car (s-beat).
+  The share picture is drawn on the phone from price-it-cards/<id>.jpg: same-site copies of the
+  last two weeks' cars' photos, made and pruned by price-it-archive.py (Hedin's photo site
+  blocks other sites drawing its pictures). beat/beat-og.jpg is the link preview.
+- The hourly mail job also emails Dan (GMAIL_USER) once per car waiting for approval
+  (pi/mail/told), pointing at price-it-admin.html.
+- Database calls time out after 8 to 10 seconds (within() in price-it.js) so a busy or full
+  database never freezes a round.
 - Cars still "in preparation" (only Hedin's 4 bannered photos) are never picked: 5+ photos needed.
 - Firebase RTDB rules do not accept `\s` in a regex: use a literal space.
 

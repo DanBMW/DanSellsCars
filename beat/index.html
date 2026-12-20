@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- "Can you beat my score?" links (Dan, 20 December 2026). dan-sells.co.uk/beat/?c=<challenge>
+     forwards to price-it.html?beat=<challenge>. The challenge (cars and scores) lives in the link
+     itself. Keep the OG tags: they are the preview people see when the link is posted. -->
+<title>Can you beat my score? | What's The Price? | Dan Sells</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://dan-sells.co.uk/price-it.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can you beat my score? | What's The Price?">
+<meta property="og:description" content="Guess the prices of these cars. The nearer you are, the more points you score. 30 seconds each.">
+<meta property="og:url" content="https://dan-sells.co.uk/beat/">
+<meta property="og:image" content="https://dan-sells.co.uk/beat/beat-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c0f">
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search), c = p.get('c') || '';
+    var q = c ? 'beat=' + encodeURIComponent(c) + '&' : '';
+    location.replace('../price-it.html?' + q + 'utm_source=share&utm_medium=beat&utm_campaign=whats_the_price');
+  })();
+</script>
+<style>body{margin:0;background:#0a0c0f;color:#ece9e1;font:16px/1.6 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#5b8ac9}</style>
+</head>
+<body>
+<p>Taking you to the challenge on <a href="../price-it.html">What's The Price?</a></p>
+</body>
+</html>
