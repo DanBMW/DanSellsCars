@@ -286,9 +286,87 @@ function drawPoints(bump) {
 function totLine(got, after) {
   const old = document.getElementById('rTot'); if (old) old.remove();
   const s = stats(), p = el('p', 'totline'); p.id = 'rTot';
-  p.innerHTML = (got ? '+' + got.toLocaleString('en-GB') + ' this time. ' : '') + 'You\u2019re on <b>' + (s.total || 0).toLocaleString('en-GB') + ' points</b> from ' + s.played + (s.played === 1 ? ' car' : ' cars') + '.';
+  const t = titleFor(s.total || 0);
+  p.innerHTML = (got ? '+' + got.toLocaleString('en-GB') + ' this time. ' : '') + 'You\u2019re on <b>' + (s.total || 0).toLocaleString('en-GB') + ' points</b> from ' + s.played + (s.played === 1 ? ' car' : ' cars') + '. ' +
+    'You\u2019re a <span class="ttl">' + t.name + '</span>' + (t.next ? ', ' + (t.next[0] - (s.total || 0)).toLocaleString('en-GB') + ' to ' + t.next[1] + '.' : '. Top of the tree.');
   after.after(p);
   drawPoints(got > 0);
+  /* level up: once per title, on this phone */
+  if (got > 0 && t.i > store.get('piTitle', 0)) { store.set('piTitle', t.i); toast('\ud83c\udf89 Level up! You\u2019re now a ' + t.name, 3500); ga('pi_level_up', { title: t.name }); }
+  else if (t.i > store.get('piTitle', 0)) store.set('piTitle', t.i);
+}
+
+/* Titles that go up with your points (Dan, 21 December: engagement ideas, "keep people clicking").
+   Forecourt cars are worth up to 1,000 each, so the first step comes after about five cars. */
+const TITLES = [[0, 'Tyre Kicker'], [2000, 'Window Shopper'], [5000, 'Forecourt Regular'], [10000, 'Trade Buyer'], [20000, 'Auction Shark'], [40000, 'Dan\u2019s job is at risk']];
+function titleFor(total) {
+  let i = 0; while (i + 1 < TITLES.length && total >= TITLES[i + 1][0]) i++;
+  return { i, name: TITLES[i][1], next: TITLES[i + 1] || null };
+}
+/* Time left until the next daily car (UK midnight), e.g. "6h 12m" */
+function untilTomorrow() {
+  const o = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' })
+    .formatToParts(new Date()).forEach((x) => { o[x.type] = +x.value; });
+  return ((23 - o.hour) * 3600 + (59 - o.minute) * 60 + (60 - o.second)) * 1000;
+}
+function leftText(ms) { const m = Math.max(1, Math.round(ms / 60000)), h = Math.floor(m / 60); return h ? h + 'h ' + (m % 60) + 'm' : m + 'm'; }
+/* Your day on this phone: every car you priced today, for the "Your day" card and its share */
+function myDay() { const d = store.get('piDay', null); return d && d.date === ukDate() ? d : { date: ukDate(), cars: [], rank: null }; }
+function dayAdd(car, blocks, pts, timedOut) {
+  const d = myDay(); if (d.cars.some((c) => c.key === car.key)) return;
+  d.cars.push({ key: car.key, b: blocks, pts: pts || 0, out: !!timedOut, kind: car.kind });
+  store.set('piDay', d);
+}
+const SQ = (b, out) => out ? '\u23f1\ufe0f\u2b1b\u2b1b\u2b1b\u2b1b' : '\ud83d\udfe9'.repeat(b) + '\u2b1b'.repeat(5 - b);
+function drawDay() {
+  const box = $('rDay'), d = myDay();
+  if (d.cars.length < 2) { box.hidden = true; return; }
+  const total = sum(d.cars.map((c) => c.pts)), s = stats();
+  box.innerHTML = '';
+  box.appendChild(el('h3', null, 'Your day so far'));
+  const g = el('div', 'sq'); g.textContent = d.cars.map((c) => SQ(c.b, c.out)).join('\n'); box.appendChild(g);
+  const bits = [d.cars.length + ' cars', total.toLocaleString('en-GB') + ' pts'];
+  if (d.rank) bits.push('#' + d.rank.r + ' of ' + d.rank.of + ' on today\u2019s car');
+  if (s.streak > 1 && s.lastDaily === ukDate()) bits.push('\ud83d\udd25 ' + s.streak + '-day streak');
+  box.appendChild(el('p', 'dsum', bits.join(' \u00b7 ')));
+  const b = el('button', 'btn gold', 'Share my day'); b.type = 'button';
+  b.onclick = async () => {
+    const text = 'What\u2019s The Price? #' + dayNo(ukDate()) + ' \ud83d\ude97\n' + d.cars.map((c) => SQ(c.b, c.out)).join('\n') + '\n' +
+      total.toLocaleString('en-GB') + ' pts' + (d.rank ? ' \u00b7 #' + d.rank.r + ' of ' + d.rank.of + ' on today\u2019s car' : '') + '\nI\u2019m a ' + titleFor(s.total || 0).name + '. Can you beat me?';
+    const url = 'https://dan-sells.co.uk/price';
+    ga('pi_share_day', { cars: d.cars.length });
+    try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text + '\n' + url); toast('Copied. Paste it anywhere.'); } catch (e) { toast('Could not copy on this browser'); }
+  };
+  box.appendChild(b);
+  box.hidden = false;
+}
+/* Which way the crowd got it wrong: needs a decent number of guesses to mean anything */
+const MIN_CROWD = 10;
+const BIAS = {
+  low: ['This one fools everyone.', 'It\u2019s worth more than it looks.', 'People always undersell this kind of car.'],
+  high: ['It\u2019s easy to overrate this one.', 'It looks dearer than it is.', 'Plenty of people would have overpaid.']
+};
+function biasLine(car, vals, actual) {
+  const under = vals.filter((v) => v < actual).length / vals.length, n = Math.round(under * 10);
+  if (under >= 0.65) return n + ' in 10 people guessed too low. ' + BIAS.low[hash(car.key) % 3] + ' ';
+  if (under <= 0.35) return (10 - n) + ' in 10 people guessed too high. ' + BIAS.high[hash(car.key) % 3] + ' ';
+  return 'The crowd was split down the middle on this one. ';
+}
+function beatLine(pct, rank, of, crowdCar) {
+  const b = el('div', 'beatline');
+  if (pct < 20) {   /* no big 0% in their face: a nudge instead */
+    b.classList.add('soft');
+    b.appendChild(el('b', null, '\ud83c\udfaf'));
+    const t = el('span', null, 'A tough one for you. ' + (rank - 1) + ' of ' + (of - 1) + ' people got closer.');
+    t.appendChild(el('em', null, 'Most people find the next one easier. Go on.'));
+    b.appendChild(t); return b;
+  }
+  b.appendChild(el('b', 'num', pct + '%'));
+  const t = el('span', null, crowdCar ? 'You were closer to the crowd than ' + pct + '% of people on this car.' : 'You were closer than ' + pct + '% of people on this car.');
+  t.appendChild(el('em', null, (rank === 1 ? '\ud83e\udd47 ' : '') + '#' + rank + ' of ' + of + (rank === 1 ? '. Nobody\u2019s been closer.' : '')));
+  b.appendChild(t);
+  return b;
 }
 /* Share your own car on your socials (Dan, 20 December: "when people add their car, give them
    the chance to share it for their friends to guess", then "make the shareable more interesting,
@@ -706,13 +784,17 @@ async function home() {
   if (s.played) {
     [['Points', (s.total || 0).toLocaleString('en-GB')], ['Played', s.played], ['Streak', s.streak + (s.streak === 1 ? ' day' : ' days')], ['Best', s.best == null ? 'None yet' : (s.best * 100).toFixed(1) + '% off']]
       .forEach(([k, v]) => { const d = el('div'); d.appendChild(el('b', 'num', String(v))); d.appendChild(document.createTextNode(k)); box.appendChild(d); });
+    const t = titleFor(s.total || 0), tl = el('p', 'titleline');
+    tl.innerHTML = 'You\u2019re a <b>' + t.name + '</b>' + (t.next ? '. ' + (t.next[0] - (s.total || 0)).toLocaleString('en-GB') + ' points to ' + t.next[1] + '.' : '. Top of the tree.');
+    box.appendChild(tl);
   }
+  drawStreak();
   liveCarNudge();
   DAILY = await todaysCar();
   if (DAILY) {
     $('teaserImg').src = DAILY.images[0];
     const played = store.get('piPlays', {})[DAILY.key];
-    $('teaserTag').textContent = played ? "You've played today's car" : "Today's car \u00b7 30 seconds";
+    $('teaserTag').textContent = played ? 'Played \u00b7 next car in ' + leftText(untilTomorrow()) : "Today's car \u00b7 30 seconds";
     /* nothing about the car until they start: the model is the first clue */
     $('teaserTitle').textContent = played ? DAILY.year + ' ' + DAILY.title : 'Mystery car';
     $('teaser').classList.toggle('open', !!played);
@@ -735,6 +817,15 @@ async function home() {
   fillGrid($('homeCrowd'), await carsToPrice(4), 'The cars are on their way.');
 }
 $('playToday').onclick = () => DAILY && start(DAILY, true);
+/* Streak and countdown under the start button: guard the streak before it's lost */
+function drawStreak() {
+  const s = stats(), line = $('streakLine'), today = ukDate(), y = ukDate(new Date(Date.now() - 864e5)), left = leftText(untilTomorrow());
+  if (s.lastDaily === today) line.innerHTML = (s.streak > 1 ? '\ud83d\udd25 <b>' + s.streak + '-day streak.</b> ' : '\u2705 Today\u2019s car done. ') + 'Next car in ' + left + '.';
+  else if (s.lastDaily === y && s.streak >= 1) line.innerHTML = '\ud83d\udd25 Don\u2019t lose your <b>' + s.streak + '-day streak</b>. Today\u2019s car ends in ' + left + '.';
+  else line.innerHTML = s.played ? 'A new car every day at midnight. Play today\u2019s to start a streak \ud83d\udd25' : '';
+  line.hidden = !line.innerHTML;
+}
+setInterval(() => { if (!$('s-home').hidden) { drawStreak(); const tg = $('teaserTag'); if (/^Played/.test(tg.textContent)) tg.textContent = 'Played \u00b7 next car in ' + leftText(untilTomorrow()); } }, 30000);
 $('teaser').onclick = () => DAILY && start(DAILY, true);
 $('teaser').onkeydown = (e) => { if (e.key === 'Enter' && DAILY) start(DAILY, true); };
 
@@ -1026,6 +1117,7 @@ async function reveal(car, p, m, isDaily) {
     ]));
     const vs = document.querySelector('#s-reveal .vs'); vs.id = 'rVs';
     totLine(p ? points(Math.abs(d)) : 0, vs);
+    if (fresh) dayAdd(car, g.blocks, p ? points(Math.abs(d)) : 0, !p);
     const all = await crowdGuesses(car);
     crowdBox.innerHTML = '';
     const others = all.filter((x) => !x.me);
@@ -1034,10 +1126,13 @@ async function reveal(car, p, m, isDaily) {
       const beat = others.filter((x) => Math.abs(x.p - actual) > myErr).length;
       const pct = Math.round((beat / others.length) * 100);
       const vals = all.map((x) => x.p), avg = trimmedMean(vals), med = median(vals), cd = (avg - actual) / actual;
+      const rank = others.filter((x) => Math.abs(x.p - actual) < myErr).length + 1;
+      if (p && others.length >= MIN_CROWD) crowdBox.appendChild(beatLine(pct, rank, others.length + 1));
+      if (fresh && isDaily && p) { const dd = myDay(); dd.rank = { r: rank, of: others.length + 1 }; store.set('piDay', dd); }
       crowdBox.appendChild(el('h3', 'crowdh', 'What everyone else said'));
       crowdBox.appendChild(vsBox([['Average guess', money(avg)], ['Middle guess', money(med)], ['Players', String(all.length)]]));
-      crowdBox.appendChild(el('p', null, (Math.abs(cd) <= 0.03 ? 'The crowd nailed it: the average guess was within 3% of the real price. ' : 'The crowd thinks it\u2019s worth ' + Math.round(Math.abs(cd) * 100) + '% ' + (cd < 0 ? 'less' : 'more') + ' than it is. ') +
-        (p ? 'You were closer than ' + pct + '% of the ' + others.length + ' other ' + (others.length === 1 ? 'player' : 'players') + '.' : '')));
+      crowdBox.appendChild(el('p', null, (all.length >= MIN_CROWD ? biasLine(car, vals, actual) : '') + (Math.abs(cd) <= 0.03 ? 'The crowd nailed it: the average guess was within 3% of the real price. ' : 'The crowd thinks it\u2019s worth ' + Math.round(Math.abs(cd) * 100) + '% ' + (cd < 0 ? 'less' : 'more') + ' than it is. ') +
+        (p && others.length < MIN_CROWD ? 'You were closer than ' + pct + '% of the ' + others.length + ' other ' + (others.length === 1 ? 'player' : 'players') + '.' : '')));
       crowdBox.appendChild(strip(vals, [{ v: actual, label: 'Real', cls: 'real' }, { v: avg, label: 'Crowd', cls: 'crowd' }, { v: p, label: 'You', cls: 'you' }], 'Every guess so far (' + crowdLine(vals.length) + ')'));
       CUR = Object.assign(CUR || {}, { pct });
     } else {
@@ -1072,6 +1167,7 @@ async function reveal(car, p, m, isDaily) {
     const cp = dc == null ? 0 : Math.max(0, Math.round(500 * (1 - Math.abs(dc) / 0.3)));
     if (fresh && cp) addPoints(cp);
     totLine(cp, $('rVs'));
+    if (fresh) dayAdd(car, dc == null ? 0 : Math.abs(dc) <= 0.03 ? 5 : Math.abs(dc) <= 0.08 ? 4 : Math.abs(dc) <= 0.15 ? 3 : Math.abs(dc) <= 0.25 ? 2 : Math.abs(dc) <= 0.35 ? 1 : 0, cp, !p);
     const items = [['You said', p ? money(p) : 'No guess'], ['Owner thinks', car.owner ? money(car.owner) : 'Not saying']];
     items.push(['You v crowd', dc == null ? '\u2014' : (dc > 0 ? '+' : '') + (dc * 100).toFixed(0) + '%', dc == null ? '' : Math.abs(dc) <= 0.05 ? 'good' : dc > 0 ? 'up' : 'down']);
     const vs = vsBox(items); $('rVs').replaceWith(vs); vs.id = 'rVs';
@@ -1082,6 +1178,11 @@ async function reveal(car, p, m, isDaily) {
     }
     if (all.length > 1 && med) {
       const vals = all.map((x) => x.p), avg = trimmedMean(vals);
+      const others = all.filter((x) => !x.me);
+      if (p && others.length >= MIN_CROWD) {
+        const myE = Math.abs(p - med), pct = Math.round(others.filter((x) => Math.abs(x.p - med) > myE).length / others.length * 100);
+        crowdBox.appendChild(beatLine(pct, others.filter((x) => Math.abs(x.p - med) < myE).length + 1, others.length + 1, true));
+      }
       crowdBox.appendChild(el('h3', 'crowdh', 'What everyone else said'));
       crowdBox.appendChild(vsBox([['Average guess', money(avg)], ['Middle guess', money(med)], ['Players', String(all.length)]]));
       crowdBox.appendChild(strip(vals, [{ v: car.owner, label: 'Owner', cls: 'real' }, { v: avg, label: 'Crowd', cls: 'crowd' }, { v: p, label: 'You', cls: 'you' }], 'Every guess so far (' + crowdLine(vals.length) + ')'));
@@ -1092,6 +1193,7 @@ async function reveal(car, p, m, isDaily) {
     const row = el('div', 'row'); const b = el('button', 'btn gold', 'Put my car up'); b.type = 'button'; b.dataset.go = 'upload'; row.appendChild(b);
     call.appendChild(row);
   }
+  drawDay();
   prepareNext(car);
 }
 
@@ -1118,7 +1220,7 @@ async function prepareNext(after) {
   const q = await queue(after);
   if (q.next) { const im = new Image(); im.src = q.next.kind === 'crowd' ? q.next.thumb : q.next.images[0]; }
   $('nextBtn').innerHTML = q.next ? 'Ready for the next one <span aria-hidden="true">&rarr;</span>' : 'See all the cars <span aria-hidden="true">&rarr;</span>';
-  $('nextLeft').textContent = q.next ? q.left + ' to go' : 'All done. A new one tomorrow';
+  $('nextLeft').textContent = q.next ? q.left + ' to go' : 'All done. Next car in ' + leftText(untilTomorrow());
   $('nextBtn').onclick = () => (q.next ? play(q.next, false) : crowdScreen());
 }
 async function nextCar(after) {

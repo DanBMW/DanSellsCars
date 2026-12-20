@@ -450,6 +450,21 @@
   .regnote b{color:var(--ink)}
   .regnote.bad{color:#e0a36a}
   .in.est{border-color:#d6b46a}
+  .beatline{display:flex;gap:14px;align-items:center;margin:16px 0 2px;padding:14px 16px;border-radius:var(--r);background:rgba(214,180,106,.1);border:1px solid rgba(214,180,106,.38)}
+  .beatline>b{font-size:34px;line-height:1;color:var(--gold);font-weight:700;flex:0 0 auto}
+  .beatline span{font-size:14.5px;line-height:1.4;color:#ddd8cc}
+  .beatline.soft{background:rgba(255,255,255,.03);border-color:var(--line)}
+  .beatline.soft>b{font-size:26px}
+  .beatline em{display:block;font-style:normal;color:var(--mute);font-size:13px;margin-top:3px}
+  .totline .ttl{color:var(--ink);font-weight:700}
+  .daycard{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;background:var(--card)}
+  .daycard h3{margin:0 0 8px;font-size:16px}
+  .daycard .sq{white-space:pre-line;font-size:16px;line-height:1.45;letter-spacing:1px}
+  .daycard .dsum{color:var(--mute);font-size:13.5px;margin:8px 0 12px}
+  .streakline{margin:14px 0 0;color:var(--mute);font-size:14.5px}
+  .streakline b{color:var(--gold);font-weight:700}
+  .titleline{flex-basis:100%;margin:0;font-size:14px}
+  .titleline b{display:inline;font-size:14px;color:var(--gold)}
 </style>
 </head>
 <body>
@@ -488,6 +503,7 @@
           <button class="btn primary" type="button" id="playToday">Let's get started <span aria-hidden="true">&rarr;</span></button>
           <button class="btn" type="button" data-go="upload">Put my car up</button>
         </div>
+        <p class="streakline" id="streakLine" hidden></p>
         <div class="stats" id="myStats"></div>
         <div class="livecar" id="liveCar" hidden></div>
         <button class="btn-link" type="button" data-challenge>Can you beat my score? Challenge a mate &rarr;</button>
@@ -616,6 +632,7 @@
           <button class="btn" type="button" id="shareBtn">Share my result</button>
           <button class="btn" type="button" data-challenge>Can you beat me?</button>
         </div>
+        <div class="daycard" id="rDay" hidden></div>
         <div class="nextbar"><button class="btn primary block" type="button" id="nextBtn">Ready for the next one <span aria-hidden="true">&rarr;</span></button>
           <!-- Dan, 21 December: "once someone gets into the game it isn't easy to add their own car".
                The tab bar is hidden while working through the cars, so the way out sits here. -->
