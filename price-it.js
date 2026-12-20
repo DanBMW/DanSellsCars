@@ -191,9 +191,9 @@ function testCrowd() {
     { make: 'BMW', model: '320d M Sport Touring', year: 2019, mileage: 72000, fuel: 'Diesel', gearbox: 'Automatic', colour: 'Grey', owner: 15800, spec: 'One owner | Tow bar | Panoramic roof', from: '3' }
   ];
   /* sample photos: older forecourt cars, so no real member of the public is shown */
-  const pool = STOCK.filter((c) => c.images.length > 1).sort((a, b) => a.year - b.year || a.price - b.price);
+  const pool = STOCK.filter((c) => c.card).sort((a, b) => a.year - b.year || a.price - b.price);
   const out = picks.map((c, i) => {
-    const photo = (pool[i * 3] || pool[0] || {}).images || [''];
+    const src = pool[i * 3] || pool[0] || {}, photo = src.card ? [src.card] : (src.images || ['']);   /* same-site copy, so share pictures can be tested */
     return crowdFromCard('c-Ntest' + i + 'xxxxxxxxxxxxx'.slice(0, 13), Object.assign({}, c, { thumb: photo[0], ts: Date.now() - i * 36e5 }));
   });
   const mine = store.get('piTestCars', {});
@@ -315,7 +315,7 @@ function drawMark(x, cx, cy, size) {
 function loadImg(src) {
   return new Promise((res, rej) => { const i = new Image(); if (!/^data:|^blob:/.test(src)) i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
 }
-async function shareImage(car, fmt) {
+async function shareImage(car, fmt, n) {
   await fullPhotos(car);
   const img = await loadImg((car.images && car.images[0]) || car.thumb);
   try { await Promise.all(['400 90px Sentient', 'italic 400 90px Sentient', '500 40px Satoshi', '700 40px Satoshi'].map((f) => document.fonts.load(f))); } catch (e) {}
@@ -339,11 +339,13 @@ async function shareImage(car, fmt) {
   x.fillStyle = '#847f75'; x.font = '500 20px ' + sans; x.fillText('D A N   S E L L S', mx + 88, L.mark + 30);
   /* the question */
   x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#ece9e1';
+  /* with n, the results version: how many have guessed, never what they said, so friends still guess */
+  const h1 = n ? n.toLocaleString('en-GB') + (n === 1 ? ' person has' : ' people have') : 'Guess what my', h2 = n ? 'priced my car' : 'car is worth';
   if (story) {
-    x.font = '400 ' + L.hs + 'px ' + serif; x.fillText('Guess what my', W / 2, L.head1);
-    x.font = 'italic 400 ' + L.hs + 'px ' + serif; x.fillText('car is worth', W / 2, L.head2);
+    x.font = '400 ' + L.hs + 'px ' + serif; x.fillText(h1, W / 2, L.head1);
+    x.font = 'italic 400 ' + L.hs + 'px ' + serif; x.fillText(h2, W / 2, L.head2);
   } else {
-    x.font = '400 ' + L.hs + 'px ' + serif; const a = 'Guess what my ', b = 'car is worth';
+    x.font = '400 ' + L.hs + 'px ' + serif; const a = n ? n.toLocaleString('en-GB') + ' guesses. ' : 'Guess what my ', b = n ? 'Your go?' : 'car is worth';
     const aw = x.measureText(a).width; x.font = 'italic 400 ' + L.hs + 'px ' + serif; const bw = x.measureText(b).width;
     x.textAlign = 'left'; x.font = '400 ' + L.hs + 'px ' + serif; x.fillText(a, (W - aw - bw) / 2, L.head1);
     x.font = 'italic 400 ' + L.hs + 'px ' + serif; x.fillText(b, (W - aw - bw) / 2 + aw, L.head1); x.textAlign = 'center';
@@ -388,7 +390,7 @@ async function shareImage(car, fmt) {
     x.fillStyle = '#ece9e1'; x.fillText(t, px + widths[i] / 2, L.chips + 2); px += widths[i] + gap;
   });
   x.fillStyle = '#d6b46a'; x.font = '700 ' + (story ? 46 : 38) + 'px ' + sans;
-  x.fillText('You\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds. Go.', W / 2, L.secs);
+  x.fillText((n ? 'Think you know better? ' : 'You\u2019ve got ') + (car.mods ? 60 : 45) + ' seconds. Go.', W / 2, L.secs);
   /* the invite to everyone else, and where to go */
   x.fillStyle = '#b9b5ab'; x.font = '500 ' + (story ? 38 : 32) + 'px ' + sans;
   x.fillText('Post your car and see what people value it at \ud83d\udc40', W / 2, L.foot);
@@ -455,12 +457,13 @@ function openShareSheet(o) {
   sheet.appendChild(card); document.body.appendChild(sheet); pick('story'); make();
   return { remake: make };
 }
-function shareCar(car) {
-  ga('pi_share_mine');
+function shareCar(car, n) {
+  ga(n ? 'pi_share_results' : 'pi_share_mine');
   openShareSheet({
-    title: 'Share your car', ev: 'pi_share_mine', fname: 'my-car-whats-the-price',
-    text: carShareText(car), url: 'https://dan-sells.co.uk/price-it.html?car=' + car.key + '&utm_source=share&utm_medium=owner',
-    make: (f) => shareImage(car, f)
+    title: n ? n.toLocaleString('en-GB') + (n === 1 ? ' person has' : ' people have') + ' priced your car. Get more guesses' : 'Share your car', ev: n ? 'pi_share_results' : 'pi_share_mine', fname: 'my-car-whats-the-price',
+    text: n ? n + ' people have guessed what my ' + car.year + ' ' + car.title + ' is worth. Think you know better? \ud83d\udc40' : carShareText(car),
+    url: 'https://dan-sells.co.uk/price-it.html?car=' + car.key + '&utm_source=share&utm_medium=' + (n ? 'results' : 'owner'),
+    make: (f) => shareImage(car, f, n)
   });
 }
 
@@ -1238,6 +1241,8 @@ $('upForm').addEventListener('submit', async (e) => {
     toast('Test version: your car is live on this phone only, nothing was sent.', 4500);
     SENT_ID = key; resetLiveForm(); show('sent'); return;
   }
+  const email = $('uEmail').value.trim();
+  if (email && (!/^[^@ ]+@[^@ ]+\.[^@ ]+$/.test(email) || email.length > 100)) { err.textContent = 'That email address doesn\u2019t look right. Fix it or leave it empty.'; btn.disabled = false; btn.textContent = 'Send it for approval'; return; }
   try {
     if (!(await fb())) throw new Error('offline');
     const id = push(ref(db, 'pi/pending')).key;
@@ -1258,6 +1263,9 @@ $('upForm').addEventListener('submit', async (e) => {
     upd['mine/' + uid + '/' + id] = { st: 'pending', ts: serverTimestamp(), title: (year + ' ' + make + ' ' + model).slice(0, 100) };
     if (offer) upd['leads/' + id] = { uid, ts: serverTimestamp(), name: name.slice(0, 60), phone };
     await update(ref(db, 'pi'), upd);
+    /* the "it's live" and next-day results emails (pi/notify, only Dan can read it) */
+    let told = false;
+    if (email) { try { await set(ref(db, 'pi/notify/' + id), { email, uid, ts: serverTimestamp() }); told = true; } catch (e) { console.warn('Price It: email not saved', e); } }
     const mine = store.get('piMine', {}); mine[id] = { thumb: PHOTOS[0].thumb, title: year + ' ' + make + ' ' + model }; store.set('piMine', mine);
     if (offer) {
       /* one email for a real lead, so Dan hears about it the same day */
@@ -1269,7 +1277,8 @@ $('upForm').addEventListener('submit', async (e) => {
     ga('pi_upload_sent', { photos: PHOTOS.length, offer, modded: !!mods });
     PHOTOS = []; $('upForm').reset(); $('offerFields').hidden = true; $('modFields').hidden = true;
     $('specChips').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    SENT_ID = id; resetLiveForm(); show('sent');
+    SENT_ID = id; resetLiveForm(); if (told) { $('liveForm').hidden = true; } show('sent');
+    if (told) toast('Done. I\u2019ll email you when it\u2019s live, then your results.', 4500);
   } catch (ex) {
     const msg = String((ex && (ex.code || ex.message)) || ex);
     err.textContent = /permission/i.test(msg) ? 'Lots of cars are coming in right now, or you\u2019ve just sent one. Give it a few minutes and try again.' : 'That didn\u2019t send. Check your signal and try again.';
@@ -1415,6 +1424,12 @@ async function route() {
     let car = null;
     if (key[0] === 'h') { await loadStock(); car = STOCK_BY[key] || null; }
     else car = await crowdCar(key);
+    if (car && q.get('share') === 'results' && car.kind === 'crowd') {
+      /* from the next-day results email: the owner's share sheet, ready to go */
+      const n = Math.min(99999, Math.max(0, parseInt(q.get('n'), 10) || 0));
+      history.replaceState({}, '', 'price-it.html?car=' + key);
+      await intro(car); shareCar(car, n || undefined); return;
+    }
     if (car) {
       const played = store.get('piPlays', {})[key];
       if (played) return reveal(car, played.p, played.m, false);

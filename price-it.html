@@ -658,8 +658,10 @@
   <!-- UPLOAD -->
   <section class="screen" id="s-upload" hidden>
     <span class="eyebrow">Test the waters</span>
-    <h1 style="font-size:clamp(30px,5vw,46px)">Put your car up. <em>See what people would pay.</em></h1>
-    <p class="lede">Any car is welcome, modified ones especially. Set what you think it's worth (be realistic!) and let the public guess. Have some fun with it.</p>
+    <!-- Dan's words, 20 December. dan-sells.co.uk/mycar comes straight here. -->
+    <h1 style="font-size:clamp(30px,5vw,46px)">Want to test the waters? <em>Let the public tell you what they'd pay for your car.</em></h1>
+    <p class="lede">It could be fun. Be prepared, you may be sad, or you may even get a chance to sell it&hellip; <span aria-hidden="true">&#128517;</span> Obviously there's no obligation to sell, but upload a photo now, blur the plates and let the fun begin!</p>
+    <p class="lede">The day after it goes live, I'll email you the results: how many people guessed and what the crowd reckons it's worth.</p>
     <div class="note" style="margin:14px 0 18px"><b>Your number plate is blurred automatically.</b> You'll see it on each photo before anything is sent, and you can add a blur anywhere else too. I check every car myself before it goes live.</div>
     <form id="upForm" class="form" novalidate>
       <div class="full">
@@ -687,6 +689,7 @@
         <div class="chips" id="specChips"></div>
         <input class="in" id="uSpec" maxlength="160" placeholder="Anything else worth shouting about? Full service history, new tyres..." style="margin-top:10px">
       </div>
+      <label class="f full"><span>Your email <em>(optional: I'll tell you when it's live, then send your results the day after. Used for nothing else)</em></span><input class="in" id="uEmail" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="you@example.com"></label>
       <div class="full lead">
         <label class="check"><input type="checkbox" id="uOffer"> <span><b>Want a real offer too?</b> I'll give you a genuine part exchange price, no obligation.</span></label>
         <div class="form" id="offerFields" hidden style="margin-top:12px">
@@ -711,7 +714,7 @@
     <form class="notify livenote" id="liveForm" novalidate>
       <div>
         <h2>Want to be notified when your car is live?</h2>
-        <p>Enter your email address here. One email when it's approved, with the link to share. That's all it's used for.</p>
+        <p>Enter your email address here. One email when it's approved, and one the day after with your results: how many people guessed and what they reckon it's worth. That's all it's used for.</p>
       </div>
       <div class="nf">
         <input type="email" id="liveEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" aria-label="Your email address">

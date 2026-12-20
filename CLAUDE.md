@@ -3081,6 +3081,8 @@ Dan approves each one on `price-it-admin.html` (staff sign in). Files: `price-it
   The share picture is drawn on the phone from price-it-cards/<id>.jpg: same-site copies of the
   last two weeks' cars' photos, made and pruned by price-it-archive.py (Hedin's photo site
   blocks other sites drawing its pictures). beat/beat-og.jpg is the link preview.
+- Owners can leave an email (upload form, or the box on the Sent screen) at pi/notify/<pending id> {email, uid, ts}; only Dan reads it. The mail job sends "your car is live" (then sets `live`), and the results email a day later (waits for 3 guesses, up to 3 days), then deletes the record. The results link `?car=<key>&share=results&n=<guesses>` opens the owner's share sheet with the "N people have priced my car" picture (never the price). dan-sells.co.uk/mycar opens the upload screen (Dan's "Test the waters" wording).
+- The mail workflow also runs on every push to main, because GitHub fires its schedule hours late.
 - The hourly mail job also emails Dan (GMAIL_USER) once per car waiting for approval
   (pi/mail/told), pointing at price-it-admin.html.
 - Database calls time out after 8 to 10 seconds (within() in price-it.js) so a busy or full

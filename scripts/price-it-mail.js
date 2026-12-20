@@ -56,6 +56,56 @@ function mail(id, subject, lines, cta, href) {
   return { subject, text, html, headers: { 'List-Unsubscribe': '<' + unsub + '>' } };
 }
 
+/* The next-day results, laid out like the game's answer screen: the crowd's figure big, the
+   spread, and what the owner said if they gave a figure. Dan's voice. */
+const gbp = (v) => '\u00a3' + Math.round(v).toLocaleString('en-GB');
+function resultsMail(m, card, guesses, carKey) {
+  const title = m.title || [card.year, card.make, card.model].filter(Boolean).join(' ') || 'car';
+  const n = guesses.length, ps = guesses.map((v) => v.p).sort((a, b) => a - b);
+  const avg = n ? ps.reduce((a, b) => a + b, 0) / n : 0;
+  const ms = guesses.map((v) => v.m).filter((v) => v > 0), mavg = ms.length ? ms.reduce((a, b) => a + b, 0) / ms.length : 0;
+  const share = SITE + '?car=' + carKey + '&share=results&n=' + n + '&utm_source=email&utm_medium=results';
+  const see = SITE + '?car=' + carKey + '&utm_source=email&utm_medium=results';
+  const lines = [];
+  let head, verdict = '';
+  if (!n) {
+    head = 'Nobody\u2019s had a guess yet';
+    lines.push('Your ' + title + ' has been live for a few days, but nobody\u2019s priced it yet. It\u2019s early days for the game, so give it a push: share it and your mates will be the first to guess.');
+  } else {
+    head = 'The crowd says ' + gbp(avg);
+    lines.push(n + (n === 1 ? ' person has' : ' people have') + ' guessed what your ' + title + ' is worth.');
+    if (n > 1) lines.push('Guesses ran from ' + gbp(ps[0]) + ' to ' + gbp(ps[n - 1]) + '.');
+    const own = +card.owner || 0;
+    if (own) {
+      const d = (avg - own) / own, pct = Math.round(Math.abs(d) * 100);
+      lines.push('You said ' + gbp(own) + '.');
+      verdict = pct <= 5 ? 'Bang on. You know your car.' : d > 0 ? 'The crowd rates it ' + pct + '% higher than you do. Nice surprise!' : 'The crowd has it ' + pct + '% under your figure. I did warn you you might be sad \ud83d\ude05';
+    }
+    if (+card.mods && mavg) lines.push('They reckon you\u2019ve spent ' + gbp(mavg) + ' on mods. You said ' + gbp(card.mods) + '.');
+  }
+  const offer = 'Fancy a real offer? Just reply to this email. No obligation, honestly.';
+  const foot = 'You asked for this when you put your car up on dan-sells.co.uk. This is the last email about it, and your address has now been deleted.';
+  const text = ['Hi,', head + '.', ...lines, verdict, '', 'Share your results and get more guesses (it makes a picture for your Instagram story, without giving the price away): ' + share, '', 'See your car: ' + see, '', offer, '', 'Dan', '', foot].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+  const P = (t, st) => '<p style="margin:0 0 12px;' + (st || '') + '">' + esc(t) + '</p>';
+  const html = '<div style="background:#0a0c0f;padding:24px 12px;font-family:-apple-system,Segoe UI,Arial,sans-serif">' +
+    '<div style="max-width:520px;margin:auto;background:#12161b;border:1px solid #262b32;color:#ece9e1">' +
+    '<div style="padding:18px 22px;border-bottom:1px solid #262b32"><span style="font-family:Georgia,serif;font-size:20px">What\u2019s The Price?</span><br><span style="color:#847f75;font-size:11px;letter-spacing:.25em">DAN SELLS</span></div>' +
+    '<div style="padding:22px">' +
+    '<p style="margin:0 0 6px;color:#5b8ac9;font-size:12px;letter-spacing:.2em;text-transform:uppercase">Your results</p>' +
+    '<p style="margin:0 0 14px;font-family:Georgia,serif;font-size:15px;color:#b9b5ab">' + esc(title) + '</p>' +
+    (n ? '<p style="margin:0 0 4px;color:#d6b46a;font-size:12px;letter-spacing:.2em;text-transform:uppercase">The crowd says</p><p style="margin:0 0 16px;font-family:Georgia,serif;font-size:46px;line-height:1">' + esc(gbp(avg)) + '</p>'
+       : '<p style="margin:0 0 16px;font-family:Georgia,serif;font-size:30px;line-height:1.15">' + esc(head) + '</p>') +
+    lines.map((l) => P(l, 'color:#b9b5ab;font-size:15px;line-height:1.5')).join('') +
+    (verdict ? '<p style="margin:4px 0 18px;padding:12px 14px;border-left:3px solid #d6b46a;background:#0e1115;font-family:Georgia,serif;font-style:italic;font-size:17px">' + esc(verdict) + '</p>' : '') +
+    '<a href="' + esc(share) + '" style="display:block;text-align:center;background:#1559cf;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;padding:16px;margin:8px 0 8px">Share it, get more guesses</a>' +
+    '<p style="margin:0 0 18px;color:#847f75;font-size:12px;text-align:center">Makes a picture for your Instagram story. It shows how many have guessed, never the price, so your mates still have a go.</p>' +
+    '<a href="' + esc(see) + '" style="display:block;text-align:center;border:1px solid #3a4049;color:#ece9e1;text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px;margin:0 0 20px">See your car</a>' +
+    P(offer, 'color:#b9b5ab;font-size:14px') + P('Dan', 'font-family:Georgia,serif;font-size:16px') +
+    '<p style="color:#847f75;font-size:11px;margin:18px 0 0;line-height:1.5">' + esc(foot) + '</p>' +
+    '</div></div></div>';
+  return { subject: (n ? 'The crowd has priced your ' : 'Your results: ') + title, text, html };
+}
+
 async function main() {
   const admin = require('firebase-admin');
   admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SA)), databaseURL: 'https://forecourt-1b6bc-default-rtdb.europe-west1.firebasedatabase.app' });
@@ -138,25 +188,39 @@ async function main() {
     if (!DRY) { const upd = {}; Object.keys(done).filter((k) => !pend[k]).forEach((k) => { upd[k] = null; }); if (Object.keys(upd).length) await db.ref('pi/mail/told').update(upd); }
   } catch (e) { console.log('approval alert skipped:', e.message); }
 
-  /* 5: "your car is live" (Dan, 20 December). One email per car, then the address is deleted.
-     A car turned down or taken down: the address is deleted, nothing is sent. */
-  let live = 0;
+  /* 5: "your car is live" (Dan, 20 December), then the results the day after ("an email a day
+     after they upload telling them the results, in a similar style to how it looks on the game,
+     with an anonymous style share for Instagram"). Two emails per car at most, then the address
+     is deleted. Turned down or taken down: deleted, nothing sent. The results wait for three
+     guesses, up to three days after going live. */
+  let live = 0, results = 0;
   try {
     const nots = (await db.ref('pi/notify').once('value')).val() || {};
     for (const id of Object.keys(nots)) {
       const n = nots[id] || {};
       const m = n.uid ? (await db.ref('pi/mine/' + n.uid + '/' + id).once('value')).val() : null;
       const st = m && m.st;
-      if (st === 'live' && m.car && n.email) {
+      if (st === 'live' && m.car && n.email && !n.live) {
         try {
           const link = SITE + '?car=' + m.car + '&utm_source=email&utm_medium=live';
           const what = m.title ? 'Your ' + m.title : 'Your car';
-          const lines = ['Hi,', what + ' is live on What\u2019s The Price? People can now guess what it\u2019s worth.', 'Share it on your socials and see what your mates would pay. Open the link on your phone and tap Share my car under My cars: you\u2019ll get a picture made for your story.'];
-          const text = [...lines, '', 'See your car: ' + link, '', 'You asked to be told when your car went live. This is the only email you\u2019ll get about it, and your address has now been deleted.'].join('\n');
+          const lines = ['Hi,', what + ' is live on What\u2019s The Price? People can now guess what it\u2019s worth.', 'Share it on your socials and see what your mates would pay. Open the link on your phone and tap Share my car under My cars: you\u2019ll get a picture made for your story.', 'Tomorrow I\u2019ll send your results: how many people guessed and what the crowd reckons it\u2019s worth.'];
+          const text = [...lines, '', 'See your car: ' + link, '', 'You asked for this when you put your car up. One more email with your results, then your address is deleted.'].join('\n');
           if (DRY) console.log('[dry] live email for', id);
-          else await tx.sendMail({ from, to: n.email, subject: what + ' is live on What\u2019s The Price?', text });
+          else { await tx.sendMail({ from, to: n.email, subject: what + ' is live on What\u2019s The Price?', text }); await db.ref('pi/notify/' + id + '/live').set(NOW); }
           live++;
-        } catch (e) { console.log('live email failed:', e.message); continue; }
+        } catch (e) { console.log('live email failed:', e.message); }
+      } else if (st === 'live' && m.car && n.email && n.live && NOW - n.live >= DAY) {
+        const g = (await db.ref('pi/g/' + m.car).once('value')).val() || {};
+        const guesses = Object.values(g).filter((v) => v && v.p > 0);
+        if (guesses.length < 3 && NOW - n.live < 3 * DAY) continue;
+        const card = (await db.ref('pi/cards/' + m.car).once('value')).val() || {};
+        try {
+          const r = resultsMail(m, card, guesses, m.car);
+          if (DRY) console.log('[dry] results email for', id, r.subject);
+          else await tx.sendMail({ from, to: n.email, replyTo: 'daniel.cane@hedinautomotive.co.uk', subject: r.subject, text: r.text, html: r.html });
+          results++;
+        } catch (e) { console.log('results email failed:', e.message); continue; }
         if (!DRY) await db.ref('pi/notify/' + id).remove();
       } else if (!m || st === 'rejected' || st === 'removed' || NOW - (n.ts || 0) > 30 * DAY) {
         if (!DRY) await db.ref('pi/notify/' + id).remove();
@@ -168,7 +232,7 @@ async function main() {
   const marks = (await db.ref('pi/mail').once('value')).val() || {};
   for (const w of Object.keys(marks)) if (/^\d{4}-W\d\d$/.test(w) && w < isoWeek(london(NOW - 35 * DAY).date) && !DRY) await db.ref('pi/mail/' + w).remove();
 
-  console.log(`Price It mail: ${live} car-is-live emails, ${told} approval alerts to Dan, ${confirms} confirm emails, ${updates} weekly updates, ${purged} unconfirmed deleted, ${ids.filter((i) => subs[i] && subs[i].ok).length} confirmed on the list`);
+  console.log(`Price It mail: ${live} car-is-live emails, ${results} results emails, ${told} approval alerts to Dan, ${confirms} confirm emails, ${updates} weekly updates, ${purged} unconfirmed deleted, ${ids.filter((i) => subs[i] && subs[i].ok).length} confirmed on the list`);
   await admin.app().delete();
 }
 
