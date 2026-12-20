@@ -441,6 +441,15 @@
   .mycar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
   .mycar p{margin:0;font-size:14px;color:var(--mute)}
   .mycar .btn{width:auto;flex:none;min-height:42px;padding:10px 14px}
+  .regrow{display:flex;gap:10px}
+  .regrow .in.reg{flex:1 1 auto;min-width:0;text-transform:uppercase;letter-spacing:3px;font-weight:800;font-size:20px;text-align:center}
+  .regrow .in.reg::placeholder{letter-spacing:3px;font-weight:700}
+  .regrow .btn{flex:0 0 auto;width:auto;padding:13px 18px}
+  .regnote{margin:8px 2px 0;font-size:13.5px;line-height:1.45;color:#b9b5ab}
+  .regnote:empty{display:none}
+  .regnote b{color:var(--ink)}
+  .regnote.bad{color:#e0a36a}
+  .in.est{border-color:#d6b46a}
 </style>
 </head>
 <body>
@@ -668,6 +677,11 @@
         <label class="f"><span>Photos <em>(1 to 4: front three quarter first works best, then side, back, inside)</em></span></label>
         <div class="photos" id="phGrid"></div>
         <input type="file" id="phInput" accept="image/*" multiple hidden>
+      </div>
+      <div class="full regfind">
+        <label class="f" for="uReg"><span>Your reg <em>(optional: fills in the details and estimates the mileage from its MOT history. Never shown publicly)</em></span></label>
+        <div class="regrow"><input class="in reg" id="uReg" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AB12 CDE" aria-label="Registration"><button class="btn" type="button" id="regBtn">Find my car</button></div>
+        <p class="regnote" id="regNote" aria-live="polite"></p>
       </div>
       <label class="f"><span>Make</span><input class="in" id="uMake" list="makes" maxlength="40" placeholder="e.g. BMW" required></label>
       <label class="f"><span>Model</span><input class="in" id="uModel" maxlength="60" placeholder="e.g. 320d M Sport Touring" required></label>

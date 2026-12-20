@@ -40,7 +40,7 @@ the HTML/CSS/JS directly and push.
   Editing `worker.js` in this repo does **not** deploy it — it must be
   re-deployed to Cloudflare manually. Pages that call the worker include
   `tradevalue.html`, `step5.html`, `sq1.html`, `sq3.html`, `ap1.html`,
-  `ev-step4.html`, `ev.html`, `vip4.html`.
+  `ev-step4.html`, `ev.html`, `vip4.html`, `price-it.js` (the game's "Find my car": reg fills make/model/year/fuel and estimates mileage from the last MOT reading plus the car's own yearly rate; the reg is never written to Firebase, only into the Formspree offer email).
 
 ## Site structure: the funnels
 

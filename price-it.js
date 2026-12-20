@@ -1207,6 +1207,89 @@ $('uOffer').onchange = () => { $('offerFields').hidden = !$('uOffer').checked; }
 $('uModded').onchange = () => { $('modFields').hidden = !$('uModded').checked; };
 [$('uOwner'), $('uMods'), $('uMiles')].forEach(moneyInput);
 
+/* ---------------- "Find my car": reg -> details + estimated mileage ----------------
+   Uses Dan's existing lookup worker (DVLA + DVSA MOT history). The reg is only sent
+   there; it is never saved to the database or shown on the car. */
+const LOOKUP = 'https://vehicleproxy.danielcane1992.workers.dev/?target=vehicle-lookup&reg=';
+const KEEP_UP = new Set(['BMW', 'AMG', 'GTI', 'GTD', 'TDI', 'TSI', 'TFSI', 'RS', 'ST', 'GT', 'SE', 'SRI', 'AWD', '4WD', 'HSE', 'SVR', 'JCW', 'DS', 'MG', 'BYD', 'GR', 'TT', 'R', 'S', 'M', 'GS', 'VXR', 'ZS', 'EV', 'PHEV', 'MHEV', 'MHT', 'CDI', 'TDCI', 'HDI', 'DCI']);
+const LOWER_PRE = { XDRIVE: 'xDrive', SDRIVE: 'sDrive', EDRIVE: 'eDrive', IX: 'iX', I3: 'i3', I4: 'i4', I5: 'i5', I7: 'i7', I8: 'i8', IX1: 'iX1', IX2: 'iX2', IX3: 'iX3' };
+function tidyWord(w) {
+  if (LOWER_PRE[w]) return LOWER_PRE[w];
+  if (KEEP_UP.has(w)) return w;
+  const dr = w.match(/^([XSE])DRIVE(\d+)([A-Z]?)$/); if (dr) return dr[1].toLowerCase() + 'Drive' + dr[2] + dr[3].toLowerCase();   /* XDRIVE30D -> xDrive30d */
+  if (/^[A-Z]?\d{2,3}[A-Z]{1,2}$/.test(w)) return w.replace(/([A-Z]{1,2})$/, (m) => m.toLowerCase());   /* 320D -> 320d, M340I -> M340i */
+  if (/\d/.test(w) || w.length <= 2 || !/[AEIOU]/.test(w)) return w;                                  /* X5, A4, 4M, GLC */                                                      /* X5, A4, 4M */
+  return w.charAt(0) + w.slice(1).toLowerCase();
+}
+function tidy(str) { return String(str || '').trim().split(/\s+/).map((w) => w.split('-').map(tidyWord).join('-')).join(' '); }
+function tidyMake(m) {
+  const opt = Array.from(document.querySelectorAll('#makes option')).map((o) => o.value).find((v) => v.toUpperCase() === String(m).toUpperCase());
+  return opt || tidy(m);
+}
+function fuelOf(f) {
+  f = String(f || '').toUpperCase();
+  if (/ELECTRIC(ITY)?$/.test(f) && !/HYBRID|PETROL|DIESEL/.test(f)) return 'Electric';
+  if (/HYBRID|PETROL\/ELEC|DIESEL\/ELEC|ELECTRIC (PETROL|DIESEL)/.test(f)) return 'Hybrid';
+  if (/DIESEL/.test(f)) return 'Diesel';
+  if (/PETROL/.test(f)) return 'Petrol';
+  return '';
+}
+/* Latest MOT reading plus the car's own yearly rate since (from its older MOTs,
+   or from new if it has only had one). Nearest 100. */
+function estimateMiles(d) {
+  const tests = (d.motHistory || []).filter((t) => t.odo > 0 && t.date)
+    .map((t) => ({ at: Date.parse(t.date), mi: t.odoUnit === 'KM' ? Math.round(t.odo / 1.609) : t.odo }))
+    .sort((a, b) => b.at - a.at);
+  if (!tests.length) return null;
+  const last = tests[0], YR = 365.25 * 864e5;
+  let rate = null;
+  const first = tests[tests.length - 1];
+  if (first !== last && last.at - first.at > YR / 2 && last.mi >= first.mi) rate = (last.mi - first.mi) / ((last.at - first.at) / YR);
+  else if (d.year) { const age = (last.at - Date.parse(d.year + '-07-01')) / YR; if (age > 0.5) rate = last.mi / age; }
+  if (rate == null || rate < 0 || rate > 40000) rate = 7000;
+  const since = Math.max(0, (Date.now() - last.at) / YR);
+  return { last: last.mi, lastAt: last.at, rate: Math.round(rate / 100) * 100, now: Math.round((last.mi + rate * since) / 100) * 100 };
+}
+let regBusy = false;
+async function findMyCar() {
+  const note = $('regNote'), reg = $('uReg').value.replace(/\s/g, '').toUpperCase();
+  note.className = 'regnote';
+  if (!/^[A-Z0-9]{2,8}$/.test(reg)) { note.classList.add('bad'); note.textContent = 'Pop your full reg in first, e.g. AB12 CDE.'; return; }
+  if (regBusy) return;
+  regBusy = true; $('regBtn').disabled = true; note.textContent = 'Looking it up\u2026';
+  try {
+    const r = await within(fetch(LOOKUP + encodeURIComponent(reg)).then((x) => x.json()), 12000);
+    if (!r || r.error || !(r.make || r.model)) {
+      note.classList.add('bad');
+      note.textContent = r && /many/i.test(r.error || '') ? 'Too many lookups just now. Try again in a minute, or fill it in below.' : 'Couldn\u2019t find that one. Check the reg, or just fill it in below.';
+      ga('pi_reg_lookup', { found: false }); return;
+    }
+    let model = String(r.model || '').trim().toUpperCase(), auto = false;
+    if (/\s(AUTO|A)$/.test(model)) { auto = true; model = model.replace(/\s(AUTO|A)$/, ''); }
+    if (r.make) $('uMake').value = tidyMake(r.make);
+    if (model) $('uModel').value = tidy(model).slice(0, 60);
+    if (r.year) $('uYear').value = r.year;
+    const fuel = fuelOf(r.fuelType); if (fuel) $('uFuel').value = fuel;
+    if (auto) $('uGear').value = 'Automatic';
+    if (r.colour && !$('uColour').value.trim()) $('uColour').value = tidy(r.colour);
+    const est = estimateMiles(r), month = (t) => new Date(t).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+    let msg = '<b>Found it.</b> Give the details a check, and add the exact model if you know it.';
+    if (est) {
+      $('uMiles').value = est.now.toLocaleString('en-GB'); $('uMiles').classList.add('est');
+      msg += ' Mileage <b>estimated at ' + est.now.toLocaleString('en-GB') + '</b>: it had done ' + est.last.toLocaleString('en-GB') + ' at its MOT in ' + month(est.lastAt) + ', and it averages about ' + est.rate.toLocaleString('en-GB') + ' a year. Change it if you know better.';
+    } else {
+      msg += ' It hasn\u2019t had an MOT yet, so pop the mileage in yourself.';
+    }
+    note.innerHTML = msg;
+    ga('pi_reg_lookup', { found: true, mileage: !!est });
+  } catch (e) {
+    note.classList.add('bad'); note.textContent = 'The lookup isn\u2019t answering right now. Just fill it in below.';
+  } finally { regBusy = false; $('regBtn').disabled = false; }
+}
+$('regBtn').onclick = findMyCar;
+$('uReg').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); findMyCar(); } });
+$('uMiles').addEventListener('input', () => $('uMiles').classList.remove('est'));
+
 $('upForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = $('upErr'); err.textContent = '';
@@ -1235,7 +1318,7 @@ $('upForm').addEventListener('submit', async (e) => {
     cars[key] = { make, model, year, mileage, fuel: $('uFuel').value, gearbox: $('uGear').value, colour: $('uColour').value.trim(), owner: owner || 0, mods: mods || 0, modlist: modlist || '', spec, thumb: PHOTOS[0].thumb, ts: Date.now() };
     store.set('piTestCars', cars);
     const mine = store.get('piMine', {}); mine[key] = { thumb: PHOTOS[0].thumb, title: year + ' ' + make + ' ' + model, test: true }; store.set('piMine', mine);
-    PHOTOS = []; $('upForm').reset(); $('offerFields').hidden = true; $('modFields').hidden = true;
+    PHOTOS = []; $('upForm').reset(); $('regNote').textContent = ''; $('uMiles').classList.remove('est'); $('offerFields').hidden = true; $('modFields').hidden = true;
     $('specChips').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     btn.disabled = false; btn.textContent = 'Send it for approval';
     toast('Test version: your car is live on this phone only, nothing was sent.', 4500);
@@ -1271,11 +1354,11 @@ $('upForm').addEventListener('submit', async (e) => {
       /* one email for a real lead, so Dan hears about it the same day */
       fetch(FORMSPREE, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({
         form: 'price-it-offer', _subject: 'What\u2019s The Price: real offer wanted, ' + year + ' ' + make + ' ' + model, _replyto: 'daniel.cane@hedinautomotive.co.uk',
-        name, phone, car: year + ' ' + make + ' ' + model, mileage, owner_value: owner || '', mods_spent: mods || '', lead_ref: id, page_url: location.href
+        name, phone, car: year + ' ' + make + ' ' + model, mileage, owner_value: owner || '', mods_spent: mods || '', reg: $('uReg').value.replace(/\s/g, '').toUpperCase().slice(0, 8), lead_ref: id, page_url: location.href
       }) }).catch(() => {});
     }
     ga('pi_upload_sent', { photos: PHOTOS.length, offer, modded: !!mods });
-    PHOTOS = []; $('upForm').reset(); $('offerFields').hidden = true; $('modFields').hidden = true;
+    PHOTOS = []; $('upForm').reset(); $('regNote').textContent = ''; $('uMiles').classList.remove('est'); $('offerFields').hidden = true; $('modFields').hidden = true;
     $('specChips').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     SENT_ID = id; resetLiveForm(); if (told) { $('liveForm').hidden = true; } show('sent');
     if (told) toast('Done. I\u2019ll email you when it\u2019s live, then your results.', 4500);
