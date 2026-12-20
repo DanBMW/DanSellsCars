@@ -431,6 +431,16 @@
   /* My cars on a phone: photo on top, figures below, nothing off the edge */
   .mcard > *{min-width:0}
   @media (max-width:640px){ .mcard{grid-template-columns:1fr} .mcard img{width:100%;max-height:220px} .mcard .vs{grid-template-columns:repeat(3,minmax(0,1fr))} }
+
+  /* the way out of a run of cars: Home and Add my car either side of the count */
+  .nextrow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin-top:8px}
+  .nextrow small{margin:0 !important}
+  .nb{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);color:var(--ink);font:500 12px var(--font);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;min-height:38px;cursor:pointer;border-radius:2px}
+  .nb:hover{border-color:var(--blue2)}
+  .nb[data-go="upload"]{border-color:rgba(214,180,106,.55);color:#d6b46a}
+  .mycar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .mycar p{margin:0;font-size:14px;color:var(--mute)}
+  .mycar .btn{width:auto;flex:none;min-height:42px;padding:10px 14px}
 </style>
 </head>
 <body>
@@ -597,7 +607,14 @@
           <button class="btn" type="button" id="shareBtn">Share my result</button>
           <button class="btn" type="button" data-challenge>Can you beat me?</button>
         </div>
-        <div class="nextbar"><button class="btn primary block" type="button" id="nextBtn">Ready for the next one <span aria-hidden="true">&rarr;</span></button><small id="nextLeft"></small></div>
+        <div class="nextbar"><button class="btn primary block" type="button" id="nextBtn">Ready for the next one <span aria-hidden="true">&rarr;</span></button>
+          <!-- Dan, 21 December: "once someone gets into the game it isn't easy to add their own car".
+               The tab bar is hidden while working through the cars, so the way out sits here. -->
+          <div class="nextrow">
+            <button class="nb" type="button" data-go="home"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V10l6-5 6 5v10"/></svg>Home</button>
+            <small id="nextLeft"></small>
+            <button class="nb" type="button" data-go="upload"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add my car</button>
+          </div></div>
         <div class="callout" id="rCallout"></div>
       </div>
     </div>

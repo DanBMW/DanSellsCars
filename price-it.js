@@ -1051,6 +1051,10 @@ async function reveal(car, p, m, isDaily) {
     row.appendChild(wa);
     if (car.url && !car.sold) { const v = el('a', 'btn', 'See the full advert'); v.href = car.url; v.target = '_blank'; v.rel = 'noopener'; row.appendChild(v); }
     call.appendChild(t); call.appendChild(ptxt); call.appendChild(row);
+    /* and every forecourt answer offers to put their own car up */
+    const mc = el('div', 'mycar'); mc.appendChild(el('p', null, 'Got a car of your own? See what people would pay for it.'));
+    const mb = el('button', 'btn gold', 'Add my car'); mb.type = 'button'; mb.dataset.go = 'upload'; mc.appendChild(mb);
+    call.appendChild(mc);
   } else {
     const all = await crowdGuesses(car);
     crowdBox.innerHTML = '';
@@ -1104,14 +1108,14 @@ async function prepareNext(after) {
     const next = BEAT.cars.find((c) => carPoints(c) == null), left = BEAT.cars.filter((c) => carPoints(c) == null).length;
     if (next) { const im = new Image(); im.src = next.images[0]; }
     $('nextBtn').innerHTML = (next ? 'Next challenge car' : 'See who won') + ' <span aria-hidden="true">&rarr;</span>';
-    $('nextLeft').textContent = next ? left + (left === 1 ? ' car' : ' cars') + ' left in the challenge' : 'That\u2019s all ' + BEAT.cars.length;
+    $('nextLeft').textContent = next ? left + ' to go' : 'That\u2019s all ' + BEAT.cars.length;
     $('nextBtn').onclick = () => beatNext();
     return;
   }
   const q = await queue(after);
   if (q.next) { const im = new Image(); im.src = q.next.kind === 'crowd' ? q.next.thumb : q.next.images[0]; }
   $('nextBtn').innerHTML = q.next ? 'Ready for the next one <span aria-hidden="true">&rarr;</span>' : 'See all the cars <span aria-hidden="true">&rarr;</span>';
-  $('nextLeft').textContent = q.next ? q.left + (q.left === 1 ? ' car' : ' cars') + ' left to price' : 'That\u2019s the lot. New ones every Monday';
+  $('nextLeft').textContent = q.next ? q.left + ' to go' : 'All done. A new one tomorrow';
   $('nextBtn').onclick = () => (q.next ? play(q.next, false) : crowdScreen());
 }
 async function nextCar(after) {
