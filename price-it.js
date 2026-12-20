@@ -1266,10 +1266,10 @@ const SPOTS = [
 const SPOT_SECS = 90;
 let SPOT = null;
 function spotNext() { const done = store.get('piSpot', {}); return SPOTS.find((x) => done[x.id] == null) || null; }
-/* offered on the reveal once you've priced a few cars today, until you play or skip it */
+/* offered on the reveal once you have priced 6 cars today (Dan, 21 December: "after 6 cars"), until you play or skip it */
 function spotOffer() {
   const box = $('rSpot'), nx = spotNext(), d = myDay();
-  if (!nx || BEAT || d.cars.length < 3 || store.get('piSpotSkip', '') === ukDate()) { box.hidden = true; return; }
+  if (!nx || BEAT || d.cars.length < 6 || store.get('piSpotSkip', '') === ukDate()) { box.hidden = true; return; }
   box.innerHTML = '';
   const t = el('div'); t.appendChild(el('b', null, '\ud83d\udd0d Fancy a breather?'));
   t.appendChild(el('span', null, 'Spot 5 differences on ' + nx.title + '. Up to 450 points. Totally optional.'));
