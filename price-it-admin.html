@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>What's It Worth? admin | Dan Sells</title>
+<title>What's The Price? admin | Dan Sells</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   :root{--bg:#070b12;--card:#111a27;--line:#1f2c3d;--ink:#eef3f8;--mute:#93a6ba;--blue:#1c69d4;--gold:#ffd35c;--green:#35d07f;--red:#ff5a5a;--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -51,7 +51,7 @@
 </head>
 <body>
 <header>
-  <b>What's It Worth? admin</b>
+  <b>What's The Price? admin</b>
   <nav id="tabs">
     <button type="button" data-t="waiting" aria-pressed="true">Waiting <i id="nWait" hidden></i></button>
     <button type="button" data-t="live" aria-pressed="false">Live cars</button>
@@ -104,7 +104,7 @@ async function boot() {
   $('gate').hidden = false;
   if (u && !u.isAnonymous) $('gateMsg').textContent = 'Signed in as ' + (u.email || 'this account') + ', which is not a staff login.';
 }
-$('signIn').onclick = () => staffSignIn(app, { reason: 'What\u2019s It Worth? approvals need your staff login.' }).then(start).catch(() => {});
+$('signIn').onclick = () => staffSignIn(app, { reason: 'What\u2019s The Price? approvals need your staff login.' }).then(start).catch(() => {});
 
 let TAB = 'waiting';
 function tab(t) {
@@ -139,7 +139,7 @@ function drawWaiting(all) {
   const box = $('t-waiting'); box.innerHTML = '';
   const ids = Object.keys(all).sort((a, b) => (all[a].ts || 0) - (all[b].ts || 0));
   const n = $('nWait'); n.hidden = !ids.length; n.textContent = ids.length;
-  document.title = (ids.length ? '(' + ids.length + ') ' : '') + 'What\u2019s It Worth? admin | Dan Sells';
+  document.title = (ids.length ? '(' + ids.length + ') ' : '') + 'What\u2019s The Price? admin | Dan Sells';
   box.appendChild(el('h2', null, ids.length ? ids.length + ' waiting for you' : 'Nothing waiting'));
   if (!ids.length) { box.appendChild(el('div', 'empty', 'When someone puts a car up it appears here. Nothing is public until you approve it.')); return; }
   ids.forEach((id) => box.appendChild(pendingCard(id, all[id])));

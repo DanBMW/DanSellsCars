@@ -3037,9 +3037,9 @@ a lender's representative example; `financeExample.show` in data.js turns it off
 - **Ruxley used stock screen and board grouping (12 December 2026).** Dan wanted "the best earners" of the cars not sold yet: "use stars 1 star per £1k, show ageing stock too. only do this for ruxley stock, can you use the used car list of available cars from the website then get the profit info?" `staff-stats/stock_profits.py` takes the cars from `automation/hedin-stock-snapshot.json` and reads Coopers read-only (Retail Prepared, Retail Unprepared and Due/SOR, matched by reg; `used_profits.estimate` with the website price as the sold price; days from `dtPurchaseDate`). It publishes `stock-board/top.json` = {earners: [{model, colour, year, stars}], ageing: [{model, colour, year, days}]}, with no regs and no £ (the full figures stay in staff-stats `data/stock-profits.json`). Board: `#stscene` "Cars to push" (view `stock`, setting `stockboard`, `stPaint`/`stCheck`). Grouping: Dan said "all the performance related in order, then used cars then new cars". `views()` keeps the board at index 0, then used cars, new cars and the rest, with performance (units, products, CitNOW, Ruxley Way) last, so the loop reads performance, used, new; `VIEWPINS` is in the same order. Emails and pages never name a data source (Dan: "dont include mention of source data on the email").
 - **Products per unit is simply products ÷ units (10 December 2026).** A 3-unit minimum was tried and taken out the same day. Dan: "It's simply no of products/no of units to figure". `MIN_UNITS=1` in products.html, so everyone with a unit ranks on that figure alone. Finance cases count any `financed` answer starting "Yes", so "Yes - Other lender" counts.
 
-### What's It Worth? (price-it.html), the guess the price game (started 19 December 2026)
+### What's The Price? (price-it.html), the guess the price game (started 19 December 2026)
 
-Called "Price It" in the code and file names; the public name is What's It Worth? (Dan, 19 December).
+Called "Price It" in the code and file names; the public name is What's The Price? (Dan, 20 December; it was What's It Worth? for a day).
 Dan Sells design (premium.css tokens: ink, ivory, Sentient and Satoshi, square edges). Phone first:
 a round fits one screen (tab bar hides while playing). Sounds are Web Audio, muted by the header button.
 Uploads: per browser 10 minutes, site wide 30 seconds (pi/lastAny), honeypot, must have played a car,
@@ -3066,8 +3066,8 @@ Dan approves each one on `price-it-admin.html` (staff sign in). Files: `price-it
   only by hand to people who ticked the box. Every email deletes the address on unsubscribe.
 - Flow: "Ready for the next one" goes straight into the next unplayed car on the list (no
   intro screen). Dan comments on each answer (DAN lines in price-it.js). Points add up on the
-  phone (header badge); "Challenge a mate" shares dan-sells.co.uk/worth (worth/index.html, a
-  redirect that tags Instagram or share traffic). Owners share their approved car with a story
+  phone (header badge); "Challenge a mate" shares dan-sells.co.uk/price (price/index.html, a
+  redirect that tags Instagram or share traffic; /worth is the same, kept from the first name). Owners share their approved car with a story
   sized picture made on the phone (storyImage) and the car's link copied for the link sticker.
 - Cars still "in preparation" (only Hedin's 4 bannered photos) are never picked: 5+ photos needed.
 - Firebase RTDB rules do not accept `\s` in a regex: use a literal space.

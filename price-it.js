@@ -297,7 +297,7 @@ async function storyImage(car) {
   x.save(); x.beginPath(); x.rect(0, 420, W, ph); x.clip(); x.drawImage(img, (W - dw) / 2, 420 + (ph - dh) / 2, dw, dh); x.restore();
   const serif = '"Sentient", Georgia, serif', sans = '"Satoshi", system-ui, sans-serif';
   x.textAlign = 'center';
-  x.fillStyle = '#5b8ac9'; x.font = '500 30px ' + sans; x.fillText('W H A T \u2019 S   I T   W O R T H ?', W / 2, 150);
+  x.fillStyle = '#5b8ac9'; x.font = '500 30px ' + sans; x.fillText('W H A T \u2019 S   T H E   P R I C E ?', W / 2, 150);
   x.fillStyle = '#ece9e1'; x.font = '400 92px ' + serif; x.fillText('What would you', W / 2, 265); x.font = 'italic 400 92px ' + serif; x.fillText('pay for my car?', W / 2, 360 - 2);
   x.font = '400 64px ' + serif; x.fillText(String(car.year + ' ' + car.title).slice(0, 30), W / 2, 1380);
   x.fillStyle = '#b9b5ab'; x.font = '400 40px ' + sans;
@@ -313,7 +313,7 @@ async function shareCar(car) {
   ga('pi_share_mine');
   try {
     const blob = await storyImage(car);
-    const file = new File([blob], 'my-car-whats-it-worth.jpg', { type: 'image/jpeg' });
+    const file = new File([blob], 'my-car-whats-the-price.jpg', { type: 'image/jpeg' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       /* Instagram stories take the link as a sticker, so have it ready to paste */
       try { await navigator.clipboard.writeText(url); toast('Your car\u2019s link is copied. On Instagram, add it with the link sticker.', 5000); } catch (e) {}
@@ -347,10 +347,10 @@ async function liveCarNudge() {
 /* "Challenge a mate": the short link, with your points in the message */
 async function challenge() {
   const t = stats().total || 0;
-  const url = 'https://dan-sells.co.uk/worth/?utm_source=share&utm_medium=friend';
-  const text = t ? 'I\u2019m on ' + t.toLocaleString('en-GB') + ' points on What\u2019s It Worth? Guess what real cars sell for, 30 seconds each. Bet you can\u2019t beat me.' : 'Try this: guess what real cars sell for, 30 seconds each. Bet you can\u2019t get closer than me.';
+  const url = 'https://dan-sells.co.uk/price/?utm_source=share&utm_medium=friend';
+  const text = t ? 'I\u2019m on ' + t.toLocaleString('en-GB') + ' points on What\u2019s The Price? Guess what real cars sell for, 30 seconds each. Bet you can\u2019t beat me.' : 'Try this: guess what real cars sell for, 30 seconds each. Bet you can\u2019t get closer than me.';
   ga('pi_challenge', { points: t });
-  try { if (navigator.share) { await navigator.share({ title: 'What\u2019s It Worth?', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { if (navigator.share) { await navigator.share({ title: 'What\u2019s The Price?', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text + ' ' + url); toast('Link copied. Send it to someone.'); } catch (e) { toast(url); }
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-challenge]')) { e.preventDefault(); challenge(); } });
@@ -473,7 +473,7 @@ function intro(car) {
     $('introH').innerHTML = 'What would you <em>pay for this?</em>';
     $('introP').textContent = 'Its owner put it up to test the waters. You get ' + secs + ' seconds from the moment it appears' + (car.mods ? ' to guess what it\u2019s worth and what\u2019s been spent on the mods.' : ' to type what you think it\u2019s worth.');
   } else {
-    $('introTag').textContent = 'What\u2019s It Worth? \u00b7 30 seconds';
+    $('introTag').textContent = 'What\u2019s The Price? \u00b7 30 seconds';
     $('introH').innerHTML = 'Your turn to be <em>put on the spot.</em>';
     $('introP').textContent = 'A real car for sale right now. You get 30 seconds from the moment it appears to guess its retail price, the price it sells for at a dealership.';
   }
@@ -718,7 +718,7 @@ async function reveal(car, p, m, isDaily) {
     const ptxt = el('p', null, car.sold ? 'Someone beat you to it. Want one like it? Tell me what you\u2019re after and I\u2019ll find it.' : 'Like the look of it? Ask me anything about it, or what yours is worth against it in part exchange.');
     const row = el('div', 'row');
     const wa = el('a', 'btn wa', 'WhatsApp Dan');
-    wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(car.sold ? 'Hi Dan, I just played What\u2019s It Worth? on a ' + car.year + ' ' + car.title + ' that has sold. I\u2019m after something like it.' : 'Hi Dan, I just played What\u2019s It Worth? on the ' + car.year + ' ' + car.title + ' (' + car.reg + '). Is it still available?');
+    wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(car.sold ? 'Hi Dan, I just played What\u2019s The Price? on a ' + car.year + ' ' + car.title + ' that has sold. I\u2019m after something like it.' : 'Hi Dan, I just played What\u2019s The Price? on the ' + car.year + ' ' + car.title + ' (' + car.reg + '). Is it still available?');
     wa.target = '_blank'; wa.rel = 'noopener';
     wa.onclick = () => ga('pi_enquire', { key: car.key });
     row.appendChild(wa);
@@ -791,7 +791,7 @@ function shareSetup(car, p, isDaily, pct, med) {
     if (car.kind === 'stock') {
       const g = grade(p, car.price), d = p ? Math.abs(p - car.price) / car.price : null;
       const blocks = '\ud83d\udfe9'.repeat(g.blocks) + '\u2b1b'.repeat(5 - g.blocks);
-      text = 'What\u2019s It Worth? ' + (isDaily ? '#' + dayNo(ukDate()) + ' ' : '') + '\ud83d\ude97\n' + car.year + ' ' + car.title + '\n' + blocks + '\n' +
+      text = 'What\u2019s The Price? ' + (isDaily ? '#' + dayNo(ukDate()) + ' ' : '') + '\ud83d\ude97\n' + car.year + ' ' + car.title + '\n' + blocks + '\n' +
         (d == null ? 'Ran out of time!' : (d * 100).toFixed(1) + '% off \u00b7 ' + points(d) + ' pts') + (pct != null && p ? '\nCloser than ' + pct + '% of players' : '') + '\nCan you beat me?';
     } else {
       text = 'What would you pay for this ' + car.year + ' ' + car.title + '? I said ' + (p ? money(p) : 'nothing in time') + '. You\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds.';
@@ -923,7 +923,7 @@ $('upForm').addEventListener('submit', async (e) => {
     if (offer) {
       /* one email for a real lead, so Dan hears about it the same day */
       fetch(FORMSPREE, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({
-        form: 'price-it-offer', _subject: 'What\u2019s It Worth: real offer wanted, ' + year + ' ' + make + ' ' + model, _replyto: 'daniel.cane@hedinautomotive.co.uk',
+        form: 'price-it-offer', _subject: 'What\u2019s The Price: real offer wanted, ' + year + ' ' + make + ' ' + model, _replyto: 'daniel.cane@hedinautomotive.co.uk',
         name, phone, car: year + ' ' + make + ' ' + model, mileage, owner_value: owner || '', mods_spent: mods || '', lead_ref: id, page_url: location.href
       }) }).catch(() => {});
     }

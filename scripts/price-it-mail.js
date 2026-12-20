@@ -45,13 +45,13 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 function mail(id, subject, lines, cta, href) {
   const unsub = SITE + '?unsub=' + id;
-  const text = [...lines, '', cta + ': ' + href, '', 'You are getting this because you asked for What\u2019s It Worth? updates on dan-sells.co.uk. Your email is used for nothing else.', 'Unsubscribe and delete your address: ' + unsub].join('\n');
+  const text = [...lines, '', cta + ': ' + href, '', 'You are getting this because you asked for What\u2019s The Price? updates on dan-sells.co.uk. Your email is used for nothing else.', 'Unsubscribe and delete your address: ' + unsub].join('\n');
   const html = '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:520px;margin:auto;color:#12263a">' +
-    '<div style="background:#0b1220;color:#fff;border-radius:14px 14px 0 0;padding:18px 20px;font-size:18px;font-weight:800">What\u2019s It Worth? <span style="color:#d6b46a">by Dan Sells</span></div>' +
+    '<div style="background:#0b1220;color:#fff;border-radius:14px 14px 0 0;padding:18px 20px;font-size:18px;font-weight:800">What\u2019s The Price? <span style="color:#d6b46a">by Dan Sells</span></div>' +
     '<div style="border:1px solid #d9e3ee;border-top:0;border-radius:0 0 14px 14px;padding:20px">' +
     lines.map((l) => '<p style="margin:0 0 12px">' + esc(l) + '</p>').join('') +
     '<a href="' + esc(href) + '" style="display:block;text-align:center;background:#1c69d4;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;font-size:17px;margin-top:6px">' + esc(cta) + '</a>' +
-    '<p style="color:#6b7a8c;font-size:12px;margin:18px 0 0;line-height:1.5">You are getting this because you asked for What\u2019s It Worth? updates on dan-sells.co.uk. Your email is used for nothing else. ' +
+    '<p style="color:#6b7a8c;font-size:12px;margin:18px 0 0;line-height:1.5">You are getting this because you asked for What\u2019s The Price? updates on dan-sells.co.uk. Your email is used for nothing else. ' +
     '<a href="' + esc(unsub) + '" style="color:#6b7a8c">Unsubscribe</a> deletes your address straight away.</p></div></div>';
   return { subject, text, html, headers: { 'List-Unsubscribe': '<' + unsub + '>' } };
 }
@@ -61,7 +61,7 @@ async function main() {
   admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SA)), databaseURL: 'https://forecourt-1b6bc-default-rtdb.europe-west1.firebasedatabase.app' });
   const db = admin.database();
   const tx = DRY ? null : require('nodemailer').createTransport({ service: 'gmail', auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD } });
-  const from = { name: 'What\u2019s It Worth? by Dan Sells', address: process.env.GMAIL_USER || 'dry@run' };
+  const from = { name: 'What\u2019s The Price? by Dan Sells', address: process.env.GMAIL_USER || 'dry@run' };
   const send = async (to, m) => {
     if (DRY) { console.log('[dry] to', to.replace(/^(.).*@/, '$1***@'), '|', m.subject); return; }
     await tx.sendMail({ from, to, subject: m.subject, text: m.text, html: m.html, headers: m.headers });
@@ -79,8 +79,8 @@ async function main() {
     if (NOW - (s.ts || 0) > 7 * DAY) { if (!DRY) await db.ref('pi/subs/' + id).remove(); purged++; continue; }
     if (s.asked || confirms >= CONFIRM_CAP) continue;
     if (recentlyAsked.has(s.email)) { if (!DRY) await db.ref('pi/subs/' + id).remove(); purged++; continue; }
-    await send(s.email, mail(id, 'Confirm your What\u2019s It Worth? updates', [
-      'Hi,', 'Tap below to confirm and I\u2019ll email you when new cars are added to What\u2019s It Worth? Twenty new ones every Monday.',
+    await send(s.email, mail(id, 'Confirm your What\u2019s The Price? updates', [
+      'Hi,', 'Tap below to confirm and I\u2019ll email you when new cars are added to What\u2019s The Price? Twenty new ones every Monday.',
       'If this wasn\u2019t you, ignore this email: nothing happens and your address is deleted within a week.'
     ], 'Yes, keep me posted', SITE + '?confirm=' + id));
     recentlyAsked.add(s.email);
