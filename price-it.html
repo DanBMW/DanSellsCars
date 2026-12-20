@@ -490,6 +490,65 @@
   .spdone{margin-top:14px}
   .spdone p{font-size:17px}
   .spdone b{color:var(--gold)}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .mode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:14px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+  .mode .mi{font-size:22px;line-height:1}
+  .mode b{font-size:15.5px;margin-top:6px}
+  .mode small{color:var(--mute);font-size:12.5px;line-height:1.35}
+  .mode:hover{border-color:rgba(214,180,106,.5)}
+  .mbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:16px;padding:10px 0;background:var(--bg,#0a0c0f)}
+  .mbar .ms{font-size:15px;color:var(--mute)}
+  .mbar .ms b{font-size:22px;color:var(--gold);margin-left:4px}
+  .mbar .btn{margin-left:auto;padding:9px 16px;width:auto;flex:0 0 auto}
+  .strikes i{font-style:normal;font-weight:900;font-size:18px;color:#3a3f47;margin-right:3px}
+  .strikes i.on{color:#ff6b5b}
+  .mpair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:6px}
+  @media (max-width:700px){.mpair{grid-template-columns:1fr;gap:6px}}
+  .mvs{font-weight:800;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;font-size:12px;text-align:center}
+  .mcar{position:relative;display:block;width:100%;padding:0;border-radius:var(--r);overflow:hidden;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font:inherit;transition:transform .12s,border-color .2s}
+  .mcar:active{transform:scale(.98)}
+  .mcar img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .mtxt{padding:9px 12px 10px}
+  .mtxt b{display:block;font-size:15px}
+  .mtxt span{color:var(--mute);font-size:13px}
+  .mprice{position:absolute;top:10px;left:10px;background:rgba(10,12,15,.82);color:var(--gold);font-weight:800;font-size:20px;padding:6px 12px;border-radius:999px;border:1px solid rgba(214,180,106,.45)}
+  .mcar.win{border-color:#3ecf7a;box-shadow:0 0 0 3px rgba(62,207,122,.25)}
+  .mcar.win .mprice{background:#1f8a4c;color:#fff;border-color:#3ecf7a}
+  .mcar.lose{border-color:#ff6b5b;animation:spshake .35s}
+  .mcar.lose .mprice{background:#a5342a;color:#fff;border-color:#ff6b5b}
+  .mcar.other{opacity:.75}
+  @keyframes spshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  @media (max-width:700px){.mcar img{aspect-ratio:2.1/1}#s-more .eyebrow{display:none}#s-more .spoth{font-size:24px;margin:0}.mtxt{padding:7px 11px 8px}.mtxt b{font-size:14px}.mbar{padding:6px 0}.mvs{margin:-2px 0}}
+  .mover{margin-top:10px}
+  .mover h2{font-size:30px;margin:6px 0}
+  .mover p b{color:var(--gold)}
+  .mgrid{font-size:18px;letter-spacing:2px;line-height:1.5;margin:10px 0 16px;word-break:break-all}
+  .hgal{aspect-ratio:16/10}
+  .hgal img{width:100%;height:100%;object-fit:cover;display:block}
+  .hthumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+  .hthumbs button{flex:0 0 64px;height:44px;padding:0;border-radius:6px;overflow:hidden;border:2px solid transparent;background:none;cursor:pointer;opacity:.7}
+  .hthumbs button.on{border-color:var(--gold);opacity:1}
+  .hthumbs img{width:100%;height:100%;object-fit:cover}
+  .hrows{display:grid;gap:6px;margin:4px 0 14px}
+  .hrow{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-size:15px;min-height:42px}
+  .hrow.empty{color:var(--dim);justify-content:flex-start;border-style:dashed}
+  @media (max-width:700px){.hrow{min-height:36px;padding:6px 12px}.hrow.empty{min-height:28px;font-size:13px}#s-hilo .eyebrow{margin-bottom:2px}#s-hilo .spoth{font-size:24px;margin:0 0 10px}.hthumbs button{flex-basis:54px;height:38px}}
+  .hrow .hg{font-weight:800}
+  .hrow.far{background:rgba(255,255,255,.04)}
+  .hrow.close{background:rgba(214,180,106,.16);border-color:rgba(214,180,106,.55)}
+  .hrow.win{background:rgba(62,207,122,.18);border-color:#3ecf7a}
+  .hrow .hhint{font-weight:700;font-size:14px}
+  .hdone p b{color:var(--gold)}
+  .reacts{margin-top:6px}
+  .rrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .react{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:transform .1s}
+  .react:active{transform:scale(.95)}
+  .react .re{font-size:17px}
+  .react b{color:var(--mute);font-weight:700}
+  .react.on{border-color:var(--gold);background:rgba(214,180,106,.16)}
+  .react.on b{color:var(--gold)}
+  .react:disabled{cursor:default;opacity:.9}
+  .skipmore{background:none;border:0;color:var(--mute);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:4px 6px}
 </style>
 </head>
 <body>
@@ -529,6 +588,10 @@
           <button class="btn" type="button" data-go="upload">Put my car up</button>
         </div>
         <p class="streakline" id="streakLine" hidden></p>
+        <div class="modes">
+          <button class="mode" type="button" data-go="more"><span class="mi" aria-hidden="true">&#x1F525;</span><b>Which costs more?</b><small id="modeMoreSub">Tap the dearer car. 3 strikes and you're out.</small></button>
+          <button class="mode" type="button" data-go="hilo"><span class="mi" aria-hidden="true">&#x2B06;&#xFE0F;&#x2B07;&#xFE0F;</span><b>Higher or Lower</b><small id="modeHiloSub">Today's car. Six guesses, higher or lower.</small></button>
+        </div>
         <div class="stats" id="myStats"></div>
         <div class="livecar" id="liveCar" hidden></div>
         <button class="btn-link" type="button" data-challenge>Can you beat my score? Challenge a mate &rarr;</button>
@@ -669,6 +732,64 @@
             <button class="nb" type="button" data-go="upload"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add my car</button>
           </div></div>
         <div class="callout" id="rCallout"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHICH COSTS MORE? two cars, tap the dearer one, three strikes -->
+  <section class="screen" id="s-more" hidden>
+    <span class="eyebrow" id="mEyebrow">&#x1F525; Streak mode</span>
+    <h1 class="spoth">Which costs <em>more?</em></h1>
+    <div class="mbar" id="mBar">
+      <span class="ms">Score <b class="num" id="mScore">0</b></span>
+      <span class="ms">&#x1F525; <b class="num" id="mStreak">0</b></span>
+      <span class="strikes" id="mStrikes" aria-label="Strikes"></span>
+      <button class="btn ghost" type="button" id="mBack">Done</button>
+    </div>
+    <div class="mpair" id="mPair"></div>
+    <div class="mover" id="mOver" hidden>
+      <h2 id="moTitle"></h2>
+      <p id="moSub"></p>
+      <div class="mgrid" id="moGrid"></div>
+      <div class="ctas">
+        <button class="btn gold" type="button" id="moShare">Share my score</button>
+        <button class="btn primary" type="button" id="moAgain">Play again</button>
+        <button class="btn" type="button" id="moNext">Back to the cars</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHER OR LOWER: one car a day, six guesses -->
+  <section class="screen" id="s-hilo" hidden>
+    <span class="eyebrow">Higher or Lower <span class="num" id="hNo"></span></span>
+    <h1 class="spoth">Six guesses. <em>Get within 5%.</em></h1>
+    <div class="play hilo">
+      <div>
+        <div class="gal hgal"><img id="hImg" alt=""></div>
+        <div class="hthumbs" id="hThumbs"></div>
+      </div>
+      <div class="panel">
+        <h2 class="cartitle" id="hTitle"></h2>
+        <p class="carsub" id="hFacts"></p>
+        <div class="bits" id="hBits"></div>
+        <div class="hrows" id="hRows"></div>
+        <form id="hForm" autocomplete="off" hidden>
+          <label class="price" for="hGuess"><span>&pound;</span><input id="hGuess" inputmode="numeric" enterkeyhint="go" placeholder="0" maxlength="9" aria-label="Your price in pounds"></label>
+          <p class="hint" id="hLeft">Six guesses. The retail price it's advertised at, within 5% wins.</p>
+          <button class="btn primary block" type="submit">Guess</button>
+        </form>
+        <div class="hdone" id="hDone" hidden>
+          <div class="grade" id="hdTitle"></div>
+          <div class="big num" id="hdPrice"></div>
+          <div class="carsub" id="hdSub"></div>
+          <p id="hdPts"></p>
+          <div class="stats" id="hdStats"></div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn gold" type="button" id="hdShare">Share my result</button>
+            <a class="btn wa" id="hdAsk" target="_blank" rel="noopener">WhatsApp Dan</a>
+          </div>
+          <button class="btn primary block" type="button" id="hdNext" style="margin-top:12px">Back to the cars <span aria-hidden="true">&rarr;</span></button>
+        </div>
       </div>
     </div>
   </section>

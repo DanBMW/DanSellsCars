@@ -59,7 +59,14 @@ function mail(id, subject, lines, cta, href) {
 /* The next-day results, laid out like the game's answer screen: the crowd's figure big, the
    spread, and what the owner said if they gave a figure. Dan's voice. */
 const gbp = (v) => '\u00a3' + Math.round(v).toLocaleString('en-GB');
-function resultsMail(m, card, guesses, carKey) {
+const REACT_NAMES = { b: 'Bargain \ud83d\udd25', p: 'Bit punchy \ud83d\ude2c', d: 'Would daily it \ud83d\ude97', w: 'Dream car \ud83d\ude0d', m: 'Mods are worth it \ud83d\udee0\ufe0f' };
+function reactLine(reacts) {
+  const c = {}; Object.values(reacts || {}).forEach((k) => { if (REACT_NAMES[k]) c[k] = (c[k] || 0) + 1; });
+  const top = Object.keys(c).sort((a, b) => c[b] - c[a]);
+  if (!top.length) return '';
+  return 'What people said: ' + top.map((k) => REACT_NAMES[k] + ' \u00d7' + c[k]).join(', ') + '.';
+}
+function resultsMail(m, card, guesses, carKey, reacts) {
   const title = m.title || [card.year, card.make, card.model].filter(Boolean).join(' ') || 'car';
   const n = guesses.length, ps = guesses.map((v) => v.p).sort((a, b) => a - b);
   const avg = n ? ps.reduce((a, b) => a + b, 0) / n : 0;
@@ -83,6 +90,7 @@ function resultsMail(m, card, guesses, carKey) {
     }
     if (+card.mods && mavg) lines.push('They reckon you\u2019ve spent ' + gbp(mavg) + ' on mods. You said ' + gbp(card.mods) + '.');
   }
+  const rl = reactLine(reacts); if (rl) lines.push(rl);
   const offer = 'Fancy a real offer? Just reply to this email. No obligation, honestly.';
   const foot = 'You asked for this when you put your car up on dan-sells.co.uk. This is the last email about it, and your address has now been deleted.';
   const text = ['Hi,', head + '.', ...lines, verdict, '', 'Share your results and get more guesses (it makes a picture for your Instagram story, without giving the price away): ' + share, '', 'See your car: ' + see, '', offer, '', 'Dan', '', foot].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
@@ -216,7 +224,8 @@ async function main() {
         if (guesses.length < 3 && NOW - n.live < 3 * DAY) continue;
         const card = (await db.ref('pi/cards/' + m.car).once('value')).val() || {};
         try {
-          const r = resultsMail(m, card, guesses, m.car);
+          const reacts = (await db.ref('pi/r/' + m.car).once('value')).val() || {};
+          const r = resultsMail(m, card, guesses, m.car, reacts);
           if (DRY) console.log('[dry] results email for', id, r.subject);
           else await tx.sendMail({ from, to: n.email, replyTo: 'daniel.cane@hedinautomotive.co.uk', subject: r.subject, text: r.text, html: r.html });
           results++;

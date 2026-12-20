@@ -115,6 +115,18 @@ await t('nobody but Dan reads the emails', get(ref(other, 'pi/notify')), 'deny')
 await t('not even the owner reads them back', get(ref(anon, 'pi/notify/' + PEND)), 'deny');
 await t('Dan reads them', get(ref(dan, 'pi/notify')), 'allow');
 
+console.log('\n-- reactions on people\'s cars');
+await t('someone who guessed reacts', set(ref(anon, 'pi/r/' + CAR + '/anonUid'), 'b'), 'allow');
+await t('and can change their mind', set(ref(anon, 'pi/r/' + CAR + '/anonUid'), 'w'), 'allow');
+await t('and can take it back', set(ref(anon, 'pi/r/' + CAR + '/anonUid'), null), 'allow');
+await t('anything but the five reactions is refused', set(ref(anon, 'pi/r/' + CAR + '/anonUid'), 'rude words'), 'deny');
+await t('cannot react without guessing first', set(ref(other, 'pi/r/' + CAR + '/otherUid'), 'b'), 'deny');
+await t('cannot react as someone else', set(ref(anon, 'pi/r/' + CAR + '/otherUid'), 'b'), 'deny');
+await t('no reactions on forecourt cars', set(ref(anon, 'pi/r/h256418/anonUid'), 'b'), 'deny');
+await t('signed in players see the counts', get(ref(other, 'pi/r/' + CAR)), 'allow');
+await t('the whole list is not readable', get(ref(other, 'pi/r')), 'deny');
+await t('signed out cannot read', get(ref(nobody, 'pi/r/' + CAR)), 'deny');
+
 console.log('\n-- email updates');
 const SUB = 'abcdefghijklmnopqrstuvwxyz012345';
 await t('sign up unconfirmed', set(ref(anon, 'pi/subs/' + SUB), { email: 'a@b.co', ts: serverTimestamp(), offers: false, ok: false }), 'allow');

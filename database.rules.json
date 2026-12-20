@@ -1673,6 +1673,15 @@
           "$other": { ".validate": false }
         }
       },
+      "r": {
+        "$car": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && $car.beginsWith('c-') && root.child('pi').child('g').child($car).child($uid).exists()",
+            ".validate": "newData.isString() && newData.val().matches(/^[bpdwm]$/)"
+          }
+        }
+      },
       "notify": {
         ".read": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
         "$id": {
