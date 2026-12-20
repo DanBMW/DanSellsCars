@@ -283,49 +283,160 @@ function totLine(got, after) {
   drawPoints(got > 0);
 }
 /* Share your own car on your socials (Dan, 20 December: "when people add their car, give them
-   the chance to share it for their friends to guess"). Makes a story sized picture (1080 x 1920)
-   from the car's approved, plate blurred photo, so it works on an Instagram story, and shares it
-   with the car's own link. Where a phone can't share pictures, it shares the link and text. */
-async function storyImage(car) {
+   the chance to share it for their friends to guess", then "make the shareable more interesting,
+   suitable for all socials"). Drawn on the phone from the car's approved, plate blurred photo, in
+   two sizes: story (9:16, Instagram, TikTok, Snapchat, WhatsApp status) and post (4:5, Instagram
+   feed, Facebook, X, LinkedIn). The photo sits like a taped up print with a price tag hanging off
+   it showing £???, and the footer asks whoever sees it to put their own car up. Both pictures are
+   made when the share sheet opens, so the share itself happens straight from the tap (iPhones
+   refuse a share that starts too long after the tap). */
+const TAG_PATH = 'M18 13.5h20.5a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H18L8.2 26 18 13.5Z';
+const Q_PATH = 'M26.2 22.4c.3-2.3 2.1-3.7 4.4-3.7 2.5 0 4.3 1.6 4.3 3.8 0 1.9-1.1 2.8-2.4 3.6-1.2.8-1.8 1.4-1.8 3v.6';
+const STRING_PATH = 'M10.6 22.6c-3.4-2.8-5-7.4-3.2-11.6 1-2.3 3-3.7 5.4-4.4';
+function drawMark(x, cx, cy, size) {
+  x.save(); x.translate(cx - size / 2, cy - size / 2); x.scale(size / 48, size / 48);
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  x.strokeStyle = '#b9b5ab'; x.lineWidth = 1.4; x.stroke(new Path2D(STRING_PATH));
+  x.translate(26, 26); x.rotate(-16 * Math.PI / 180); x.translate(-26, -26);
+  x.strokeStyle = '#d6b46a'; x.lineWidth = 2; x.stroke(new Path2D(TAG_PATH));
+  x.beginPath(); x.arc(15.6, 26, 2.1, 0, Math.PI * 2); x.lineWidth = 1.8; x.stroke();
+  x.strokeStyle = '#ece9e1'; x.lineWidth = 2.1; x.stroke(new Path2D(Q_PATH));
+  x.fillStyle = '#ece9e1'; x.beginPath(); x.arc(30.7, 33.2, 1.35, 0, Math.PI * 2); x.fill();
+  x.restore();
+}
+function loadImg(src) {
+  return new Promise((res, rej) => { const i = new Image(); if (!/^data:|^blob:/.test(src)) i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+async function shareImage(car, fmt) {
   await fullPhotos(car);
-  const src = (car.images && car.images[0]) || car.thumb;
-  const img = await new Promise((res, rej) => { const i = new Image(); if (!/^data:/.test(src)) i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
-  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
-  const x = c.getContext('2d');
+  const img = await loadImg((car.images && car.images[0]) || car.thumb);
+  try { await Promise.all(['400 90px Sentient', 'italic 400 90px Sentient', '500 40px Satoshi', '700 40px Satoshi'].map((f) => document.fonts.load(f))); } catch (e) {}
+  const story = fmt === 'story', W = 1080, H = story ? 1920 : 1350;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), serif = '"Sentient", Georgia, serif', sans = '"Satoshi", system-ui, sans-serif';
+  const L = story
+    ? { mark: 160, head1: 340, head2: 442, hs: 98, pw: 880, top: 540, chips: 1420, secs: 1530, foot: 1650, url: 1700 }
+    : { mark: 92, head1: 228, head2: 0, hs: 66, pw: 700, top: 300, chips: 1028, secs: 1108, foot: 1196, url: 1222 };
+  /* background: ink with a soft blue light and a fine hairline frame */
   x.fillStyle = '#0a0c0f'; x.fillRect(0, 0, W, H);
-  const ph = 860, sc = Math.max(W / img.width, ph / img.height), dw = img.width * sc, dh = img.height * sc;
-  x.save(); x.beginPath(); x.rect(0, 420, W, ph); x.clip(); x.drawImage(img, (W - dw) / 2, 420 + (ph - dh) / 2, dw, dh); x.restore();
-  const serif = '"Sentient", Georgia, serif', sans = '"Satoshi", system-ui, sans-serif';
-  x.textAlign = 'center';
-  x.fillStyle = '#5b8ac9'; x.font = '500 30px ' + sans; x.fillText('W H A T \u2019 S   T H E   P R I C E ?', W / 2, 150);
-  x.fillStyle = '#ece9e1'; x.font = '400 92px ' + serif; x.fillText('What would you', W / 2, 265); x.font = 'italic 400 92px ' + serif; x.fillText('pay for my car?', W / 2, 360 - 2);
-  x.font = '400 64px ' + serif; x.fillText(String(car.year + ' ' + car.title).slice(0, 30), W / 2, 1380);
-  x.fillStyle = '#b9b5ab'; x.font = '400 40px ' + sans;
-  x.fillText((car.mileage || 0).toLocaleString('en-GB') + ' miles' + (car.mods ? '  \u00b7  modified' : ''), W / 2, 1450);
-  x.fillStyle = '#d6b46a'; x.font = '500 44px ' + sans; x.fillText('You\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds. Go.', W / 2, 1590);
-  x.strokeStyle = '#d6b46a'; x.lineWidth = 2; x.strokeRect(190, 1660, 700, 110);
-  x.fillStyle = '#ece9e1'; x.font = '500 42px ' + sans; x.fillText('Tap the link to have a guess', W / 2, 1730);
+  const g = x.createRadialGradient(W * 0.78, L.top + 200, 40, W * 0.78, L.top + 200, 900);
+  g.addColorStop(0, 'rgba(21,89,207,.30)'); g.addColorStop(1, 'rgba(10,12,15,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(236,233,225,.14)'; x.lineWidth = 2; x.strokeRect(36, 36, W - 72, H - 72);
+  /* header: the logo mark, the name, by Dan Sells */
+  x.textAlign = 'left'; x.textBaseline = 'middle';
+  x.font = '400 46px ' + serif; const nameW = x.measureText('What\u2019s The Price?').width;
+  const mx = (W - (86 + nameW)) / 2;
+  drawMark(x, mx + 36, L.mark, 78);
+  x.fillStyle = '#ece9e1'; x.fillText('What\u2019s The Price?', mx + 86, L.mark - 8);
+  x.fillStyle = '#847f75'; x.font = '500 20px ' + sans; x.fillText('D A N   S E L L S', mx + 88, L.mark + 30);
+  /* the question */
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#ece9e1';
+  if (story) {
+    x.font = '400 ' + L.hs + 'px ' + serif; x.fillText('Guess what my', W / 2, L.head1);
+    x.font = 'italic 400 ' + L.hs + 'px ' + serif; x.fillText('car is worth', W / 2, L.head2);
+  } else {
+    x.font = '400 ' + L.hs + 'px ' + serif; const a = 'Guess what my ', b = 'car is worth';
+    const aw = x.measureText(a).width; x.font = 'italic 400 ' + L.hs + 'px ' + serif; const bw = x.measureText(b).width;
+    x.textAlign = 'left'; x.font = '400 ' + L.hs + 'px ' + serif; x.fillText(a, (W - aw - bw) / 2, L.head1);
+    x.font = 'italic 400 ' + L.hs + 'px ' + serif; x.fillText(b, (W - aw - bw) / 2 + aw, L.head1); x.textAlign = 'center';
+  }
+  /* the print: ivory border, photo, caption, tape, tipped a touch */
+  const pw = L.pw, ph = Math.round(pw * 0.66), pad = 24, cap = story ? 104 : 90, cw = pw + pad * 2, chh = ph + pad + cap;
+  const cx = W / 2, cy = L.top + chh / 2;
+  x.save(); x.translate(cx, cy); x.rotate(-2.6 * Math.PI / 180);
+  x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 50; x.shadowOffsetY = 24;
+  x.fillStyle = '#ece9e1'; x.fillRect(-cw / 2, -chh / 2, cw, chh); x.shadowColor = 'transparent';
+  const sc = Math.max(pw / img.width, ph / img.height), dw = img.width * sc, dh = img.height * sc;
+  x.save(); x.beginPath(); x.rect(-pw / 2, -chh / 2 + pad, pw, ph); x.clip();
+  x.drawImage(img, -dw / 2, -chh / 2 + pad + (ph - dh) / 2, dw, dh); x.restore();
+  x.fillStyle = '#14181d'; x.textAlign = 'left'; x.font = (story ? 'italic 400 46px ' : 'italic 400 40px ') + serif;
+  let capText = car.year + ' ' + car.title; while (x.measureText(capText).width > pw - 260 && capText.length > 8) capText = capText.slice(0, -2).trim() + '\u2026';
+  x.fillText(capText, -pw / 2 + 6, chh / 2 - cap / 2 + 14);
+  /* tape on the top corners */
+  x.fillStyle = 'rgba(214,180,106,.55)';
+  [[-cw / 2 + 40, -chh / 2 - 6, -38], [cw / 2 - 40, -chh / 2 - 6, 36]].forEach(([tx, ty, r]) => {
+    x.save(); x.translate(tx, ty); x.rotate(r * Math.PI / 180); x.fillRect(-70, -20, 140, 40); x.restore();
+  });
+  /* the price tag hanging off the bottom right corner */
+  const tw = story ? 300 : 250, th = story ? 140 : 116, tx0 = cw / 2 - tw + 60, ty0 = chh / 2 - th / 2 - 10;
+  x.strokeStyle = '#b9b5ab'; x.lineWidth = 4; x.beginPath();
+  x.moveTo(cw / 2 - 120, chh / 2 - cap + 20); x.bezierCurveTo(cw / 2 - 200, chh / 2 - 40, tx0 - 40, ty0 + 40, tx0 + th * 0.42, ty0 + th / 2); x.stroke();
+  x.save(); x.translate(tx0, ty0 + th / 2); x.rotate(10 * Math.PI / 180);
+  x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 24; x.shadowOffsetY = 10;
+  x.fillStyle = '#d6b46a'; x.beginPath(); x.moveTo(0, 0); x.lineTo(th * 0.45, -th / 2); x.lineTo(tw, -th / 2); x.lineTo(tw, th / 2); x.lineTo(th * 0.45, th / 2); x.closePath(); x.fill();
+  x.shadowColor = 'transparent';
+  x.fillStyle = '#0a0c0f'; x.beginPath(); x.arc(th * 0.36, 0, 11, 0, Math.PI * 2); x.fill();
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '400 ' + (story ? 76 : 64) + 'px ' + serif;
+  x.fillText('\u00a3???', th * 0.45 + (tw - th * 0.45) / 2 + 6, 4); x.restore();
+  x.restore();
+  /* the facts as little chips */
+  const chips = [String(car.year), (car.mileage || 0).toLocaleString('en-GB') + ' miles'];
+  if (car.mods) chips.push('\u00a3' + Number(car.mods).toLocaleString('en-GB') + ' of mods');
+  x.font = '500 ' + (story ? 34 : 30) + 'px ' + sans; x.textBaseline = 'middle'; x.textAlign = 'center';
+  const cpad = 26, gap = 16, widths = chips.map((t) => x.measureText(t).width + cpad * 2), total = widths.reduce((a, b) => a + b, 0) + gap * (chips.length - 1);
+  let px = (W - total) / 2, chH = story ? 70 : 62;
+  chips.forEach((t, i) => {
+    x.strokeStyle = 'rgba(236,233,225,.32)'; x.lineWidth = 2; x.strokeRect(px, L.chips - chH / 2, widths[i], chH);
+    x.fillStyle = '#ece9e1'; x.fillText(t, px + widths[i] / 2, L.chips + 2); px += widths[i] + gap;
+  });
+  x.fillStyle = '#d6b46a'; x.font = '700 ' + (story ? 46 : 38) + 'px ' + sans;
+  x.fillText('You\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds. Go.', W / 2, L.secs);
+  /* the invite to everyone else, and where to go */
+  x.fillStyle = '#b9b5ab'; x.font = '500 ' + (story ? 38 : 32) + 'px ' + sans;
+  x.fillText('Post your car and see what people value it at \ud83d\udc40', W / 2, L.foot);
+  const bw = story ? 620 : 540, bh = story ? 100 : 84, by = L.url + (story ? 30 : 20);
+  x.fillStyle = '#1559cf'; x.fillRect((W - bw) / 2, by, bw, bh);
+  x.fillStyle = '#ffffff'; x.font = '700 ' + (story ? 40 : 34) + 'px ' + sans; x.fillText('dan-sells.co.uk/price', W / 2, by + bh / 2 + 2);
   return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.9));
 }
-async function shareCar(car) {
+function carShareText(car) {
+  return 'Guess what my ' + car.year + ' ' + car.title + ' is worth. You\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds \ud83d\udc40';
+}
+function shareCar(car) {
   const url = 'https://dan-sells.co.uk/price-it.html?car=' + car.key + '&utm_source=share&utm_medium=owner';
-  const text = 'What would you pay for my ' + car.year + ' ' + car.title + '? Have a guess, you\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds.';
+  const text = carShareText(car);
   ga('pi_share_mine');
-  try {
-    const blob = await storyImage(car);
-    const file = new File([blob], 'my-car-whats-the-price.jpg', { type: 'image/jpeg' });
+  const sheet = el('div', 'sheet'), card = el('div', 'sheetcard');
+  const prev = el('img', 'sheetprev'); prev.alt = 'Your share picture';
+  const tabs = el('div', 'sheettabs'), hint = el('p', 'sheethint');
+  const go = el('button', 'btn primary', 'Getting your picture ready\u2026'); go.type = 'button'; go.disabled = true;
+  const copy = el('button', 'btn', 'Copy the link'); copy.type = 'button';
+  const close = el('button', 'sheetx', '\u00d7'); close.type = 'button'; close.setAttribute('aria-label', 'Close');
+  const files = {}, urls = {}; let fmt = 'story';
+  const HINT = { story: 'For Instagram, TikTok and Snapchat stories, and WhatsApp status.', post: 'For your Instagram feed, Facebook, X and WhatsApp.' };
+  const tab = (f, label) => { const b = el('button', 'sheettab', label); b.type = 'button'; b.onclick = () => pick(f); b.dataset.f = f; tabs.appendChild(b); };
+  tab('story', 'Story'); tab('post', 'Post');
+  function pick(f) {
+    fmt = f; tabs.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.f === f));
+    hint.textContent = HINT[f]; prev.className = 'sheetprev ' + f;
+    if (urls[f]) prev.src = urls[f];
+  }
+  const shut = () => { sheet.remove(); Object.values(urls).forEach((u) => URL.revokeObjectURL(u)); };
+  close.onclick = shut; sheet.onclick = (e) => { if (e.target === sheet) shut(); };
+  copy.onclick = async () => { try { await navigator.clipboard.writeText(text + ' ' + url); toast('Link copied'); } catch (e) {} };
+  go.onclick = async () => {
+    const file = files[fmt]; if (!file) return;
+    ga('pi_share_mine_' + fmt);
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      /* Instagram stories take the link as a sticker, so have it ready to paste */
-      try { await navigator.clipboard.writeText(url); toast('Your car\u2019s link is copied. On Instagram, add it with the link sticker.', 5000); } catch (e) {}
-      await navigator.share({ files: [file], text: text + ' ' + url });
+      /* stories take the link as a sticker, so it's copied ready to paste */
+      try { await navigator.clipboard.writeText(url); } catch (e) {}
+      try { await navigator.share({ files: [file], text: text + ' ' + url }); toast(fmt === 'story' ? 'Your link is copied. Add it with the link sticker.' : 'Shared. Good luck!', 5000); }
+      catch (e) { if (!e || e.name !== 'AbortError') toast('That didn\u2019t share. Press and hold the picture to save it instead.'); }
       return;
     }
-    /* computers: save the picture, copy the link */
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  } catch (e) { if (e && e.name === 'AbortError') return; }
-  try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Picture saved and link copied. Pop them on your story.'); } catch (e) {}
+    /* computers: save the picture and copy the link */
+    const a = document.createElement('a'); a.href = urls[fmt]; a.download = file.name; a.click();
+    try { await navigator.clipboard.writeText(text + ' ' + url); } catch (e) {}
+    toast('Picture saved and link copied.', 4000);
+  };
+  card.append(close, el('h3', null, 'Share your car'), tabs, prev, hint, go, copy);
+  sheet.appendChild(card); document.body.appendChild(sheet); pick('story');
+  Promise.all(['story', 'post'].map(async (f) => {
+    const blob = await shareImage(car, f);
+    files[f] = new File([blob], 'my-car-whats-the-price-' + f + '.jpg', { type: 'image/jpeg' });
+    urls[f] = URL.createObjectURL(blob); if (f === fmt) prev.src = urls[f];
+  })).then(() => { go.disabled = false; go.textContent = 'Share it'; })
+    .catch(() => { go.remove(); hint.textContent = 'The picture couldn\u2019t be made on this phone, but you can still share the link.'; });
 }
 /* back on the home page: if one of your cars has gone live, say so with the share button */
 async function liveCarNudge() {
@@ -1067,4 +1178,5 @@ bindNotify();
 bindSound();
 drawPoints(false);
 route();
+
 
