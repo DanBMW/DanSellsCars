@@ -58,6 +58,7 @@
     <button type="button" data-t="week" aria-pressed="false">Pick of the week</button>
     <button type="button" data-t="day" aria-pressed="false">Today's car</button>
     <button type="button" data-t="leads" aria-pressed="false">Offer requests <i id="nLeads" hidden></i></button>
+    <button type="button" data-t="numbers" aria-pressed="false">Numbers</button>
   </nav>
   <button class="btn" type="button" id="upToggle" hidden title="Stops every new upload straight away, for example if bots find the form">Uploads: ...</button>
   <span class="who" id="who"></span>
@@ -74,6 +75,7 @@
   <section id="t-week" hidden></section>
   <section id="t-day" hidden></section>
   <section id="t-leads" hidden></section>
+  <section id="t-numbers" hidden></section>
 </main>
 <script src="plate-blur.js"></script>
 <script type="module">
@@ -110,7 +112,8 @@ let TAB = 'waiting';
 function tab(t) {
   TAB = t;
   document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === t ? 'true' : 'false'));
-  ['waiting', 'live', 'week', 'day', 'leads'].forEach((k) => { $('t-' + k).hidden = k !== t; });
+  ['waiting', 'live', 'week', 'day', 'leads', 'numbers'].forEach((k) => { $('t-' + k).hidden = k !== t; });
+  if (t === 'numbers') drawNumbers();
   if (t === 'live') drawLive();
   if (t === 'week') drawWeek();
   if (t === 'day') drawDay();
@@ -305,6 +308,52 @@ async function drawDay() {
     await set(ref(db, 'pi/daily/' + d.value), { id: car.key, ts: serverTimestamp() });
     msg.textContent = 'Pinned: ' + car.year + ' ' + car.title + ' for ' + d.value + '.';
   };
+}
+
+/* ---------- numbers: "How can I see how many people have played the game?" (Dan, 20 Dec) ----------
+   Counts every guess saved at pi/g/<car>/<player>. A player is one phone or browser (an
+   anonymous ID), so one person on two devices counts twice. */
+async function drawNumbers() {
+  const box = $('t-numbers'); box.innerHTML = '<h2>Numbers</h2><p class="meta">Counting\u2026</p>';
+  await loadStock();
+  const cards = (await get(ref(db, 'pi/cards'))).val() || {};
+  const cars = [...new Set([...STOCK.map((c) => c.key), ...Object.keys(cards)])];
+  const per = {}, players = new Set(), byDay = {}, today = ukDate();
+  const DAY = 864e5, week = Date.now() - 7 * DAY, wk = new Set(), td = new Set();
+  let guesses = 0;
+  for (let i = 0; i < cars.length; i += 20) {
+    await Promise.all(cars.slice(i, i + 20).map(async (k) => {
+      let g = {}; try { g = (await get(ref(db, 'pi/g/' + k))).val() || {}; } catch (e) { return; }
+      const uids = Object.keys(g); if (!uids.length) return;
+      per[k] = uids.length; guesses += uids.length;
+      uids.forEach((u) => {
+        players.add(u); const ts = g[u] && g[u].ts || 0;
+        const d = new Date(ts).toLocaleDateString('en-CA', { timeZone: 'Europe/London' });
+        byDay[d] = (byDay[d] || new Set()).add(u);
+        if (ts > week) wk.add(u); if (d === today) td.add(u);
+      });
+    }));
+  }
+  box.innerHTML = '<h2>Numbers</h2>';
+  const tiles = el('div', 'row');
+  [['People who have played', players.size], ['Played in the last 7 days', wk.size], ['Played today', td.size], ['Guesses in total', guesses]].forEach(([l, v]) => {
+    const c = el('div', 'card'); c.style.flex = '1 1 140px'; c.appendChild(el('div', 'meta', l)); const b = el('b', null, v.toLocaleString('en-GB')); b.style.fontSize = '28px'; c.appendChild(b); tiles.appendChild(c);
+  });
+  box.appendChild(tiles);
+  box.appendChild(el('p', 'meta', 'A person is one phone or browser, so someone who plays on their phone and laptop counts twice. Your own test plays count too.'));
+  const days = Object.keys(byDay).sort().reverse().slice(0, 14);
+  if (days.length) {
+    const c = el('div', 'card'); c.appendChild(el('b', null, 'People playing each day'));
+    days.forEach((d) => c.appendChild(el('div', 'meta', new Date(d + 'T12:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ': ' + byDay[d].size)));
+    box.appendChild(c);
+  }
+  const top = Object.keys(per).sort((a, b) => per[b] - per[a]).slice(0, 10);
+  if (top.length) {
+    const c = el('div', 'card'); c.appendChild(el('b', null, 'Most guessed cars'));
+    top.forEach((k) => { const s = STOCK_BY[k], cd = cards[k]; const name = s ? s.year + ' ' + s.title : cd ? (cd.year + ' ' + cd.make + ' ' + cd.model) : k; c.appendChild(el('div', 'meta', name + ': ' + per[k])); });
+    box.appendChild(c);
+  }
+  const again = el('button', 'btn', 'Count again'); again.type = 'button'; again.onclick = drawNumbers; box.appendChild(again);
 }
 
 /* ---------- leads ---------- */
