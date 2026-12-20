@@ -1673,6 +1673,17 @@
           "$other": { ".validate": false }
         }
       },
+      "notify": {
+        ".read": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+        "$id": {
+          ".write": "auth != null && (((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true) || (!data.exists() && newData.exists() && root.child('pi').child('mine').child(auth.uid).child($id).exists()))",
+          ".validate": "!newData.exists() || newData.hasChildren(['email', 'uid', 'ts'])",
+          "email": { ".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/^[^@ ]+@[^@ ]+\\.[^@ ]+$/)" },
+          "uid": { ".validate": "newData.val() === auth.uid" },
+          "ts": { ".validate": "newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      },
       "lastAny": {
         ".write": "auth != null && (!data.exists() || now - data.val() > 30000)",
         ".validate": "newData.val() === now"

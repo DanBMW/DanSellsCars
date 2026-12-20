@@ -1236,7 +1236,7 @@ $('upForm').addEventListener('submit', async (e) => {
     $('specChips').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
     btn.disabled = false; btn.textContent = 'Send it for approval';
     toast('Test version: your car is live on this phone only, nothing was sent.', 4500);
-    show('sent'); return;
+    SENT_ID = key; resetLiveForm(); show('sent'); return;
   }
   try {
     if (!(await fb())) throw new Error('offline');
@@ -1269,12 +1269,36 @@ $('upForm').addEventListener('submit', async (e) => {
     ga('pi_upload_sent', { photos: PHOTOS.length, offer, modded: !!mods });
     PHOTOS = []; $('upForm').reset(); $('offerFields').hidden = true; $('modFields').hidden = true;
     $('specChips').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    show('sent');
+    SENT_ID = id; resetLiveForm(); show('sent');
   } catch (ex) {
     const msg = String((ex && (ex.code || ex.message)) || ex);
     err.textContent = /permission/i.test(msg) ? 'Lots of cars are coming in right now, or you\u2019ve just sent one. Give it a few minutes and try again.' : 'That didn\u2019t send. Check your signal and try again.';
     console.warn('Price It upload failed', ex);
   } finally { btn.disabled = false; btn.textContent = 'Send it for approval'; }
+});
+/* "Want to be notified when your car is live? Enter your email address here" (Dan, 20 December).
+   The address sits at pi/notify/<car> (only Dan can read it); the hourly mail job sends one
+   email when the car is approved and deletes the address, or deletes it if the car isn't. */
+let SENT_ID = null;
+function resetLiveForm() { $('liveForm').hidden = false; $('liveEmail').value = ''; $('liveMsg').textContent = ''; $('liveForm').querySelector('.nf').hidden = false; }
+$('liveForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = $('liveEmail').value.trim(), msg = $('liveMsg'), btn = e.target.querySelector('button');
+  if (!/^[^@ ]+@[^@ ]+\.[^@ ]+$/.test(email) || email.length > 100) { msg.textContent = 'That email address doesn\u2019t look right.'; return; }
+  if (!SENT_ID) { msg.textContent = 'Put your car up first, then I can tell you when it\u2019s live.'; return; }
+  btn.disabled = true;
+  try {
+    if (!TEST) {
+      if (!(await fb())) throw new Error('offline');
+      await set(ref(db, 'pi/notify/' + SENT_ID), { email, uid, ts: serverTimestamp() });
+    }
+    ga('pi_live_notify');
+    e.target.querySelector('.nf').hidden = true;
+    msg.textContent = TEST ? 'Test version: nothing was saved.' : 'Done. I\u2019ll email you when it\u2019s live.';
+  } catch (ex) {
+    msg.textContent = 'That didn\u2019t save. Check your signal and try again.';
+    console.warn('Price It: live notify not saved', ex);
+  } finally { btn.disabled = false; }
 });
 $('sentPlay').onclick = () => home().then(() => DAILY && start(DAILY, true));
 

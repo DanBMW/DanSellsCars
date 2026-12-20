@@ -105,6 +105,16 @@ await t('nobody else reads it', get(ref(other, 'pi/mine/anonUid')), 'deny');
 await t('uploader cannot approve themselves', set(ref(anon, 'pi/cards/c' + PEND), { make: 'Ford', model: 'Focus RS', year: 2017, mileage: 1, thumb: jpg(9), ts: 1 }), 'deny');
 await t('uploader cannot delete from the queue', set(ref(anon, 'pi/pending/' + PEND), null), 'deny');
 
+console.log('\n-- tell me when my car is live');
+await t('owner leaves an email for their car', set(ref(anon, 'pi/notify/' + PEND), { email: 'me@b.co', uid: 'anonUid', ts: serverTimestamp() }), 'allow');
+await t('cannot overwrite it', set(ref(anon, 'pi/notify/' + PEND), { email: 'x@b.co', uid: 'anonUid', ts: serverTimestamp() }), 'deny');
+await t('someone else cannot leave one for a car that isn\'t theirs', set(ref(other, 'pi/notify/-Nanotherpushidxxxxx'), { email: 'x@b.co', uid: 'otherUid', ts: serverTimestamp() }), 'deny');
+await t('cannot claim another uid', set(ref(other, 'pi/notify/' + PEND + 'x'), { email: 'x@b.co', uid: 'anonUid', ts: serverTimestamp() }), 'deny');
+await t('bad email refused', set(ref(owner, 'pi/notify/-Nownerpushidxxxxxxx'), { email: 'nope', uid: 'ownerUid', ts: serverTimestamp() }), 'deny');
+await t('nobody but Dan reads the emails', get(ref(other, 'pi/notify')), 'deny');
+await t('not even the owner reads them back', get(ref(anon, 'pi/notify/' + PEND)), 'deny');
+await t('Dan reads them', get(ref(dan, 'pi/notify')), 'allow');
+
 console.log('\n-- email updates');
 const SUB = 'abcdefghijklmnopqrstuvwxyz012345';
 await t('sign up unconfirmed', set(ref(anon, 'pi/subs/' + SUB), { email: 'a@b.co', ts: serverTimestamp(), offers: false, ok: false }), 'allow');

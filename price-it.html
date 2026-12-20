@@ -474,7 +474,7 @@
         <h1>Your turn to be <em>put on the spot.</em></h1>
         <p class="lede">People ask me what their car is worth while I'm stood outside, and of course I say I need to do some research. They expect me to know on the spot.</p>
         <p class="lede">So now it's your turn. Guess the retail value of these cars, the price they'd sell for at a dealership. You get <b>30 seconds</b>, then you're told the answer.</p>
-        <p class="sig"><img src="dan.jpg" alt="" width="40" height="40"><span><b>Dan</b>Sales executive, BMW Ruxley</span></p>
+        <p class="sig"><img src="dan.jpg" alt="" width="40" height="40"><span><b>Dan</b>BMW Sales Executive</span></p>
         <div class="ctas">
           <button class="btn primary" type="button" id="playToday">Let's get started <span aria-hidden="true">&rarr;</span></button>
           <button class="btn" type="button" data-go="upload">Put my car up</button>
@@ -708,7 +708,18 @@
     <span class="eyebrow">Sent</span>
     <h1 style="font-size:clamp(30px,5vw,46px)">Nice one. <em>It's with me now.</em></h1>
     <p class="lede">I check every car before it goes live, usually the same day. As soon as it's approved, you can share it on your socials and let your mates have a guess. You'll get a ready made picture for your Instagram story and a link to go with it.</p>
-    <p class="lede">Open this page again later and it'll tell you when it's live.</p>
+    <form class="notify livenote" id="liveForm" novalidate>
+      <div>
+        <h2>Want to be notified when your car is live?</h2>
+        <p>Enter your email address here. One email when it's approved, with the link to share. That's all it's used for.</p>
+      </div>
+      <div class="nf">
+        <input type="email" id="liveEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" aria-label="Your email address">
+        <button class="btn primary" type="submit">Tell me</button>
+      </div>
+      <p class="nmsg" id="liveMsg" role="status"></p>
+    </form>
+    <p class="lede">Or open this page again later and it'll tell you when it's live.</p>
     <div class="ctas" style="margin-top:18px">
       <button class="btn primary" type="button" data-go="mine">My cars</button>
       <button class="btn" type="button" id="sentPlay">Price today's car meanwhile</button>

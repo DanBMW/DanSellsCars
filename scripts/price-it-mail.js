@@ -138,11 +138,37 @@ async function main() {
     if (!DRY) { const upd = {}; Object.keys(done).filter((k) => !pend[k]).forEach((k) => { upd[k] = null; }); if (Object.keys(upd).length) await db.ref('pi/mail/told').update(upd); }
   } catch (e) { console.log('approval alert skipped:', e.message); }
 
+  /* 5: "your car is live" (Dan, 20 December). One email per car, then the address is deleted.
+     A car turned down or taken down: the address is deleted, nothing is sent. */
+  let live = 0;
+  try {
+    const nots = (await db.ref('pi/notify').once('value')).val() || {};
+    for (const id of Object.keys(nots)) {
+      const n = nots[id] || {};
+      const m = n.uid ? (await db.ref('pi/mine/' + n.uid + '/' + id).once('value')).val() : null;
+      const st = m && m.st;
+      if (st === 'live' && m.car && n.email) {
+        try {
+          const link = SITE + '?car=' + m.car + '&utm_source=email&utm_medium=live';
+          const what = m.title ? 'Your ' + m.title : 'Your car';
+          const lines = ['Hi,', what + ' is live on What\u2019s The Price? People can now guess what it\u2019s worth.', 'Share it on your socials and see what your mates would pay. Open the link on your phone and tap Share my car under My cars: you\u2019ll get a picture made for your story.'];
+          const text = [...lines, '', 'See your car: ' + link, '', 'You asked to be told when your car went live. This is the only email you\u2019ll get about it, and your address has now been deleted.'].join('\n');
+          if (DRY) console.log('[dry] live email for', id);
+          else await tx.sendMail({ from, to: n.email, subject: what + ' is live on What\u2019s The Price?', text });
+          live++;
+        } catch (e) { console.log('live email failed:', e.message); continue; }
+        if (!DRY) await db.ref('pi/notify/' + id).remove();
+      } else if (!m || st === 'rejected' || st === 'removed' || NOW - (n.ts || 0) > 30 * DAY) {
+        if (!DRY) await db.ref('pi/notify/' + id).remove();
+      }
+    }
+  } catch (e) { console.log('live emails skipped:', e.message); }
+
   /* sent markers older than five weeks are no use */
   const marks = (await db.ref('pi/mail').once('value')).val() || {};
   for (const w of Object.keys(marks)) if (/^\d{4}-W\d\d$/.test(w) && w < isoWeek(london(NOW - 35 * DAY).date) && !DRY) await db.ref('pi/mail/' + w).remove();
 
-  console.log(`Price It mail: ${told} approval alerts to Dan, ${confirms} confirm emails, ${updates} weekly updates, ${purged} unconfirmed deleted, ${ids.filter((i) => subs[i] && subs[i].ok).length} confirmed on the list`);
+  console.log(`Price It mail: ${live} car-is-live emails, ${told} approval alerts to Dan, ${confirms} confirm emails, ${updates} weekly updates, ${purged} unconfirmed deleted, ${ids.filter((i) => subs[i] && subs[i].ok).length} confirmed on the list`);
   await admin.app().delete();
 }
 
