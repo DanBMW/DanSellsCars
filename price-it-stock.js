@@ -146,7 +146,9 @@ export function pickDaily(date, skipKey) {
 
 /* A car whose only picture is Hedin's "in preparation" placeholder has no gallery yet: no good
    for a game about looking at the car. Needs details() to have run. */
-export function hasPhotos(c) { return c.images.length > 1; }
+/* and a car still "in preparation" has only Hedin's 4 photos with a banner across them: a full
+   gallery is 6 or more, so ask for at least 5 behind the main picture */
+export function hasPhotos(c) { return c.images.length > 5; }
 
 /* Candidates for Dan's pick of the week: the wildest M cars by power, then the most
    highly specified of the rest by the length of their factory equipment list. */

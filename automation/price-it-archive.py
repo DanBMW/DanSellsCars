@@ -42,6 +42,7 @@ UA = 'Mozilla/5.0 (compatible; dan-sells-stock/1.0)'
 MIN_SHARE = 0.6
 MAX_IMAGES = 6
 WEEK_SIZE = 20
+MIN_PHOTOS = 5
 # keep in step with isMCar in price-it-stock.js
 M_CAR = re.compile(r'(^|\s)(XM|M[2-8]|M\d{2,3}[ide]?|X[3-7]\s?M\d{0,2}[ide]?)(\s|$)', re.I)
 M_CAR_I = re.compile(r'(^|\s)i[4-7]\s+M\d{2}', re.I)
@@ -117,7 +118,8 @@ def iso_week(d):
 
 def choose_week(cars):
     """The automatic pick of the week and the week's starters, from cars for sale with photos."""
-    ok = [(cid, c) for cid, c in cars.items() if not c.get('sold') and not c.get('dead') and c.get('images')]
+    # cars still "in preparation" have only Hedin's 4 bannered photos; a full gallery has 6
+    ok = [(cid, c) for cid, c in cars.items() if not c.get('sold') and not c.get('dead') and len(c.get('images') or []) >= MIN_PHOTOS]
     def uniq(lst):
         seen, out = set(), []
         for cid, c in lst:

@@ -3051,7 +3051,7 @@ Dan approves each one on `price-it-admin.html` (staff sign in). Files: `price-it
 `price-it.js`, `price-it-stock.js` (car data, the daily car, pick of the week),
 `plate-blur.js` (on-phone number plate blur), `price-it-admin.html`.
 
-- **Test version.** `TEST = true` at the top of `price-it.js`: no Firebase at all, made up
+- **Live since 20 December 2026** (rules deployed, `TEST = false`). Test mode, if ever needed again, is `TEST = true` at the top of `price-it.js`: no Firebase at all, made up
   crowd guesses, three sample owner cars, uploads stay on that phone, the email box saves
   nothing. The page is noindex while it is on. Going live: deploy `database.rules.json`
   (the `pi` section; `scripts/test-price-it-rules.mjs` tests it, 71 checks), set TEST false,
@@ -3064,5 +3064,11 @@ Dan approves each one on `price-it-admin.html` (staff sign in). Files: `price-it
 - **Emails** (`scripts/price-it-mail.js`, hourly Action): double opt in confirm link, then one
   Monday "new cars to price" email to confirmed addresses only. Used for nothing else; offers
   only by hand to people who ticked the box. Every email deletes the address on unsubscribe.
+- Flow: "Ready for the next one" goes straight into the next unplayed car on the list (no
+  intro screen). Dan comments on each answer (DAN lines in price-it.js). Points add up on the
+  phone (header badge); "Challenge a mate" shares dan-sells.co.uk/worth (worth/index.html, a
+  redirect that tags Instagram or share traffic). Owners share their approved car with a story
+  sized picture made on the phone (storyImage) and the car's link copied for the link sticker.
+- Cars still "in preparation" (only Hedin's 4 bannered photos) are never picked: 5+ photos needed.
 - Firebase RTDB rules do not accept `\s` in a regex: use a literal space.
 

@@ -1,0 +1,39 @@
+name: price-it-mail
+
+# Price It emails: confirm links for new sign ups, and the Monday "new cars to price" update to
+# confirmed addresses only. scripts/price-it-mail.js decides what is due and sends each email
+# once. Pushes nothing to main.
+
+on:
+  schedule:
+    - cron: '37 7-21 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print what would be sent, send nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: price-it-mail
+  cancel-in-progress: false
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm i --no-save --no-audit --no-fund firebase-admin nodemailer
+      - run: node scripts/price-it-mail.js
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}

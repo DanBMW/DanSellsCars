@@ -29,7 +29,7 @@ const LAUNCH = '2026-12-19';          /* Price It #1 */
    partner to test the concept"). While true, nothing touches Firebase: other players' guesses
    are made up (fakeGuesses), three sample owner cars are shown, an upload goes live on that phone
    only, and the email box signs nobody up. Set to false once database.rules.json is deployed. */
-const TEST = true;
+const TEST = false;
 const SECS = { stock: 30, crowd: 45, modded: 60 };
 const GBP = '\u00a3';
 
@@ -226,6 +226,7 @@ let timer = null;
 function show(name) {
   SCREENS.forEach((s) => { $('s-' + s).hidden = s !== name; });
   document.body.classList.toggle('on-play', name === 'play');
+  document.body.classList.toggle('on-reveal', name === 'reveal');
   document.querySelectorAll('[data-go]').forEach((b) => {
     if (b.tagName === 'BUTTON') b.setAttribute('aria-current', b.dataset.go === name ? 'page' : 'false');
   });
@@ -267,6 +268,93 @@ function recordPlay(car, p, isDaily) {
   }
   store.set('piStats', s);
 }
+/* running points on this phone: forecourt cars up to 1000 (recordPlay), owners' cars up to 500 */
+function addPoints(n) { const s = stats(); s.total = (s.total || 0) + n; store.set('piStats', s); drawPoints(true); }
+function drawPoints(bump) {
+  const b = $('ptsBadge'), t = stats().total || 0;
+  if (!b) return; b.hidden = !t; b.textContent = t.toLocaleString('en-GB') + ' pts';
+  if (bump) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+}
+function totLine(got, after) {
+  const old = document.getElementById('rTot'); if (old) old.remove();
+  const s = stats(), p = el('p', 'totline'); p.id = 'rTot';
+  p.innerHTML = (got ? '+' + got.toLocaleString('en-GB') + ' this time. ' : '') + 'You\u2019re on <b>' + (s.total || 0).toLocaleString('en-GB') + ' points</b> from ' + s.played + (s.played === 1 ? ' car' : ' cars') + '.';
+  after.after(p);
+  drawPoints(got > 0);
+}
+/* Share your own car on your socials (Dan, 20 December: "when people add their car, give them
+   the chance to share it for their friends to guess"). Makes a story sized picture (1080 x 1920)
+   from the car's approved, plate blurred photo, so it works on an Instagram story, and shares it
+   with the car's own link. Where a phone can't share pictures, it shares the link and text. */
+async function storyImage(car) {
+  await fullPhotos(car);
+  const src = (car.images && car.images[0]) || car.thumb;
+  const img = await new Promise((res, rej) => { const i = new Image(); if (!/^data:/.test(src)) i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.fillStyle = '#0a0c0f'; x.fillRect(0, 0, W, H);
+  const ph = 860, sc = Math.max(W / img.width, ph / img.height), dw = img.width * sc, dh = img.height * sc;
+  x.save(); x.beginPath(); x.rect(0, 420, W, ph); x.clip(); x.drawImage(img, (W - dw) / 2, 420 + (ph - dh) / 2, dw, dh); x.restore();
+  const serif = '"Sentient", Georgia, serif', sans = '"Satoshi", system-ui, sans-serif';
+  x.textAlign = 'center';
+  x.fillStyle = '#5b8ac9'; x.font = '500 30px ' + sans; x.fillText('W H A T \u2019 S   I T   W O R T H ?', W / 2, 150);
+  x.fillStyle = '#ece9e1'; x.font = '400 92px ' + serif; x.fillText('What would you', W / 2, 265); x.font = 'italic 400 92px ' + serif; x.fillText('pay for my car?', W / 2, 360 - 2);
+  x.font = '400 64px ' + serif; x.fillText(String(car.year + ' ' + car.title).slice(0, 30), W / 2, 1380);
+  x.fillStyle = '#b9b5ab'; x.font = '400 40px ' + sans;
+  x.fillText((car.mileage || 0).toLocaleString('en-GB') + ' miles' + (car.mods ? '  \u00b7  modified' : ''), W / 2, 1450);
+  x.fillStyle = '#d6b46a'; x.font = '500 44px ' + sans; x.fillText('You\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds. Go.', W / 2, 1590);
+  x.strokeStyle = '#d6b46a'; x.lineWidth = 2; x.strokeRect(190, 1660, 700, 110);
+  x.fillStyle = '#ece9e1'; x.font = '500 42px ' + sans; x.fillText('Tap the link to have a guess', W / 2, 1730);
+  return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.9));
+}
+async function shareCar(car) {
+  const url = 'https://dan-sells.co.uk/price-it.html?car=' + car.key + '&utm_source=share&utm_medium=owner';
+  const text = 'What would you pay for my ' + car.year + ' ' + car.title + '? Have a guess, you\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds.';
+  ga('pi_share_mine');
+  try {
+    const blob = await storyImage(car);
+    const file = new File([blob], 'my-car-whats-it-worth.jpg', { type: 'image/jpeg' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      /* Instagram stories take the link as a sticker, so have it ready to paste */
+      try { await navigator.clipboard.writeText(url); toast('Your car\u2019s link is copied. On Instagram, add it with the link sticker.', 5000); } catch (e) {}
+      await navigator.share({ files: [file], text: text + ' ' + url });
+      return;
+    }
+    /* computers: save the picture, copy the link */
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Picture saved and link copied. Pop them on your story.'); } catch (e) {}
+}
+/* back on the home page: if one of your cars has gone live, say so with the share button */
+async function liveCarNudge() {
+  const box = $('liveCar'), mine = store.get('piMine', {});
+  const ids = Object.keys(mine); if (!ids.length || !(await fb())) return;
+  try {
+    const remote = (await get(ref(db, 'pi/mine/' + uid))).val() || {};
+    const id = ids.reverse().find((k) => remote[k] && remote[k].st === 'live' && remote[k].car);
+    if (!id) return;
+    const car = await crowdCar(remote[id].car); if (!car) return;
+    box.replaceChildren();
+    const im = el('img'); im.src = car.thumb; im.alt = '';
+    const p = el('p'); p.append(el('b', null, 'Your ' + car.title + ' is live'), document.createTextNode('Share it and see what your mates would pay.'));
+    const b = el('button', 'btn primary', 'Share'); b.type = 'button'; b.onclick = () => shareCar(car);
+    box.append(im, p, b); box.hidden = false;
+  } catch (e) {}
+}
+
+/* "Challenge a mate": the short link, with your points in the message */
+async function challenge() {
+  const t = stats().total || 0;
+  const url = 'https://dan-sells.co.uk/worth/?utm_source=share&utm_medium=friend';
+  const text = t ? 'I\u2019m on ' + t.toLocaleString('en-GB') + ' points on What\u2019s It Worth? Guess what real cars sell for, 30 seconds each. Bet you can\u2019t beat me.' : 'Try this: guess what real cars sell for, 30 seconds each. Bet you can\u2019t get closer than me.';
+  ga('pi_challenge', { points: t });
+  try { if (navigator.share) { await navigator.share({ title: 'What\u2019s It Worth?', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Link copied. Send it to someone.'); } catch (e) { toast(url); }
+}
+document.addEventListener('click', (e) => { if (e.target.closest('[data-challenge]')) { e.preventDefault(); challenge(); } });
+
 function points(d) { return Math.max(0, Math.round(1000 * (1 - d / 0.3))); }
 function grade(p, actual) {
   if (!p) return { label: 'Out of time', blocks: 0 };
@@ -288,9 +376,10 @@ async function home() {
   const s = stats(), box = $('myStats');
   box.innerHTML = '';
   if (s.played) {
-    [['Played', s.played], ['Streak', s.streak + (s.streak === 1 ? ' day' : ' days')], ['Best', s.best == null ? 'None yet' : (s.best * 100).toFixed(1) + '% off']]
+    [['Points', (s.total || 0).toLocaleString('en-GB')], ['Played', s.played], ['Streak', s.streak + (s.streak === 1 ? ' day' : ' days')], ['Best', s.best == null ? 'None yet' : (s.best * 100).toFixed(1) + '% off']]
       .forEach(([k, v]) => { const d = el('div'); d.appendChild(el('b', 'num', String(v))); d.appendChild(document.createTextNode(k)); box.appendChild(d); });
   }
+  liveCarNudge();
   DAILY = await todaysCar();
   if (DAILY) {
     $('teaserImg').src = DAILY.images[0];
@@ -409,6 +498,8 @@ async function start(car, isDaily) {
 
 async function play(car, isDaily) {
   ga('pi_start', { kind: car.kind, daily: !!isDaily });
+  /* "Car 3 of 20" while working through the list */
+  queue(car).then((q) => { const c = $('pCount'); if (isDaily || !q.total) { c.hidden = true; return; } c.textContent = 'Car ' + Math.min(q.done + (q.inList ? 0 : 1), q.total) + ' of ' + q.total; c.hidden = false; }).catch(() => {});
   history.replaceState({}, '', 'price-it.html?car=' + car.key);
   if (car.kind === 'crowd') await fullPhotos(car);
   const secs = car.kind === 'stock' ? SECS.stock : car.mods ? SECS.modded : SECS.crowd;
@@ -559,6 +650,26 @@ function vsBox(items) {
   return vs;
 }
 
+/* What Dan would say. One line per result, picked by the car so it stays the same if you come
+   back, and not the same line every time. Written the way Dan talks on the forecourt. */
+const DAN = {
+  5: ['Spot on. Are you after a job? I\u2019m only half joking.', 'You\u2019ve done this before, haven\u2019t you?', 'Bang on. I\u2019d have shaken your hand on that one.'],
+  4: ['Very close. You know your BMWs.', 'Sharp. I\u2019d be happy with that guess on a part exchange.', 'Nearly had it. Most people aren\u2019t that close.'],
+  3: ['Not bad at all. Closer than most.', 'Close enough that I\u2019d stop and have a chat about it.', 'Decent. You\u2019d hold your own on the forecourt.'],
+  2: ['Right area. Have another go and tighten it up.', 'In the right postcode, just not the right street.', 'Not miles off. The next one\u2019s yours.'],
+  low: ['That\u2019s a cheeky offer. I get a few of those.', 'If you came in with that, I\u2019d have to ask my manager. He\u2019d say no.', 'Lowball. Mind you, I respect the confidence.'],
+  high: ['You\u2019d overpay. Come and buy one from me.', 'Too generous. My kind of customer.', 'Steady on, it\u2019s not a limited edition.'],
+  none: ['The clock got you. Happens to me when someone asks on the forecourt.', 'Thirty seconds goes quick, doesn\u2019t it?'],
+  crowdClose: ['Bang in line with everyone else. The crowd agrees with you.', 'Right with the crowd on this one.'],
+  crowdOff: ['You and the crowd don\u2019t agree on this one. Who\u2019s right?', 'Different view to everyone else. Interesting.']
+};
+function danSays(car, key) {
+  const lines = DAN[key] || []; const box = $('rDan');
+  if (!lines.length) { box.hidden = true; return; }
+  box.querySelector('p').textContent = lines[hash(car.key + key) % lines.length];
+  box.hidden = false;
+}
+
 async function reveal(car, p, m, isDaily) {
   /* only the round just played makes a noise, not opening an old result */
   const fresh = !!(CUR && CUR.car === car && CUR.sent && !CUR.heard); if (fresh) CUR.heard = true;
@@ -575,6 +686,7 @@ async function reveal(car, p, m, isDaily) {
     const actual = car.price, g = grade(p, actual), d = p ? (p - actual) / actual : null;
     $('rGrade').textContent = g.label;
     if (fresh) SFX.result(g.blocks, !!p);
+    danSays(car, !p ? 'none' : g.blocks >= 2 ? String(g.blocks) : (p < actual ? 'low' : 'high'));
     $('rBig').textContent = money(actual);
     $('rBigSub').textContent = car.sold ? 'The retail price it was advertised at before it sold' : 'The retail price it\u2019s advertised at today';
     $('rVs').replaceWith(vsBox([
@@ -583,6 +695,7 @@ async function reveal(car, p, m, isDaily) {
       ['Points', p ? String(points(Math.abs(d))) : '0']
     ]));
     const vs = document.querySelector('#s-reveal .vs'); vs.id = 'rVs';
+    totLine(p ? points(Math.abs(d)) : 0, vs);
     const all = await crowdGuesses(car);
     crowdBox.innerHTML = '';
     const others = all.filter((x) => !x.me);
@@ -620,6 +733,11 @@ async function reveal(car, p, m, isDaily) {
     $('rBigSub').textContent = all.length > 1 ? 'The middle of ' + all.length + ' guesses' : 'More guesses will come in. Check back later.';
     const dc = p && med ? (p - med) / med : null;
     if (fresh) SFX.result(dc == null ? 0 : Math.abs(dc) <= 0.03 ? 5 : Math.abs(dc) <= 0.08 ? 3 : Math.abs(dc) <= 0.2 ? 2 : 0, !!p);
+    danSays(car, !p ? 'none' : dc == null ? '' : Math.abs(dc) <= 0.1 ? 'crowdClose' : 'crowdOff');
+    /* owners' cars: up to 500 for landing near the crowd's middle guess */
+    const cp = dc == null ? 0 : Math.max(0, Math.round(500 * (1 - Math.abs(dc) / 0.3)));
+    if (fresh && cp) addPoints(cp);
+    totLine(cp, $('rVs'));
     const items = [['You said', p ? money(p) : 'No guess'], ['Owner thinks', car.owner ? money(car.owner) : 'Not saying']];
     items.push(['You v crowd', dc == null ? '\u2014' : (dc > 0 ? '+' : '') + (dc * 100).toFixed(0) + '%', dc == null ? '' : Math.abs(dc) <= 0.05 ? 'good' : dc > 0 ? 'up' : 'down']);
     const vs = vsBox(items); $('rVs').replaceWith(vs); vs.id = 'rVs';
@@ -640,19 +758,30 @@ async function reveal(car, p, m, isDaily) {
     const row = el('div', 'row'); const b = el('button', 'btn gold', 'Put my car up'); b.type = 'button'; b.dataset.go = 'upload'; row.appendChild(b);
     call.appendChild(row);
   }
-  $('nextBtn').onclick = () => nextCar(car);
+  prepareNext(car);
 }
 
-async function nextCar(after) {
+/* One car after another (Dan, 20 December: "make it flow better, without the clunky gaps").
+   The next car is the next one you haven't played on the "Cars to price" list, worked out while
+   you read your answer, its photo already loading. "Ready for the next one" goes straight into
+   the round: no stop at the intro screen. */
+async function queue(after) {
   const plays = store.get('piPlays', {});
-  const crowd = await loadCrowd(60);
-  const c = crowd.find((x) => !plays[x.key] && x.key !== after.key);
-  if (c && (after.kind === 'stock' || Math.random() < 0.5)) return intro(c);
-  await loadStock();
-  const date = ukDate();
-  const s = STOCK.filter((x) => !plays[x.key] && x.key !== after.key);
-  if (!s.length) return crowdScreen();
-  intro(s[hash(date + after.key) % s.length]);
+  const list = await carsToPrice();
+  const left = list.filter((x) => !plays[x.key] && x.key !== (after && after.key));
+  const inList = !!(after && list.some((x) => x.key === after.key));
+  return { next: left[0] || null, left: left.length, total: list.length, done: list.length - left.length, inList };
+}
+async function prepareNext(after) {
+  const q = await queue(after);
+  if (q.next) { const im = new Image(); im.src = q.next.kind === 'crowd' ? q.next.thumb : q.next.images[0]; }
+  $('nextBtn').innerHTML = q.next ? 'Ready for the next one <span aria-hidden="true">&rarr;</span>' : 'See all the cars <span aria-hidden="true">&rarr;</span>';
+  $('nextLeft').textContent = q.next ? q.left + (q.left === 1 ? ' car' : ' cars') + ' left to price' : 'That\u2019s the lot. New ones every Monday';
+  $('nextBtn').onclick = () => (q.next ? play(q.next, false) : crowdScreen());
+}
+async function nextCar(after) {
+  const q = await queue(after);
+  return q.next ? play(q.next, false) : crowdScreen();
 }
 
 function shareSetup(car, p, isDaily, pct, med) {
@@ -851,12 +980,7 @@ async function mineScreen() {
         } else res.textContent = 'No guesses yet. Share it to get the ball rolling.';
         const row = el('div', 'row'); row.style.marginTop = '10px';
         const sh = el('button', 'btn primary', 'Share my car'); sh.type = 'button';
-        sh.onclick = async () => {
-          const url = shareUrl(car.key), text = 'What would you pay for my ' + car.year + ' ' + car.title + '? Have a guess, you\u2019ve got ' + (car.mods ? 60 : 45) + ' seconds.';
-          ga('pi_share_mine');
-          try { if (navigator.share) return await navigator.share({ text, url }); } catch (e) { if (e && e.name === 'AbortError') return; }
-          try { await navigator.clipboard.writeText(text + '\n' + url); toast('Link copied'); } catch (e) {}
-        };
+        sh.onclick = () => shareCar(car);
         row.appendChild(sh); body.appendChild(row);
       }
     }
@@ -940,4 +1064,6 @@ if (TEST) {
 }
 bindNotify();
 bindSound();
+drawPoints(false);
 route();
+
