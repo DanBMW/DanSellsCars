@@ -1255,13 +1255,18 @@ function shareSetup(car, p, isDaily, pct, med) {
 /* ---------------- Spot the difference (Dan, 21 December: "a few spot the differences that people
    can do or skip") ----------------
    A bonus round between cars: two photos of a forecourt car, five changes made to the bottom one.
-   Tap where it's different (either photo). 90 seconds, 50 points a find, and a bonus for finding
+   8 puzzles (5 more added 21 December). Tap where it's different (either photo). 90 seconds, 50 points a find, and a bonus for finding
    all five with time left. A wrong tap costs 3 seconds so tapping everywhere doesn't pay. The
    photos are made by hand in price-it-spot/ (x, y and r are fractions of the photo's width/height). */
 const SPOTS = [
   { id: '237099', title: 'the M3', diffs: [[0.2695, 0.7569, 0.0352], [0.4914, 0.5958, 0.0352], [0.9, 0.1361, 0.043], [0.543, 0.1944, 0.0352], [0.0977, 0.5764, 0.0352]] },
   { id: '236110', title: 'the white X5', diffs: [[0.5445, 0.1319, 0.0352], [0.7773, 0.7153, 0.0352], [0.2656, 0.4597, 0.0352], [0.2203, 0.7222, 0.0586], [0.7148, 0.5417, 0.0312]] },
-  { id: '250724', title: 'the blue X5', diffs: [[0.4984, 0.4819, 0.0352], [0.7125, 0.5458, 0.0312], [0.2742, 0.4569, 0.0352], [0.9008, 0.1375, 0.043], [0.8172, 0.7153, 0.0547]] }
+  { id: '250724', title: 'the blue X5', diffs: [[0.4984, 0.4819, 0.0352], [0.7125, 0.5458, 0.0312], [0.2742, 0.4569, 0.0352], [0.9008, 0.1375, 0.043], [0.8172, 0.7153, 0.0547]] },
+  { id: '265539', title: 'the M4', diffs: [[0.4492, 0.6014, 0.0352], [0.2172, 0.5569, 0.0352], [0.1094, 0.5806, 0.0391], [0.5437, 0.2083, 0.0352], [0.9008, 0.1375, 0.043]] },
+  { id: '257396', title: 'the red iX2', diffs: [[0.5039, 0.5444, 0.0352], [0.3008, 0.5208, 0.0352], [0.0773, 0.4292, 0.0297], [0.9, 0.1361, 0.043], [0.5437, 0.1667, 0.0352]] },
+  { id: '255786', title: 'the blue X1', diffs: [[0.6242, 0.6333, 0.0352], [0.2859, 0.4569, 0.0352], [0.6969, 0.5653, 0.0297], [0.0992, 0.4625, 0.0391], [0.2203, 0.7153, 0.0641]] },
+  { id: '261346', title: 'the 4 Series Gran Coup\u00e9', diffs: [[0.7758, 0.7014, 0.0352], [0.2984, 0.5139, 0.0352], [0.0922, 0.4931, 0.0375], [0.6781, 0.5667, 0.0297], [0.9297, 0.1181, 0.043]] },
+  { id: '242633', title: 'the 2 Series Gran Coup\u00e9', diffs: [[0.832, 0.7569, 0.0352], [0.3672, 0.6069, 0.0391], [0.7125, 0.6361, 0.0297], [0.3047, 0.5361, 0.0352], [0.5437, 0.1806, 0.0352]] }
 ];
 const SPOT_SECS = 90;
 let SPOT = null;
