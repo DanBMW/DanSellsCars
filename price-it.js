@@ -381,7 +381,7 @@ async function shareImage(car, fmt, n) {
   x.restore();
   /* the facts as little chips */
   const chips = [String(car.year), (car.mileage || 0).toLocaleString('en-GB') + ' miles'];
-  if (car.mods) chips.push('\u00a3' + Number(car.mods).toLocaleString('en-GB') + ' of mods');
+  if (car.mods) chips.push('Modified \u00b7 \u00a3??? spent');   /* never the amount: people guess it (Dan, 20 Dec) */
   x.font = '500 ' + (story ? 34 : 30) + 'px ' + sans; x.textBaseline = 'middle'; x.textAlign = 'center';
   const cpad = 26, gap = 16, widths = chips.map((t) => x.measureText(t).width + cpad * 2), total = widths.reduce((a, b) => a + b, 0) + gap * (chips.length - 1);
   let px = (W - total) / 2, chH = story ? 70 : 62;
