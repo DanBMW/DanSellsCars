@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-20T18:01:47.351Z",
+  "captured": "2026-12-21T08:01:48.238Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -6505,61 +6505,6 @@
       "condition": "Fair",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--aPPVINL2--/c_fill,h_300,w_300/v1787299273/Live/Appraisals/9435893/f665be4b-5a85-4c8c-9468-e91a83b51933.jpg",
       "droppedAt": "2026-11-30T21:36:33.924Z"
-    },
-    {
-      "registration": "K31NNA",
-      "appraisedAt": "2026-08-20T12:48:42.789Z",
-      "make": "BMW",
-      "model": "X5 M",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
-      "droppedAt": "2026-11-21T06:02:08.860Z"
-    },
-    {
-      "registration": "YG71PXV",
-      "appraisedAt": "2026-08-20T11:29:53.678Z",
-      "make": "BMW",
-      "model": "4 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--aTgXwjmC--/c_fill,h_300,w_300/v1787225405/Live/Appraisals/9434374/f3a969c8-863f-4875-af3c-0388c2ffb39d.png",
-      "droppedAt": "2026-11-21T06:02:08.860Z"
-    },
-    {
-      "registration": "LY71CWC",
-      "appraisedAt": "2026-08-20T10:30:50.623Z",
-      "make": "BMW",
-      "model": "iX3",
-      "status": "Returned",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--PhGLh2_t--/c_fill,h_300,w_300/v1787221852/Live/Appraisals/9434125/6ddc95e0-4be1-4747-a162-2f4e7c7c9881.png",
-      "droppedAt": "2026-11-21T06:02:08.860Z"
-    },
-    {
-      "registration": "LV23FTO",
-      "appraisedAt": "2026-08-20T10:29:57.183Z",
-      "make": "BMW",
-      "model": "2 Series Gran Coupe",
-      "status": "Returned",
-      "price": null,
-      "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--ztiBH5rY--/c_fill,h_300,w_300/v1787221806/Live/Appraisals/9434124/f7ae8816-ee06-4113-867e-b5396934459e.jpg",
-      "droppedAt": "2026-11-21T06:02:08.860Z"
-    },
-    {
-      "registration": "EJ22LNM",
-      "appraisedAt": "2026-08-20T10:00:49.602Z",
-      "make": "BMW",
-      "model": "3 Series",
-      "status": "Returned",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--eDzYhd0m--/c_fill,h_300,w_300/v1787220018/Live/Appraisals/9433987/e20d6fa4-7595-4469-b4de-d6157b7fcc7a.jpg",
-      "droppedAt": "2026-11-21T06:02:08.860Z"
     }
   ]
 }
