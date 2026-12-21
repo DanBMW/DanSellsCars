@@ -194,9 +194,11 @@ async function main() {
   try {
     const pend = (await db.ref('pi/pending').once('value')).val() || {};
     const done = (await db.ref('pi/mail/told').once('value')).val() || {};
+    /* auto approve (scripts/price-it-approve.mjs, 21 Dec) leaves a note on each car it checked */
+    const auto = (await db.ref('pi/auto').once('value')).val() || {};
     const fresh = Object.keys(pend).filter((k) => !done[k]);
     if (fresh.length && process.env.GMAIL_USER) {
-      const names = fresh.map((k) => { const r = pend[k] || {}; return '- ' + [r.year, r.make, r.model].filter(Boolean).join(' ') + (r.mileage ? ', ' + Number(r.mileage).toLocaleString('en-GB') + ' miles' : '') + (r.mods ? ', modified' : ''); });
+      const names = fresh.map((k) => { const r = pend[k] || {}; return '- ' + [r.year, r.make, r.model].filter(Boolean).join(' ') + (r.mileage ? ', ' + Number(r.mileage).toLocaleString('en-GB') + ' miles' : '') + (r.mods ? ', modified' : '') + (auto[k] && auto[k].st === 'held' ? '\n  Not approved automatically: ' + auto[k].why : ''); });
       const n = Object.keys(pend).length;
       const subject = fresh.length === 1 ? 'A car is waiting for approval on What\u2019s The Price?' : fresh.length + ' cars are waiting for approval on What\u2019s The Price?';
       const text = ['New on What\u2019s The Price?, waiting for you to check:', '', ...names, '', n + ' waiting in total.', '', 'Approve or turn down: https://dan-sells.co.uk/price-it-admin.html (sign in with your staff login, then Waiting).'].join('\n');
@@ -204,6 +206,14 @@ async function main() {
       else await tx.sendMail({ from, to: process.env.GMAIL_USER, subject, text });
       if (!DRY) { const upd = {}; fresh.forEach((k) => { upd[k] = NOW; }); await db.ref('pi/mail/told').update(upd); }
       told = fresh.length;
+    }
+    /* cars that went live automatically: one note to Dan, so he can take any down */
+    const went = Object.keys(auto).filter((k) => auto[k] && auto[k].st === 'live' && !auto[k].mailed);
+    if (went.length && process.env.GMAIL_USER) {
+      const subject = went.length === 1 ? 'A car went live automatically on What\u2019s The Price?' : went.length + ' cars went live automatically on What\u2019s The Price?';
+      const text = ['These passed the automatic checks (a car in the main photo, nothing indecent, no people, sensible details) and are live now:', '', ...went.map((k) => '- ' + auto[k].title + ': https://whatstheprice.co.uk/?car=' + auto[k].car), '', 'If one shouldn\u2019t be up: https://dan-sells.co.uk/price-it-admin.html, Live cars, Take down.', 'Switch automatic approval off on the same page.'].join('\n');
+      if (DRY) console.log('[dry] to Dan |', subject);
+      else { await tx.sendMail({ from, to: process.env.GMAIL_USER, subject, text }); const upd = {}; went.forEach((k) => { upd[k + '/mailed'] = NOW; }); await db.ref('pi/auto').update(upd); }
     }
     /* forget cars that have been dealt with */
     if (!DRY) { const upd = {}; Object.keys(done).filter((k) => !pend[k]).forEach((k) => { upd[k] = null; }); if (Object.keys(upd).length) await db.ref('pi/mail/told').update(upd); }

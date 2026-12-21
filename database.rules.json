@@ -1701,6 +1701,7 @@
         ".read": true,
         ".write": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
         "uploads": { ".validate": "newData.isBoolean()" },
+        "autoApprove": { ".validate": "newData.isBoolean()" },
         "$other": { ".validate": false }
       },
       "last": {
@@ -1709,6 +1710,10 @@
           ".write": "auth != null && auth.uid === $uid && (!data.exists() || now - data.val() > 600000)",
           ".validate": "newData.val() === now"
         }
+      },
+      "auto": {
+        ".read": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+        ".write": false
       },
       "pending": {
         ".read": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",

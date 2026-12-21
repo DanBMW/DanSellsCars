@@ -96,6 +96,12 @@ await t('a proper upload with an offer request', upload(anon, 'anonUid', PEND, p
 await t('second upload inside 10 minutes refused', upload(anon, 'anonUid', '-Nsecondsecondsecond', pending('anonUid')), 'deny');
 await t('a fresh account inside 30 seconds of any upload refused (bots)', upload(other, 'otherUid', '-Nbotbotbotbotbotbotb', pending('otherUid')), 'deny');
 await t('anon cannot close uploads', set(ref(anon, 'pi/config/uploads'), false), 'deny');
+await t('anon cannot switch off auto approve', set(ref(anon, 'pi/config/autoApprove'), false), 'deny');
+await t('Dan switches auto approve off', set(ref(dan, 'pi/config/autoApprove'), false), 'allow');
+await t('auto approve switch must be true or false', set(ref(dan, 'pi/config/autoApprove'), 'yes'), 'deny');
+await t('Dan reads the auto approve notes', get(ref(dan, 'pi/auto')), 'allow');
+await t('nobody else reads them', get(ref(anon, 'pi/auto')), 'deny');
+await t('not even Dan writes them (the job does)', set(ref(dan, 'pi/auto/x'), { st: 'live' }), 'deny');
 await t('Dan closes uploads', set(ref(dan, 'pi/config/uploads'), false), 'allow');
 await env.withSecurityRulesDisabled(async (c) => { await set(ref(c.database(), 'pi/lastAny'), Date.now() - 60000); });
 await t('closed: nobody can upload', upload(other, 'otherUid', '-Nclosedclosedclosed', pending('otherUid')), 'deny');

@@ -3061,6 +3061,15 @@ Dan approves each one on `price-it-admin.html` (staff sign in). Files: `price-it
   `automation/price-it-cars.json`: every car in stock, the week's 20 starter cars and pick of
   the week (chosen once each Monday), and sold cars only if they were one of a week's 20. Sold
   cars stay playable at the price they were advertised at.
+- **Auto approve** (Dan, 21 Dec 2026; `scripts/price-it-approve.mjs`, first step of the
+  price-it-mail Action): each waiting car is checked once. Photos: nsfwjs (indecency), COCO-SSD
+  (main photo must show a car, no large person in any photo), MobileNet (other photos car-ish);
+  words: known make, no swearing, links or numbers, sensible year/miles/price. Pass: published
+  exactly like the approvals page (`auto: true` on the card), `pi/auto/<id>` st live, Dan emailed
+  with a Take down link. Fail: stays waiting, `pi/auto/<id>` st held with the reasons (shown on
+  the approvals page and in Dan's alert). Never rejects. Off switch `pi/config/autoApprove`
+  (approvals page button; missing = on). Max 15 a day. Plates and house numbers are not checked:
+  the upload's own plate blur is relied on.
 - **Emails** (`scripts/price-it-mail.js`, hourly Action): double opt in confirm link, then one
   Monday "new cars to price" email to confirmed addresses only. Used for nothing else; offers
   only by hand to people who ticked the box. Every email deletes the address on unsubscribe.

@@ -60,6 +60,7 @@
     <button type="button" data-t="leads" aria-pressed="false">Offer requests <i id="nLeads" hidden></i></button>
     <button type="button" data-t="numbers" aria-pressed="false">Numbers</button>
   </nav>
+  <button class="btn" type="button" id="autoToggle" hidden title="Cars with a clear car photo, nothing indecent, no people and sensible details go live on their own">Auto approve: ...</button>
   <button class="btn" type="button" id="upToggle" hidden title="Stops every new upload straight away, for example if bots find the form">Uploads: ...</button>
   <span class="who" id="who"></span>
 </header>
@@ -133,8 +134,17 @@ function start(u) {
     b.style.borderColor = open ? '' : '#d9715b';
     b.onclick = () => { if (open && !confirm('Stop all new car uploads until you turn them back on?')) return; set(ref(db, 'pi/config/uploads'), !open).catch((e) => alert('Could not change it: ' + e.message)); };
   });
+  /* auto approve (scripts/price-it-approve.mjs, Dan 21 Dec): pi/config/autoApprove false stops it */
+  onValue(ref(db, 'pi/config/autoApprove'), (s) => {
+    const on = s.val() !== false, b = $('autoToggle');
+    b.hidden = false; b.textContent = on ? 'Auto approve on: tap to stop' : 'Auto approve OFF: tap to turn on';
+    b.style.borderColor = on ? '' : '#d9715b';
+    b.onclick = () => { if (on && !confirm('Stop approving cars automatically? Every car will wait for you.')) return; set(ref(db, 'pi/config/autoApprove'), !on).catch((e) => alert('Could not change it: ' + e.message)); };
+  });
+  onValue(ref(db, 'pi/auto'), (s) => { AUTO = s.val() || {}; document.querySelectorAll('[data-auto]').forEach((n) => { const a = AUTO[n.dataset.auto]; n.hidden = !(a && a.st === 'held'); n.textContent = a && a.st === 'held' ? 'Not approved automatically: ' + a.why : ''; }); }, () => {});
   loadStock();
 }
+let AUTO = {};
 
 /* ---------- waiting ---------- */
 const EDITS = {};   /* pending id -> { photos: {n: dataUrl} } changed here before approving */
@@ -150,6 +160,8 @@ function drawWaiting(all) {
 function pendingCard(id, p) {
   const c = el('div', 'card');
   c.appendChild(el('div', 'meta', 'Sent ' + when(p.ts) + ' \u00b7 ref ' + id));
+  const held = el('p', 'warn'); held.dataset.auto = id; const a = AUTO[id];
+  held.hidden = !(a && a.st === 'held'); held.textContent = a && a.st === 'held' ? 'Not approved automatically: ' + a.why : ''; c.appendChild(held);
   c.appendChild(el('p', 'warn', 'Check every photo: plates, faces, house numbers, anything personal. Tap Blur more to cover anything the owner missed.'));
   const ed = EDITS[id] || (EDITS[id] = { photos: {} });
   const photos = el('div', 'photos');
@@ -243,7 +255,7 @@ async function drawLive() {
   for (const k of keys) {
     const c = cards[k], it = el('div', 'card item');
     const img = el('img'); img.src = c.thumb; img.alt = ''; it.appendChild(img);
-    it.appendChild(el('b', null, c.year + ' ' + c.make + ' ' + c.model));
+    it.appendChild(el('b', null, c.year + ' ' + c.make + ' ' + c.model + (c.auto ? ' \u00b7 approved automatically' : '')));
     const g = (await get(ref(db, 'pi/g/' + k)).catch(() => null));
     const vals = g && g.val() ? Object.values(g.val()).map((x) => x.p).filter(Boolean) : [];
     it.appendChild(el('div', 'meta', vals.length + ' guesses' + (vals.length ? ', crowd says ' + money(median(vals)) : '') + (c.owner ? ', owner says ' + money(c.owner) : '') + (c.mods ? ', mods ' + money(c.mods) : '')));

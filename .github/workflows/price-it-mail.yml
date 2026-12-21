@@ -30,13 +30,21 @@ concurrency:
 jobs:
   mail:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npm i --no-save --no-audit --no-fund firebase-admin nodemailer
+      - run: npm i --no-save --no-audit --no-fund firebase-admin nodemailer @tensorflow/tfjs nsfwjs @tensorflow-models/coco-ssd @tensorflow-models/mobilenet jpeg-js
+      # Auto approve (Dan, 21 Dec): checks waiting cars' photos and details, puts the clean ones
+      # live, leaves the rest for Dan with a reason. Runs first so the emails below include it.
+      - run: node scripts/price-it-approve.mjs
+        timeout-minutes: 6
+        continue-on-error: true
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
       - run: node scripts/price-it-mail.js
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
