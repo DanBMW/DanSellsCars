@@ -19,7 +19,8 @@
  * record, and a List-Unsubscribe header. The `offers` flag is stored for Dan but this script
  * never sends offers: that would be his own email, by hand, only to people who ticked it.
  *
- * Env: FIREBASE_SA, GMAIL_USER, GMAIL_APP_PASSWORD, optional DRY_RUN=1, NOW (ISO, for tests).
+ * Env: FIREBASE_SA, GMAIL_USER, GMAIL_APP_PASSWORD, optional WTP_GMAIL_USER + WTP_GMAIL_APP_PASSWORD
+ *      (the game's own mailbox, used as the sender when set), DRY_RUN=1, NOW (ISO, for tests).
  * Needs: npm i firebase-admin nodemailer
  */
 'use strict';
@@ -118,8 +119,13 @@ async function main() {
   const admin = require('firebase-admin');
   admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SA)), databaseURL: 'https://forecourt-1b6bc-default-rtdb.europe-west1.firebasedatabase.app' });
   const db = admin.database();
-  const tx = DRY ? null : require('nodemailer').createTransport({ service: 'gmail', auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD } });
-  const from = { name: 'What\u2019s The Price? by Dan Sells', address: process.env.GMAIL_USER || 'dry@run' };
+  /* The game has its own mailbox (Dan, 21 Dec 2026): players' emails go out from WTP_GMAIL_USER
+     when it's set, otherwise from Dan's GMAIL_USER as before. Dan's own approval alerts still go
+     TO his GMAIL_USER inbox either way. */
+  const SEND_USER = process.env.WTP_GMAIL_USER || process.env.GMAIL_USER;
+  const SEND_PASS = process.env.WTP_GMAIL_USER ? process.env.WTP_GMAIL_APP_PASSWORD : process.env.GMAIL_APP_PASSWORD;
+  const tx = DRY ? null : require('nodemailer').createTransport({ service: 'gmail', auth: { user: SEND_USER, pass: SEND_PASS } });
+  const from = { name: 'What\u2019s The Price? by Dan Sells', address: SEND_USER || 'dry@run' };
   const send = async (to, m) => {
     if (DRY) { console.log('[dry] to', to.replace(/^(.).*@/, '$1***@'), '|', m.subject); return; }
     await tx.sendMail({ from, to, subject: m.subject, text: m.text, html: m.html, headers: m.headers });

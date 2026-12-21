@@ -42,4 +42,6 @@ jobs:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          WTP_GMAIL_USER: ${{ secrets.WTP_GMAIL_USER }}
+          WTP_GMAIL_APP_PASSWORD: ${{ secrets.WTP_GMAIL_APP_PASSWORD }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
