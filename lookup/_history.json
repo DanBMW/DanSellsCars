@@ -82,7 +82,7 @@
  "BW24PNX": {
   "first_seen": "2026-12-19",
   "last_seen": "2026-12-21",
-  "removed_at": null
+  "removed_at": "2026-12-21"
  },
  "CF72WNB": {
   "first_seen": "2026-12-09",
@@ -377,7 +377,7 @@
  "LD19PZF": {
   "first_seen": "2026-12-10",
   "last_seen": "2026-12-21",
-  "removed_at": null
+  "removed_at": "2026-12-21"
  },
  "LD73ARF": {
   "first_seen": "2026-11-18",
@@ -792,7 +792,7 @@
  "LS66NKM": {
   "first_seen": "2026-10-13",
   "last_seen": "2026-12-21",
-  "removed_at": null
+  "removed_at": "2026-12-21"
  },
  "LS72DRZ": {
   "first_seen": "2026-10-16",
@@ -1196,6 +1196,11 @@
  },
  "LX23HTE": {
   "first_seen": "2026-11-18",
+  "last_seen": "2026-12-21",
+  "removed_at": null
+ },
+ "LX24HTD": {
+  "first_seen": "2026-12-21",
   "last_seen": "2026-12-21",
   "removed_at": null
  },
