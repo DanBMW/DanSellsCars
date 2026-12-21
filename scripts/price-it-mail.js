@@ -233,7 +233,7 @@ async function main() {
           const reacts = (await db.ref('pi/r/' + m.car).once('value')).val() || {};
           const r = resultsMail(m, card, guesses, m.car, reacts);
           if (DRY) console.log('[dry] results email for', id, r.subject);
-          else await tx.sendMail({ from, to: n.email, replyTo: 'daniel.cane@hedinautomotive.co.uk', subject: r.subject, text: r.text, html: r.html });
+          else await tx.sendMail({ from, to: n.email, subject: r.subject, text: r.text, html: r.html });
           results++;
         } catch (e) { console.log('results email failed:', e.message); continue; }
         if (!DRY) await db.ref('pi/notify/' + id).remove();
