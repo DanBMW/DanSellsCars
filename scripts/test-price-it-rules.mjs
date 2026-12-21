@@ -89,6 +89,9 @@ await t('upload with five photos refused', upload(anon, 'anonUid', PEND, pending
 await t('upload with an unknown field refused', upload(anon, 'anonUid', PEND, pending('anonUid', { phone: '07700900000' })), 'deny');
 await t('upload claiming to be live refused', update(ref(anon, 'pi'), { ['pending/' + PEND]: pending('anonUid'), ['last/anonUid']: serverTimestamp(), lastAny: serverTimestamp(), ['mine/anonUid/' + PEND]: { st: 'live', ts: 1 } }), 'deny');
 await t('upload without the site-wide stamp refused', update(ref(anon, 'pi'), { ['pending/' + PEND]: pending('anonUid'), ['last/anonUid']: serverTimestamp(), ['mine/anonUid/' + PEND]: { st: 'pending', ts: serverTimestamp() } }), 'deny');
+await t('upload with a web link as the Instagram handle refused', upload(anon, 'anonUid', PEND, pending('anonUid', { ig: 'https://evil.example/x' })), 'deny');
+await t('upload with spaces in the TikTok handle refused', upload(anon, 'anonUid', PEND, pending('anonUid', { tt: 'my handle' })), 'deny');
+await t('upload with a 31 character Instagram handle refused', upload(anon, 'anonUid', PEND, pending('anonUid', { ig: 'a'.repeat(31) })), 'deny');
 await t('a proper upload with an offer request', upload(anon, 'anonUid', PEND, pending('anonUid'), { ['leads/' + PEND]: { uid: 'anonUid', ts: serverTimestamp(), name: 'Sam', phone: '07700 900000' } }), 'allow');
 await t('second upload inside 10 minutes refused', upload(anon, 'anonUid', '-Nsecondsecondsecond', pending('anonUid')), 'deny');
 await t('a fresh account inside 30 seconds of any upload refused (bots)', upload(other, 'otherUid', '-Nbotbotbotbotbotbotb', pending('otherUid')), 'deny');
@@ -97,7 +100,7 @@ await t('Dan closes uploads', set(ref(dan, 'pi/config/uploads'), false), 'allow'
 await env.withSecurityRulesDisabled(async (c) => { await set(ref(c.database(), 'pi/lastAny'), Date.now() - 60000); });
 await t('closed: nobody can upload', upload(other, 'otherUid', '-Nclosedclosedclosed', pending('otherUid')), 'deny');
 await t('Dan opens uploads again', set(ref(dan, 'pi/config/uploads'), true), 'allow');
-await t('open again, 30 seconds later: allowed', upload(other, 'otherUid', '-Nopenopenopenopenop', pending('otherUid')), 'allow');
+await t('open again, 30 seconds later: allowed, with Instagram and TikTok handles', upload(other, 'otherUid', '-Nopenopenopenopenop', pending('otherUid', { ig: 'some.owner_1', tt: 'some.owner_1' })), 'allow');
 await t('a lead on its own refused', set(ref(other, 'pi/leads/-Nleadleadleadleadle'), { uid: 'otherUid', ts: serverTimestamp(), name: 'X', phone: '07700900000' }), 'deny');
 await t('uploader cannot read the queue, even their own', get(ref(anon, 'pi/pending/' + PEND)), 'deny');
 await t('uploader reads their own status', get(ref(anon, 'pi/mine/anonUid')), 'allow');

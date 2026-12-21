@@ -175,6 +175,8 @@ function pendingCard(id, p) {
   field('mileage', 'Mileage', p.mileage, '', 1); field('fuel', 'Fuel', p.fuel); field('gearbox', 'Gearbox', p.gearbox); field('colour', 'Colour', p.colour);
   field('owner', 'Owner thinks it\u2019s worth (\u00a3)', p.owner, '', 1); field('mods', 'Spent on mods (\u00a3)', p.mods, '', 1); field('modlist', 'The mods', p.modlist, 'w2');
   field('spec', 'Best bits (separate with |)', p.spec, 'w4');
+  /* collab partners (Dan, 21 Dec): shown as a Follow button after people guess the car */
+  field('ig', 'Instagram @ (shown as Follow)', p.ig); field('tt', 'TikTok @ (shown as Follow)', p.tt);
   c.appendChild(f);
   if (p.owner) c.appendChild(el('p', 'meta', 'Owner\u2019s figure looks ' + (p.owner < 300 || p.owner > 1000000 ? 'unusual, check it.' : 'sensible.')));
   const row = el('div', 'row');
@@ -217,6 +219,9 @@ async function approve(id, p, cardEl) {
   if (v.spec) card.spec = v.spec.slice(0, 300);
   if (num(v.owner)) card.owner = num(v.owner);
   if (num(v.mods)) { card.mods = num(v.mods); if (v.modlist) card.modlist = v.modlist.slice(0, 300); }
+  const ig = String(v.ig || '').trim().replace(/^@/, ''), tt = String(v.tt || '').trim().replace(/^@/, '');
+  if (ig) { if (!/^[A-Za-z0-9._]{1,30}$/.test(ig)) throw new Error('that Instagram handle has odd characters'); card.ig = ig; }
+  if (tt) { if (!/^[A-Za-z0-9._]{2,24}$/.test(tt)) throw new Error('that TikTok handle has odd characters'); card.tt = tt; }
   const upd = {};
   upd['cards/' + key] = card;
   upd['photos/' + key] = photos;
