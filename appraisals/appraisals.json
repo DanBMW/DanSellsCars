@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-21T12:02:04.229Z",
+  "captured": "2026-12-21T16:02:05.189Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "MM68KPO",
+      "appraisedAt": "2026-12-21T15:57:59.230Z",
+      "make": "BMW",
+      "model": "X3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "PF10UYJ",
       "appraisedAt": "2026-12-21T11:30:30.739Z",
