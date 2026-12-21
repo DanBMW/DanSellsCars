@@ -662,7 +662,7 @@
       <div class="teaser" id="introTeaser" role="button" tabindex="0">
         <img id="introImg" alt="">
         <div class="q">?</div>
-        <div class="over"><div class="tag">30 seconds</div><div class="tt" id="introTitle"></div></div>
+        <div class="over"><div class="tag" id="introSecs">30 seconds</div><div class="tt" id="introTitle"></div></div>
       </div>
     </div>
   </section>
@@ -818,11 +818,12 @@
     <h1 id="bTitle" style="font-size:clamp(32px,6vw,50px)">Can you beat my score?</h1>
     <div class="bscore"><b class="num" id="bScore"></b><span id="bScoreSub"></span></div>
     <p class="lede" id="bLede"></p>
-    <div id="bGrid" class="bgrid"></div>
-    <div class="ctas" style="margin-top:20px">
+    <!-- the button first, then the cars: on a phone the cars pushed it behind the tab bar (21 Dec) -->
+    <div class="ctas" style="margin:4px 0 20px">
       <button class="btn primary" type="button" id="bGo">Take the challenge</button>
       <button class="btn" type="button" data-go="home">Just play</button>
     </div>
+    <div id="bGrid" class="bgrid"></div>
   </section>
 
   <section class="screen" id="s-crowd" hidden>

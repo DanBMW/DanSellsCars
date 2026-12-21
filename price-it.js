@@ -895,6 +895,7 @@ function intro(car) {
   $('introImg').src = car.kind === 'crowd' ? car.thumb : car.images[0];
   $('introTitle').textContent = car.kind === 'crowd' ? (car.mods ? 'Modified' : 'Someone\u2019s car') : 'Mystery car';
   const secs = car.kind === 'stock' ? SECS.stock : car.mods ? SECS.modded : SECS.crowd;
+  $('introSecs').textContent = secs + ' seconds';
   if (car.kind === 'crowd') {
     $('introTag').textContent = 'Someone wants to know';
     $('introH').innerHTML = 'What would you <em>pay for this?</em>';
