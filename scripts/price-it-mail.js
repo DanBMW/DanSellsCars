@@ -44,16 +44,24 @@ function isoWeek(dateStr) {   /* same as price-it-stock.js isoWeek */
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* The emails match the game's look (Dan, 21 Dec): paper background, a white card with an ink
+   outline, heavy black type, orange for the key number, black buttons. Email apps won't load
+   web fonts, so it's Arial at heavy weights. */
+const FONT = 'font-family:Arial,Helvetica,sans-serif';
+const HEAD = '<div style="padding:18px 22px;border-bottom:3px solid #14120e"><span style="font-weight:900;font-size:20px;letter-spacing:-.01em;color:#14120e">' +
+  '<span style="display:inline-block;background:#ff5a1f;color:#fff;border:2px solid #14120e;border-radius:6px;padding:0 6px;margin-right:8px;transform:rotate(-8deg)">?</span>WHAT\u2019S THE PRICE?</span>' +
+  '<br><span style="color:#6f695d;font-size:11px;font-weight:700;letter-spacing:.12em">DAN SELLS</span></div>';
+const BTN = 'display:block;text-align:center;background:#14120e;color:#fff;text-decoration:none;font-weight:800;padding:15px;border-radius:10px;font-size:16px';
 function mail(id, subject, lines, cta, href) {
   const unsub = SITE + '?unsub=' + id;
   const text = [...lines, '', cta + ': ' + href, '', 'You are getting this because you asked for What\u2019s The Price? updates on whatstheprice.co.uk. Your email is used for nothing else.', 'Unsubscribe and delete your address: ' + unsub].join('\n');
-  const html = '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:520px;margin:auto;color:#12263a">' +
-    '<div style="background:#0b1220;color:#fff;border-radius:14px 14px 0 0;padding:18px 20px;font-size:18px;font-weight:800">What\u2019s The Price? <span style="color:#d6b46a">by Dan Sells</span></div>' +
-    '<div style="border:1px solid #d9e3ee;border-top:0;border-radius:0 0 14px 14px;padding:20px">' +
-    lines.map((l) => '<p style="margin:0 0 12px">' + esc(l) + '</p>').join('') +
-    '<a href="' + esc(href) + '" style="display:block;text-align:center;background:#1c69d4;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;font-size:17px;margin-top:6px">' + esc(cta) + '</a>' +
-    '<p style="color:#6b7a8c;font-size:12px;margin:18px 0 0;line-height:1.5">You are getting this because you asked for What\u2019s The Price? updates on whatstheprice.co.uk. Your email is used for nothing else. ' +
-    '<a href="' + esc(unsub) + '" style="color:#6b7a8c">Unsubscribe</a> deletes your address straight away.</p></div></div>';
+  const html = '<div style="background:#f3efe6;padding:24px 12px;' + FONT + '">' +
+    '<div style="max-width:520px;margin:auto;background:#fffdf8;border:3px solid #14120e;border-radius:12px;color:#14120e">' + HEAD +
+    '<div style="padding:22px">' +
+    lines.map((l) => '<p style="margin:0 0 12px;font-size:15px;line-height:1.5">' + esc(l) + '</p>').join('') +
+    '<a href="' + esc(href) + '" style="' + BTN + ';margin-top:6px">' + esc(cta) + '</a>' +
+    '<p style="color:#6f695d;font-size:12px;margin:18px 0 0;line-height:1.5">You are getting this because you asked for What\u2019s The Price? updates on whatstheprice.co.uk. Your email is used for nothing else. ' +
+    '<a href="' + esc(unsub) + '" style="color:#6f695d">Unsubscribe</a> deletes your address straight away.</p></div></div></div>';
   return { subject, text, html, headers: { 'List-Unsubscribe': '<' + unsub + '>' } };
 }
 
@@ -96,21 +104,20 @@ function resultsMail(m, card, guesses, carKey, reacts) {
   const foot = 'You asked for this when you put your car up on whatstheprice.co.uk. This is the last email about it, and your address has now been deleted.';
   const text = ['Hi,', head + '.', ...lines, verdict, '', 'Share your results and get more guesses (it makes a picture for your Instagram story, without giving the price away): ' + share, '', 'See your car: ' + see, '', offer, '', 'Dan', '', foot].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
   const P = (t, st) => '<p style="margin:0 0 12px;' + (st || '') + '">' + esc(t) + '</p>';
-  const html = '<div style="background:#0a0c0f;padding:24px 12px;font-family:-apple-system,Segoe UI,Arial,sans-serif">' +
-    '<div style="max-width:520px;margin:auto;background:#12161b;border:1px solid #262b32;color:#ece9e1">' +
-    '<div style="padding:18px 22px;border-bottom:1px solid #262b32"><span style="font-family:Georgia,serif;font-size:20px">What\u2019s The Price?</span><br><span style="color:#847f75;font-size:11px;letter-spacing:.25em">DAN SELLS</span></div>' +
+  const html = '<div style="background:#f3efe6;padding:24px 12px;' + FONT + '">' +
+    '<div style="max-width:520px;margin:auto;background:#fffdf8;border:3px solid #14120e;border-radius:12px;color:#14120e">' + HEAD +
     '<div style="padding:22px">' +
-    '<p style="margin:0 0 6px;color:#5b8ac9;font-size:12px;letter-spacing:.2em;text-transform:uppercase">Your results</p>' +
-    '<p style="margin:0 0 14px;font-family:Georgia,serif;font-size:15px;color:#b9b5ab">' + esc(title) + '</p>' +
-    (n ? '<p style="margin:0 0 4px;color:#d6b46a;font-size:12px;letter-spacing:.2em;text-transform:uppercase">The crowd says</p><p style="margin:0 0 16px;font-family:Georgia,serif;font-size:46px;line-height:1">' + esc(gbp(avg)) + '</p>'
-       : '<p style="margin:0 0 16px;font-family:Georgia,serif;font-size:30px;line-height:1.15">' + esc(head) + '</p>') +
-    lines.map((l) => P(l, 'color:#b9b5ab;font-size:15px;line-height:1.5')).join('') +
-    (verdict ? '<p style="margin:4px 0 18px;padding:12px 14px;border-left:3px solid #d6b46a;background:#0e1115;font-family:Georgia,serif;font-style:italic;font-size:17px">' + esc(verdict) + '</p>' : '') +
-    '<a href="' + esc(share) + '" style="display:block;text-align:center;background:#1559cf;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;padding:16px;margin:8px 0 8px">Share it, get more guesses</a>' +
-    '<p style="margin:0 0 18px;color:#847f75;font-size:12px;text-align:center">Makes a picture for your Instagram story. It shows how many have guessed, never the price, so your mates still have a go.</p>' +
-    '<a href="' + esc(see) + '" style="display:block;text-align:center;border:1px solid #3a4049;color:#ece9e1;text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:13px;margin:0 0 20px">See your car</a>' +
-    P(offer, 'color:#b9b5ab;font-size:14px') + P('Dan', 'font-family:Georgia,serif;font-size:16px') +
-    '<p style="color:#847f75;font-size:11px;margin:18px 0 0;line-height:1.5">' + esc(foot) + '</p>' +
+    '<p style="margin:0 0 6px;color:#ff5a1f;font-size:13px;font-weight:800">Your results</p>' +
+    '<p style="margin:0 0 14px;font-size:15px;font-weight:700;color:#4f4a40">' + esc(title) + '</p>' +
+    (n ? '<p style="margin:0 0 4px;color:#4f4a40;font-size:13px;font-weight:800">The crowd says</p><p style="margin:0 0 16px;font-size:46px;font-weight:900;line-height:1;color:#ff5a1f;letter-spacing:-.02em">' + esc(gbp(avg)) + '</p>'
+       : '<p style="margin:0 0 16px;font-size:28px;font-weight:900;line-height:1.15">' + esc(head) + '</p>') +
+    lines.map((l) => P(l, 'color:#4f4a40;font-size:15px;line-height:1.5')).join('') +
+    (verdict ? '<p style="margin:4px 0 18px;padding:12px 14px;border:2px solid #14120e;border-radius:10px;background:#fff4cc;font-weight:700;font-size:16px">' + esc(verdict) + '</p>' : '') +
+    '<a href="' + esc(share) + '" style="' + BTN + ';margin:8px 0 8px">Share it, get more guesses</a>' +
+    '<p style="margin:0 0 18px;color:#6f695d;font-size:12px;text-align:center">Makes a picture for your Instagram story. It shows how many have guessed, never the price, so your mates still have a go.</p>' +
+    '<a href="' + esc(see) + '" style="display:block;text-align:center;border:2px solid #14120e;border-radius:10px;color:#14120e;text-decoration:none;font-weight:800;font-size:15px;padding:13px;margin:0 0 20px">See your car</a>' +
+    P(offer, 'color:#4f4a40;font-size:14px') + P('Dan', 'font-weight:800;font-size:16px') +
+    '<p style="color:#6f695d;font-size:11px;margin:18px 0 0;line-height:1.5">' + esc(foot) + '</p>' +
     '</div></div></div>';
   return { subject: (n ? 'The crowd has priced your ' : 'Your results: ') + title, text, html };
 }
