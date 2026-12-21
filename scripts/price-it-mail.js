@@ -246,6 +246,8 @@ async function main() {
         const guesses = Object.values(g).filter((v) => v && v.p > 0);
         if (guesses.length < 3 && NOW - n.live < 3 * DAY) continue;
         const card = (await db.ref('pi/cards/' + m.car).once('value')).val() || {};
+        /* a private mods figure: the card holds it rounded, the exact one is at pi/modsx (Dan only) */
+        if (card.modsHide) { const x = (await db.ref('pi/modsx/' + m.car).once('value')).val(); if (x) card.mods = x; }
         try {
           const reacts = (await db.ref('pi/r/' + m.car).once('value')).val() || {};
           const r = resultsMail(m, card, guesses, m.car, reacts);

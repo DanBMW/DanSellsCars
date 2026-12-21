@@ -187,6 +187,7 @@ function pendingCard(id, p) {
   field('mileage', 'Mileage', p.mileage, '', 1); field('fuel', 'Fuel', p.fuel); field('gearbox', 'Gearbox', p.gearbox); field('colour', 'Colour', p.colour);
   field('owner', 'Owner thinks it\u2019s worth (\u00a3)', p.owner, '', 1); field('mods', 'Spent on mods (\u00a3)', p.mods, '', 1); field('modlist', 'The mods', p.modlist, 'w2');
   field('spec', 'Best bits (separate with |)', p.spec, 'w4');
+  if (p.modsHide) f.appendChild(el('p', 'meta', 'The owner wants their mods figure kept private: players see a hint like \u201cPretty close!\u201d, and the public card holds it rounded.'));
   /* collab partners (Dan, 21 Dec): shown as a Follow button after people guess the car */
   field('ig', 'Instagram @ (shown as Follow)', p.ig); field('tt', 'TikTok @ (shown as Follow)', p.tt);
   c.appendChild(f);
@@ -214,6 +215,8 @@ function pendingCard(id, p) {
   c.appendChild(row);
   return c;
 }
+/* the same rounding as scripts/price-it-approve.mjs */
+function roundMods(v) { return Math.max(500, v >= 3000 ? Math.round(v / 1000) * 1000 : Math.round(v / 500) * 500); }
 async function approve(id, p, cardEl) {
   const v = {}; cardEl.querySelectorAll('[data-k]').forEach((i) => { v[i.dataset.k] = i.value.trim(); });
   const num = (s) => parseInt(String(s || '').replace(/[^\d]/g, ''), 10) || 0;
@@ -231,6 +234,9 @@ async function approve(id, p, cardEl) {
   if (v.spec) card.spec = v.spec.slice(0, 300);
   if (num(v.owner)) card.owner = num(v.owner);
   if (num(v.mods)) { card.mods = num(v.mods); if (v.modlist) card.modlist = v.modlist.slice(0, 300); }
+  /* owner keeps the mods figure private (Dan, 21 Dec): the public card gets it rounded, the exact one stays private */
+  let modsx = 0;
+  if (card.mods && p.modsHide) { modsx = card.mods; card.mods = roundMods(card.mods); card.modsHide = true; }
   const ig = String(v.ig || '').trim().replace(/^@/, ''), tt = String(v.tt || '').trim().replace(/^@/, '');
   if (ig) { if (!/^[A-Za-z0-9._]{1,30}$/.test(ig)) throw new Error('that Instagram handle has odd characters'); card.ig = ig; }
   if (tt) { if (!/^[A-Za-z0-9._]{2,24}$/.test(tt)) throw new Error('that TikTok handle has odd characters'); card.tt = tt; }
@@ -238,6 +244,7 @@ async function approve(id, p, cardEl) {
   upd['cards/' + key] = card;
   upd['photos/' + key] = photos;
   upd['owner/' + key] = p.uid;
+  if (modsx) upd['modsx/' + key] = modsx;
   upd['mine/' + p.uid + '/' + id] = { st: 'live', ts: Date.now(), car: key, title: (card.year + ' ' + card.make + ' ' + card.model).slice(0, 100) };
   upd['pending/' + id] = null;
   await update(ref(db, 'pi'), upd);

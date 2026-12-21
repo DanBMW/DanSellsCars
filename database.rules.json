@@ -1711,6 +1711,10 @@
           ".validate": "newData.val() === now"
         }
       },
+      "modsx": {
+        ".read": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+        "$car": { ".write": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)", ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 2000000" }
+      },
       "auto": {
         ".read": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
         ".write": false
@@ -1733,6 +1737,7 @@
           "owner": { ".validate": "newData.isNumber() && newData.val() >= 100 && newData.val() <= 5000000" },
           "mods": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 2000000" },
           "modlist": { ".validate": "newData.isString() && newData.val().length <= 300" },
+          "modsHide": { ".validate": "newData.isBoolean()" },
           "ig": { ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9._]{1,30}$/)" },
           "tt": { ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9._]{2,24}$/)" },
           "thumb": { ".validate": "newData.isString() && newData.val().beginsWith('data:image/jpeg;base64,') && newData.val().length <= 62000" },

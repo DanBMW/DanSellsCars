@@ -135,12 +135,16 @@ async function main() {
       if (p.spec) card.spec = String(p.spec).slice(0, 300);
       if (p.owner) card.owner = +p.owner;
       if (p.mods) { card.mods = +p.mods; if (p.modlist) card.modlist = String(p.modlist).slice(0, 300); }
+      /* a private mods figure: rounded on the public card, exact at pi/modsx (same as the approvals page) */
+      let modsx = 0;
+      if (card.mods && p.modsHide) { modsx = card.mods; card.mods = Math.max(500, modsx >= 3000 ? Math.round(modsx / 1000) * 1000 : Math.round(modsx / 500) * 500); card.modsHide = true; }
       if (/^[A-Za-z0-9._]{1,30}$/.test(p.ig || '')) card.ig = p.ig;
       if (/^[A-Za-z0-9._]{2,24}$/.test(p.tt || '')) card.tt = p.tt;
       const upd = {};
       upd['cards/' + key] = card;
       upd['photos/' + key] = photos;
       upd['owner/' + key] = p.uid;
+      if (modsx) upd['modsx/' + key] = modsx;
       upd['mine/' + p.uid + '/' + id] = { st: 'live', ts: Date.now(), car: key, title: title.slice(0, 100) };
       upd['pending/' + id] = null;
       upd['auto/' + id] = { st: 'live', car: key, ts: Date.now(), title: title.slice(0, 100) };
