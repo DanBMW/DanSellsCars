@@ -3090,6 +3090,28 @@ Dan approves each one on `price-it-admin.html` (staff sign in). Files: `price-it
 - Cars still "in preparation" (only Hedin's 4 bannered photos) are never picked: 5+ photos needed.
 - Firebase RTDB rules do not accept `\s` in a regex: use a literal space.
 
+## What's The Price? moved to whatstheprice.co.uk (21 Dec 2026)
+
+**Read this first.** Dan: "I want the website to live on its own domain, not redirect to
+dansells" and "I don't want the game to overrun my identity and website". The game's code
+(`index.html`, `price-it.js`, `price-it-stock.js` copy, `plate-blur.js`, `price-it-spot/`) now
+lives in the **DanBMW/whatstheprice** repo (local `C:/dan-server/whatstheprice`), served by
+GitHub Pages at whatstheprice.co.uk (DNS at 123-reg). Edit the game there, not here.
+
+- `price-it.html` here is now only a forwarder: it sends every old link, short link
+  (`/price`, `/worth`, `/mycar`, `/beat`) and email link to whatstheprice.co.uk, keeping the
+  query and #screen, and passes the player's `pi*` localStorage as `?mv=` so points and streaks
+  carry over (the game reads it once, only into empty keys).
+- Still here: Firebase rules (`pi/`), the approvals page `price-it-admin.html` (it links cars to
+  whatstheprice.co.uk/?car=), `price-it-stock.js` (used by the admin page), the emails
+  (`scripts/price-it-mail.js`, SITE = whatstheprice.co.uk), and the data the game reads
+  cross-origin: `automation/price-it-cars.json`, `hedin-*.json`, `car-details.json`,
+  `price-it-cards/`.
+- `worker.js` allows whatstheprice.co.uk for "Find my car"; that needs a manual worker deploy.
+- Firebase anonymous sign-in is per site, so a player's uid changed with the move (their
+  plays and points came across; "My cars" for owners who uploaded before 21 Dec may not).
+- Keep links from dan-sells.co.uk to the game subtle (the home strip and one menu link only).
+
 ## What's The Price: engagement extras (21 Dec 2026)
 
 - Reveal: "closer than N% of people" headline (only from 10 other guesses; under 20% shows a gentle nudge instead), crowd-bias line ("8 in 10 guessed too low"), titles by points (TITLES in price-it.js; level-up toast once per title, piTitle), a "Your day so far" card with a Wordle-style share (piDay, rank on today's car), streak line and next-car countdown (UK midnight) on home.

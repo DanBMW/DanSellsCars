@@ -243,7 +243,7 @@ async function drawLive() {
     const vals = g && g.val() ? Object.values(g.val()).map((x) => x.p).filter(Boolean) : [];
     it.appendChild(el('div', 'meta', vals.length + ' guesses' + (vals.length ? ', crowd says ' + money(median(vals)) : '') + (c.owner ? ', owner says ' + money(c.owner) : '') + (c.mods ? ', mods ' + money(c.mods) : '')));
     const row = el('div', 'row');
-    const view = el('a', 'btn', 'Open'); view.href = 'price-it.html?car=' + k; view.target = '_blank'; row.appendChild(view);
+    const view = el('a', 'btn', 'Open'); view.href = 'https://whatstheprice.co.uk/?car=' + k; view.target = '_blank'; row.appendChild(view);
     const rm = el('button', 'btn no', 'Take down'); rm.type = 'button';
     rm.onclick = async () => {
       if (!confirm('Take this car down? Its photos are deleted from the site.')) return;

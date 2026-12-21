@@ -24,7 +24,7 @@
  */
 'use strict';
 const DRY = !!process.env.DRY_RUN;
-const SITE = 'https://dan-sells.co.uk/price-it.html';
+const SITE = 'https://whatstheprice.co.uk/';   /* the game's own address since 21 Dec 2026 */
 const CARS = 'https://dan-sells.co.uk/automation/price-it-cars.json';
 const CONFIRM_CAP = 40, DAY = 864e5;
 const NOW = process.env.NOW ? Date.parse(process.env.NOW) : Date.now();
@@ -45,13 +45,13 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 function mail(id, subject, lines, cta, href) {
   const unsub = SITE + '?unsub=' + id;
-  const text = [...lines, '', cta + ': ' + href, '', 'You are getting this because you asked for What\u2019s The Price? updates on dan-sells.co.uk. Your email is used for nothing else.', 'Unsubscribe and delete your address: ' + unsub].join('\n');
+  const text = [...lines, '', cta + ': ' + href, '', 'You are getting this because you asked for What\u2019s The Price? updates on whatstheprice.co.uk. Your email is used for nothing else.', 'Unsubscribe and delete your address: ' + unsub].join('\n');
   const html = '<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;max-width:520px;margin:auto;color:#12263a">' +
     '<div style="background:#0b1220;color:#fff;border-radius:14px 14px 0 0;padding:18px 20px;font-size:18px;font-weight:800">What\u2019s The Price? <span style="color:#d6b46a">by Dan Sells</span></div>' +
     '<div style="border:1px solid #d9e3ee;border-top:0;border-radius:0 0 14px 14px;padding:20px">' +
     lines.map((l) => '<p style="margin:0 0 12px">' + esc(l) + '</p>').join('') +
     '<a href="' + esc(href) + '" style="display:block;text-align:center;background:#1c69d4;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px;font-size:17px;margin-top:6px">' + esc(cta) + '</a>' +
-    '<p style="color:#6b7a8c;font-size:12px;margin:18px 0 0;line-height:1.5">You are getting this because you asked for What\u2019s The Price? updates on dan-sells.co.uk. Your email is used for nothing else. ' +
+    '<p style="color:#6b7a8c;font-size:12px;margin:18px 0 0;line-height:1.5">You are getting this because you asked for What\u2019s The Price? updates on whatstheprice.co.uk. Your email is used for nothing else. ' +
     '<a href="' + esc(unsub) + '" style="color:#6b7a8c">Unsubscribe</a> deletes your address straight away.</p></div></div>';
   return { subject, text, html, headers: { 'List-Unsubscribe': '<' + unsub + '>' } };
 }
@@ -92,7 +92,7 @@ function resultsMail(m, card, guesses, carKey, reacts) {
   }
   const rl = reactLine(reacts); if (rl) lines.push(rl);
   const offer = 'Fancy a real offer? Just reply to this email. No obligation, honestly.';
-  const foot = 'You asked for this when you put your car up on dan-sells.co.uk. This is the last email about it, and your address has now been deleted.';
+  const foot = 'You asked for this when you put your car up on whatstheprice.co.uk. This is the last email about it, and your address has now been deleted.';
   const text = ['Hi,', head + '.', ...lines, verdict, '', 'Share your results and get more guesses (it makes a picture for your Instagram story, without giving the price away): ' + share, '', 'See your car: ' + see, '', offer, '', 'Dan', '', foot].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
   const P = (t, st) => '<p style="margin:0 0 12px;' + (st || '') + '">' + esc(t) + '</p>';
   const html = '<div style="background:#0a0c0f;padding:24px 12px;font-family:-apple-system,Segoe UI,Arial,sans-serif">' +
