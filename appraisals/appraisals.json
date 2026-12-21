@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-21T16:02:05.189Z",
+  "captured": "2026-12-21T18:02:21.165Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "NX68LLG",
+      "appraisedAt": "2026-12-21T17:14:46.087Z",
+      "make": "BMW",
+      "model": "X2",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--gwhuzPjD--/c_fill,h_300,w_300/v1797873288/Live/Appraisals/9710948/d949808f-9d70-4300-8c37-398334a5ce0a.jpg"
+    },
     {
       "registration": "MM68KPO",
       "appraisedAt": "2026-12-21T15:57:59.230Z",
