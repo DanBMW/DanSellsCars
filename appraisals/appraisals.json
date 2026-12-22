@@ -1,9 +1,49 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-22T06:01:56.737Z",
+  "captured": "2026-12-22T12:01:58.210Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "P8DPX",
+      "appraisedAt": "2026-12-22T11:38:10.970Z",
+      "make": "AUDI",
+      "model": "Q5",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--y9GODLSw--/c_fill,h_300,w_300/v1797940468/Live/Appraisals/9711575/854fc6ed-a995-41e9-a720-df6ed033300a.jpg"
+    },
+    {
+      "registration": "RX72EKY",
+      "appraisedAt": "2026-12-22T10:56:53.930Z",
+      "make": "BMW",
+      "model": "X5",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--s8bmKiHr--/c_fill,h_300,w_300/v1797937016/Live/Appraisals/9711446/5654d06a-f408-40ae-a7ae-a671504741ab.png"
+    },
+    {
+      "registration": "LX68YWZ",
+      "appraisedAt": "2026-12-22T10:48:03.731Z",
+      "make": "BMW",
+      "model": "1 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "LX22UYY",
+      "appraisedAt": "2026-12-22T10:08:55.837Z",
+      "make": "VOLKSWAGEN",
+      "model": "Polo",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "NX68LLG",
       "appraisedAt": "2026-12-21T17:14:46.087Z",
@@ -1013,16 +1053,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--uFhjIiFJ--/c_fill,h_300,w_300/v1785327071/Live/Appraisals/9383444/5ea90c5f-7d67-4160-961c-4892053fe536.jpg"
-    },
-    {
-      "registration": "P8DPX",
-      "appraisedAt": "2026-11-26T12:01:47.510Z",
-      "make": "AUDI",
-      "model": "Q5",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
       "registration": "LV72NFO",
