@@ -126,6 +126,13 @@ async function main() {
   const admin = require('firebase-admin');
   admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SA)), databaseURL: 'https://forecourt-1b6bc-default-rtdb.europe-west1.firebasedatabase.app' });
   const db = admin.database();
+  /* Live party rooms (pi/live, Dan 22 Dec): clear any older than a day. Names only, nothing kept. */
+  try {
+    const rooms = (await db.ref('pi/live').once('value')).val() || {}, cut = Date.now() - 864e5, gone = {};
+    Object.entries(rooms).forEach(([code, r]) => { if (!r || !r.ts || r.ts < cut) gone[code] = null; });
+    if (Object.keys(gone).length && !DRY) await db.ref('pi/live').update(gone);
+    if (Object.keys(gone).length) console.log('Live rooms cleared:', Object.keys(gone).length);
+  } catch (e) { console.log('Live room clean-up skipped:', e.message); }
   /* The game has its own mailbox (Dan, 21 Dec 2026): players' emails go out from WTP_GMAIL_USER
      when it's set, otherwise from Dan's GMAIL_USER as before. Dan's own approval alerts still go
      TO his GMAIL_USER inbox either way. */

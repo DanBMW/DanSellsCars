@@ -177,6 +177,44 @@ await t('anon cannot pin the pick of the week', set(ref(anon, 'pi/weekly/2026-W5
 await t('Dan takes a car down', update(ref(dan, 'pi'), { ['cards/' + CAR]: null, ['photos/' + CAR]: null }), 'allow');
 await t('Dan deletes a lead', set(ref(dan, 'pi/leads/' + PEND), null), 'allow');
 
+/* ---- Live rooms (pi/live): a big screen hosts, up to 15 phones join (Dan, 22 Dec) ---- */
+{
+  const host = ctx('hostUid'), p1 = ctx('p1Uid'), p2 = ctx('p2Uid'), thief = ctx('thiefUid');
+  const L = 'pi/live/ABCD';
+  await t('live: anyone signed in opens a room', set(ref(host, L), { host: 'hostUid', ts: serverTimestamp(), state: { phase: 'lobby', r: 0 } }), 'allow');
+  await t('live: a room code with an I or O refused', set(ref(host, 'pi/live/ABIO'), { host: 'hostUid', ts: serverTimestamp(), state: { phase: 'lobby', r: 0 } }), 'deny');
+  await t('live: someone else cannot take a fresh room', set(ref(thief, L), { host: 'thiefUid', ts: serverTimestamp(), state: { phase: 'lobby', r: 0 } }), 'deny');
+  await t('live: nobody signed out opens a room', set(ref(nobody, 'pi/live/WXYZ'), { host: 'x', ts: serverTimestamp(), state: { phase: 'lobby', r: 0 } }), 'deny');
+  await t('live: anyone reads a room', get(ref(nobody, L)), 'allow');
+  await t('live: a player joins', set(ref(p1, L + '/players/p1Uid'), { name: 'Sam', ts: serverTimestamp() }), 'allow');
+  await t('live: a second player joins', set(ref(p2, L + '/players/p2Uid'), { name: 'Alex', ts: serverTimestamp() }), 'allow');
+  await t('live: a 17 letter name refused', set(ref(p2, L + '/players/p2Uid'), { name: 'A'.repeat(17), ts: serverTimestamp() }), 'deny');
+  await t('live: cannot join as someone else', set(ref(p1, L + '/players/p2Uid'), { name: 'Fake', ts: serverTimestamp() }), 'deny');
+  await t('live: cannot join a room that does not exist', set(ref(p1, 'pi/live/QQQQ/players/p1Uid'), { name: 'Sam', ts: serverTimestamp() }), 'deny');
+  await t('live: a player cannot change the game', update(ref(p1, L + '/state'), { phase: 'end' }), 'deny');
+  await t('live: a player cannot give themselves points', set(ref(p1, L + '/scores/p1Uid'), 99999), 'deny');
+  await t('live: answer refused in the lobby', set(ref(p1, L + '/answers/r1/p1Uid'), { p: 'a', t: serverTimestamp() }), 'deny');
+  await t('live: host starts round 1', update(ref(host, L), { state: { phase: 'q', r: 1, of: 10, secs: 20, endsAt: Date.now() + 20000 }, 'rounds/r1': { a: { t: '2021 BMW X5', sub: '30,000 miles', img: 'https://x/a.jpg' }, b: { t: '2019 BMW M2', img: 'https://x/b.jpg' } } }), 'allow');
+  await t('live: a player answers', set(ref(p1, L + '/answers/r1/p1Uid'), { p: 'a', t: serverTimestamp() }), 'allow');
+  await t('live: cannot change the answer', set(ref(p1, L + '/answers/r1/p1Uid'), { p: 'b', t: serverTimestamp() }), 'deny');
+  await t('live: cannot answer a different round', set(ref(p2, L + '/answers/r2/p2Uid'), { p: 'a', t: serverTimestamp() }), 'deny');
+  await t('live: cannot answer for someone else', set(ref(p1, L + '/answers/r1/p2Uid'), { p: 'a', t: serverTimestamp() }), 'deny');
+  await t('live: answer must be a, b, h or l', set(ref(p2, L + '/answers/r1/p2Uid'), { p: 'x', t: serverTimestamp() }), 'deny');
+  await t('live: answer must be a or b (old name)', set(ref(p2, L + '/answers/r1/p2Uid'), { p: 'c', t: serverTimestamp() }), 'deny');
+  await t('live: someone who has not joined cannot answer', set(ref(thief, L + '/answers/r1/thiefUid'), { p: 'a', t: serverTimestamp() }), 'deny');
+  await update(ref(host, L + '/state'), { endsAt: Date.now() - 5000 });
+  await t('live: answer refused after the clock', set(ref(p2, L + '/answers/r1/p2Uid'), { p: 'b', t: serverTimestamp() }), 'deny');
+  await t('live: host reveals with prices and scores', update(ref(host, L), { 'state/phase': 'reveal', 'rounds/r1/a/p': 41995, 'rounds/r1/b/p': 38500, 'scores/p1Uid': 940, 'last/p1Uid': 940, 'rounds/r1/f': 'p1Uid', 'rounds/r1/ft': 2300 }), 'allow');
+  await t('live: host starts a type-the-price round', update(ref(host, L), { state: { phase: 'q', r: 2, of: 10, secs: 30, endsAt: Date.now() + 30000 }, 'rounds/r2': { k: 'price', a: { t: '2020 BMW 330e', img: 'https://x/c.jpg' } } }), 'allow');
+  await t('live: a typed price answer', set(ref(p1, L + '/answers/r2/p1Uid'), { v: 27500, t: serverTimestamp() }), 'allow');
+  await t('live: a silly typed price refused', set(ref(p1, L + '/answers/r2/p1Uid'), { v: -5, t: serverTimestamp() }), 'deny');
+  await t('live: host starts a higher or lower round', update(ref(host, L), { state: { phase: 'q', r: 3, of: 10, secs: 20, endsAt: Date.now() + 20000 }, 'rounds/r3': { k: 'hilo', ask: 30000, a: { t: '2018 BMW M3', img: 'https://x/d.jpg' } } }), 'allow');
+  await t('live: a higher answer', set(ref(p1, L + '/answers/r3/p1Uid'), { p: 'h', t: serverTimestamp() }), 'allow');
+  await t('live: host removes a player', set(ref(host, L + '/players/p2Uid'), null), 'allow');
+  await t('live: a player leaves', set(ref(p1, L + '/players/p1Uid'), null), 'allow');
+  await t('live: host closes the room', set(ref(host, L), null), 'allow');
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 await env.cleanup();
 process.exit(fail ? 1 : 0);
