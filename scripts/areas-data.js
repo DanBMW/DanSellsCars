@@ -7,7 +7,7 @@ module.exports = [
   // ---- Bromley borough ----
   { slug: 'bromley', name: 'Bromley', area: 'south east London', pc: 'BR1 and BR2', miles: 6, mins: 15,
     route: 'Along the A20 and through Chislehurst on the A222, Bromley town centre is around fifteen minutes from the showroom.',
-    local: 'Bromley is one of the busiest areas I look after, and many of my customers here are on their second or third BMW. They value a professional, considered approach and a car chosen properly around how they drive.',
+    local: 'Bromley is only fifteen minutes from the showroom, and well worth the trip. Customers here value a professional, considered approach and a car chosen properly around how they drive.',
     fit: 'The X1, X3 and 3 Series Touring are popular choices for family life and the commute, with growing interest in the iX1 and i4 for low emission driving into London.',
     near: ['chislehurst', 'beckenham', 'hayes-west-wickham', 'orpington', 'petts-wood'] },
   { slug: 'orpington', name: 'Orpington', area: 'Bromley borough', pc: 'BR5 and BR6', miles: 4, mins: 10,
@@ -100,7 +100,7 @@ module.exports = [
     near: ['crayford', 'bluewater-greenhithe', 'longfield-hartley', 'swanley', 'gravesend'] },
   { slug: 'swanley', name: 'Swanley', area: 'north west Kent', pc: 'BR8', miles: 3, mins: 6,
     route: 'Three miles west along the A20, around six minutes.',
-    local: 'Swanley is our closest town, and many customers here have returned for their second and third car with me. Repeat customers are the greatest compliment I can receive.',
+    local: 'Swanley is our closest town, just six minutes away, and a visit is always worth the trip. Call in to see the new showroom and the cars on site in person.',
     fit: 'The X1, X3 and 3 Series are the core choices, with approved used popular with younger drivers and growing families.',
     near: ['orpington', 'bexley-village', 'west-kingsdown', 'dartford', 'otford-kemsing'] },
   { slug: 'bluewater-greenhithe', name: 'Greenhithe and Swanscombe', area: 'north west Kent', pc: 'DA9 and DA10', miles: 11, mins: 18,
