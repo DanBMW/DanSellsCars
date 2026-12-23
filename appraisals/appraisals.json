@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-23T14:01:52.729Z",
+  "captured": "2026-12-23T18:01:53.500Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LV73VKO",
+      "appraisedAt": "2026-12-23T16:06:44.625Z",
+      "make": "BMW",
+      "model": "1 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--qlIfBiIS--/c_fill,h_300,w_300/v1794486275/Live/Appraisals/9642195/c41031e5-accd-4b9a-823e-381d2443f3d9.jpg"
+    },
     {
       "registration": "NJ23AAJ",
       "appraisedAt": "2026-12-23T13:49:43.561Z",
@@ -1813,16 +1823,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--voUwB8vZ--/c_fill,h_300,w_300/v1794492114/Live/Appraisals/9642525/ff790a46-e6e9-43c4-b635-0ab9f1fe3e45.jpg"
-    },
-    {
-      "registration": "LV73VKO",
-      "appraisedAt": "2026-11-12T12:24:29.401Z",
-      "make": "BMW",
-      "model": "1 Series",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--qlIfBiIS--/c_fill,h_300,w_300/v1794486275/Live/Appraisals/9642195/c41031e5-accd-4b9a-823e-381d2443f3d9.jpg"
     },
     {
       "registration": "DS20EXF",
