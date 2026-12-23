@@ -132,15 +132,15 @@
     <p>Lots of lease websites don&rsquo;t own a single car. They find one at a BMW
       retailer like Hedin Ruxley and pass it on to you. This page is the retailer:
       brand new BMWs in our stock today, on BMW Financial Services&rsquo; own contract
-      hire rates. Only the ones with at least 10% off the recommended price make it on.</p>
+      hire rates. Only the very best offers make it on.</p>
     <p>Pick one, tap it, and you deal with me directly.</p>
     <div class="ld-chain" aria-hidden="true">
       <span>BMW</span><i>&rarr;</i><span>Hedin Ruxley</span><i>&rarr;</i><span class="x">Lease website</span><i>&rarr;</i><span class="you">You</span>
     </div>
     <div class="ld-stats" id="ldStats" hidden>
-      <div class="ld-stat"><b id="ldN">&ndash;</b><small>cars in stock, 10%+ off</small></div>
+      <div class="ld-stat"><b id="ldN">&ndash;</b><small>cars on offer today</small></div>
       <div class="ld-stat"><b id="ldFrom">&ndash;</b><small>a month, lowest</small></div>
-      <div class="ld-stat"><b id="ldBig">&ndash;</b><small>off, biggest saving</small></div>
+      <div class="ld-stat"><b id="ldBig">&ndash;</b><small>biggest saving</small></div>
     </div>
   </div>
   <div class="ld-bar">
@@ -601,7 +601,7 @@
       document.getElementById('ldStats').hidden = false;
       document.getElementById('ldN').textContent = DEALS.reduce(function(s, d){ return s + d.n; }, 0);
       document.getElementById('ldFrom').textContent = gbp(Math.min.apply(null, DEALS.map(function(d){ return d.q.monthly; })));
-      document.getElementById('ldBig').textContent = Math.floor(Math.max.apply(null, DEALS.map(function(d){ return d.off; })) * 100) + '%';
+      document.getElementById('ldBig').textContent = gbp(Math.round(Math.max.apply(null, DEALS.map(function(d){ return d.saving; }))));
     }
     chips(); render();
     var vt = DEALS.length ? new Date(Math.min.apply(null, DEALS.map(function(d){ return Date.parse(d.q.valid_to); }))).toLocaleDateString('en-GB') : '';
