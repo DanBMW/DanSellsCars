@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-23T06:01:56.068Z",
+  "captured": "2026-12-23T10:01:46.038Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "W321MJG",
+      "appraisedAt": "2026-12-23T08:39:42.815Z",
+      "make": "MERCEDES-BENZ",
+      "model": "GLC",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "LA24ZCV",
       "appraisedAt": "2026-12-22T13:32:10.752Z",
