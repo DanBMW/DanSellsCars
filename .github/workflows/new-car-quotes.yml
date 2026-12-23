@@ -99,7 +99,7 @@ jobs:
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
             echo "::warning::new-stock-quotes.mjs did not finish, yesterday's quotes kept"
-            git checkout -- lookup/new-stock-quotes.json 2>/dev/null || true
+            git checkout -- lookup/new-stock-quotes.json lookup/new-stock-pch.json 2>/dev/null || true
             echo "ok=false" >> "$GITHUB_OUTPUT"
           fi
 
@@ -124,7 +124,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A lookup/new-stock-quotes.json finance-posts/
+          git add -A lookup/new-stock-quotes.json lookup/new-stock-pch.json finance-posts/
           if git diff --cached --quiet; then
             echo "nothing changed, nothing committed"
             exit 0
