@@ -1733,7 +1733,7 @@
           },
           "rounds": {
             "$r": {
-              "k": { ".validate": "newData.val() === 'more' || newData.val() === 'hilo' || newData.val() === 'price' || newData.val() === 'quiz'" },
+              "k": { ".validate": "newData.val() === 'more' || newData.val() === 'hilo' || newData.val() === 'price' || newData.val() === 'quiz' || newData.val() === 'tap'" },
               "q": { ".validate": "newData.isString() && newData.val().length <= 200" },
               "img": { ".validate": "newData.isString() && newData.val().length <= 400 && newData.val().beginsWith('https://')" },
               "ans": { ".validate": "newData.val() === 'a' || newData.val() === 'b'" },
