@@ -129,7 +129,7 @@ function areaPage(a) {
   const desc = `BMW deals for ${a.name} (${a.pc}): brand new lease deals with big savings, PCP and approved used, straight from the retailer. I'm Dan, your inside BMW guy at Hedin Ruxley, ${a.miles} miles away.`;
   const waText = `Hi Dan, I'm in ${a.name} and looking for a BMW deal`;
   const faqs = [
-    [`Where is the nearest BMW retailer to ${a.name}?`,
+    [`How far is Hedin Ruxley BMW from ${a.name}?`,
      `Hedin Ruxley BMW is on Maidstone Road in Ruxley, Sidcup (DA14 5BG), about ${a.miles} miles from ${a.name}, roughly ${a.mins} minutes by car outside rush hour. ${a.route}`],
     [`Can I get a BMW lease deal in ${a.name} without going through a broker?`,
      `Yes. Lease websites usually find the car at a BMW retailer and pass it on. I am the retailer, so you get BMW Financial Services' own Personal Contract Hire quote on a car that is actually in stock, and you deal with me directly. Today's best ones are on my lease deals page.`],
