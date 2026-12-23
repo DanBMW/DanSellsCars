@@ -283,6 +283,9 @@ ${ch.bottom}
 `;
 }
 
+module.exports = { head, chrome, esc, enc, DEALER, DAN, SITE, WA_NUM };
+if (require.main !== module) return;
+
 const written = [];
 for (const a of AREAS) {
   const f = `bmw-deals-${a.slug}.html`;

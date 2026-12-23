@@ -118,19 +118,30 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # One lease deals page per model, with today's deals written in.
+      - name: Build model lease pages
+        run: |
+          if node scripts/build-lease-models.js && node build.js; then
+            echo "model lease pages built"
+          else
+            echo "::warning::model lease pages failed, yesterday's kept"
+            git checkout -- 'bmw-*-lease-deals.html' lease-deals.html 2>/dev/null || true
+          fi
+
       - name: Commit and push
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A lookup/new-stock-quotes.json lookup/new-stock-pch.json finance-posts/
+          git add -A lookup/new-stock-quotes.json lookup/new-stock-pch.json finance-posts/ lease-deals.html bmw-*-lease-deals.html
           if git diff --cached --quiet; then
             echo "nothing changed, nothing committed"
             exit 0
           fi
           N=$(node -e "try{console.log(require('./lookup/new-stock-quotes.json').count)}catch(e){console.log('?')}")
           git commit -m "New car lender quotes (${N}) and today's brand new cards"
+          git checkout -- . 2>/dev/null || true   # anything build.js touched that we did not commit
           # Our slot in the hour, clear of the other automated pushes, so the
           # Pages build is not cancelled (see scripts/pages-slot.sh).
           bash scripts/pages-slot.sh 18 26
