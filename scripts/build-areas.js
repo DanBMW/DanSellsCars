@@ -138,7 +138,9 @@ function areaPage(a) {
     [`Do I have to come to Ruxley to sort it out?`,
      `Most of it can be done before you visit: figures, videos of the exact car, your part exchange and the finance application. You come in for the test drive and to collect, and I make sure everything is ready when you arrive.`],
     [`What does "your inside BMW guy" actually mean?`,
-     `It means one person who sees the stock, the offers and the lender's figures every day, and who will tell you straight which deal is genuinely good. No call centre, no handover between departments: you message me and I sort it.`]
+     `It means one person who sees the stock, the offers and the lender's figures every day, and who will tell you straight which deal is genuinely good. One person from first message to handover: you message me and I sort it.`],
+    [`Do people really travel to see you?`,
+     `Yes. Customers come from all over the UK to buy their BMW from me, because they know exactly who they are dealing with and they get the real figures up front. From ${a.name} it is only around ${a.mins} minutes.`]
   ];
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     DEALER, Object.assign({}, DAN, { areaServed: { '@type': 'Place', name: `${a.name}, ${a.area}` } }),
@@ -160,7 +162,7 @@ ${ch.top}
     <span class="ar-kick">BMW deals near ${esc(a.name)} &middot; ${esc(a.pc)}</span>
     <h1>BMW deals in ${esc(a.name)}, from your <em>inside BMW guy.</em></h1>
     <p>I&rsquo;m Dan, a BMW Sales Executive at Hedin Ruxley, about ${a.miles} miles from ${esc(a.name)}. I see the stock, the offers and the lender&rsquo;s figures every single day, so you get the real deal straight from the source, not a broker&rsquo;s version of it.</p>
-    <p>${esc(a.local)}</p>
+    <p>People travel from all over the UK to buy their BMW from me. ${esc(a.local)}</p>
     <div class="ar-cta">
       <a class="go" href="https://wa.me/${WA_NUM}?text=${enc(waText)}" target="_blank" rel="noopener" data-ar="whatsapp">Message me on WhatsApp</a>
       <a class="ln" href="lease-deals.html">See today&rsquo;s lease deals</a>
@@ -181,8 +183,9 @@ ${ch.top}
   <h2>Why ${esc(a.name)} drivers come to me</h2>
   <div class="ar-three">
     <div><h3>Straight from the source</h3><p>No middle man adding a margin. The car, the price and the finance all come from the retailer that actually has it.</p></div>
-    <div><h3>One person, start to finish</h3><p>You message me, I do the figures, I sort the part exchange and I hand you the keys. No switchboard, no handovers.</p></div>
+    <div><h3>One person, start to finish</h3><p>You message me, I do the figures, I sort the part exchange and I hand you the keys. The same person all the way through.</p></div>
     <div><h3>Honest numbers</h3><p>If a deal isn&rsquo;t good, I&rsquo;ll tell you. If you&rsquo;re better off waiting for the right car, I&rsquo;ll tell you that too.</p></div>
+    <div><h3>Worth the trip</h3><p>Customers travel from right across the UK to buy from me. From ${esc(a.name)} it&rsquo;s about ${a.mins} minutes, and I&rsquo;ll have everything ready before you arrive.</p></div>
   </div>
 
   <h2>Getting to Ruxley from ${esc(a.name)}</h2>
@@ -241,7 +244,7 @@ ${ch.top}
   <section class="ar-hero">
     <span class="ar-kick">South east London &middot; Kent</span>
     <h1>BMW deals near you, from your <em>inside BMW guy.</em></h1>
-    <p>I&rsquo;m Dan, a BMW Sales Executive at Hedin Ruxley on Maidstone Road. I look after drivers right across south east London and Kent, and every one of them gets the same thing: the real figures straight from the source, and one person who sorts it all.</p>
+    <p>I&rsquo;m Dan, a BMW Sales Executive at Hedin Ruxley on Maidstone Road. People travel from all over the UK to buy their BMW from me, and I look after plenty of drivers right here across south east London and Kent. Every one of them gets the same thing: the real figures straight from the source, and one person who sorts it all.</p>
     <p>Find your area below for directions, what people near you are driving, and today&rsquo;s biggest lease savings.</p>
     <div class="ar-cta">
       <a class="go" href="https://wa.me/${WA_NUM}?text=${enc(waText)}" target="_blank" rel="noopener" data-ar="whatsapp">Message me on WhatsApp</a>
