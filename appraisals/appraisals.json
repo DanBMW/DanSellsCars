@@ -1,9 +1,59 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-23T12:01:56.385Z",
+  "captured": "2026-12-23T14:01:52.729Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "NJ23AAJ",
+      "appraisedAt": "2026-12-23T13:49:43.561Z",
+      "make": "BMW",
+      "model": "iX",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--m9cFX03W--/c_fill,h_300,w_300/v1798033786/Live/Appraisals/9714525/f407bd1f-dfb8-4fa3-ae7f-ebd8b977c9e2.png"
+    },
+    {
+      "registration": "YH69XVP",
+      "appraisedAt": "2026-12-23T13:30:07.052Z",
+      "make": "BMW",
+      "model": "5 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Average",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Ujx2Ewb0--/c_fill,h_300,w_300/v1798032767/Live/Appraisals/9714465/029b27d5-3da1-4567-a6ad-8023f4abf206.jpg"
+    },
+    {
+      "registration": "PE70OHY",
+      "appraisedAt": "2026-12-23T13:24:32.447Z",
+      "make": "MERCEDES-BENZ",
+      "model": "GLC",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--gI7XqQTP--/c_fill,h_300,w_300/v1798032302/Live/Appraisals/9714448/0a5be154-a32e-4c25-a15e-3c63d0597834.jpg"
+    },
+    {
+      "registration": "LV75YCD",
+      "appraisedAt": "2026-12-23T13:16:55.684Z",
+      "make": "BMW",
+      "model": "1 Series",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--HCCTuUpT--/c_fill,h_300,w_300/v1798031836/Live/Appraisals/9714425/9d473af3-9705-4855-8a28-61218c6959b9.jpg"
+    },
+    {
+      "registration": "X222GLO",
+      "appraisedAt": "2026-12-23T12:00:18.707Z",
+      "make": "BMW",
+      "model": "X6",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--mi_8WIhx--/c_fill,h_300,w_300/v1798027220/Live/Appraisals/9714200/e7dbd847-2893-4760-860b-60bcc0a7a4d5.jpg"
+    },
     {
       "registration": "LV24HMZ",
       "appraisedAt": "2026-12-23T11:21:00.520Z",
@@ -245,26 +295,6 @@
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
-      "registration": "PE70OHY",
-      "appraisedAt": "2026-12-17T09:40:20.325Z",
-      "make": "MERCEDES-BENZ",
-      "model": "GLC",
-      "status": "Valued",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "YH69XVP",
-      "appraisedAt": "2026-12-17T09:39:12.368Z",
-      "make": "BMW",
-      "model": "5 Series",
-      "status": "Valued",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
       "registration": "LX74HMY",
       "appraisedAt": "2026-12-16T17:26:52.355Z",
       "make": "BMW",
@@ -373,16 +403,6 @@
       "price": null,
       "condition": "Good",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--N0LiMvRz--/c_fill,h_300,w_300/v1797247744/Live/Appraisals/9699492/57586063-2bae-4e12-ae52-5443f42ac470.jpg"
-    },
-    {
-      "registration": "NJ23AAJ",
-      "appraisedAt": "2026-12-14T11:04:53.825Z",
-      "make": "BMW",
-      "model": "iX",
-      "status": "Expired",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
     },
     {
       "registration": "LV72NCC",
