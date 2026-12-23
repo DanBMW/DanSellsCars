@@ -6,16 +6,16 @@
   <link rel="canonical" href="https://dan-sells.co.uk/lease-deals.html"/>
   <title>Brand new BMW lease deals, direct from the retailer | Hedin Ruxley | Dan</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/><link rel="apple-touch-icon" href="apple-touch-icon.png"/>
-  <meta name="description" content="Cut the middle man out and go direct to source. Brand new BMWs in stock at Hedin Ruxley with at least 10% off the recommended price, on BMW Financial Services Personal Contract Hire."/>
+  <meta name="description" content="Cut the middle man out and go direct to source. Brand new BMWs in stock at Hedin Ruxley with big savings off the recommended price, on BMW Financial Services Personal Contract Hire."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://dan-sells.co.uk/lease-deals.html"/>
   <meta property="og:title" content="Cut the middle man out. BMW lease deals, direct from source."/>
-  <meta property="og:description" content="Brand new BMWs in stock with at least 10% off, on BMW Financial Services Personal Contract Hire. Deal with the retailer directly."/>
+  <meta property="og:description" content="Brand new BMWs in stock with big savings, on BMW Financial Services Personal Contract Hire. Deal with the retailer directly."/>
   <meta property="og:image" content="https://dan-sells.co.uk/vid-dan-poster.jpg"/>
   <meta property="og:site_name" content="Dan Sells"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Cut the middle man out. BMW lease deals, direct from source."/>
-  <meta name="twitter:description" content="Brand new BMWs in stock with at least 10% off, on BMW Financial Services Personal Contract Hire."/>
+  <meta name="twitter:description" content="Brand new BMWs in stock with big savings, on BMW Financial Services Personal Contract Hire."/>
   <meta name="twitter:image" content="https://dan-sells.co.uk/vid-dan-poster.jpg"/>
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin/>
   <link rel="stylesheet" href="premium.css?v=f969bbc8"/>
@@ -154,7 +154,7 @@
   <p class="ld-count" id="ldCount">Finding today&rsquo;s best deals&hellip;</p>
   <div class="ld-grid" id="ldGrid"></div>
   <div class="ld-empty" id="ldEmpty" hidden>
-    <p>No car is 10% or more off today. That changes as stock comes and goes.</p>
+    <p>No big savings on the stock today. That changes as stock comes and goes.</p>
     <p><a href="https://wa.me/447827138197?text=Hi%20Dan%2C%20I%27m%20after%20a%20lease%20deal%20on%20a%20new%20BMW.%20Can%20you%20let%20me%20know%20when%20a%20good%20one%20comes%20in%3F">Message me</a> and I&rsquo;ll tell you when one lands, or see <a href="new-cars.html">all new cars in stock</a>.</p>
   </div>
   <div class="ld-why">
@@ -506,8 +506,8 @@
 
   function sorted(){
     var l = DEALS.filter(function(d){ return !SERIES || d.c.series === SERIES; });
-    var f = { off: function(a, b){ return b.off - a.off || a.q.monthly - b.q.monthly; },
-              mlow: function(a, b){ return a.q.monthly - b.q.monthly || b.off - a.off; },
+    var f = { off: function(a, b){ return b.saving - a.saving || a.q.monthly - b.q.monthly; },
+              mlow: function(a, b){ return a.q.monthly - b.q.monthly || b.saving - a.saving; },
               value: function(a, b){ return a.value - b.value; } }[SORT];
     return l.sort(f);
   }
@@ -523,7 +523,7 @@
     var lc = q.lender_contribution > 0 ? '<dt>BMW FS contribution</dt><dd>' + gbp(q.lender_contribution, 1) + '</dd>' : '';
     var rc = (q.retailer_contribution || 0) + (q.manufacturer_contribution || 0);
     return '<article class="ld-card' + (top ? ' top' : '') + '">'
-      + '<span class="ld-off">' + Math.floor(d.off * 100) + '% off</span>'
+      + '<span class="ld-off">' + gbp(Math.round(d.saving)) + ' off</span>'
       + (top ? '<span class="ld-rank">#' + (i + 1) + ' deal</span>' : '')
       + '<div class="ld-img">' + (c.image ? '<img loading="lazy" alt="' + esc(c.colour + ' ' + c.range) + '" src="' + esc(c.image) + '"/>' : '') + '</div>'
       + '<div class="ld-body">'
@@ -571,7 +571,7 @@
     document.getElementById('ldGrid').innerHTML = l.map(card).join('');
     document.getElementById('ldEmpty').hidden = DEALS.length > 0;
     document.getElementById('ldCount').textContent = DEALS.length
-      ? l.length + (l.length === 1 ? ' deal' : ' deals') + (SERIES ? ' on the ' + SERIES : '') + ', every one at least 10% off.'
+      ? l.length + (l.length === 1 ? ' deal' : ' deals') + (SERIES ? ' on the ' + SERIES : '') + '.'
       : '';
   }
 
