@@ -132,17 +132,17 @@ function areaPage(a) {
     [`How far is Hedin Ruxley BMW from ${a.name}?`,
      `Hedin Ruxley BMW is on Maidstone Road in Ruxley, Sidcup (DA14 5BG), about ${a.miles} miles from ${a.name}, roughly ${a.mins} minutes by car outside rush hour. ${a.route}`],
     [`Can I get a BMW lease deal in ${a.name} without going through a broker?`,
-     `Yes. Lease websites usually find the car at a BMW retailer and pass it on. I am the retailer, so you get BMW Financial Services' own Personal Contract Hire quote on a car that is actually in stock, and you deal with me directly. Today's best ones are on my lease deals page.`],
+     `Yes. As a BMW retailer, I offer BMW Financial Services' own Personal Contract Hire on cars that are in stock, and you deal with me directly throughout. Today's best offers are on my lease deals page.`],
     [`Can I part exchange my car if I live in ${a.name}?`,
-     `Yes. Send me your registration, mileage and a few photos and I will give you a realistic figure before you make the trip, so there are no surprises on the day.`],
-    [`Do I have to come to Ruxley to sort it out?`,
-     `Most of it can be done before you visit: figures, videos of the exact car, your part exchange and the finance application. You come in for the test drive and to collect, and I make sure everything is ready when you arrive.`],
+     `Yes. Part exchange is welcome, and I will look after your current car as part of the process, wherever you are travelling from.`],
+    [`Can I arrange things before I visit?`,
+     `Yes. Message me with what you are looking for and I will make sure the right car is ready for you, with plenty of new and used stock on site to view. When you arrive, you can see the car in person, take a test drive and talk through the options with me.`],
     [`What is it like visiting Hedin Ruxley BMW?`,
-     `It is a brand new showroom with fantastic coffee and plenty of parking. There are designated screens where you can see your new car in 3D, and great test drive routes from the door covering A roads and B roads, so you get a proper feel for the car.`],
+     `Our brand new showroom offers fantastic coffee and plenty of parking. Designated screens let you see your new car in 3D, there are plenty of new and used cars in stock and on site to view, and our test drive routes cover both A roads and B roads, so you get a true feel for the car.`],
     [`What does "your inside BMW guy" actually mean?`,
-     `It means one person who sees the stock, the offers and the lender's figures every day, and who will tell you straight which deal is genuinely good. One person from first message to handover: you message me and I sort it.`],
+     `It means one experienced, professional point of contact who knows the stock, the offers and the BMW range in detail, from your first message to handover. I never fall out with a customer over finances: my aim is a car and an agreement you are completely happy with.`],
     [`Do people really travel to see you?`,
-     `Yes. Customers come from all over the UK to buy their BMW from me, because they know exactly who they are dealing with and they get the real figures up front. From ${a.name} it is only around ${a.mins} minutes.`]
+     `Yes. Customers travel from all over the UK to buy their BMW from me, for the experience, the professional service and the cars we have on site. From ${a.name} it is only around ${a.mins} minutes.`]
   ];
   const jsonld = { '@context': 'https://schema.org', '@graph': [
     DEALER, Object.assign({}, DAN, { areaServed: { '@type': 'Place', name: `${a.name}, ${a.area}` } }),
@@ -163,7 +163,7 @@ ${ch.top}
   <section class="ar-hero">
     <span class="ar-kick">BMW deals near ${esc(a.name)} &middot; ${esc(a.pc)}</span>
     <h1>BMW deals in ${esc(a.name)}, from your <em>inside BMW guy.</em></h1>
-    <p>I&rsquo;m Dan, a BMW Sales Executive at Hedin Ruxley, about ${a.miles} miles from ${esc(a.name)}. I bring a unique, professional and experienced feel to buying your car, with great hands on family, business and professional experience, and I see the stock, the offers and the lender&rsquo;s figures every single day.</p>
+    <p>I&rsquo;m Dan, a BMW Sales Executive at Hedin Ruxley, about ${a.miles} miles from ${esc(a.name)}. I bring a unique, professional and experienced approach to buying your car, built on great hands on family, business and professional experience.</p>
     <p>People travel from all over the UK to buy their BMW from me. ${esc(a.local)}</p>
     <div class="ar-cta">
       <a class="go" href="https://wa.me/${WA_NUM}?text=${enc(waText)}" target="_blank" rel="noopener" data-ar="whatsapp">Message me on WhatsApp</a>
@@ -184,12 +184,12 @@ ${ch.top}
 
   <h2>Why ${esc(a.name)} drivers come to me</h2>
   <div class="ar-three">
-    <div><h3>A brand new showroom</h3><p>Our showroom is brand new, designed from the ground up, with fantastic coffee waiting for you and plenty of parking right outside.</p></div>
-    <div><h3>See your new car in 3D</h3><p>Designated screens let you see your new BMW in 3D, in your colour and your spec, before you commit to anything.</p></div>
-    <div><h3>Test drives that tell you something</h3><p>Great test drive routes covering A roads and B roads, so you feel how the car rides, handles and cruises before you decide.</p></div>
-    <div><h3>A unique, professional feel</h3><p>I bring a unique, professional and experienced feel to your car buying journey, with great hands on family, business and professional experience behind me.</p></div>
-    <div><h3>Straight from the source</h3><p>No middle man adding a margin. The car, the price and the finance all come from the retailer that actually has it.</p></div>
-    <div><h3>Worth the trip</h3><p>Customers travel from right across the UK to buy from me. From ${esc(a.name)} it&rsquo;s about ${a.mins} minutes, and I&rsquo;ll have everything ready before you arrive.</p></div>
+    <div><h3>A brand new showroom</h3><p>A brand new showroom design, fantastic coffee and plenty of parking, for a comfortable and relaxed visit.</p></div>
+    <div><h3>See your new car in 3D</h3><p>Designated screens let you see your new BMW in 3D, in your chosen colour and specification.</p></div>
+    <div><h3>Plenty to view on site</h3><p>Plenty of new and used cars in stock and on site to view, so you can see the car in person before you decide.</p></div>
+    <div><h3>Proper test drive routes</h3><p>Our test drive routes cover both A roads and B roads, so you can experience how the car rides, handles and cruises.</p></div>
+    <div><h3>Experienced and professional</h3><p>A unique, professional and experienced approach, built on hands on family, business and professional experience. I never fall out with a customer over finances.</p></div>
+    <div><h3>Worth the trip</h3><p>Customers travel from all over the UK to buy their BMW from me. From ${esc(a.name)} it&rsquo;s about ${a.mins} minutes, and your car will be ready when you arrive.</p></div>
   </div>
 
   <h2>Getting to Ruxley from ${esc(a.name)}</h2>
@@ -201,12 +201,12 @@ ${ch.top}
 
   <h2>Every way in</h2>
   <div class="ar-links">
-    <a href="lease-deals.html">Brand new lease deals<span>Biggest savings, real BMW FS quotes</span></a>
-    <a href="new-cars.html">Brand new BMW stock<span>Every new car we have, with live figures</span></a>
+    <a href="lease-deals.html">Brand new lease deals<span>Today&rsquo;s biggest savings</span></a>
+    <a href="new-cars.html">Brand new BMW stock<span>Every new car we have in stock</span></a>
     <a href="stock.html">Approved used BMW<span>Warrantied, checked and ready to go</span></a>
     <a href="todays-offers.html">Today&rsquo;s offers<span>The best value on the forecourt today</span></a>
-    <a href="appraisal.html">Value my car<span>A realistic part exchange figure first</span></a>
-    <a href="bmw-pcp-explained.html">PCP explained<span>How BMW finance actually works</span></a>
+    <a href="appraisal.html">Value my car<span>Part exchange welcome</span></a>
+    <a href="bmw-pcp-explained.html">PCP explained<span>How BMW finance works</span></a>
   </div>
 
   <h2>Questions from ${esc(a.name)}</h2>
@@ -248,7 +248,7 @@ ${ch.top}
   <section class="ar-hero">
     <span class="ar-kick">South east London &middot; Kent</span>
     <h1>BMW deals near you, from your <em>inside BMW guy.</em></h1>
-    <p>I&rsquo;m Dan, a BMW Sales Executive at Hedin Ruxley on Maidstone Road. People travel from all over the UK to buy their BMW from me, and I look after plenty of drivers right here across south east London and Kent. Every one of them gets a brand new showroom, fantastic coffee, plenty of parking, and a unique, professional and experienced feel from first message to handover.</p>
+    <p>I&rsquo;m Dan, a BMW Sales Executive at Hedin Ruxley on Maidstone Road. People travel from all over the UK to buy their BMW from me, and I look after plenty of drivers right here across south east London and Kent. Every customer enjoys a brand new showroom, fantastic coffee, plenty of parking, and a professional, experienced approach from first message to handover.</p>
     <p>Find your area below for directions, what people near you are driving, and today&rsquo;s biggest lease savings.</p>
     <div class="ar-cta">
       <a class="go" href="https://wa.me/${WA_NUM}?text=${enc(waText)}" target="_blank" rel="noopener" data-ar="whatsapp">Message me on WhatsApp</a>
@@ -260,12 +260,12 @@ ${ch.top}
   <p class="ar-small">Figures include VAT. Personal Contract Hire through BMW Financial Services, subject to status. Hedin Automotive is a credit broker, not a lender. Full figures and terms on the <a class="tx" href="lease-deals.html">lease deals page</a>.</p>
   <h2>Why people come to Ruxley</h2>
   <div class="ar-three">
-    <div><h3>A brand new showroom</h3><p>Our showroom is brand new, designed from the ground up, with fantastic coffee waiting for you and plenty of parking right outside.</p></div>
-    <div><h3>See your new car in 3D</h3><p>Designated screens let you see your new BMW in 3D, in your colour and your spec, before you commit to anything.</p></div>
-    <div><h3>Test drives that tell you something</h3><p>Great test drive routes covering A roads and B roads, so you feel how the car rides, handles and cruises before you decide.</p></div>
-    <div><h3>A unique, professional feel</h3><p>I bring a unique, professional and experienced feel to your car buying journey, with great hands on family, business and professional experience behind me.</p></div>
-    <div><h3>Straight from the source</h3><p>No middle man adding a margin. The car, the price and the finance all come from the retailer that actually has it.</p></div>
-    <div><h3>Worth the trip</h3><p>Customers travel from right across the UK to buy from me. Wherever you are, I&rsquo;ll have everything ready before you arrive.</p></div>
+    <div><h3>A brand new showroom</h3><p>A brand new showroom design, fantastic coffee and plenty of parking, for a comfortable and relaxed visit.</p></div>
+    <div><h3>See your new car in 3D</h3><p>Designated screens let you see your new BMW in 3D, in your chosen colour and specification.</p></div>
+    <div><h3>Plenty to view on site</h3><p>Plenty of new and used cars in stock and on site to view, so you can see the car in person before you decide.</p></div>
+    <div><h3>Proper test drive routes</h3><p>Our test drive routes cover both A roads and B roads, so you can experience how the car rides, handles and cruises.</p></div>
+    <div><h3>Experienced and professional</h3><p>A unique, professional and experienced approach, built on hands on family, business and professional experience. I never fall out with a customer over finances.</p></div>
+    <div><h3>Worth the trip</h3><p>Customers travel from all over the UK to buy their BMW from me. Wherever you are, your car will be ready when you arrive.</p></div>
   </div>
 
   <h2>Find your area</h2>
