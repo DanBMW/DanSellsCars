@@ -137,6 +137,8 @@ function areaPage(a) {
      `Yes. Send me your registration, mileage and a few photos and I will give you a realistic figure before you make the trip, so there are no surprises on the day.`],
     [`Do I have to come to Ruxley to sort it out?`,
      `Most of it can be done before you visit: figures, videos of the exact car, your part exchange and the finance application. You come in for the test drive and to collect, and I make sure everything is ready when you arrive.`],
+    [`What is it like visiting Hedin Ruxley BMW?`,
+     `It is a brand new showroom with fantastic coffee and plenty of parking. There are designated screens where you can see your new car in 3D, and great test drive routes from the door covering A roads and B roads, so you get a proper feel for the car.`],
     [`What does "your inside BMW guy" actually mean?`,
      `It means one person who sees the stock, the offers and the lender's figures every day, and who will tell you straight which deal is genuinely good. One person from first message to handover: you message me and I sort it.`],
     [`Do people really travel to see you?`,
@@ -161,7 +163,7 @@ ${ch.top}
   <section class="ar-hero">
     <span class="ar-kick">BMW deals near ${esc(a.name)} &middot; ${esc(a.pc)}</span>
     <h1>BMW deals in ${esc(a.name)}, from your <em>inside BMW guy.</em></h1>
-    <p>I&rsquo;m Dan, a BMW Sales Executive at Hedin Ruxley, about ${a.miles} miles from ${esc(a.name)}. I see the stock, the offers and the lender&rsquo;s figures every single day, so you get the real deal straight from the source, not a broker&rsquo;s version of it.</p>
+    <p>I&rsquo;m Dan, a BMW Sales Executive at Hedin Ruxley, about ${a.miles} miles from ${esc(a.name)}. I bring a unique, professional and experienced feel to buying your car, with great hands on family, business and professional experience, and I see the stock, the offers and the lender&rsquo;s figures every single day.</p>
     <p>People travel from all over the UK to buy their BMW from me. ${esc(a.local)}</p>
     <div class="ar-cta">
       <a class="go" href="https://wa.me/${WA_NUM}?text=${enc(waText)}" target="_blank" rel="noopener" data-ar="whatsapp">Message me on WhatsApp</a>
@@ -182,9 +184,11 @@ ${ch.top}
 
   <h2>Why ${esc(a.name)} drivers come to me</h2>
   <div class="ar-three">
+    <div><h3>A brand new showroom</h3><p>Our showroom is brand new, designed from the ground up, with fantastic coffee waiting for you and plenty of parking right outside.</p></div>
+    <div><h3>See your new car in 3D</h3><p>Designated screens let you see your new BMW in 3D, in your colour and your spec, before you commit to anything.</p></div>
+    <div><h3>Test drives that tell you something</h3><p>Great test drive routes covering A roads and B roads, so you feel how the car rides, handles and cruises before you decide.</p></div>
+    <div><h3>A unique, professional feel</h3><p>I bring a unique, professional and experienced feel to your car buying journey, with great hands on family, business and professional experience behind me.</p></div>
     <div><h3>Straight from the source</h3><p>No middle man adding a margin. The car, the price and the finance all come from the retailer that actually has it.</p></div>
-    <div><h3>One person, start to finish</h3><p>You message me, I do the figures, I sort the part exchange and I hand you the keys. The same person all the way through.</p></div>
-    <div><h3>Honest numbers</h3><p>If a deal isn&rsquo;t good, I&rsquo;ll tell you. If you&rsquo;re better off waiting for the right car, I&rsquo;ll tell you that too.</p></div>
     <div><h3>Worth the trip</h3><p>Customers travel from right across the UK to buy from me. From ${esc(a.name)} it&rsquo;s about ${a.mins} minutes, and I&rsquo;ll have everything ready before you arrive.</p></div>
   </div>
 
@@ -244,7 +248,7 @@ ${ch.top}
   <section class="ar-hero">
     <span class="ar-kick">South east London &middot; Kent</span>
     <h1>BMW deals near you, from your <em>inside BMW guy.</em></h1>
-    <p>I&rsquo;m Dan, a BMW Sales Executive at Hedin Ruxley on Maidstone Road. People travel from all over the UK to buy their BMW from me, and I look after plenty of drivers right here across south east London and Kent. Every one of them gets the same thing: the real figures straight from the source, and one person who sorts it all.</p>
+    <p>I&rsquo;m Dan, a BMW Sales Executive at Hedin Ruxley on Maidstone Road. People travel from all over the UK to buy their BMW from me, and I look after plenty of drivers right here across south east London and Kent. Every one of them gets a brand new showroom, fantastic coffee, plenty of parking, and a unique, professional and experienced feel from first message to handover.</p>
     <p>Find your area below for directions, what people near you are driving, and today&rsquo;s biggest lease savings.</p>
     <div class="ar-cta">
       <a class="go" href="https://wa.me/${WA_NUM}?text=${enc(waText)}" target="_blank" rel="noopener" data-ar="whatsapp">Message me on WhatsApp</a>
@@ -254,6 +258,16 @@ ${ch.top}
   <h2>Today&rsquo;s biggest lease savings</h2>
   <div class="ad-grid" id="adDeals" data-town="near-me"><p class="ad-fallback">Loading today&rsquo;s deals&hellip;</p></div>
   <p class="ar-small">Figures include VAT. Personal Contract Hire through BMW Financial Services, subject to status. Hedin Automotive is a credit broker, not a lender. Full figures and terms on the <a class="tx" href="lease-deals.html">lease deals page</a>.</p>
+  <h2>Why people come to Ruxley</h2>
+  <div class="ar-three">
+    <div><h3>A brand new showroom</h3><p>Our showroom is brand new, designed from the ground up, with fantastic coffee waiting for you and plenty of parking right outside.</p></div>
+    <div><h3>See your new car in 3D</h3><p>Designated screens let you see your new BMW in 3D, in your colour and your spec, before you commit to anything.</p></div>
+    <div><h3>Test drives that tell you something</h3><p>Great test drive routes covering A roads and B roads, so you feel how the car rides, handles and cruises before you decide.</p></div>
+    <div><h3>A unique, professional feel</h3><p>I bring a unique, professional and experienced feel to your car buying journey, with great hands on family, business and professional experience behind me.</p></div>
+    <div><h3>Straight from the source</h3><p>No middle man adding a margin. The car, the price and the finance all come from the retailer that actually has it.</p></div>
+    <div><h3>Worth the trip</h3><p>Customers travel from right across the UK to buy from me. Wherever you are, I&rsquo;ll have everything ready before you arrive.</p></div>
+  </div>
+
   <h2>Find your area</h2>
   <div class="ar-groups">
 ${order.map(g => `    <div><h3>${esc(cap(g))}</h3><ul>
