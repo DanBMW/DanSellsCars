@@ -1608,6 +1608,8 @@ guessed. Four things bite:
   list to keep in step, and **every one of them failing is silent**: the page
   has already thanked somebody and must not break over a side feature.
 
+**Local area pages** (`bmw-deals-<town>.html`, 30 towns, plus the hub `bmw-deals-near-me.html`) are generated: edit `scripts/areas-data.js` (each town has its own copy so the pages are not near duplicates), then `node scripts/build-areas.js && node build.js`, and add any new page to `sitemap.xml` (the script prints the lines). Live lease figures come from `area-deals.js` in the browser, so no price is baked into the HTML. `bmw-sidcup.html` and `bmw-sevenoaks.html` are hand-made and are linked to, not rebuilt. Tagline: "your inside BMW guy". Dan, 23 Dec 2026.
+
 Other notable pages: retired offer stubs (`ix3-offer.html`, `x1-offer.html`,
 `1series-offer.html`, `offers.html` which redirects to `stock.html`), valuation tools (`tradevalue.html`
 customer-facing, `Value.html` trade tool), dealership pages
