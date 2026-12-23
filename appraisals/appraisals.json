@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-23T10:01:46.038Z",
+  "captured": "2026-12-23T12:01:56.385Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LV24HMZ",
+      "appraisedAt": "2026-12-23T11:21:00.520Z",
+      "make": "BMW",
+      "model": "i4",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--DeS1DGct--/c_fill,h_300,w_300/v1798024885/Live/Appraisals/9714071/b43aa208-c623-40b3-9377-34027ecf00ca.jpg"
+    },
+    {
+      "registration": "LY21HRW",
+      "appraisedAt": "2026-12-23T10:54:51.506Z",
+      "make": "BMW",
+      "model": "2 Series Gran Coupe",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--WfsYRjiV--/c_fill,h_300,w_300/v1777462788/Live/Appraisals/9183417/a9c1cb9f-e161-4bc3-8276-019b19e87102.jpg"
+    },
     {
       "registration": "W321MJG",
       "appraisedAt": "2026-12-23T08:39:42.815Z",
@@ -213,16 +233,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--wvj8fBrm--/c_fill,h_300,w_300/v1797521778/Live/Appraisals/9705068/2cc38599-d6db-4d6c-811a-78d792568109.jpg"
-    },
-    {
-      "registration": "LV24HMZ",
-      "appraisedAt": "2026-12-17T13:51:33.789Z",
-      "make": "BMW",
-      "model": "i4",
-      "status": "Valued",
-      "price": null,
-      "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--s7p0RNa5--/c_fill,h_300,w_300/v1797515505/Live/Appraisals/9704708/3bd59306-0ebe-4834-bd29-4846a2d3152e.jpg"
     },
     {
       "registration": "DA11SYV",
