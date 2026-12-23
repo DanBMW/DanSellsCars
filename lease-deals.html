@@ -51,7 +51,6 @@
   .ld-up{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   .ld-up span{font-size:.85rem;color:var(--dim);margin-right:2px}
   .ld-up .ld-chip{padding:6px 12px;font-size:.82rem}
-  .ld-est{display:block;font-size:.75rem;color:var(--dim);margin-top:2px}
   .ld-models .ld-chip{padding:6px 12px;font-size:.82rem}
   .ld-chip[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
   .ld-count{color:var(--dim);font-size:.9rem;margin:0 0 14px}
@@ -155,11 +154,11 @@
       <option value="mlow">Lowest monthly first</option>
       <option value="value">Most car for your money</option>
     </select>
-    <div class="ld-up" id="ldUp" role="group" aria-label="Upfront payment">
-      <span>Upfront:</span>
-      <button type="button" class="ld-chip" data-u="1" aria-pressed="false">1 month</button>
-      <button type="button" class="ld-chip" data-u="3" aria-pressed="false">3 months</button>
-      <button type="button" class="ld-chip" data-u="6" aria-pressed="true">6 months</button>
+    <div class="ld-up" id="ldUp" role="group" aria-label="Initial rental">
+      <span>Initial rental:</span>
+      <button type="button" class="ld-chip" data-u="500" aria-pressed="false">&pound;500</button>
+      <button type="button" class="ld-chip" data-u="1500" aria-pressed="false">&pound;1,500</button>
+      <button type="button" class="ld-chip" data-u="3000" aria-pressed="true">&pound;3,000</button>
     </div>
   </div>
   <div class="ld-chips" id="ldChips" role="group" aria-label="Range"></div>
@@ -477,7 +476,7 @@
   'use strict';
   var WA = 'https://wa.me/447827138197?text=';
   var MIN_OFF = 0.10, MAX_AGE = 3 * 864e5;
-  var DEALS = [], SORT = 'off', SERIES = '', MODEL = '', UP = 6;
+  var DEALS = [], SORT = 'off', SERIES = '', MODEL = '', UP = 3000, DEPS = [500, 1500, 3000];
   var gbp = function(n, p){ return '£' + Number(n).toLocaleString('en-GB', {minimumFractionDigits: p ? 2 : 0, maximumFractionDigits: p ? 2 : 0}); };
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
@@ -497,6 +496,7 @@
       if (!q || String(c.on_hold) === 'True' || c.on_hold === true) return;
       if (!(q.monthly > 0) || !(q.initial_rental > 0) || q.payments !== q.term_months - 1) return;
       if (!(Date.parse(q.valid_to) > now) || !(q.recommended_otr > 0)) return;
+      if (!q.options || !DEPS.every(function(k){ return q.options[k] && q.options[k].monthly > 0; })) return;
       var contrib = (q.retailer_contribution || 0) + (q.manufacturer_contribution || 0);
       var price = q.otr - contrib;
       if (Math.abs(price - Number(c.price_gbp)) > 1.5) return;
@@ -531,13 +531,9 @@
     return 'Ready in ' + (a === b ? a : a + ' to ' + b) + ' weeks';
   }
 
-  // Upfront options: BMW FS's own quote has one initial rental. For 1, 3 or 6
-  // months upfront the same total rental cost is spread over (upfront + monthly
-  // rentals) equal payments. Shown as estimated; Dan confirms the real quote.
-  function pay(d){
-    var q = d.q, total = q.initial_rental + q.payments * q.monthly, m = total / (UP + q.payments);
-    return { m: m, init: m * UP };
-  }
+  // BMW FS's own Contract Hire quote at each initial rental, taken from the
+  // car's stock page every morning.
+  function pay(d){ var o = d.q.options[UP]; return { m: o.monthly, init: UP }; }
 
   function card(d, i){
     var c = d.c, q = d.q, p = pay(d), top = SORT === 'off' && !SERIES && !MODEL && i < 3;
@@ -550,8 +546,8 @@
       + '<div class="ld-body">'
       + '<h2>' + esc(c.range) + '</h2>'
       + '<p class="ld-col">' + esc(c.colour) + ' &middot; ' + esc(c.fuel) + (d.n > 1 ? ' &middot; ' + d.n + ' in stock' : '') + '</p>'
-      + '<div class="ld-pay"><b>' + gbp(p.m, 1) + '</b><span>a month inc. VAT<small class="ld-est">estimated</small></span></div>'
-      + '<p class="ld-terms">' + UP + (UP === 1 ? ' month' : ' months') + ' upfront (' + gbp(p.init, 1) + '), then ' + q.payments + ' monthly rentals. '
+      + '<div class="ld-pay"><b>' + gbp(p.m, 1) + '</b><span>a month inc. VAT</span></div>'
+      + '<p class="ld-terms">' + gbp(UP) + ' initial rental, then ' + q.payments + ' monthly rentals. '
       + q.term_months + ' months, ' + Number(q.annual_mileage).toLocaleString('en-GB') + ' miles a year.</p>'
       + '<p class="ld-save">' + gbp(Math.round(d.saving)) + ' off <s>' + gbp(q.recommended_otr) + '</s> recommended OTR</p>'
       + '<p class="ld-when">' + esc(weeks(c)) + '</p>'
@@ -574,7 +570,7 @@
 
   function msg(d){
     return 'Hi Dan, I\u2019d like the lease deal on the ' + d.c.range + ' in ' + d.c.colour
-      + ' (order ' + d.c.order_number + '): about ' + gbp(pay(d).m, 1) + ' a month with ' + UP + (UP === 1 ? ' month' : ' months') + ' upfront, '
+      + ' (order ' + d.c.order_number + '): ' + gbp(pay(d).m, 1) + ' a month with a ' + gbp(UP) + ' initial rental, '
       + d.q.term_months + ' months, '
       + Number(d.q.annual_mileage).toLocaleString('en-GB') + ' miles a year. Is it still available?';
   }
@@ -651,7 +647,7 @@
     document.getElementById('ldNote').textContent =
       'Personal Contract Hire through BMW Financial Services, a trading name of BMW Financial Services (GB) Limited. '
       + 'Each car\u2019s full figures show BMW Financial Services\u2019 own quote for it on its standard terms: an initial rental followed by monthly rentals over 48 months at 10,000 miles a year. '
-      + 'Monthly figures for 1, 3 or 6 months upfront are estimated by spreading that quote\u2019s total rentals evenly, so the exact figure may differ slightly. I\u2019ll confirm it in writing. '
+      + 'The monthly shown for a \u00a3500, \u00a31,500 or \u00a33,000 initial rental is BMW Financial Services\u2019 own quote for that car at that initial rental. '
       + 'Rentals include VAT. You will not own the car: it goes back at the end of the agreement, and excess mileage and vehicle condition charges may apply. '
       + (vt ? 'Quotes are valid until ' + vt + ' at the latest and may be withdrawn at any time. ' : '')
       + 'Subject to status and availability. UK residents 18 or over. Recommended OTR is BMW\u2019s list price for the car as built. '

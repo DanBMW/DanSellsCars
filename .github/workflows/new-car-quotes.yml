@@ -55,7 +55,7 @@ concurrency:
 jobs:
   quote:
     runs-on: ubuntu-latest
-    timeout-minutes: 150   # 60 for the quotes and cards, plus up to an hour waiting for a Pages slot
+    timeout-minutes: 180   # 60 for the quotes and cards, 20 for lease deposit quotes, plus up to an hour waiting for a Pages slot
     steps:
       - uses: actions/checkout@v4
         with:

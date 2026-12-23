@@ -36,6 +36,7 @@ const urls = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const limit = +(process.env.LIMIT || 0) || urls.length;
 const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const DEPOSITS = [500, 1500, 3000];
 
 let prev = {};
 try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')).quotes || {}; } catch (e) {}
@@ -89,7 +90,7 @@ for (const r of urls.slice(0, limit)) {
   const pg = await browser.newPage();
   await pg.setRequestInterception(true);
   pg.on('request', q => ['image', 'media', 'font'].includes(q.resourceType()) ? q.abort() : q.continue());
-  const rec = { vin: null, quote: null, pch: null, rrp: null };
+  const rec = { vin: null, quote: null, pch: null, rrp: null, opts: null };
   // Why a car gave nothing, for the log only: statuses, product keys and
   // errors, never a key, token, quote id or figure.
   const why = { seen: 0, status: [], products: [], errors: [] };
@@ -105,12 +106,55 @@ for (const r of urls.slice(0, limit)) {
     const k = t && t.Finance && t.Finance.Product && t.Finance.Product.Key; if (k) why.products.push(k);
     const v = t && t.Vehicle && t.Vehicle.Physical && t.Vehicle.Physical.Vin;
     if (v && /^W[A-Z0-9]{16}$/.test(v)) rec.vin = v;
+    const h = pickPch(t);
+    // While trying other deposits, keep only those Contract Hire quotes.
+    if (rec.opts) { if (h) rec.opts.push(h); return; }
     const p = pick(t); if (p) rec.quote = p;
-    const h = pickPch(t); if (h) rec.pch = h;
+    if (h) rec.pch = h;
   });
   try {
     await pg.goto(r.url, { waitUntil: 'networkidle2', timeout: 60000 });
     await sleep(4000);
+    // Dan, 23 Dec 2026: for cars that make the lease page (10%+ off the
+    // recommended OTR), also get BMW's own Contract Hire quote at each lease
+    // page deposit, by moving the page's initial rental slider as a customer
+    // would. Only these few cars, so the job stays light.
+    if (rec.pch && rec.rrp && rec.pch.otr) {
+      const price = rec.pch.otr - rec.pch.retailer_contribution - rec.pch.manufacturer_contribution;
+      if ((rec.rrp - price) / rec.rrp >= 0.10) {
+        rec.opts = [];
+        // Open the Contract Hire panel first: until it is open the page has no
+        // term or mileage sliders and drifts to 24 months / 6,000 miles.
+        await pg.evaluate(async () => {
+          const s = document.querySelector('dsd-calculator').shadowRoot;
+          const b = [...s.querySelectorAll('button')].find(e => e.textContent.trim() === 'Please select');
+          if (!b) return;
+          b.click(); await new Promise(r => setTimeout(r, 800));
+          const o = [...s.querySelectorAll('li,[role=option]')].find(e => e.textContent.trim() === 'BMW Contract Hire');
+          if (o) o.click();
+        });
+        await sleep(2500);
+        const same = o => o.term_months === rec.pch.term_months && o.annual_mileage === rec.pch.annual_mileage;
+        for (const amt of DEPOSITS) {
+          const ok = await pg.evaluate((v, term, miles) => {
+            const s = document.querySelector('dsd-calculator').shadowRoot;
+            const rs = [...s.querySelectorAll('input')].filter(e => e.type === 'range');
+            const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+            const go = (el, val) => { set.call(el, String(val)); el.dispatchEvent(new Event('input', { bubbles: true, composed: true })); el.dispatchEvent(new Event('change', { bubbles: true, composed: true })); };
+            const dep = rs.find(e => e.step === '500'), t = rs.find(e => e.step === '3'), mi = rs.find(e => e.step === '1000');
+            if (!dep || !t || !mi) return false;
+            go(dep, v);
+            if (t.value !== String(term)) go(t, term);
+            if (mi.value !== String(miles)) go(mi, miles);
+            return true;
+          }, amt, rec.pch.term_months, rec.pch.annual_mileage);
+          if (!ok) break;
+          for (let i = 0; i < 20 && !rec.opts.some(o => o.initial_rental === amt && same(o)); i++) await sleep(500);
+          await sleep(300);
+        }
+        rec.opts = rec.opts.filter(same);
+      }
+    }
   } catch (e) { console.log(r.order, 'page did not settle:', e.message); }
   await pg.close();
   const old = prev[r.order];
@@ -119,9 +163,16 @@ for (const r of urls.slice(0, limit)) {
   else if (rec.vin) quotes[r.order] = { vin: rec.vin };
   if (rec.vin) vins++;
   const oldP = prevPch[r.order];
-  if (rec.pch && rec.rrp) { pchGot++; pch[r.order] = { ...rec.pch, recommended_otr: rec.rrp, fetched_at: new Date().toISOString() }; }
+  if (rec.pch && rec.rrp) {
+    pchGot++;
+    const options = {};
+    for (const o of rec.opts || []) if (DEPOSITS.includes(o.initial_rental) && o.payments === rec.pch.payments) options[o.initial_rental] = {
+      monthly: o.monthly, otr: o.otr, retailer_contribution: o.retailer_contribution,
+      manufacturer_contribution: o.manufacturer_contribution, lender_contribution: o.lender_contribution };
+    pch[r.order] = { ...rec.pch, recommended_otr: rec.rrp, ...(Object.keys(options).length ? { options } : {}), fetched_at: new Date().toISOString() };
+  }
   else if (oldP && Date.parse(oldP.valid_to) > Date.now()) pch[r.order] = oldP;
-  console.log(r.order, rec.vin ? 'vin' : 'no vin', rec.quote ? rec.quote.monthly : 'no quote', rec.pch ? 'pch ' + rec.pch.monthly : 'no pch', rec.rrp ? 'rrp ' + rec.rrp : 'no rrp');
+  console.log(r.order, rec.vin ? 'vin' : 'no vin', rec.quote ? rec.quote.monthly : 'no quote', rec.pch ? 'pch ' + rec.pch.monthly : 'no pch', rec.opts ? 'deposits ' + rec.opts.length : '', rec.rrp ? 'rrp ' + rec.rrp : 'no rrp');
   if (!rec.quote) console.log('  why:', why.seen ? `${why.seen} quote responses, status ${[...new Set(why.status)].join('/')}, products ${[...new Set(why.products)].join('/') || 'none'}${why.errors.length ? ', errors ' + [...new Set(why.errors)].join(' | ') : ''}` : 'the page made no Codeweavers quote request');
   await sleep(3000);
 }
