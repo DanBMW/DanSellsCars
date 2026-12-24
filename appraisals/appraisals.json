@@ -1,9 +1,49 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-24T06:01:46.670Z",
+  "captured": "2026-12-24T14:01:50.885Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "YF18EUP",
+      "appraisedAt": "2026-12-24T13:44:19.282Z",
+      "make": "BMW",
+      "model": "5 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "FL21AUM",
+      "appraisedAt": "2026-12-24T13:38:14.016Z",
+      "make": "BMW",
+      "model": "4 Series Gran Coupe",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--wnKKwuWg--/c_fill,h_300,w_300/v1798119497/Live/Appraisals/9715741/b9b41cf1-b2b1-463f-8782-947734c41c42.png"
+    },
+    {
+      "registration": "BK67WYO",
+      "appraisedAt": "2026-12-24T13:31:19.332Z",
+      "make": "JAGUAR",
+      "model": "XE",
+      "status": "Valued",
+      "price": null,
+      "condition": "Average",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "J7GOJ",
+      "appraisedAt": "2026-12-24T12:58:01.693Z",
+      "make": "VAUXHALL",
+      "model": "Insignia",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Alpztktu--/c_fill,h_300,w_300/v1798117089/Live/Appraisals/9715688/c3c6061d-b4d6-4476-b2be-977588d33a65.png"
+    },
     {
       "registration": "LV73VKO",
       "appraisedAt": "2026-12-23T16:06:44.625Z",
