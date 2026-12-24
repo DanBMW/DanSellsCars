@@ -47,6 +47,6 @@
     }).join('');
     if (window.gtag) gtag('event', 'area_deals_shown', {town: town});
   }).catch(function(){
-    box.innerHTML = '<p class="ad-fallback">Today&rsquo;s deals are on the <a href="lease-deals.html">lease deals page</a>, or <a href="new-cars.html">see every brand new BMW in stock</a>.</p>';
+    box.innerHTML = '<p class="ad-fallback"><b>Ask me what&rsquo;s on offer.</b> Offers change regularly and not every opportunity appears online. <a href="https://wa.me/447827138197?text=' + encodeURIComponent('Hi Dan, what do you have on offer at the moment?') + '" target="_blank" rel="noopener">Ask Dan on WhatsApp</a>, <a href="#contact">contact Dan</a>, or see the <a href="lease-deals.html">lease deals page</a>.</p>';
   });
 })();

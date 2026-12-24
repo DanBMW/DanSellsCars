@@ -155,8 +155,15 @@ ${mine.length ? `  <div class="ad-grid">
 ${cards}
   </div>
 ${mine.length > MAX_CARDS ? `  <p><a class="tx" href="lease-deals.html">See all ${mine.length} ${esc(title)} lease deals</a></p>\n` : ''}  <p class="ar-small">Figures include VAT. Personal Contract Hire through BMW Financial Services; you will not own the car, and excess mileage and condition charges may apply. Subject to status and availability, UK residents 18 or over. Hedin Automotive is a credit broker, not a lender. Full figures and terms on the <a class="tx" href="lease-deals.html">lease deals page</a>.</p>`
-  : `  <p>No ${esc(title)} meets my lease deal standard today. The list is refreshed every morning as stock arrives and offers change.</p>
-  <p><a class="tx" href="new-cars.html">See every brand new BMW in stock</a>, or <a class="tx" href="https://wa.me/${WA_NUM}?text=${enc(waText)}" target="_blank" rel="noopener">message me</a> and I will let you know when one arrives.</p>`}
+  : `  <div class="ar-ask">
+    <h3>Ask me what&rsquo;s on offer on the ${esc(title)}</h3>
+    <p>There are no ${esc(title)} lease deals listed today, but offers change regularly and not every opportunity appears online. Contact me and I will let you know what I have available on the ${esc(title)}.</p>
+    <div class="ar-cta">
+      <a class="go" href="https://wa.me/${WA_NUM}?text=${enc(`Hi Dan, what do you have on offer on the ${title}?`)}" target="_blank" rel="noopener" data-ar="ask_offer">Ask Dan on WhatsApp</a>
+      <a class="ln" href="#contact">Contact Dan</a>
+      <a class="ln" href="new-cars.html">See brand new stock</a>
+    </div>
+  </div>`}
 
   <h2>About the ${esc(title)}</h2>
   <p>${esc(m.about)}</p>
