@@ -1673,6 +1673,20 @@
           "$other": { ".validate": false }
         }
       },
+      "reports": {
+        ".read": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+        "$car": {
+          ".write": "auth != null && ((auth.token.email === 'daniel.cane@hedinautomotive.co.uk' && auth.token.email_verified === true) || root.child('staff').child(auth.uid).val() === true)",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && $car.beginsWith('c-') && !data.exists() && root.child('pi').child('cards').child($car).exists()",
+            ".validate": "newData.hasChildren(['why', 'ts'])",
+            "why": { ".validate": "newData.isString() && newData.val().matches(/^(photo|person|wrong|spam|other)$/)" },
+            "ts": { ".validate": "newData.val() === now" },
+            "note": { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "$other": { ".validate": false }
+          }
+        }
+      },
       "r": {
         "$car": {
           ".read": "auth != null",

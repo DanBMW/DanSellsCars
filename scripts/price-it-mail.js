@@ -226,6 +226,34 @@ async function main() {
     if (!DRY) { const upd = {}; Object.keys(done).filter((k) => !pend[k]).forEach((k) => { upd[k] = null; }); if (Object.keys(upd).length) await db.ref('pi/mail/told').update(upd); }
   } catch (e) { console.log('approval alert skipped:', e.message); }
 
+  /* 4b: "Report this car" (24 Dec 2026, for Google Play's user-content policy). Players report an
+     owner's car from the game (pi/reports/<car>/<uid>); Dan gets one email per car whenever new
+     reports come in, with the reasons, so he can take it down. Reports on cars already taken down
+     are cleared. */
+  try {
+    const reps = (await db.ref('pi/reports').once('value')).val() || {};
+    const told = (await db.ref('pi/mail/reported').once('value')).val() || {};
+    const WHY = { photo: 'rude or offensive photo', person: 'shows a person or private details', wrong: 'not a real car or fake details', spam: 'spam or advertising', other: 'something else' };
+    const lines = [], upd = {}, gone = {};
+    for (const car of Object.keys(reps)) {
+      const card = (await db.ref('pi/cards/' + car).once('value')).val();
+      if (!card) { gone[car] = null; upd[car] = null; continue; }
+      const list = Object.values(reps[car] || {});
+      if (list.length <= (told[car] || 0)) continue;
+      const title = [card.year, card.make, card.model].filter(Boolean).join(' ');
+      lines.push('- ' + title + ': ' + list.length + (list.length === 1 ? ' report' : ' reports') + ' (' + list.map((r) => (WHY[r.why] || r.why) + (r.note ? ': "' + String(r.note).slice(0, 200) + '"' : '')).join('; ') + ')\n  https://whatstheprice.co.uk/?car=' + car);
+      upd[car] = list.length;
+    }
+    if (lines.length && process.env.GMAIL_USER) {
+      const subject = lines.length === 1 ? 'A car was reported on What\u2019s The Price?' : lines.length + ' cars were reported on What\u2019s The Price?';
+      const text = ['Players reported these cars:', '', ...lines, '', 'To take one down: https://dan-sells.co.uk/price-it-admin.html, Live cars, Take down. If it\u2019s fine, leave it up: you\u2019ll only hear again if more reports come in.'].join('\n');
+      if (DRY) console.log('[dry] to Dan |', subject);
+      else await tx.sendMail({ from, to: process.env.GMAIL_USER, subject, text });
+    }
+    if (!DRY && Object.keys(upd).length) { await db.ref('pi/mail/reported').update(upd); if (Object.keys(gone).length) await db.ref('pi/reports').update(gone); }
+    console.log('reports:', lines.length, 'cars to tell Dan about,', Object.keys(gone).length, 'cleared');
+  } catch (e) { console.log('report alert skipped:', e.message); }
+
   /* 5: "your car is live" (Dan, 20 December), then the results the day after ("an email a day
      after they upload telling them the results, in a similar style to how it looks on the game,
      with an anonymous style share for Instagram"). Two emails per car at most, then the address

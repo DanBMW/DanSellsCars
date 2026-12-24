@@ -174,6 +174,21 @@ await t('a pin must be a stock car', set(ref(dan, 'pi/daily/2026-12-21'), { id: 
 await t('anon cannot pin today\'s car', set(ref(anon, 'pi/daily/2026-12-22'), { id: 'h256418', ts: serverTimestamp() }), 'deny');
 await t('Dan pins the pick of the week', set(ref(dan, 'pi/weekly/2026-W52'), { id: 'h256418', ts: serverTimestamp(), note: 'Go on then' }), 'allow');
 await t('anon cannot pin the pick of the week', set(ref(anon, 'pi/weekly/2026-W52'), { id: 'h1', ts: serverTimestamp() }), 'deny');
+/* "Report this car" (24 Dec 2026, Google Play user-content policy) */
+{
+  const R = 'pi/reports/' + CAR;
+  await t('report: a player reports a car', set(ref(anon, R + '/anonUid'), { why: 'photo', ts: serverTimestamp() }), 'allow');
+  await t('report: once per player per car', set(ref(anon, R + '/anonUid'), { why: 'spam', ts: serverTimestamp() }), 'deny');
+  await t('report: with a short note', set(ref(other, R + '/otherUid'), { why: 'other', note: 'Not a real car', ts: serverTimestamp() }), 'allow');
+  await t('report: cannot report as somebody else', set(ref(late, R + '/someoneElse'), { why: 'photo', ts: serverTimestamp() }), 'deny');
+  await t('report: unknown reason refused', set(ref(late, R + '/late'), { why: 'boring', ts: serverTimestamp() }), 'deny');
+  await t('report: a car that is not live refused', set(ref(late, 'pi/reports/c-Nnotarealcarxxxxxx/late'), { why: 'photo', ts: serverTimestamp() }), 'deny');
+  await t('report: signed-out visitors cannot report', set(ref(nobody, R + '/x'), { why: 'photo', ts: 1 }), 'deny');
+  await t('report: players cannot read reports', get(ref(anon, R)), 'deny');
+  await t('report: Dan reads reports', get(ref(dan, 'pi/reports')), 'allow');
+  await t('report: Dan clears a report', set(ref(dan, R), null), 'allow');
+}
+
 await t('Dan takes a car down', update(ref(dan, 'pi'), { ['cards/' + CAR]: null, ['photos/' + CAR]: null }), 'allow');
 await t('Dan deletes a lead', set(ref(dan, 'pi/leads/' + PEND), null), 'allow');
 
