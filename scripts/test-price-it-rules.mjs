@@ -232,7 +232,14 @@ await t('Dan deletes a lead', set(ref(dan, 'pi/leads/' + PEND), null), 'allow');
   await t('live: host starts a tap bonus round', update(ref(host, L), { state: { phase: 'q', r: 5, of: 11, secs: 13, endsAt: Date.now() + 13000 }, 'rounds/r5': { k: 'tap' } }), 'allow');
   await t('live: a tap count sent at the end', set(ref(p1, L + '/answers/r5/p1Uid'), { v: 64, t: serverTimestamp() }), 'allow');
   await t('live: host reveals the tap totals and top tapper', update(ref(host, L), { 'state/phase': 'reveal', 'scores/p1Uid': 1680, 'last/p1Uid': 740, 'rounds/r5/f': 'p1Uid', 'rounds/r5/ft': 64 }), 'allow');
-  await t('live: an unknown round type refused', update(ref(host, L), { 'rounds/r6': { k: 'dance' } }), 'deny');
+  /* put them in order (25 Dec 2026): four cars a-d, the phone sends its order and how many tries */
+  await t('live: host starts a put-in-order round', update(ref(host, L), { state: { phase: 'q', r: 6, of: 11, secs: 40, endsAt: Date.now() + 40000 }, 'rounds/r6': { k: 'order', h: 'x1y2z3:aa.bb.cc.dd', a: { t: 'A', img: 'https://x/a.jpg' }, b: { t: 'B' }, c: { t: 'C' }, d: { t: 'D' } } }), 'allow');
+  await t('live: a fifth car refused', update(ref(host, L), { 'rounds/r6/e': { t: 'E' } }), 'deny');
+  await t('live: an order answer', set(ref(p1, L + '/answers/r6/p1Uid'), { o: 'cadb', n: 2, t: serverTimestamp() }), 'allow');
+  await t('live: an order with a car twice refused', set(ref(p2, L + '/answers/r6/p2Uid'), { o: 'aabc', n: 1, t: serverTimestamp() }), 'deny');
+  await t('live: an order with 4 tries refused', set(ref(p2, L + '/answers/r6/p2Uid'), { o: 'abcd', n: 4, t: serverTimestamp() }), 'deny');
+  await t('live: host reveals the order prices', update(ref(host, L), { 'state/phase': 'reveal', 'rounds/r6/a/p': 20000, 'rounds/r6/b/p': 31000, 'rounds/r6/c/p': 12000, 'rounds/r6/d/p': 45000 }), 'allow');
+  await t('live: an unknown round type refused', update(ref(host, L), { 'rounds/r7': { k: 'dance' } }), 'deny');
   await t('live: host removes a player', set(ref(host, L + '/players/p2Uid'), null), 'allow');
   await t('live: a player leaves', set(ref(p1, L + '/players/p1Uid'), null), 'allow');
   await t('live: host closes the room', set(ref(host, L), null), 'allow');
