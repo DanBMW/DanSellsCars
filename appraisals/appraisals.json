@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-25T06:01:46.418Z",
+  "captured": "2026-12-26T06:01:55.038Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -289,7 +289,7 @@
       "appraisedAt": "2026-12-18T15:58:07.001Z",
       "make": "AUDI",
       "model": "Q3",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Good",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--1mOCSbWO--/c_fill,h_300,w_300/v1797609495/Live/Appraisals/9706742/c131fb72-068e-4fb6-9b53-a2ae5fd5e551.jpg"
@@ -319,7 +319,7 @@
       "appraisedAt": "2026-12-18T11:01:56.078Z",
       "make": "BMW",
       "model": "X5",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--KunUe4jX--/c_fill,h_300,w_300/v1797591809/Live/Appraisals/9705815/230c8357-c248-46d7-8340-276db64b5f9e.jpg"
@@ -4373,7 +4373,8 @@
       "status": "Returned",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--9qRxHwhS--/c_fill,h_300,w_300/v1790353246/Live/Appraisals/9532599/69372b93-f28b-4206-8bef-9c669dcb6a62.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--9qRxHwhS--/c_fill,h_300,w_300/v1790353246/Live/Appraisals/9532599/69372b93-f28b-4206-8bef-9c669dcb6a62.jpg",
+      "droppedAt": "2026-12-26T06:01:55.037Z"
     },
     {
       "registration": "GF56VEY",
@@ -4383,7 +4384,8 @@
       "status": "Expired",
       "price": null,
       "condition": "",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--yQhJxWkm--/c_fill,h_300,w_300/v1790346080/Live/Appraisals/9532066/14afeafb-cfda-49a9-b01d-4a61dff1363b.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--yQhJxWkm--/c_fill,h_300,w_300/v1790346080/Live/Appraisals/9532066/14afeafb-cfda-49a9-b01d-4a61dff1363b.jpg",
+      "droppedAt": "2026-12-26T06:01:55.037Z"
     },
     {
       "registration": "LL19JZA",
@@ -4393,7 +4395,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Fair",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--sUHlYTts--/c_fill,h_300,w_300/v1790344850/Live/Appraisals/9531991/3ba93761-2457-44df-b7b1-faa28a921ab9.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--sUHlYTts--/c_fill,h_300,w_300/v1790344850/Live/Appraisals/9531991/3ba93761-2457-44df-b7b1-faa28a921ab9.jpg",
+      "droppedAt": "2026-12-26T06:01:55.037Z"
     },
     {
       "registration": "BD67XLV",
@@ -4403,7 +4406,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--g2rekmUH--/c_fill,h_300,w_300/v1790338206/Live/Appraisals/9531469/4cc8c7af-06ae-4ae9-9907-0dbf7405b959.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--g2rekmUH--/c_fill,h_300,w_300/v1790338206/Live/Appraisals/9531469/4cc8c7af-06ae-4ae9-9907-0dbf7405b959.jpg",
+      "droppedAt": "2026-12-26T06:01:55.037Z"
     },
     {
       "registration": "DT17OYD",
@@ -4413,7 +4417,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--D3lcvHwf--/c_fill,h_300,w_300/v1786551885/Live/Appraisals/9417042/d63c6530-acc5-4a5a-b829-8f2f2e22cc99.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--D3lcvHwf--/c_fill,h_300,w_300/v1786551885/Live/Appraisals/9417042/d63c6530-acc5-4a5a-b829-8f2f2e22cc99.jpg",
+      "droppedAt": "2026-12-26T06:01:55.037Z"
     },
     {
       "registration": "LX23HXD",
@@ -4423,7 +4428,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--ltoSkT_N--/c_fill,h_300,w_300/v1790322225/Live/Appraisals/9530331/a7310aa9-004c-4ce2-a121-da36809ac93f.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--ltoSkT_N--/c_fill,h_300,w_300/v1790322225/Live/Appraisals/9530331/a7310aa9-004c-4ce2-a121-da36809ac93f.jpg",
+      "droppedAt": "2026-12-26T06:01:55.037Z"
     },
     {
       "registration": "M9TML",
