@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-26T07:38:04.170Z",
+ "generated_at": "2026-12-26T09:38:56.847Z",
  "source": "stock.bmw.co.uk vehicle pages, BMW Financial Services Contract Hire quote and recommended OTR as loaded by the page",
- "count": 384,
+ "count": 386,
  "deals": {
   "4206239": {
    "product": "BMW Contract Hire (PCH)",
@@ -19,7 +19,7 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:50:15.1969117+00:00",
+   "quoted_at": "2026-12-26T08:52:45.3708261+00:00",
    "recommended_otr": 51625,
    "options": {
     "500": {
@@ -44,7 +44,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T06:50:26.561Z"
+   "fetched_at": "2026-12-26T08:52:55.104Z"
   },
   "4209450": {
    "product": "BMW Contract Hire (PCH)",
@@ -62,7 +62,7 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:25:53.5199706+00:00",
+   "quoted_at": "2026-12-26T08:28:24.6165205+00:00",
    "recommended_otr": 50925.01,
    "options": {
     "500": {
@@ -87,7 +87,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T06:26:04.035Z"
+   "fetched_at": "2026-12-26T08:28:34.845Z"
   },
   "4213554": {
    "product": "BMW Contract Hire (PCH)",
@@ -105,7 +105,7 @@
    "excess_pence": 11.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:27:08.9192778+00:00",
+   "quoted_at": "2026-12-26T08:29:38.5832125+00:00",
    "recommended_otr": 50140,
    "options": {
     "500": {
@@ -130,7 +130,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T06:27:19.356Z"
+   "fetched_at": "2026-12-26T08:29:48.043Z"
   },
   "4249038": {
    "product": "BMW Contract Hire (PCH)",
@@ -148,9 +148,9 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:00:10.438493+00:00",
+   "quoted_at": "2026-12-26T09:02:24.4337332+00:00",
    "recommended_otr": 52385.01,
-   "fetched_at": "2026-12-26T07:00:14.269Z"
+   "fetched_at": "2026-12-26T09:02:26.941Z"
   },
   "4295341": {
    "product": "BMW Contract Hire (PCH)",
@@ -168,7 +168,7 @@
    "excess_pence": 18.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:33:39.2705705+00:00",
+   "quoted_at": "2026-12-26T09:34:59.6472914+00:00",
    "recommended_otr": 105680.01,
    "options": {
     "500": {
@@ -193,7 +193,7 @@
      "lender_contribution": 4000
     }
    },
-   "fetched_at": "2026-12-26T07:33:50.029Z"
+   "fetched_at": "2026-12-26T09:35:09.839Z"
   },
   "4302448": {
    "product": "BMW Contract Hire (PCH)",
@@ -211,7 +211,7 @@
    "excess_pence": 11.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:04:56.3273419+00:00",
+   "quoted_at": "2026-12-26T09:06:56.1166363+00:00",
    "recommended_otr": 54324.99,
    "options": {
     "500": {
@@ -236,7 +236,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T07:05:06.894Z"
+   "fetched_at": "2026-12-26T09:07:05.836Z"
   },
   "4311097": {
    "product": "BMW Contract Hire (PCH)",
@@ -254,7 +254,7 @@
    "excess_pence": 11.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-25T18:56:23.8325723+00:00",
+   "quoted_at": "2026-12-26T08:56:14.0135757+00:00",
    "recommended_otr": 48500,
    "options": {
     "500": {
@@ -279,7 +279,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-25T18:56:34.550Z"
+   "fetched_at": "2026-12-26T08:56:24.035Z"
   },
   "4332121": {
    "product": "BMW Contract Hire (PCH)",
@@ -297,7 +297,7 @@
    "excess_pence": 20.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:28:44.3991485+00:00",
+   "quoted_at": "2026-12-26T09:30:16.6718549+00:00",
    "recommended_otr": 106439.99,
    "options": {
     "500": {
@@ -322,7 +322,7 @@
      "lender_contribution": 5500
     }
    },
-   "fetched_at": "2026-12-26T07:28:54.522Z"
+   "fetched_at": "2026-12-26T09:30:25.912Z"
   },
   "4340681": {
    "product": "BMW Contract Hire (PCH)",
@@ -340,7 +340,7 @@
    "excess_pence": 11.4,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:02:49.3227493+00:00",
+   "quoted_at": "2026-12-26T09:04:52.3542263+00:00",
    "recommended_otr": 51045.01,
    "options": {
     "500": {
@@ -365,7 +365,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T07:03:00.101Z"
+   "fetched_at": "2026-12-26T09:05:02.695Z"
   },
   "4349085": {
    "product": "BMW Contract Hire (PCH)",
@@ -383,9 +383,9 @@
    "excess_pence": 8.55,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:36:12.8106014+00:00",
+   "quoted_at": "2026-12-26T08:38:29.0928389+00:00",
    "recommended_otr": 34340.01,
-   "fetched_at": "2026-12-26T06:36:16.344Z"
+   "fetched_at": "2026-12-26T08:38:31.481Z"
   },
   "4371835": {
    "product": "BMW Contract Hire (PCH)",
@@ -403,7 +403,7 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:47:13.1953223+00:00",
+   "quoted_at": "2026-12-26T08:49:34.8750858+00:00",
    "recommended_otr": 44205,
    "options": {
     "500": {
@@ -428,7 +428,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T06:47:24.063Z"
+   "fetched_at": "2026-12-26T08:49:44.879Z"
   },
   "4373179": {
    "product": "BMW Contract Hire (PCH)",
@@ -446,7 +446,7 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:53:21.0877076+00:00",
+   "quoted_at": "2026-12-26T08:55:47.5680597+00:00",
    "recommended_otr": 47145,
    "options": {
     "500": {
@@ -471,7 +471,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T06:53:31.875Z"
+   "fetched_at": "2026-12-26T08:55:57.246Z"
   },
   "4373499": {
    "product": "BMW Contract Hire (PCH)",
@@ -489,32 +489,9 @@
    "excess_pence": 17.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:31:33.3821901+00:00",
+   "quoted_at": "2026-12-26T09:33:00.9148556+00:00",
    "recommended_otr": 96875.01,
-   "options": {
-    "500": {
-     "monthly": 1090.64,
-     "otr": 80875.01,
-     "retailer_contribution": 0,
-     "manufacturer_contribution": 0,
-     "lender_contribution": 2000
-    },
-    "1500": {
-     "monthly": 1065.22,
-     "otr": 80875.01,
-     "retailer_contribution": 0,
-     "manufacturer_contribution": 0,
-     "lender_contribution": 2000
-    },
-    "3000": {
-     "monthly": 1027.08,
-     "otr": 80875.01,
-     "retailer_contribution": 0,
-     "manufacturer_contribution": 0,
-     "lender_contribution": 2000
-    }
-   },
-   "fetched_at": "2026-12-26T07:31:46.236Z"
+   "fetched_at": "2026-12-26T09:33:05.903Z"
   },
   "4373630": {
    "product": "BMW Contract Hire (PCH)",
@@ -532,7 +509,7 @@
    "excess_pence": 11.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:05:59.3866958+00:00",
+   "quoted_at": "2026-12-26T09:07:58.4457578+00:00",
    "recommended_otr": 54165,
    "options": {
     "500": {
@@ -557,7 +534,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T07:06:10.130Z"
+   "fetched_at": "2026-12-26T09:08:08.473Z"
   },
   "4373631": {
    "product": "BMW Contract Hire (PCH)",
@@ -575,7 +552,7 @@
    "excess_pence": 11.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:08:03.6648062+00:00",
+   "quoted_at": "2026-12-26T09:10:06.8443422+00:00",
    "recommended_otr": 55014.99,
    "options": {
     "500": {
@@ -600,7 +577,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T07:08:14.677Z"
+   "fetched_at": "2026-12-26T09:10:16.785Z"
   },
   "4373804": {
    "product": "BMW Contract Hire (PCH)",
@@ -618,9 +595,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:15:37.9488814+00:00",
+   "quoted_at": "2026-12-26T09:17:22.5830103+00:00",
    "recommended_otr": 51335.01,
-   "fetched_at": "2026-12-26T07:15:41.289Z"
+   "fetched_at": "2026-12-26T09:17:25.105Z"
   },
   "4373805": {
    "product": "BMW Contract Hire (PCH)",
@@ -638,7 +615,7 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:56:58.4941955+00:00",
+   "quoted_at": "2026-12-26T08:59:17.1917788+00:00",
    "recommended_otr": 51335.01,
    "options": {
     "500": {
@@ -663,7 +640,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T06:57:09.615Z"
+   "fetched_at": "2026-12-26T08:59:26.688Z"
   },
   "4373806": {
    "product": "BMW Contract Hire (PCH)",
@@ -681,9 +658,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:15:28.184184+00:00",
+   "quoted_at": "2026-12-26T09:17:13.2050418+00:00",
    "recommended_otr": 51335.01,
-   "fetched_at": "2026-12-26T07:15:31.564Z"
+   "fetched_at": "2026-12-26T09:17:15.539Z"
   },
   "4374132": {
    "product": "BMW Contract Hire (PCH)",
@@ -701,9 +678,9 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:27:35.558632+00:00",
+   "quoted_at": "2026-12-26T08:30:04.7596376+00:00",
    "recommended_otr": 44975,
-   "fetched_at": "2026-12-26T06:27:38.897Z"
+   "fetched_at": "2026-12-26T08:30:07.017Z"
   },
   "4374135": {
    "product": "BMW Contract Hire (PCH)",
@@ -721,18 +698,11 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:48:35.7715727+00:00",
+   "quoted_at": "2026-12-26T08:50:57.229949+00:00",
    "recommended_otr": 44620,
    "options": {
     "500": {
      "monthly": 531.25,
-     "otr": 38820,
-     "retailer_contribution": 0,
-     "manufacturer_contribution": 0,
-     "lender_contribution": 500
-    },
-    "1500": {
-     "monthly": 505.82,
      "otr": 38820,
      "retailer_contribution": 0,
      "manufacturer_contribution": 0,
@@ -746,7 +716,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T06:48:46.122Z"
+   "fetched_at": "2026-12-26T08:51:16.665Z"
   },
   "4374253": {
    "product": "BMW Contract Hire (PCH)",
@@ -764,9 +734,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:25:33.9140315+00:00",
+   "quoted_at": "2026-12-26T08:28:05.4536731+00:00",
    "recommended_otr": 44645.01,
-   "fetched_at": "2026-12-26T06:25:37.276Z"
+   "fetched_at": "2026-12-26T08:28:08.506Z"
   },
   "4374254": {
    "product": "BMW Contract Hire (PCH)",
@@ -784,9 +754,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:25:24.0129158+00:00",
+   "quoted_at": "2026-12-26T08:27:56.8476946+00:00",
    "recommended_otr": 43995,
-   "fetched_at": "2026-12-26T06:25:27.604Z"
+   "fetched_at": "2026-12-26T08:27:59.207Z"
   },
   "4374576": {
    "product": "BMW Contract Hire (PCH)",
@@ -804,7 +774,7 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:49:31.4141619+00:00",
+   "quoted_at": "2026-12-26T08:52:01.9471768+00:00",
    "recommended_otr": 50925.01,
    "options": {
     "500": {
@@ -829,7 +799,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T06:49:41.777Z"
+   "fetched_at": "2026-12-26T08:52:11.490Z"
   },
   "4374595": {
    "product": "BMW Contract Hire (PCH)",
@@ -847,7 +817,7 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:58:09.301843+00:00",
+   "quoted_at": "2026-12-26T09:00:26.4820273+00:00",
    "recommended_otr": 48675.01,
    "options": {
     "500": {
@@ -872,7 +842,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T06:58:20.103Z"
+   "fetched_at": "2026-12-26T09:00:36.319Z"
   },
   "4374668": {
    "product": "BMW Contract Hire (PCH)",
@@ -890,7 +860,7 @@
    "excess_pence": 12.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:04:39.2650088+00:00",
+   "quoted_at": "2026-12-26T09:06:38.9203916+00:00",
    "recommended_otr": 53175.01,
    "options": {
     "500": {
@@ -915,7 +885,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T07:04:49.947Z"
+   "fetched_at": "2026-12-26T09:06:49.172Z"
   },
   "4375361": {
    "product": "BMW Contract Hire (PCH)",
@@ -933,9 +903,9 @@
    "excess_pence": 22.2,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:35:04.6633216+00:00",
+   "quoted_at": "2026-12-26T08:37:23.4364576+00:00",
    "recommended_otr": 115824.99,
-   "fetched_at": "2026-12-26T06:35:08.229Z"
+   "fetched_at": "2026-12-26T08:37:25.801Z"
   },
   "4375527": {
    "product": "BMW Contract Hire (PCH)",
@@ -953,7 +923,7 @@
    "excess_pence": 11.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:04:21.9256237+00:00",
+   "quoted_at": "2026-12-26T09:06:22.3220402+00:00",
    "recommended_otr": 52515,
    "options": {
     "500": {
@@ -978,7 +948,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T07:04:32.837Z"
+   "fetched_at": "2026-12-26T09:06:32.121Z"
   },
   "4376363": {
    "product": "BMW Contract Hire (PCH)",
@@ -996,7 +966,7 @@
    "excess_pence": 18.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:20:26.1190432+00:00",
+   "quoted_at": "2026-12-26T09:22:08.4545987+00:00",
    "recommended_otr": 78569.99,
    "options": {
     "500": {
@@ -1021,7 +991,7 @@
      "lender_contribution": 5000
     }
    },
-   "fetched_at": "2026-12-26T07:20:36.918Z"
+   "fetched_at": "2026-12-26T09:22:18.878Z"
   },
   "4376394": {
    "product": "BMW Contract Hire (PCH)",
@@ -1039,7 +1009,7 @@
    "excess_pence": 16.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:28:17.5342576+00:00",
+   "quoted_at": "2026-12-26T09:29:46.1947587+00:00",
    "recommended_otr": 92940.01,
    "options": {
     "500": {
@@ -1064,7 +1034,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T07:28:28.257Z"
+   "fetched_at": "2026-12-26T09:29:59.497Z"
   },
   "4382017": {
    "product": "BMW Contract Hire (PCH)",
@@ -1082,9 +1052,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:51:11.5820733+00:00",
+   "quoted_at": "2026-12-26T08:53:39.8200147+00:00",
    "recommended_otr": 43515,
-   "fetched_at": "2026-12-26T06:51:15.308Z"
+   "fetched_at": "2026-12-26T08:53:41.994Z"
   },
   "4385675": {
    "product": "BMW Contract Hire (PCH)",
@@ -1102,7 +1072,7 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:43:05.9437726+00:00",
+   "quoted_at": "2026-12-26T08:45:27.9790244+00:00",
    "recommended_otr": 42765.02,
    "options": {
     "500": {
@@ -1127,7 +1097,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T06:43:16.756Z"
+   "fetched_at": "2026-12-26T08:45:38.072Z"
   },
   "4385685": {
    "product": "BMW Contract Hire (PCH)",
@@ -1145,7 +1115,7 @@
    "excess_pence": 11.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:03:55.5340509+00:00",
+   "quoted_at": "2026-12-26T09:05:56.184582+00:00",
    "recommended_otr": 52965,
    "options": {
     "500": {
@@ -1170,7 +1140,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T07:04:06.306Z"
+   "fetched_at": "2026-12-26T09:06:06.208Z"
   },
   "4385693": {
    "product": "BMW Contract Hire (PCH)",
@@ -1188,9 +1158,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:06:16.5800783+00:00",
+   "quoted_at": "2026-12-26T09:08:15.3512895+00:00",
    "recommended_otr": 46400.01,
-   "fetched_at": "2026-12-26T07:06:20.137Z"
+   "fetched_at": "2026-12-26T09:08:17.710Z"
   },
   "4385700": {
    "product": "BMW Contract Hire (PCH)",
@@ -1208,7 +1178,7 @@
    "excess_pence": 17.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:30:49.2284029+00:00",
+   "quoted_at": "2026-12-26T09:32:17.7889459+00:00",
    "recommended_otr": 95685.01,
    "options": {
     "500": {
@@ -1233,7 +1203,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T07:30:59.817Z"
+   "fetched_at": "2026-12-26T09:32:27.995Z"
   },
   "4385858": {
    "product": "BMW Contract Hire (PCH)",
@@ -1251,9 +1221,9 @@
    "excess_pence": 11.55,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:29:39.5499506+00:00",
+   "quoted_at": "2026-12-26T08:32:05.8113812+00:00",
    "recommended_otr": 54125.01,
-   "fetched_at": "2026-12-26T06:29:43.051Z"
+   "fetched_at": "2026-12-26T08:32:08.413Z"
   },
   "4395691": {
    "product": "BMW Contract Hire (PCH)",
@@ -1271,7 +1241,7 @@
    "excess_pence": 13.95,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:16:31.4038472+00:00",
+   "quoted_at": "2026-12-26T09:18:17.2207906+00:00",
    "recommended_otr": 63300.01,
    "options": {
     "500": {
@@ -1296,7 +1266,7 @@
      "lender_contribution": 3500
     }
    },
-   "fetched_at": "2026-12-26T07:16:42.011Z"
+   "fetched_at": "2026-12-26T09:18:26.812Z"
   },
   "4395696": {
    "product": "BMW Contract Hire (PCH)",
@@ -1314,7 +1284,7 @@
    "excess_pence": 13.95,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:16:14.8734913+00:00",
+   "quoted_at": "2026-12-26T09:17:59.6842856+00:00",
    "recommended_otr": 63300.01,
    "options": {
     "500": {
@@ -1339,7 +1309,7 @@
      "lender_contribution": 3500
     }
    },
-   "fetched_at": "2026-12-26T07:16:25.124Z"
+   "fetched_at": "2026-12-26T09:18:10.145Z"
   },
   "4400320": {
    "product": "BMW Contract Hire (PCH)",
@@ -1357,9 +1327,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:41:07.9775123+00:00",
+   "quoted_at": "2026-12-26T08:43:33.8869827+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:41:11.165Z"
+   "fetched_at": "2026-12-26T08:43:36.503Z"
   },
   "4400503": {
    "product": "BMW Contract Hire (PCH)",
@@ -1377,9 +1347,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:38:39.1296818+00:00",
+   "quoted_at": "2026-12-26T08:40:53.1813772+00:00",
    "recommended_otr": 35500,
-   "fetched_at": "2026-12-26T06:38:42.737Z"
+   "fetched_at": "2026-12-26T08:40:55.961Z"
   },
   "4400504": {
    "product": "BMW Contract Hire (PCH)",
@@ -1397,9 +1367,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:45:24.9566215+00:00",
+   "quoted_at": "2026-12-26T08:47:48.9112806+00:00",
    "recommended_otr": 36685,
-   "fetched_at": "2026-12-26T06:45:28.322Z"
+   "fetched_at": "2026-12-26T08:47:51.694Z"
   },
   "4400568": {
    "product": "BMW Contract Hire (PCH)",
@@ -1417,9 +1387,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:59:02.0375932+00:00",
+   "quoted_at": "2026-12-26T09:01:18.4681397+00:00",
    "recommended_otr": 44210,
-   "fetched_at": "2026-12-26T06:59:05.489Z"
+   "fetched_at": "2026-12-26T09:01:20.810Z"
   },
   "4400591": {
    "product": "BMW Contract Hire (PCH)",
@@ -1437,9 +1407,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:01:34.2282133+00:00",
+   "quoted_at": "2026-12-26T09:03:39.851509+00:00",
    "recommended_otr": 44960,
-   "fetched_at": "2026-12-26T07:01:37.850Z"
+   "fetched_at": "2026-12-26T09:03:42.171Z"
   },
   "4400609": {
    "product": "BMW Contract Hire (PCH)",
@@ -1457,9 +1427,9 @@
    "excess_pence": 11.4,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:06:43.0290973+00:00",
+   "quoted_at": "2026-12-26T09:08:41.6655331+00:00",
    "recommended_otr": 48570.01,
-   "fetched_at": "2026-12-26T07:06:46.620Z"
+   "fetched_at": "2026-12-26T09:08:44.159Z"
   },
   "4401667": {
    "product": "BMW Contract Hire (PCH)",
@@ -1477,9 +1447,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:54:41.4598003+00:00",
+   "quoted_at": "2026-12-26T08:56:59.449327+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-26T06:54:44.832Z"
+   "fetched_at": "2026-12-26T08:57:01.970Z"
   },
   "4402553": {
    "product": "BMW Contract Hire (PCH)",
@@ -1497,9 +1467,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:50:52.2446409+00:00",
+   "quoted_at": "2026-12-26T08:53:20.762497+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-26T06:50:55.875Z"
+   "fetched_at": "2026-12-26T08:53:23.228Z"
   },
   "4402558": {
    "product": "BMW Contract Hire (PCH)",
@@ -1517,9 +1487,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:53:38.5491578+00:00",
+   "quoted_at": "2026-12-26T08:56:04.483772+00:00",
    "recommended_otr": 45570,
-   "fetched_at": "2026-12-26T06:53:41.803Z"
+   "fetched_at": "2026-12-26T08:56:06.723Z"
   },
   "4402568": {
    "product": "BMW Contract Hire (PCH)",
@@ -1537,7 +1507,7 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:49:48.0487999+00:00",
+   "quoted_at": "2026-12-26T08:52:18.7853861+00:00",
    "recommended_otr": 45570,
    "options": {
     "500": {
@@ -1562,7 +1532,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T06:49:58.952Z"
+   "fetched_at": "2026-12-26T08:52:28.223Z"
   },
   "4402570": {
    "product": "BMW Contract Hire (PCH)",
@@ -1580,9 +1550,32 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:55:00.5532808+00:00",
+   "quoted_at": "2026-12-26T08:57:18.1256698+00:00",
    "recommended_otr": 50835.01,
-   "fetched_at": "2026-12-26T06:55:06.668Z"
+   "options": {
+    "500": {
+     "monthly": 599.11,
+     "otr": 43876.31,
+     "retailer_contribution": 0,
+     "manufacturer_contribution": 0,
+     "lender_contribution": 2000
+    },
+    "1500": {
+     "monthly": 573.7,
+     "otr": 43876.31,
+     "retailer_contribution": 0,
+     "manufacturer_contribution": 0,
+     "lender_contribution": 2000
+    },
+    "3000": {
+     "monthly": 535.56,
+     "otr": 43876.31,
+     "retailer_contribution": 0,
+     "manufacturer_contribution": 0,
+     "lender_contribution": 2000
+    }
+   },
+   "fetched_at": "2026-12-26T08:57:27.961Z"
   },
   "4402571": {
    "product": "BMW Contract Hire (PCH)",
@@ -1643,7 +1636,7 @@
    "excess_pence": 11.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:55:13.2372673+00:00",
+   "quoted_at": "2026-12-26T08:57:34.4672548+00:00",
    "recommended_otr": 48250,
    "options": {
     "500": {
@@ -1668,7 +1661,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T06:55:23.570Z"
+   "fetched_at": "2026-12-26T08:57:44.462Z"
   },
   "4402669": {
    "product": "BMW Contract Hire (PCH)",
@@ -1686,7 +1679,7 @@
    "excess_pence": 18.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:25:08.3441111+00:00",
+   "quoted_at": "2026-12-26T09:26:39.9959689+00:00",
    "recommended_otr": 82915,
    "options": {
     "500": {
@@ -1711,7 +1704,7 @@
      "lender_contribution": 5000
     }
    },
-   "fetched_at": "2026-12-26T07:25:18.182Z"
+   "fetched_at": "2026-12-26T09:26:49.841Z"
   },
   "4403254": {
    "product": "BMW Contract Hire (PCH)",
@@ -1729,9 +1722,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:10:20.2178434+00:00",
+   "quoted_at": "2026-12-26T09:12:21.3420134+00:00",
    "recommended_otr": 47185,
-   "fetched_at": "2026-12-26T07:10:23.877Z"
+   "fetched_at": "2026-12-26T09:12:24.082Z"
   },
   "4403260": {
    "product": "BMW Contract Hire (PCH)",
@@ -1749,9 +1742,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:10:10.4286504+00:00",
+   "quoted_at": "2026-12-26T09:12:11.5368693+00:00",
    "recommended_otr": 47185,
-   "fetched_at": "2026-12-26T07:10:14.011Z"
+   "fetched_at": "2026-12-26T09:12:14.500Z"
   },
   "4403265": {
    "product": "BMW Contract Hire (PCH)",
@@ -1769,9 +1762,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:15:18.6438296+00:00",
+   "quoted_at": "2026-12-26T09:17:03.623989+00:00",
    "recommended_otr": 49085.01,
-   "fetched_at": "2026-12-26T07:15:21.974Z"
+   "fetched_at": "2026-12-26T09:17:06.222Z"
   },
   "4403266": {
    "product": "BMW Contract Hire (PCH)",
@@ -1789,9 +1782,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:10:29.7117436+00:00",
+   "quoted_at": "2026-12-26T09:12:30.5715098+00:00",
    "recommended_otr": 47185,
-   "fetched_at": "2026-12-26T07:10:33.527Z"
+   "fetched_at": "2026-12-26T09:12:33.216Z"
   },
   "4403267": {
    "product": "BMW Contract Hire (PCH)",
@@ -1809,9 +1802,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:10:39.8524966+00:00",
+   "quoted_at": "2026-12-26T09:12:40.1035107+00:00",
    "recommended_otr": 47185,
-   "fetched_at": "2026-12-26T07:10:43.435Z"
+   "fetched_at": "2026-12-26T09:12:42.466Z"
   },
   "4403268": {
    "product": "BMW Contract Hire (PCH)",
@@ -1829,9 +1822,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:08:49.6092504+00:00",
+   "quoted_at": "2026-12-26T09:10:51.3140398+00:00",
    "recommended_otr": 47185,
-   "fetched_at": "2026-12-26T07:08:53.272Z"
+   "fetched_at": "2026-12-26T09:10:54.104Z"
   },
   "4403269": {
    "product": "BMW Contract Hire (PCH)",
@@ -1849,9 +1842,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:10:49.3299565+00:00",
+   "quoted_at": "2026-12-26T09:12:49.5854155+00:00",
    "recommended_otr": 47185,
-   "fetched_at": "2026-12-26T07:10:52.910Z"
+   "fetched_at": "2026-12-26T09:12:51.932Z"
   },
   "4403270": {
    "product": "BMW Contract Hire (PCH)",
@@ -1869,9 +1862,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:08:39.7940168+00:00",
+   "quoted_at": "2026-12-26T09:10:41.9373496+00:00",
    "recommended_otr": 47185,
-   "fetched_at": "2026-12-26T07:08:43.448Z"
+   "fetched_at": "2026-12-26T09:10:44.754Z"
   },
   "4403278": {
    "product": "BMW Contract Hire (PCH)",
@@ -1889,9 +1882,9 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:57:50.5589838+00:00",
+   "quoted_at": "2026-12-26T09:00:07.9819787+00:00",
    "recommended_otr": 46195,
-   "fetched_at": "2026-12-26T06:57:54.158Z"
+   "fetched_at": "2026-12-26T09:00:10.824Z"
   },
   "4403282": {
    "product": "BMW Contract Hire (PCH)",
@@ -1909,7 +1902,7 @@
    "excess_pence": 11.4,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:07:27.885084+00:00",
+   "quoted_at": "2026-12-26T09:09:31.040819+00:00",
    "recommended_otr": 53395,
    "options": {
     "500": {
@@ -1934,7 +1927,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T07:07:38.621Z"
+   "fetched_at": "2026-12-26T09:09:41.784Z"
   },
   "4403287": {
    "product": "BMW Contract Hire (PCH)",
@@ -1952,7 +1945,7 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:58:44.978257+00:00",
+   "quoted_at": "2026-12-26T09:01:01.6085904+00:00",
    "recommended_otr": 50510,
    "options": {
     "500": {
@@ -1977,7 +1970,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T06:58:55.861Z"
+   "fetched_at": "2026-12-26T09:01:11.268Z"
   },
   "4403306": {
    "product": "BMW Contract Hire (PCH)",
@@ -1995,9 +1988,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:08:59.0286553+00:00",
+   "quoted_at": "2026-12-26T09:11:01.8812333+00:00",
    "recommended_otr": 49015.01,
-   "fetched_at": "2026-12-26T07:09:02.847Z"
+   "fetched_at": "2026-12-26T09:11:04.654Z"
   },
   "4403307": {
    "product": "BMW Contract Hire (PCH)",
@@ -2015,9 +2008,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:09:09.2065585+00:00",
+   "quoted_at": "2026-12-26T09:11:12.0958665+00:00",
    "recommended_otr": 49015.01,
-   "fetched_at": "2026-12-26T07:09:12.838Z"
+   "fetched_at": "2026-12-26T09:11:14.970Z"
   },
   "4403363": {
    "product": "BMW Contract Hire (PCH)",
@@ -2035,9 +2028,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:08:21.0753422+00:00",
+   "quoted_at": "2026-12-26T09:10:23.8294678+00:00",
    "recommended_otr": 47860,
-   "fetched_at": "2026-12-26T07:08:24.657Z"
+   "fetched_at": "2026-12-26T09:10:26.422Z"
   },
   "4403620": {
    "product": "BMW Contract Hire (PCH)",
@@ -2055,9 +2048,9 @@
    "excess_pence": 26.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:36:59.729028+00:00",
+   "quoted_at": "2026-12-26T09:38:13.5605605+00:00",
    "recommended_otr": 122210.01,
-   "fetched_at": "2026-12-26T07:37:03.264Z"
+   "fetched_at": "2026-12-26T09:38:16.555Z"
   },
   "4403626": {
    "product": "BMW Contract Hire (PCH)",
@@ -2075,7 +2068,7 @@
    "excess_pence": 26.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:34:39.9301944+00:00",
+   "quoted_at": "2026-12-26T09:36:00.2324151+00:00",
    "recommended_otr": 122210.01,
    "options": {
     "500": {
@@ -2100,7 +2093,7 @@
      "lender_contribution": 3000
     }
    },
-   "fetched_at": "2026-12-26T07:34:50.608Z"
+   "fetched_at": "2026-12-26T09:36:10.537Z"
   },
   "4403675": {
    "product": "BMW Contract Hire (PCH)",
@@ -2118,9 +2111,9 @@
    "excess_pence": 26.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:37:28.6217053+00:00",
+   "quoted_at": "2026-12-26T09:38:41.2060749+00:00",
    "recommended_otr": 135835,
-   "fetched_at": "2026-12-26T07:37:32.229Z"
+   "fetched_at": "2026-12-26T09:38:44.055Z"
   },
   "4403691": {
    "product": "BMW Contract Hire (PCH)",
@@ -2138,9 +2131,9 @@
    "excess_pence": 26.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:37:38.3795215+00:00",
+   "quoted_at": "2026-12-26T09:38:50.7545538+00:00",
    "recommended_otr": 136460.01,
-   "fetched_at": "2026-12-26T07:37:41.853Z"
+   "fetched_at": "2026-12-26T09:38:53.603Z"
   },
   "4403722": {
    "product": "BMW Contract Hire (PCH)",
@@ -2158,7 +2151,7 @@
    "excess_pence": 25.65,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:34:57.0597645+00:00",
+   "quoted_at": "2026-12-26T09:36:17.8297876+00:00",
    "recommended_otr": 134485,
    "options": {
     "500": {
@@ -2183,7 +2176,7 @@
      "lender_contribution": 3000
     }
    },
-   "fetched_at": "2026-12-26T07:35:07.615Z"
+   "fetched_at": "2026-12-26T09:36:27.281Z"
   },
   "4403837": {
    "product": "BMW Contract Hire (PCH)",
@@ -2201,9 +2194,9 @@
    "excess_pence": 25.65,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:37:09.6711704+00:00",
+   "quoted_at": "2026-12-26T09:38:31.9815969+00:00",
    "recommended_otr": 134110,
-   "fetched_at": "2026-12-26T07:37:13.113Z"
+   "fetched_at": "2026-12-26T09:38:34.821Z"
   },
   "4403882": {
    "product": "BMW Contract Hire (PCH)",
@@ -2221,9 +2214,9 @@
    "excess_pence": 25.65,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:37:18.7802162+00:00",
+   "quoted_at": "2026-12-26T09:38:22.6653773+00:00",
    "recommended_otr": 134110,
-   "fetched_at": "2026-12-26T07:37:22.362Z"
+   "fetched_at": "2026-12-26T09:38:25.505Z"
   },
   "4404232": {
    "product": "BMW Contract Hire (PCH)",
@@ -2241,7 +2234,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:05:13.2898694+00:00",
+   "quoted_at": "2026-12-26T09:07:13.2783646+00:00",
    "recommended_otr": 57985,
    "options": {
     "500": {
@@ -2266,7 +2259,7 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T07:05:23.963Z"
+   "fetched_at": "2026-12-26T09:07:22.725Z"
   },
   "4404235": {
    "product": "BMW Contract Hire (PCH)",
@@ -2284,7 +2277,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:12:23.5671239+00:00",
+   "quoted_at": "2026-12-26T09:14:21.636766+00:00",
    "recommended_otr": 63260.01,
    "options": {
     "500": {
@@ -2309,7 +2302,7 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T07:12:34.752Z"
+   "fetched_at": "2026-12-26T09:14:31.218Z"
   },
   "4404245": {
    "product": "BMW Contract Hire (PCH)",
@@ -2327,9 +2320,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:31:26.9956037+00:00",
+   "quoted_at": "2026-12-26T08:33:51.4248863+00:00",
    "recommended_otr": 61765,
-   "fetched_at": "2026-12-26T06:31:30.762Z"
+   "fetched_at": "2026-12-26T08:33:54.190Z"
   },
   "4404253": {
    "product": "BMW Contract Hire (PCH)",
@@ -2347,7 +2340,7 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:12:40.8815898+00:00",
+   "quoted_at": "2026-12-26T09:14:38.2422799+00:00",
    "recommended_otr": 65340,
    "options": {
     "500": {
@@ -2372,7 +2365,7 @@
      "lender_contribution": 3500
     }
    },
-   "fetched_at": "2026-12-26T07:12:51.695Z"
+   "fetched_at": "2026-12-26T09:14:47.701Z"
   },
   "4404282": {
    "product": "BMW Contract Hire (PCH)",
@@ -2433,7 +2426,7 @@
    "excess_pence": 11.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:56:41.5006049+00:00",
+   "quoted_at": "2026-12-26T08:59:00.0564526+00:00",
    "recommended_otr": 50140,
    "options": {
     "500": {
@@ -2458,7 +2451,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T06:56:52.316Z"
+   "fetched_at": "2026-12-26T08:59:10.280Z"
   },
   "4404311": {
    "product": "BMW Contract Hire (PCH)",
@@ -2476,7 +2469,7 @@
    "excess_pence": 26.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:34:13.6994441+00:00",
+   "quoted_at": "2026-12-26T09:35:33.8346459+00:00",
    "recommended_otr": 120760,
    "options": {
     "500": {
@@ -2501,7 +2494,7 @@
      "lender_contribution": 3000
     }
    },
-   "fetched_at": "2026-12-26T07:34:24.093Z"
+   "fetched_at": "2026-12-26T09:35:43.348Z"
   },
   "4404323": {
    "product": "BMW Contract Hire (PCH)",
@@ -2519,7 +2512,7 @@
    "excess_pence": 25.65,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:35:34.814098+00:00",
+   "quoted_at": "2026-12-26T09:36:53.7665843+00:00",
    "recommended_otr": 122760,
    "options": {
     "500": {
@@ -2544,7 +2537,7 @@
      "lender_contribution": 3000
     }
    },
-   "fetched_at": "2026-12-26T07:35:45.394Z"
+   "fetched_at": "2026-12-26T09:37:03.834Z"
   },
   "4404327": {
    "product": "BMW Contract Hire (PCH)",
@@ -2562,9 +2555,9 @@
    "excess_pence": 25.65,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:36:50.3800995+00:00",
+   "quoted_at": "2026-12-26T09:38:04.5958348+00:00",
    "recommended_otr": 117110,
-   "fetched_at": "2026-12-26T07:36:53.514Z"
+   "fetched_at": "2026-12-26T09:38:07.355Z"
   },
   "4404392": {
    "product": "BMW Contract Hire (PCH)",
@@ -2582,7 +2575,7 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:44:19.1759009+00:00",
+   "quoted_at": "2026-12-26T08:46:39.4813947+00:00",
    "recommended_otr": 42640,
    "options": {
     "500": {
@@ -2607,7 +2600,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T06:44:30.350Z"
+   "fetched_at": "2026-12-26T08:46:49.237Z"
   },
   "4404405": {
    "product": "BMW Contract Hire (PCH)",
@@ -2625,7 +2618,7 @@
    "excess_pence": 11.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:52:54.6348926+00:00",
+   "quoted_at": "2026-12-26T08:55:20.2622415+00:00",
    "recommended_otr": 48250,
    "options": {
     "500": {
@@ -2650,7 +2643,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T06:53:05.476Z"
+   "fetched_at": "2026-12-26T08:55:29.917Z"
   },
   "4404407": {
    "product": "BMW Contract Hire (PCH)",
@@ -2668,7 +2661,7 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:55:50.8957145+00:00",
+   "quoted_at": "2026-12-26T08:58:10.4774886+00:00",
    "recommended_otr": 47570,
    "options": {
     "500": {
@@ -2693,7 +2686,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T06:56:01.569Z"
+   "fetched_at": "2026-12-26T08:58:20.174Z"
   },
   "4405732": {
    "product": "BMW Contract Hire (PCH)",
@@ -2711,9 +2704,9 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:26:10.555648+00:00",
+   "quoted_at": "2026-12-26T08:28:42.1291521+00:00",
    "recommended_otr": 42085,
-   "fetched_at": "2026-12-26T06:26:13.758Z"
+   "fetched_at": "2026-12-26T08:28:44.188Z"
   },
   "4405735": {
    "product": "BMW Contract Hire (PCH)",
@@ -2731,9 +2724,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:29:10.5881851+00:00",
+   "quoted_at": "2026-12-26T08:31:38.2527341+00:00",
    "recommended_otr": 46535,
-   "fetched_at": "2026-12-26T06:29:13.793Z"
+   "fetched_at": "2026-12-26T08:31:40.066Z"
   },
   "4691144": {
    "product": "BMW Contract Hire (PCH)",
@@ -2751,7 +2744,7 @@
    "excess_pence": 25.65,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:34:27.9383797+00:00",
+   "quoted_at": "2026-12-26T08:36:48.0555503+00:00",
    "recommended_otr": 120560,
    "options": {
     "500": {
@@ -2776,7 +2769,7 @@
      "lender_contribution": 3000
     }
    },
-   "fetched_at": "2026-12-26T06:34:38.494Z"
+   "fetched_at": "2026-12-26T08:36:57.674Z"
   },
   "4691270": {
    "product": "BMW Contract Hire (PCH)",
@@ -2794,7 +2787,7 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:48:18.6198996+00:00",
+   "quoted_at": "2026-12-26T08:50:40.7569229+00:00",
    "recommended_otr": 49235,
    "options": {
     "500": {
@@ -2819,7 +2812,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T06:48:29.304Z"
+   "fetched_at": "2026-12-26T08:50:50.157Z"
   },
   "4691663": {
    "product": "BMW Contract Hire (PCH)",
@@ -2837,7 +2830,7 @@
    "excess_pence": 26.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:34:11.1402253+00:00",
+   "quoted_at": "2026-12-26T08:36:30.9007933+00:00",
    "recommended_otr": 118635,
    "options": {
     "500": {
@@ -2862,7 +2855,7 @@
      "lender_contribution": 3000
     }
    },
-   "fetched_at": "2026-12-26T06:34:21.603Z"
+   "fetched_at": "2026-12-26T08:36:40.893Z"
   },
   "4692773": {
    "product": "BMW Contract Hire (PCH)",
@@ -2880,9 +2873,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:29:01.6435535+00:00",
+   "quoted_at": "2026-12-26T09:30:33.3606448+00:00",
    "recommended_otr": 63105.01,
-   "fetched_at": "2026-12-26T07:29:05.034Z"
+   "fetched_at": "2026-12-26T09:30:35.406Z"
   },
   "4692844": {
    "product": "BMW Contract Hire (PCH)",
@@ -2900,9 +2893,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:33:24.7541925+00:00",
+   "quoted_at": "2026-12-26T08:35:46.2899197+00:00",
    "recommended_otr": 63105.01,
-   "fetched_at": "2026-12-26T06:33:28.350Z"
+   "fetched_at": "2026-12-26T08:35:48.620Z"
   },
   "4693082": {
    "product": "BMW Contract Hire (PCH)",
@@ -2920,9 +2913,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:33:34.4986429+00:00",
+   "quoted_at": "2026-12-26T08:35:55.5406369+00:00",
    "recommended_otr": 63205,
-   "fetched_at": "2026-12-26T06:33:38.083Z"
+   "fetched_at": "2026-12-26T08:35:58.020Z"
   },
   "4693102": {
    "product": "BMW Contract Hire (PCH)",
@@ -2940,9 +2933,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:29:21.722496+00:00",
+   "quoted_at": "2026-12-26T09:30:51.682594+00:00",
    "recommended_otr": 63205,
-   "fetched_at": "2026-12-26T07:29:25.315Z"
+   "fetched_at": "2026-12-26T09:30:54.689Z"
   },
   "4693165": {
    "product": "BMW Contract Hire (PCH)",
@@ -2960,9 +2953,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:29:11.6166448+00:00",
+   "quoted_at": "2026-12-26T09:30:42.2387643+00:00",
    "recommended_otr": 63205,
-   "fetched_at": "2026-12-26T07:29:14.917Z"
+   "fetched_at": "2026-12-26T09:30:44.956Z"
   },
   "4693347": {
    "product": "BMW Contract Hire (PCH)",
@@ -2980,9 +2973,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:53:58.1651336+00:00",
+   "quoted_at": "2026-12-26T08:56:31.1432781+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-26T06:54:01.641Z"
+   "fetched_at": "2026-12-26T08:56:33.889Z"
   },
   "4693669": {
    "product": "BMW Contract Hire (PCH)",
@@ -3000,9 +2993,9 @@
    "excess_pence": 22.35,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:34:45.047504+00:00",
+   "quoted_at": "2026-12-26T08:37:04.6502774+00:00",
    "recommended_otr": 96585,
-   "fetched_at": "2026-12-26T06:34:48.227Z"
+   "fetched_at": "2026-12-26T08:37:06.968Z"
   },
   "4693688": {
    "product": "BMW Contract Hire (PCH)",
@@ -3020,9 +3013,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:50:42.5480729+00:00",
+   "quoted_at": "2026-12-26T08:53:11.6146913+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-26T06:50:46.325Z"
+   "fetched_at": "2026-12-26T08:53:13.879Z"
   },
   "4693712": {
    "product": "BMW Contract Hire (PCH)",
@@ -3040,7 +3033,7 @@
    "excess_pence": 25.65,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:33:22.2849097+00:00",
+   "quoted_at": "2026-12-26T09:34:42.9548298+00:00",
    "recommended_otr": 115010,
    "options": {
     "500": {
@@ -3065,7 +3058,7 @@
      "lender_contribution": 3000
     }
    },
-   "fetched_at": "2026-12-26T07:33:32.946Z"
+   "fetched_at": "2026-12-26T09:34:52.669Z"
   },
   "4693713": {
    "product": "BMW Contract Hire (PCH)",
@@ -3083,9 +3076,9 @@
    "excess_pence": 25.65,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:35:24.1119997+00:00",
+   "quoted_at": "2026-12-26T08:37:42.0716291+00:00",
    "recommended_otr": 114485,
-   "fetched_at": "2026-12-26T06:35:27.712Z"
+   "fetched_at": "2026-12-26T08:37:44.583Z"
   },
   "4696897": {
    "product": "BMW Contract Hire (PCH)",
@@ -3103,9 +3096,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:12:58.22722+00:00",
+   "quoted_at": "2026-12-26T09:14:55.2088056+00:00",
    "recommended_otr": 54975.01,
-   "fetched_at": "2026-12-26T07:13:01.480Z"
+   "fetched_at": "2026-12-26T09:14:57.362Z"
   },
   "4700991": {
    "product": "BMW Contract Hire (PCH)",
@@ -3123,7 +3116,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:27:45.0571845+00:00",
+   "quoted_at": "2026-12-26T08:30:13.249095+00:00",
    "recommended_otr": 57985,
    "options": {
     "500": {
@@ -3148,7 +3141,7 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T06:27:55.874Z"
+   "fetched_at": "2026-12-26T08:30:23.443Z"
   },
   "4702207": {
    "product": "BMW Contract Hire (PCH)",
@@ -3166,9 +3159,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-25T19:31:36.4735523+00:00",
+   "quoted_at": "2026-12-26T09:31:29.7890914+00:00",
    "recommended_otr": 67575,
-   "fetched_at": "2026-12-25T19:31:40.227Z"
+   "fetched_at": "2026-12-26T09:31:32.354Z"
   },
   "4702527": {
    "product": "BMW Contract Hire (PCH)",
@@ -3186,9 +3179,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:22:19.3465073+00:00",
+   "quoted_at": "2026-12-26T09:23:58.8030562+00:00",
    "recommended_otr": 58024.99,
-   "fetched_at": "2026-12-26T07:22:22.932Z"
+   "fetched_at": "2026-12-26T09:24:01.329Z"
   },
   "4702663": {
    "product": "BMW Contract Hire (PCH)",
@@ -3206,9 +3199,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:23:58.0903554+00:00",
+   "quoted_at": "2026-12-26T09:25:33.6076767+00:00",
    "recommended_otr": 59125,
-   "fetched_at": "2026-12-26T07:24:01.313Z"
+   "fetched_at": "2026-12-26T09:25:35.985Z"
   },
   "4702726": {
    "product": "BMW Contract Hire (PCH)",
@@ -3226,9 +3219,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:32:15.6779813+00:00",
+   "quoted_at": "2026-12-26T08:34:39.8751151+00:00",
    "recommended_otr": 58325,
-   "fetched_at": "2026-12-26T06:32:19.269Z"
+   "fetched_at": "2026-12-26T08:34:42.007Z"
   },
   "4702760": {
    "product": "BMW Contract Hire (PCH)",
@@ -3246,9 +3239,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:22:00.2655791+00:00",
+   "quoted_at": "2026-12-26T09:23:40.3149001+00:00",
    "recommended_otr": 58024.99,
-   "fetched_at": "2026-12-26T07:22:03.500Z"
+   "fetched_at": "2026-12-26T09:23:43.090Z"
   },
   "4702950": {
    "product": "BMW Contract Hire (PCH)",
@@ -3266,9 +3259,9 @@
    "excess_pence": 15.75,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:25:24.6251791+00:00",
+   "quoted_at": "2026-12-26T09:26:57.9961724+00:00",
    "recommended_otr": 60925,
-   "fetched_at": "2026-12-26T07:25:27.976Z"
+   "fetched_at": "2026-12-26T09:26:59.449Z"
   },
   "4703000": {
    "product": "BMW Contract Hire (PCH)",
@@ -3286,9 +3279,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:32:06.1851293+00:00",
+   "quoted_at": "2026-12-26T08:34:30.1547341+00:00",
    "recommended_otr": 57925,
-   "fetched_at": "2026-12-26T06:32:09.652Z"
+   "fetched_at": "2026-12-26T08:34:32.707Z"
   },
   "4703045": {
    "product": "BMW Contract Hire (PCH)",
@@ -3306,9 +3299,9 @@
    "excess_pence": 15.75,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:25:53.4420388+00:00",
+   "quoted_at": "2026-12-26T09:27:27.7321754+00:00",
    "recommended_otr": 61425,
-   "fetched_at": "2026-12-26T07:25:57.007Z"
+   "fetched_at": "2026-12-26T09:27:30.847Z"
   },
   "4703102": {
    "product": "BMW Contract Hire (PCH)",
@@ -3326,9 +3319,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:22:09.9268734+00:00",
+   "quoted_at": "2026-12-26T09:23:49.6818877+00:00",
    "recommended_otr": 58024.99,
-   "fetched_at": "2026-12-26T07:22:13.216Z"
+   "fetched_at": "2026-12-26T09:23:52.288Z"
   },
   "4703168": {
    "product": "BMW Contract Hire (PCH)",
@@ -3346,9 +3339,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:23:28.6154995+00:00",
+   "quoted_at": "2026-12-26T09:25:04.9592051+00:00",
    "recommended_otr": 58700,
-   "fetched_at": "2026-12-26T07:23:32.213Z"
+   "fetched_at": "2026-12-26T09:25:07.486Z"
   },
   "4703233": {
    "product": "BMW Contract Hire (PCH)",
@@ -3366,9 +3359,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:22:59.7279591+00:00",
+   "quoted_at": "2026-12-26T09:24:35.8965013+00:00",
    "recommended_otr": 58425,
-   "fetched_at": "2026-12-26T07:23:03.165Z"
+   "fetched_at": "2026-12-26T09:24:38.687Z"
   },
   "4703284": {
    "product": "BMW Contract Hire (PCH)",
@@ -3386,9 +3379,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:22:40.5372356+00:00",
+   "quoted_at": "2026-12-26T09:24:17.2706407+00:00",
    "recommended_otr": 58200,
-   "fetched_at": "2026-12-26T07:22:43.998Z"
+   "fetched_at": "2026-12-26T09:24:20.037Z"
   },
   "4703301": {
    "product": "BMW Contract Hire (PCH)",
@@ -3406,9 +3399,9 @@
    "excess_pence": 15.75,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:32:35.4105747+00:00",
+   "quoted_at": "2026-12-26T08:34:59.4461934+00:00",
    "recommended_otr": 61525.01,
-   "fetched_at": "2026-12-26T06:32:38.992Z"
+   "fetched_at": "2026-12-26T08:35:01.474Z"
   },
   "4703459": {
    "product": "BMW Contract Hire (PCH)",
@@ -3426,9 +3419,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:31:06.5393752+00:00",
+   "quoted_at": "2026-12-26T09:32:35.1499422+00:00",
    "recommended_otr": 68425,
-   "fetched_at": "2026-12-26T07:31:09.746Z"
+   "fetched_at": "2026-12-26T09:32:37.485Z"
   },
   "4703551": {
    "product": "BMW Contract Hire (PCH)",
@@ -3446,9 +3439,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:21:40.9587391+00:00",
+   "quoted_at": "2026-12-26T09:23:21.7394492+00:00",
    "recommended_otr": 57424.99,
-   "fetched_at": "2026-12-26T07:21:44.484Z"
+   "fetched_at": "2026-12-26T09:23:24.474Z"
   },
   "4703718": {
    "product": "BMW Contract Hire (PCH)",
@@ -3466,9 +3459,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:26:03.9794996+00:00",
+   "quoted_at": "2026-12-26T09:27:37.9557605+00:00",
    "recommended_otr": 60950,
-   "fetched_at": "2026-12-26T07:26:07.473Z"
+   "fetched_at": "2026-12-26T09:27:40.180Z"
   },
   "4704000": {
    "product": "BMW Contract Hire (PCH)",
@@ -3486,9 +3479,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:21:50.2696086+00:00",
+   "quoted_at": "2026-12-26T09:23:31.1921072+00:00",
    "recommended_otr": 57925,
-   "fetched_at": "2026-12-26T07:21:53.967Z"
+   "fetched_at": "2026-12-26T09:23:33.707Z"
   },
   "6197185": {
    "product": "BMW Contract Hire (PCH)",
@@ -3506,9 +3499,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:37:50.6010042+00:00",
+   "quoted_at": "2026-12-26T08:40:02.8776493+00:00",
    "recommended_otr": 34960,
-   "fetched_at": "2026-12-26T06:37:54.173Z"
+   "fetched_at": "2026-12-26T08:40:07.854Z"
   },
   "6197278": {
    "product": "BMW Contract Hire (PCH)",
@@ -3526,9 +3519,9 @@
    "excess_pence": 22.35,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-25T19:34:42.4935593+00:00",
+   "quoted_at": "2026-12-26T09:34:23.7331197+00:00",
    "recommended_otr": 97135,
-   "fetched_at": "2026-12-25T19:34:46.343Z"
+   "fetched_at": "2026-12-26T09:34:26.181Z"
   },
   "6197310": {
    "product": "BMW Contract Hire (PCH)",
@@ -3546,7 +3539,7 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:15:57.5501097+00:00",
+   "quoted_at": "2026-12-26T09:17:41.9923743+00:00",
    "recommended_otr": 59620,
    "options": {
     "500": {
@@ -3571,7 +3564,7 @@
      "lender_contribution": 0
     }
    },
-   "fetched_at": "2026-12-26T07:16:08.329Z"
+   "fetched_at": "2026-12-26T09:17:51.879Z"
   },
   "6197382": {
    "product": "BMW Contract Hire (PCH)",
@@ -3589,9 +3582,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:13:17.080412+00:00",
+   "quoted_at": "2026-12-26T09:15:14.2161005+00:00",
    "recommended_otr": 62215,
-   "fetched_at": "2026-12-26T07:13:20.671Z"
+   "fetched_at": "2026-12-26T09:15:16.693Z"
   },
   "6197383": {
    "product": "BMW Contract Hire (PCH)",
@@ -3609,9 +3602,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:15:47.4851413+00:00",
+   "quoted_at": "2026-12-26T09:17:32.8516416+00:00",
    "recommended_otr": 61765,
-   "fetched_at": "2026-12-26T07:15:51.065Z"
+   "fetched_at": "2026-12-26T09:17:35.438Z"
   },
   "6197385": {
    "product": "BMW Contract Hire (PCH)",
@@ -3629,9 +3622,9 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:18:40.9122211+00:00",
+   "quoted_at": "2026-12-26T09:20:24.8007146+00:00",
    "recommended_otr": 61505.01,
-   "fetched_at": "2026-12-26T07:18:44.358Z"
+   "fetched_at": "2026-12-26T09:20:27.581Z"
   },
   "6197397": {
    "product": "BMW Contract Hire (PCH)",
@@ -3649,9 +3642,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:37:01.5286526+00:00",
+   "quoted_at": "2026-12-26T08:39:15.3679429+00:00",
    "recommended_otr": 36525,
-   "fetched_at": "2026-12-26T06:37:04.582Z"
+   "fetched_at": "2026-12-26T08:39:18.314Z"
   },
   "6197400": {
    "product": "BMW Contract Hire (PCH)",
@@ -3669,9 +3662,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:36:41.7101885+00:00",
+   "quoted_at": "2026-12-26T08:38:56.9544487+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:36:45.275Z"
+   "fetched_at": "2026-12-26T08:38:59.698Z"
   },
   "6197409": {
    "product": "BMW Contract Hire (PCH)",
@@ -3689,9 +3682,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:47:49.582383+00:00",
+   "quoted_at": "2026-12-26T08:50:11.7818494+00:00",
    "recommended_otr": 37215,
-   "fetched_at": "2026-12-26T06:47:53.166Z"
+   "fetched_at": "2026-12-26T08:50:14.152Z"
   },
   "6197411": {
    "product": "BMW Contract Hire (PCH)",
@@ -3709,9 +3702,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:36:51.4853042+00:00",
+   "quoted_at": "2026-12-26T08:39:06.272864+00:00",
    "recommended_otr": 36465,
-   "fetched_at": "2026-12-26T06:36:55.015Z"
+   "fetched_at": "2026-12-26T08:39:09.048Z"
   },
   "6197414": {
    "product": "BMW Contract Hire (PCH)",
@@ -3729,9 +3722,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:45:34.8033716+00:00",
+   "quoted_at": "2026-12-26T08:47:58.6096446+00:00",
    "recommended_otr": 36850,
-   "fetched_at": "2026-12-26T06:45:38.321Z"
+   "fetched_at": "2026-12-26T08:48:01.291Z"
   },
   "6197418": {
    "product": "BMW Contract Hire (PCH)",
@@ -3749,9 +3742,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:37:10.6571324+00:00",
+   "quoted_at": "2026-12-26T08:39:24.8701407+00:00",
    "recommended_otr": 36525,
-   "fetched_at": "2026-12-26T06:37:14.207Z"
+   "fetched_at": "2026-12-26T08:39:27.762Z"
   },
   "6197421": {
    "product": "BMW Contract Hire (PCH)",
@@ -3769,9 +3762,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:35:53.1274102+00:00",
+   "quoted_at": "2026-12-26T08:38:09.9067682+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:35:56.569Z"
+   "fetched_at": "2026-12-26T08:38:12.682Z"
   },
   "6197451": {
    "product": "BMW Contract Hire (PCH)",
@@ -3789,9 +3782,9 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:48:08.6351012+00:00",
+   "quoted_at": "2026-12-26T08:50:30.4465485+00:00",
    "recommended_otr": 42245.01,
-   "fetched_at": "2026-12-26T06:48:12.198Z"
+   "fetched_at": "2026-12-26T08:50:33.520Z"
   },
   "6197458": {
    "product": "BMW Contract Hire (PCH)",
@@ -3809,9 +3802,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:30:20.2741056+00:00",
+   "quoted_at": "2026-12-26T09:31:48.7337376+00:00",
    "recommended_otr": 76175,
-   "fetched_at": "2026-12-26T07:30:23.647Z"
+   "fetched_at": "2026-12-26T09:31:51.938Z"
   },
   "6197460": {
    "product": "BMW Contract Hire (PCH)",
@@ -3829,9 +3822,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:30:10.3116872+00:00",
+   "quoted_at": "2026-12-26T09:31:38.8255918+00:00",
    "recommended_otr": 76175,
-   "fetched_at": "2026-12-26T07:30:13.897Z"
+   "fetched_at": "2026-12-26T09:31:41.588Z"
   },
   "6197477": {
    "product": "BMW Contract Hire (PCH)",
@@ -3892,7 +3885,7 @@
    "excess_pence": 20.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:31:16.1923055+00:00",
+   "quoted_at": "2026-12-26T09:32:44.3600756+00:00",
    "recommended_otr": 109395,
    "options": {
     "500": {
@@ -3917,7 +3910,7 @@
      "lender_contribution": 6000
     }
    },
-   "fetched_at": "2026-12-26T07:31:26.615Z"
+   "fetched_at": "2026-12-26T09:32:54.075Z"
   },
   "6197479": {
    "product": "BMW Contract Hire (PCH)",
@@ -3935,7 +3928,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:07:10.8270825+00:00",
+   "quoted_at": "2026-12-26T09:09:14.7813215+00:00",
    "recommended_otr": 57985,
    "options": {
     "500": {
@@ -3960,7 +3953,7 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T07:07:21.654Z"
+   "fetched_at": "2026-12-26T09:09:24.801Z"
   },
   "6197480": {
    "product": "BMW Contract Hire (PCH)",
@@ -3978,9 +3971,9 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:11:18.3554593+00:00",
+   "quoted_at": "2026-12-26T09:13:17.6732158+00:00",
    "recommended_otr": 58410.01,
-   "fetched_at": "2026-12-26T07:11:21.977Z"
+   "fetched_at": "2026-12-26T09:13:20.448Z"
   },
   "6197481": {
    "product": "BMW Contract Hire (PCH)",
@@ -3998,9 +3991,9 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:13:07.7119146+00:00",
+   "quoted_at": "2026-12-26T09:15:03.7000367+00:00",
    "recommended_otr": 60095.01,
-   "fetched_at": "2026-12-26T07:13:11.238Z"
+   "fetched_at": "2026-12-26T09:15:07.443Z"
   },
   "6197482": {
    "product": "BMW Contract Hire (PCH)",
@@ -4018,9 +4011,9 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:21:12.1533716+00:00",
+   "quoted_at": "2026-12-26T09:22:53.4637999+00:00",
    "recommended_otr": 63930.02,
-   "fetched_at": "2026-12-26T07:21:15.759Z"
+   "fetched_at": "2026-12-26T09:22:56.209Z"
   },
   "6197483": {
    "product": "BMW Contract Hire (PCH)",
@@ -4038,9 +4031,9 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:21:30.9904133+00:00",
+   "quoted_at": "2026-12-26T09:23:12.4803008+00:00",
    "recommended_otr": 58370.01,
-   "fetched_at": "2026-12-26T07:21:34.801Z"
+   "fetched_at": "2026-12-26T09:23:15.224Z"
   },
   "6197484": {
    "product": "BMW Contract Hire (PCH)",
@@ -4058,9 +4051,9 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:19:10.4231054+00:00",
+   "quoted_at": "2026-12-26T09:20:53.9195206+00:00",
    "recommended_otr": 62605.02,
-   "fetched_at": "2026-12-26T07:19:14.025Z"
+   "fetched_at": "2026-12-26T09:20:56.247Z"
   },
   "6197485": {
    "product": "BMW Contract Hire (PCH)",
@@ -4078,9 +4071,9 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:23:38.5038392+00:00",
+   "quoted_at": "2026-12-26T09:25:14.3200132+00:00",
    "recommended_otr": 60205.02,
-   "fetched_at": "2026-12-26T07:23:42.046Z"
+   "fetched_at": "2026-12-26T09:25:16.836Z"
   },
   "6197486": {
    "product": "BMW Contract Hire (PCH)",
@@ -4098,9 +4091,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:18:11.4621026+00:00",
+   "quoted_at": "2026-12-26T09:19:56.0449418+00:00",
    "recommended_otr": 66925,
-   "fetched_at": "2026-12-26T07:18:14.692Z"
+   "fetched_at": "2026-12-26T09:19:58.298Z"
   },
   "6197487": {
    "product": "BMW Contract Hire (PCH)",
@@ -4118,9 +4111,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:18:20.8436758+00:00",
+   "quoted_at": "2026-12-26T09:20:05.7038137+00:00",
    "recommended_otr": 67675.02,
-   "fetched_at": "2026-12-26T07:18:24.477Z"
+   "fetched_at": "2026-12-26T09:20:08.716Z"
   },
   "6197490": {
    "product": "BMW Contract Hire (PCH)",
@@ -4138,9 +4131,9 @@
    "excess_pence": 18.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:22:49.9924482+00:00",
+   "quoted_at": "2026-12-26T09:24:27.0639359+00:00",
    "recommended_otr": 77480.01,
-   "fetched_at": "2026-12-26T07:22:53.581Z"
+   "fetched_at": "2026-12-26T09:24:29.322Z"
   },
   "6197491": {
    "product": "BMW Contract Hire (PCH)",
@@ -4158,9 +4151,9 @@
    "excess_pence": 18.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:23:48.2689585+00:00",
+   "quoted_at": "2026-12-26T09:25:23.9026997+00:00",
    "recommended_otr": 78330,
-   "fetched_at": "2026-12-26T07:23:51.862Z"
+   "fetched_at": "2026-12-26T09:25:26.519Z"
   },
   "6197590": {
    "product": "BMW Contract Hire (PCH)",
@@ -4178,9 +4171,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:04:12.3597062+00:00",
+   "quoted_at": "2026-12-26T09:06:13.207809+00:00",
    "recommended_otr": 45570,
-   "fetched_at": "2026-12-26T07:04:15.959Z"
+   "fetched_at": "2026-12-26T09:06:15.465Z"
   },
   "6197592": {
    "product": "BMW Contract Hire (PCH)",
@@ -4198,9 +4191,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:01:53.1749549+00:00",
+   "quoted_at": "2026-12-26T09:03:58.1720528+00:00",
    "recommended_otr": 45200.01,
-   "fetched_at": "2026-12-26T07:01:56.665Z"
+   "fetched_at": "2026-12-26T09:04:00.787Z"
   },
   "6197594": {
    "product": "BMW Contract Hire (PCH)",
@@ -4218,9 +4211,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:02:39.8367736+00:00",
+   "quoted_at": "2026-12-26T09:04:42.9151743+00:00",
    "recommended_otr": 48625,
-   "fetched_at": "2026-12-26T07:02:43.353Z"
+   "fetched_at": "2026-12-26T09:04:45.702Z"
   },
   "6197598": {
    "product": "BMW Contract Hire (PCH)",
@@ -4238,9 +4231,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:05:39.786886+00:00",
+   "quoted_at": "2026-12-26T09:07:38.6396909+00:00",
    "recommended_otr": 49550,
-   "fetched_at": "2026-12-26T07:05:43.339Z"
+   "fetched_at": "2026-12-26T09:07:42.122Z"
   },
   "6197606": {
    "product": "BMW Contract Hire (PCH)",
@@ -4258,9 +4251,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:08:30.1744411+00:00",
+   "quoted_at": "2026-12-26T09:10:32.6506718+00:00",
    "recommended_otr": 51825.01,
-   "fetched_at": "2026-12-26T07:08:33.831Z"
+   "fetched_at": "2026-12-26T09:10:35.539Z"
   },
   "6197813": {
    "product": "BMW Contract Hire (PCH)",
@@ -4278,9 +4271,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:43:22.6045562+00:00",
+   "quoted_at": "2026-12-26T08:45:45.4014556+00:00",
    "recommended_otr": 35925,
-   "fetched_at": "2026-12-26T06:43:26.433Z"
+   "fetched_at": "2026-12-26T08:45:47.716Z"
   },
   "6197937": {
    "product": "BMW Contract Hire (PCH)",
@@ -4298,9 +4291,9 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:17:33.8446802+00:00",
+   "quoted_at": "2026-12-26T09:19:18.7872642+00:00",
    "recommended_otr": 60460,
-   "fetched_at": "2026-12-26T07:17:37.095Z"
+   "fetched_at": "2026-12-26T09:19:21.117Z"
   },
   "6197940": {
    "product": "BMW Contract Hire (PCH)",
@@ -4318,7 +4311,7 @@
    "excess_pence": 18.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:19:50.0574371+00:00",
+   "quoted_at": "2026-12-26T09:21:31.4788344+00:00",
    "recommended_otr": 77969.99,
    "options": {
     "500": {
@@ -4343,7 +4336,7 @@
      "lender_contribution": 5000
     }
    },
-   "fetched_at": "2026-12-26T07:20:00.473Z"
+   "fetched_at": "2026-12-26T09:21:41.334Z"
   },
   "6197945": {
    "product": "BMW Contract Hire (PCH)",
@@ -4361,9 +4354,9 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:18:01.6199346+00:00",
+   "quoted_at": "2026-12-26T09:19:46.4517476+00:00",
    "recommended_otr": 59110,
-   "fetched_at": "2026-12-26T07:18:05.044Z"
+   "fetched_at": "2026-12-26T09:19:48.665Z"
   },
   "6197947": {
    "product": "BMW Contract Hire (PCH)",
@@ -4381,9 +4374,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:31:56.7966885+00:00",
+   "quoted_at": "2026-12-26T08:34:20.6354952+00:00",
    "recommended_otr": 63115,
-   "fetched_at": "2026-12-26T06:31:59.838Z"
+   "fetched_at": "2026-12-26T08:34:23.505Z"
   },
   "6197958": {
    "product": "BMW Contract Hire (PCH)",
@@ -4401,9 +4394,9 @@
    "excess_pence": 20.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:34:30.2278344+00:00",
+   "quoted_at": "2026-12-26T09:35:50.3869188+00:00",
    "recommended_otr": 99079.98,
-   "fetched_at": "2026-12-26T07:34:33.586Z"
+   "fetched_at": "2026-12-26T09:35:52.843Z"
   },
   "6197960": {
    "product": "BMW Contract Hire (PCH)",
@@ -4421,9 +4414,9 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:55:31.1320537+00:00",
+   "quoted_at": "2026-12-26T08:57:51.5548841+00:00",
    "recommended_otr": 43050,
-   "fetched_at": "2026-12-26T06:55:34.697Z"
+   "fetched_at": "2026-12-26T08:57:54.053Z"
   },
   "6198438": {
    "product": "BMW Contract Hire (PCH)",
@@ -4441,9 +4434,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:27:39.2357597+00:00",
+   "quoted_at": "2026-12-26T09:29:10.0682388+00:00",
    "recommended_otr": 72515,
-   "fetched_at": "2026-12-26T07:27:42.821Z"
+   "fetched_at": "2026-12-26T09:29:11.943Z"
   },
   "6198440": {
    "product": "BMW Contract Hire (PCH)",
@@ -4461,9 +4454,9 @@
    "excess_pence": 22.35,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:36:02.0929972+00:00",
+   "quoted_at": "2026-12-26T09:37:19.8773999+00:00",
    "recommended_otr": 97410,
-   "fetched_at": "2026-12-26T07:36:04.283Z"
+   "fetched_at": "2026-12-26T09:37:22.690Z"
   },
   "6198447": {
    "product": "BMW Contract Hire (PCH)",
@@ -4481,7 +4474,7 @@
    "excess_pence": 20.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:32:19.227209+00:00",
+   "quoted_at": "2026-12-26T09:33:33.3632709+00:00",
    "recommended_otr": 108659.99,
    "options": {
     "500": {
@@ -4506,7 +4499,7 @@
      "lender_contribution": 6000
     }
    },
-   "fetched_at": "2026-12-26T07:32:29.813Z"
+   "fetched_at": "2026-12-26T09:33:43.141Z"
   },
   "6198448": {
    "product": "BMW Contract Hire (PCH)",
@@ -4524,7 +4517,7 @@
    "excess_pence": 20.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:32:36.7206022+00:00",
+   "quoted_at": "2026-12-26T09:33:50.3418311+00:00",
    "recommended_otr": 108659.99,
    "options": {
     "500": {
@@ -4549,7 +4542,7 @@
      "lender_contribution": 6000
     }
    },
-   "fetched_at": "2026-12-26T07:32:46.747Z"
+   "fetched_at": "2026-12-26T09:33:59.923Z"
   },
   "6198456": {
    "product": "BMW Contract Hire (PCH)",
@@ -4567,9 +4560,9 @@
    "excess_pence": 15.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:27:01.687132+00:00",
+   "quoted_at": "2026-12-26T09:28:33.9593984+00:00",
    "recommended_otr": 63930.01,
-   "fetched_at": "2026-12-26T07:27:04.422Z"
+   "fetched_at": "2026-12-26T09:28:36.130Z"
   },
   "6198459": {
    "product": "BMW Contract Hire (PCH)",
@@ -4587,9 +4580,9 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:25:34.0960935+00:00",
+   "quoted_at": "2026-12-26T09:27:08.8552326+00:00",
    "recommended_otr": 64845.01,
-   "fetched_at": "2026-12-26T07:25:37.841Z"
+   "fetched_at": "2026-12-26T09:27:11.480Z"
   },
   "6198462": {
    "product": "BMW Contract Hire (PCH)",
@@ -4607,9 +4600,9 @@
    "excess_pence": 15.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:26:32.6605179+00:00",
+   "quoted_at": "2026-12-26T09:28:06.1978508+00:00",
    "recommended_otr": 65170,
-   "fetched_at": "2026-12-26T07:26:36.256Z"
+   "fetched_at": "2026-12-26T09:28:08.379Z"
   },
   "6198463": {
    "product": "BMW Contract Hire (PCH)",
@@ -4627,9 +4620,9 @@
    "excess_pence": 15.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:26:22.8867652+00:00",
+   "quoted_at": "2026-12-26T09:27:56.831436+00:00",
    "recommended_otr": 65170,
-   "fetched_at": "2026-12-26T07:26:26.439Z"
+   "fetched_at": "2026-12-26T09:27:59.063Z"
   },
   "6198465": {
    "product": "BMW Contract Hire (PCH)",
@@ -4647,9 +4640,9 @@
    "excess_pence": 15.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:26:42.4962511+00:00",
+   "quoted_at": "2026-12-26T09:28:15.655114+00:00",
    "recommended_otr": 65170,
-   "fetched_at": "2026-12-26T07:26:46.039Z"
+   "fetched_at": "2026-12-26T09:28:17.862Z"
   },
   "6198466": {
    "product": "BMW Contract Hire (PCH)",
@@ -4667,9 +4660,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:24:47.1928917+00:00",
+   "quoted_at": "2026-12-26T09:26:21.0490533+00:00",
    "recommended_otr": 65875,
-   "fetched_at": "2026-12-26T07:24:50.667Z"
+   "fetched_at": "2026-12-26T09:26:23.300Z"
   },
   "6198468": {
    "product": "BMW Contract Hire (PCH)",
@@ -4687,9 +4680,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:24:57.294634+00:00",
+   "quoted_at": "2026-12-26T09:26:30.0500983+00:00",
    "recommended_otr": 65875,
-   "fetched_at": "2026-12-26T07:25:00.526Z"
+   "fetched_at": "2026-12-26T09:26:33.366Z"
   },
   "6198469": {
    "product": "BMW Contract Hire (PCH)",
@@ -4707,9 +4700,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:24:37.7090245+00:00",
+   "quoted_at": "2026-12-26T09:26:11.7282486+00:00",
    "recommended_otr": 65875,
-   "fetched_at": "2026-12-26T07:24:40.744Z"
+   "fetched_at": "2026-12-26T09:26:14.117Z"
   },
   "6198470": {
    "product": "BMW Contract Hire (PCH)",
@@ -4727,9 +4720,9 @@
    "excess_pence": 16.05,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:27:20.1291896+00:00",
+   "quoted_at": "2026-12-26T09:28:51.7433277+00:00",
    "recommended_otr": 68950,
-   "fetched_at": "2026-12-26T07:27:23.670Z"
+   "fetched_at": "2026-12-26T09:28:53.978Z"
   },
   "6198471": {
    "product": "BMW Contract Hire (PCH)",
@@ -4747,9 +4740,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:30:47.1991113+00:00",
+   "quoted_at": "2026-12-26T08:33:12.2545711+00:00",
    "recommended_otr": 61765,
-   "fetched_at": "2026-12-26T06:30:50.774Z"
+   "fetched_at": "2026-12-26T08:33:15.044Z"
   },
   "6198474": {
    "product": "BMW Contract Hire (PCH)",
@@ -4767,9 +4760,9 @@
    "excess_pence": 18.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:31:52.6860595+00:00",
+   "quoted_at": "2026-12-26T09:33:13.4465535+00:00",
    "recommended_otr": 80004.99,
-   "fetched_at": "2026-12-26T07:31:55.878Z"
+   "fetched_at": "2026-12-26T09:33:16.645Z"
   },
   "6198475": {
    "product": "BMW Contract Hire (PCH)",
@@ -4787,9 +4780,9 @@
    "excess_pence": 18.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:30:29.8878074+00:00",
+   "quoted_at": "2026-12-26T09:31:58.7632223+00:00",
    "recommended_otr": 78305,
-   "fetched_at": "2026-12-26T07:30:33.226Z"
+   "fetched_at": "2026-12-26T09:32:01.237Z"
   },
   "6198493": {
    "product": "BMW Contract Hire (PCH)",
@@ -4807,9 +4800,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:40:19.2100557+00:00",
+   "quoted_at": "2026-12-26T08:42:36.7416947+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:40:22.433Z"
+   "fetched_at": "2026-12-26T08:42:39.505Z"
   },
   "6198494": {
    "product": "BMW Contract Hire (PCH)",
@@ -4827,9 +4820,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:40:57.837378+00:00",
+   "quoted_at": "2026-12-26T08:43:24.0278549+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:41:01.215Z"
+   "fetched_at": "2026-12-26T08:43:26.820Z"
   },
   "6198498": {
    "product": "BMW Contract Hire (PCH)",
@@ -4847,9 +4840,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:42:17.1106641+00:00",
+   "quoted_at": "2026-12-26T08:44:39.8247629+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:42:20.337Z"
+   "fetched_at": "2026-12-26T08:44:42.468Z"
   },
   "6198503": {
    "product": "BMW Contract Hire (PCH)",
@@ -4867,9 +4860,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:42:37.0044827+00:00",
+   "quoted_at": "2026-12-26T08:44:59.4200239+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:42:39.868Z"
+   "fetched_at": "2026-12-26T08:45:02.199Z"
   },
   "6198505": {
    "product": "BMW Contract Hire (PCH)",
@@ -4887,9 +4880,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:42:26.4665295+00:00",
+   "quoted_at": "2026-12-26T08:44:49.3639486+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:42:30.011Z"
+   "fetched_at": "2026-12-26T08:44:52.780Z"
   },
   "6198506": {
    "product": "BMW Contract Hire (PCH)",
@@ -4907,9 +4900,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:37:57.437975+00:00",
+   "quoted_at": "2026-12-26T08:42:55.6608692+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T07:38:00.811Z"
+   "fetched_at": "2026-12-26T08:42:58.254Z"
   },
   "6198513": {
    "product": "BMW Contract Hire (PCH)",
@@ -4927,9 +4920,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:42:07.0550585+00:00",
+   "quoted_at": "2026-12-26T08:44:30.739878+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:42:10.462Z"
+   "fetched_at": "2026-12-26T08:44:33.267Z"
   },
   "6198529": {
    "product": "BMW Contract Hire (PCH)",
@@ -4947,7 +4940,7 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:57:15.9511662+00:00",
+   "quoted_at": "2026-12-26T08:59:34.1029397+00:00",
    "recommended_otr": 47969.99,
    "options": {
     "500": {
@@ -4972,7 +4965,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T06:57:26.404Z"
+   "fetched_at": "2026-12-26T08:59:43.404Z"
   },
   "6198530": {
    "product": "BMW Contract Hire (PCH)",
@@ -4990,7 +4983,7 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:57:32.2889916+00:00",
+   "quoted_at": "2026-12-26T08:59:50.3738011+00:00",
    "recommended_otr": 47969.99,
    "options": {
     "500": {
@@ -5015,7 +5008,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T06:57:43.197Z"
+   "fetched_at": "2026-12-26T09:00:00.590Z"
   },
   "6198547": {
    "product": "BMW Contract Hire (PCH)",
@@ -5033,9 +5026,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:12:13.9311918+00:00",
+   "quoted_at": "2026-12-26T09:14:11.6116178+00:00",
    "recommended_otr": 47760,
-   "fetched_at": "2026-12-26T07:12:17.441Z"
+   "fetched_at": "2026-12-26T09:14:14.496Z"
   },
   "6198548": {
    "product": "BMW Contract Hire (PCH)",
@@ -5053,9 +5046,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:11:46.8709106+00:00",
+   "quoted_at": "2026-12-26T09:13:45.5894499+00:00",
    "recommended_otr": 48035,
-   "fetched_at": "2026-12-26T07:11:50.625Z"
+   "fetched_at": "2026-12-26T09:13:47.930Z"
   },
   "6198559": {
    "product": "BMW Contract Hire (PCH)",
@@ -5073,9 +5066,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:47:40.2844533+00:00",
+   "quoted_at": "2026-12-26T08:50:01.7841583+00:00",
    "recommended_otr": 37755.02,
-   "fetched_at": "2026-12-26T06:47:43.540Z"
+   "fetched_at": "2026-12-26T08:50:04.688Z"
   },
   "6198561": {
    "product": "BMW Contract Hire (PCH)",
@@ -5093,9 +5086,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:50:06.0106488+00:00",
+   "quoted_at": "2026-12-26T08:52:35.8491349+00:00",
    "recommended_otr": 39305.02,
-   "fetched_at": "2026-12-26T06:50:09.110Z"
+   "fetched_at": "2026-12-26T08:52:37.814Z"
   },
   "6198579": {
    "product": "BMW Contract Hire (PCH)",
@@ -5113,9 +5106,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:11:37.4777142+00:00",
+   "quoted_at": "2026-12-26T09:13:35.9995083+00:00",
    "recommended_otr": 52705,
-   "fetched_at": "2026-12-26T07:11:40.992Z"
+   "fetched_at": "2026-12-26T09:13:38.614Z"
   },
   "6198581": {
    "product": "BMW Contract Hire (PCH)",
@@ -5133,9 +5126,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:11:27.3805577+00:00",
+   "quoted_at": "2026-12-26T09:13:27.1602225+00:00",
    "recommended_otr": 52705,
-   "fetched_at": "2026-12-26T07:11:31.192Z"
+   "fetched_at": "2026-12-26T09:13:29.382Z"
   },
   "6198585": {
    "product": "BMW Contract Hire (PCH)",
@@ -5153,9 +5146,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:10:58.9436111+00:00",
+   "quoted_at": "2026-12-26T09:12:58.7819621+00:00",
    "recommended_otr": 48950.01,
-   "fetched_at": "2026-12-26T07:11:02.500Z"
+   "fetched_at": "2026-12-26T09:13:01.549Z"
   },
   "6198587": {
    "product": "BMW Contract Hire (PCH)",
@@ -5173,9 +5166,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:11:08.3802928+00:00",
+   "quoted_at": "2026-12-26T09:13:08.5822243+00:00",
    "recommended_otr": 48950.01,
-   "fetched_at": "2026-12-26T07:11:12.100Z"
+   "fetched_at": "2026-12-26T09:13:11.198Z"
   },
   "6198906": {
    "product": "BMW Contract Hire (PCH)",
@@ -5193,9 +5186,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:39:30.5470615+00:00",
+   "quoted_at": "2026-12-26T08:41:40.5714045+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:39:33.993Z"
+   "fetched_at": "2026-12-26T08:41:43.574Z"
   },
   "6198910": {
    "product": "BMW Contract Hire (PCH)",
@@ -5213,9 +5206,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:42:56.197733+00:00",
+   "quoted_at": "2026-12-26T08:45:18.1268157+00:00",
    "recommended_otr": 35825.01,
-   "fetched_at": "2026-12-26T06:42:59.784Z"
+   "fetched_at": "2026-12-26T08:45:20.915Z"
   },
   "6198913": {
    "product": "BMW Contract Hire (PCH)",
@@ -5233,9 +5226,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:51:01.8227341+00:00",
+   "quoted_at": "2026-12-26T08:53:30.1303244+00:00",
    "recommended_otr": 39790,
-   "fetched_at": "2026-12-26T06:51:05.458Z"
+   "fetched_at": "2026-12-26T08:53:32.663Z"
   },
   "6198914": {
    "product": "BMW Contract Hire (PCH)",
@@ -5253,9 +5246,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:36:32.3869049+00:00",
+   "quoted_at": "2026-12-26T08:38:47.5871776+00:00",
    "recommended_otr": 35825.01,
-   "fetched_at": "2026-12-26T06:36:35.600Z"
+   "fetched_at": "2026-12-26T08:38:50.096Z"
   },
   "6198916": {
    "product": "BMW Contract Hire (PCH)",
@@ -5273,9 +5266,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:43:59.6488543+00:00",
+   "quoted_at": "2026-12-26T08:46:20.8160885+00:00",
    "recommended_otr": 36365.01,
-   "fetched_at": "2026-12-26T06:44:02.876Z"
+   "fetched_at": "2026-12-26T08:46:23.429Z"
   },
   "6198919": {
    "product": "BMW Contract Hire (PCH)",
@@ -5293,9 +5286,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:43:49.6457742+00:00",
+   "quoted_at": "2026-12-26T08:46:10.9372003+00:00",
    "recommended_otr": 36150,
-   "fetched_at": "2026-12-26T06:43:53.241Z"
+   "fetched_at": "2026-12-26T08:46:14.091Z"
   },
   "6198920": {
    "product": "BMW Contract Hire (PCH)",
@@ -5313,9 +5306,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:49:02.3754663+00:00",
+   "quoted_at": "2026-12-26T08:51:32.8691798+00:00",
    "recommended_otr": 37700.01,
-   "fetched_at": "2026-12-26T06:49:05.736Z"
+   "fetched_at": "2026-12-26T08:51:35.451Z"
   },
   "6198923": {
    "product": "BMW Contract Hire (PCH)",
@@ -5333,9 +5326,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:37:47.9678354+00:00",
+   "quoted_at": "2026-12-26T08:42:08.968988+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T07:37:51.327Z"
+   "fetched_at": "2026-12-26T08:42:11.473Z"
   },
   "6198924": {
    "product": "BMW Contract Hire (PCH)",
@@ -5353,9 +5346,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:49:11.9453679+00:00",
+   "quoted_at": "2026-12-26T08:51:42.324173+00:00",
    "recommended_otr": 37860,
-   "fetched_at": "2026-12-26T06:49:15.312Z"
+   "fetched_at": "2026-12-26T08:51:45.101Z"
   },
   "6198925": {
    "product": "BMW Contract Hire (PCH)",
@@ -5373,9 +5366,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:39:59.3417356+00:00",
+   "quoted_at": "2026-12-26T08:41:59.4532669+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:40:03.002Z"
+   "fetched_at": "2026-12-26T08:42:02.023Z"
   },
   "6198926": {
    "product": "BMW Contract Hire (PCH)",
@@ -5393,9 +5386,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:39:10.3707107+00:00",
+   "quoted_at": "2026-12-26T08:41:22.4857955+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:39:14.193Z"
+   "fetched_at": "2026-12-26T08:41:25.041Z"
   },
   "6198927": {
    "product": "BMW Contract Hire (PCH)",
@@ -5413,9 +5406,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:39:49.8836567+00:00",
+   "quoted_at": "2026-12-26T08:42:18.0917195+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:39:53.444Z"
+   "fetched_at": "2026-12-26T08:42:20.872Z"
   },
   "6198937": {
    "product": "BMW Contract Hire (PCH)",
@@ -5433,9 +5426,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:45:44.479193+00:00",
+   "quoted_at": "2026-12-26T08:48:08.8624104+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:45:48.037Z"
+   "fetched_at": "2026-12-26T08:48:11.576Z"
   },
   "6198938": {
    "product": "BMW Contract Hire (PCH)",
@@ -5453,9 +5446,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:45:53.9295091+00:00",
+   "quoted_at": "2026-12-26T08:48:19.0556968+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:45:57.753Z"
+   "fetched_at": "2026-12-26T08:48:21.942Z"
   },
   "6198953": {
    "product": "BMW Contract Hire (PCH)",
@@ -5473,9 +5466,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:30:39.7282908+00:00",
+   "quoted_at": "2026-12-26T09:32:08.6286105+00:00",
    "recommended_otr": 78025,
-   "fetched_at": "2026-12-26T07:30:43.029Z"
+   "fetched_at": "2026-12-26T09:32:10.920Z"
   },
   "6198961": {
    "product": "BMW Contract Hire (PCH)",
@@ -5493,7 +5486,7 @@
    "excess_pence": 11.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:56:24.7440902+00:00",
+   "quoted_at": "2026-12-26T08:58:43.5545998+00:00",
    "recommended_otr": 48500,
    "options": {
     "500": {
@@ -5518,7 +5511,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T06:56:35.454Z"
+   "fetched_at": "2026-12-26T08:58:53.104Z"
   },
   "6199021": {
    "product": "BMW Contract Hire (PCH)",
@@ -5536,9 +5529,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:53:11.8445054+00:00",
+   "quoted_at": "2026-12-26T08:55:38.3062252+00:00",
    "recommended_otr": 45345,
-   "fetched_at": "2026-12-26T06:53:15.086Z"
+   "fetched_at": "2026-12-26T08:55:40.474Z"
   },
   "6199022": {
    "product": "BMW Contract Hire (PCH)",
@@ -5556,9 +5549,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:51:58.2901444+00:00",
+   "quoted_at": "2026-12-26T08:54:24.8561496+00:00",
    "recommended_otr": 44870.01,
-   "fetched_at": "2026-12-26T06:52:01.889Z"
+   "fetched_at": "2026-12-26T08:54:27.260Z"
   },
   "6199035": {
    "product": "BMW Contract Hire (PCH)",
@@ -5576,9 +5569,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:58:25.6962781+00:00",
+   "quoted_at": "2026-12-26T09:00:43.1987471+00:00",
    "recommended_otr": 49325,
-   "fetched_at": "2026-12-26T06:58:29.324Z"
+   "fetched_at": "2026-12-26T09:00:45.161Z"
   },
   "6199036": {
    "product": "BMW Contract Hire (PCH)",
@@ -5596,9 +5589,9 @@
    "excess_pence": 15.9,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:16:48.4736188+00:00",
+   "quoted_at": "2026-12-26T09:18:33.3494109+00:00",
    "recommended_otr": 57850,
-   "fetched_at": "2026-12-26T07:16:51.679Z"
+   "fetched_at": "2026-12-26T09:18:36.019Z"
   },
   "6199838": {
    "product": "BMW Contract Hire (PCH)",
@@ -5616,9 +5609,9 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:17:07.416412+00:00",
+   "quoted_at": "2026-12-26T09:18:52.8238421+00:00",
    "recommended_otr": 60460,
-   "fetched_at": "2026-12-26T07:17:10.596Z"
+   "fetched_at": "2026-12-26T09:18:55.068Z"
   },
   "6199840": {
    "product": "BMW Contract Hire (PCH)",
@@ -5636,9 +5629,9 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:16:57.7538005+00:00",
+   "quoted_at": "2026-12-26T09:18:43.5273306+00:00",
    "recommended_otr": 59335,
-   "fetched_at": "2026-12-26T07:17:01.245Z"
+   "fetched_at": "2026-12-26T09:18:45.768Z"
   },
   "6199841": {
    "product": "BMW Contract Hire (PCH)",
@@ -5656,9 +5649,9 @@
    "excess_pence": 15.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:21:21.7955756+00:00",
+   "quoted_at": "2026-12-26T09:23:03.0011634+00:00",
    "recommended_otr": 64835,
-   "fetched_at": "2026-12-26T07:21:25.184Z"
+   "fetched_at": "2026-12-26T09:23:05.841Z"
   },
   "6199843": {
    "product": "BMW Contract Hire (PCH)",
@@ -5696,9 +5689,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:18:31.2730633+00:00",
+   "quoted_at": "2026-12-26T09:20:15.7679314+00:00",
    "recommended_otr": 64390,
-   "fetched_at": "2026-12-26T07:18:34.875Z"
+   "fetched_at": "2026-12-26T09:20:18.247Z"
   },
   "6199853": {
    "product": "BMW Contract Hire (PCH)",
@@ -5716,9 +5709,9 @@
    "excess_pence": 18.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:22:30.1827808+00:00",
+   "quoted_at": "2026-12-26T09:24:07.7984155+00:00",
    "recommended_otr": 76619.99,
-   "fetched_at": "2026-12-26T07:22:33.632Z"
+   "fetched_at": "2026-12-26T09:24:10.539Z"
   },
   "6199863": {
    "product": "BMW Contract Hire (PCH)",
@@ -5736,7 +5729,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:17:16.5866807+00:00",
+   "quoted_at": "2026-12-26T09:19:02.0010789+00:00",
    "recommended_otr": 68450.01,
    "options": {
     "500": {
@@ -5761,7 +5754,7 @@
      "lender_contribution": 3000
     }
    },
-   "fetched_at": "2026-12-26T07:17:27.404Z"
+   "fetched_at": "2026-12-26T09:19:11.474Z"
   },
   "6200773": {
    "product": "BMW Contract Hire (PCH)",
@@ -5779,9 +5772,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:29:40.8654396+00:00",
+   "quoted_at": "2026-12-26T09:31:11.0870358+00:00",
    "recommended_otr": 78325,
-   "fetched_at": "2026-12-26T07:29:44.448Z"
+   "fetched_at": "2026-12-26T09:31:13.588Z"
   },
   "6200832": {
    "product": "BMW Contract Hire (PCH)",
@@ -5799,9 +5792,9 @@
    "excess_pence": 8.55,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:23:59.1250891+00:00",
+   "quoted_at": "2026-12-26T08:26:29.378586+00:00",
    "recommended_otr": 32960.01,
-   "fetched_at": "2026-12-26T06:24:00.972Z"
+   "fetched_at": "2026-12-26T08:26:32.182Z"
   },
   "6200835": {
    "product": "BMW Contract Hire (PCH)",
@@ -5819,9 +5812,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:36:03.0154708+00:00",
+   "quoted_at": "2026-12-26T08:38:19.5168296+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:36:06.394Z"
+   "fetched_at": "2026-12-26T08:38:22.266Z"
   },
   "6200836": {
    "product": "BMW Contract Hire (PCH)",
@@ -5839,9 +5832,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:24:35.6503143+00:00",
+   "quoted_at": "2026-12-26T08:27:09.2478592+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:24:39.421Z"
+   "fetched_at": "2026-12-26T08:27:11.459Z"
   },
   "6200838": {
    "product": "BMW Contract Hire (PCH)",
@@ -5859,9 +5852,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:24:45.4094782+00:00",
+   "quoted_at": "2026-12-26T08:27:18.3684226+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:24:49.021Z"
+   "fetched_at": "2026-12-26T08:27:21.408Z"
   },
   "6200845": {
    "product": "BMW Contract Hire (PCH)",
@@ -5879,9 +5872,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:24:26.2943871+00:00",
+   "quoted_at": "2026-12-26T08:26:59.4000935+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:24:29.955Z"
+   "fetched_at": "2026-12-26T08:27:01.725Z"
   },
   "6200864": {
    "product": "BMW Contract Hire (PCH)",
@@ -5899,9 +5892,9 @@
    "excess_pence": 11.55,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:07:53.8634603+00:00",
+   "quoted_at": "2026-12-26T09:09:57.6688765+00:00",
    "recommended_otr": 50335.01,
-   "fetched_at": "2026-12-26T07:07:57.601Z"
+   "fetched_at": "2026-12-26T09:10:00.088Z"
   },
   "6200923": {
    "product": "BMW Contract Hire (PCH)",
@@ -5919,9 +5912,9 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:29:20.0345054+00:00",
+   "quoted_at": "2026-12-26T08:31:47.1002022+00:00",
    "recommended_otr": 50950,
-   "fetched_at": "2026-12-26T06:29:23.617Z"
+   "fetched_at": "2026-12-26T08:31:49.448Z"
   },
   "6200940": {
    "product": "BMW Contract Hire (PCH)",
@@ -5939,9 +5932,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-25T18:56:49.8255692+00:00",
+   "quoted_at": "2026-12-26T08:56:40.5789133+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-25T18:56:53.694Z"
+   "fetched_at": "2026-12-26T08:56:43.322Z"
   },
   "6200953": {
    "product": "BMW Contract Hire (PCH)",
@@ -5959,9 +5952,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:02:19.4898237+00:00",
+   "quoted_at": "2026-12-26T09:04:24.2477594+00:00",
    "recommended_otr": 48625,
-   "fetched_at": "2026-12-26T07:02:22.931Z"
+   "fetched_at": "2026-12-26T09:04:26.436Z"
   },
   "6200989": {
    "product": "BMW Contract Hire (PCH)",
@@ -5979,9 +5972,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:31:07.8580112+00:00",
+   "quoted_at": "2026-12-26T08:33:31.7781248+00:00",
    "recommended_otr": 61765,
-   "fetched_at": "2026-12-26T06:31:11.205Z"
+   "fetched_at": "2026-12-26T08:33:34.477Z"
   },
   "6200991": {
    "product": "BMW Contract Hire (PCH)",
@@ -5999,9 +5992,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:30:57.7728339+00:00",
+   "quoted_at": "2026-12-26T08:33:21.7619565+00:00",
    "recommended_otr": 61765,
-   "fetched_at": "2026-12-26T06:31:01.207Z"
+   "fetched_at": "2026-12-26T08:33:24.544Z"
   },
   "6200993": {
    "product": "BMW Contract Hire (PCH)",
@@ -6019,9 +6012,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:31:17.2559918+00:00",
+   "quoted_at": "2026-12-26T08:33:41.5036221+00:00",
    "recommended_otr": 61765,
-   "fetched_at": "2026-12-26T06:31:21.006Z"
+   "fetched_at": "2026-12-26T08:33:43.960Z"
   },
   "6200995": {
    "product": "BMW Contract Hire (PCH)",
@@ -6039,9 +6032,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:31:36.9764204+00:00",
+   "quoted_at": "2026-12-26T08:34:01.2967645+00:00",
    "recommended_otr": 61765,
-   "fetched_at": "2026-12-26T06:31:40.554Z"
+   "fetched_at": "2026-12-26T08:34:03.775Z"
   },
   "6201007": {
    "product": "BMW Contract Hire (PCH)",
@@ -6059,7 +6052,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:28:53.7303549+00:00",
+   "quoted_at": "2026-12-26T08:31:21.2348069+00:00",
    "recommended_otr": 57985,
    "options": {
     "500": {
@@ -6084,7 +6077,7 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T06:29:04.168Z"
+   "fetched_at": "2026-12-26T08:31:30.624Z"
   },
   "6201010": {
    "product": "BMW Contract Hire (PCH)",
@@ -6102,9 +6095,9 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:30:18.4531934+00:00",
+   "quoted_at": "2026-12-26T08:32:43.9058895+00:00",
    "recommended_otr": 57985,
-   "fetched_at": "2026-12-26T06:30:22.032Z"
+   "fetched_at": "2026-12-26T08:32:46.680Z"
   },
   "6201012": {
    "product": "BMW Contract Hire (PCH)",
@@ -6122,9 +6115,9 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:30:28.1860847+00:00",
+   "quoted_at": "2026-12-26T08:32:53.2401745+00:00",
    "recommended_otr": 57985,
-   "fetched_at": "2026-12-26T06:30:31.624Z"
+   "fetched_at": "2026-12-26T08:32:55.997Z"
   },
   "6201013": {
    "product": "BMW Contract Hire (PCH)",
@@ -6142,9 +6135,9 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:30:09.2074564+00:00",
+   "quoted_at": "2026-12-26T08:32:34.6471319+00:00",
    "recommended_otr": 57985,
-   "fetched_at": "2026-12-26T06:30:12.366Z"
+   "fetched_at": "2026-12-26T08:32:37.163Z"
   },
   "6201015": {
    "product": "BMW Contract Hire (PCH)",
@@ -6162,9 +6155,9 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:30:37.8123443+00:00",
+   "quoted_at": "2026-12-26T08:33:02.8065464+00:00",
    "recommended_otr": 58410.01,
-   "fetched_at": "2026-12-26T06:30:41.103Z"
+   "fetched_at": "2026-12-26T08:33:05.578Z"
   },
   "6201019": {
    "product": "BMW Contract Hire (PCH)",
@@ -6182,9 +6175,9 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:29:58.8610259+00:00",
+   "quoted_at": "2026-12-26T08:32:24.7641412+00:00",
    "recommended_otr": 57170.01,
-   "fetched_at": "2026-12-26T06:30:02.476Z"
+   "fetched_at": "2026-12-26T08:32:27.446Z"
   },
   "6201023": {
    "product": "BMW Contract Hire (PCH)",
@@ -6202,9 +6195,9 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:20:43.4227603+00:00",
+   "quoted_at": "2026-12-26T09:22:25.9062382+00:00",
    "recommended_otr": 57170.01,
-   "fetched_at": "2026-12-26T07:20:46.620Z"
+   "fetched_at": "2026-12-26T09:22:28.293Z"
   },
   "6201031": {
    "product": "BMW Contract Hire (PCH)",
@@ -6222,9 +6215,9 @@
    "excess_pence": 18.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:33:44.3152132+00:00",
+   "quoted_at": "2026-12-26T08:36:05.1780536+00:00",
    "recommended_otr": 77780.01,
-   "fetched_at": "2026-12-26T06:33:47.890Z"
+   "fetched_at": "2026-12-26T08:36:07.504Z"
   },
   "6201036": {
    "product": "BMW Contract Hire (PCH)",
@@ -6242,7 +6235,7 @@
    "excess_pence": 20.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:33:54.1802814+00:00",
+   "quoted_at": "2026-12-26T08:36:14.7102046+00:00",
    "recommended_otr": 105365,
    "options": {
     "500": {
@@ -6267,7 +6260,7 @@
      "lender_contribution": 6000
     }
    },
-   "fetched_at": "2026-12-26T06:34:04.689Z"
+   "fetched_at": "2026-12-26T08:36:24.225Z"
   },
   "6201165": {
    "product": "BMW Contract Hire (PCH)",
@@ -6285,9 +6278,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:19:00.001474+00:00",
+   "quoted_at": "2026-12-26T09:20:44.2564334+00:00",
    "recommended_otr": 65915.01,
-   "fetched_at": "2026-12-26T07:19:03.815Z"
+   "fetched_at": "2026-12-26T09:20:46.746Z"
   },
   "6201728": {
    "product": "BMW Contract Hire (PCH)",
@@ -6305,9 +6298,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:37:30.2991644+00:00",
+   "quoted_at": "2026-12-26T08:39:44.1408026+00:00",
    "recommended_otr": 34960,
-   "fetched_at": "2026-12-26T06:37:33.781Z"
+   "fetched_at": "2026-12-26T08:39:46.662Z"
   },
   "6202371": {
    "product": "BMW Contract Hire (PCH)",
@@ -6325,9 +6318,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:20:52.9886955+00:00",
+   "quoted_at": "2026-12-26T09:22:34.7337905+00:00",
    "recommended_otr": 61765,
-   "fetched_at": "2026-12-26T07:20:56.227Z"
+   "fetched_at": "2026-12-26T09:22:37.509Z"
   },
   "6202985": {
    "product": "BMW Contract Hire (PCH)",
@@ -6345,9 +6338,9 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:19:20.3664397+00:00",
+   "quoted_at": "2026-12-26T09:21:03.0511118+00:00",
    "recommended_otr": 56745.01,
-   "fetched_at": "2026-12-26T07:19:23.940Z"
+   "fetched_at": "2026-12-26T09:21:05.479Z"
   },
   "6203162": {
    "product": "BMW Contract Hire (PCH)",
@@ -6365,9 +6358,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:38:29.4879654+00:00",
+   "quoted_at": "2026-12-26T08:40:43.7287894+00:00",
    "recommended_otr": 35350,
-   "fetched_at": "2026-12-26T06:38:32.745Z"
+   "fetched_at": "2026-12-26T08:40:46.458Z"
   },
   "6203619": {
    "product": "BMW Contract Hire (PCH)",
@@ -6385,9 +6378,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:27:58.7150768+00:00",
+   "quoted_at": "2026-12-26T09:29:27.6419796+00:00",
    "recommended_otr": 73289.99,
-   "fetched_at": "2026-12-26T07:28:01.903Z"
+   "fetched_at": "2026-12-26T09:29:30.009Z"
   },
   "6205298": {
    "product": "BMW Contract Hire (PCH)",
@@ -6405,9 +6398,9 @@
    "excess_pence": 22.35,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:34:54.727054+00:00",
+   "quoted_at": "2026-12-26T08:37:14.3786556+00:00",
    "recommended_otr": 102260,
-   "fetched_at": "2026-12-26T06:34:58.164Z"
+   "fetched_at": "2026-12-26T08:37:16.434Z"
   },
   "6206639": {
    "product": "BMW Contract Hire (PCH)",
@@ -6425,9 +6418,9 @@
    "excess_pence": 15.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:33:15.0030505+00:00",
+   "quoted_at": "2026-12-26T08:35:36.7213595+00:00",
    "recommended_otr": 73289.99,
-   "fetched_at": "2026-12-26T06:33:18.600Z"
+   "fetched_at": "2026-12-26T08:35:39.072Z"
   },
   "6206971": {
    "product": "BMW Contract Hire (PCH)",
@@ -6445,9 +6438,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:26:51.8204205+00:00",
+   "quoted_at": "2026-12-26T09:28:24.7254308+00:00",
    "recommended_otr": 59680.01,
-   "fetched_at": "2026-12-26T07:26:55.313Z"
+   "fetched_at": "2026-12-26T09:28:26.945Z"
   },
   "6207006": {
    "product": "BMW Contract Hire (PCH)",
@@ -6465,9 +6458,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:27:48.5982169+00:00",
+   "quoted_at": "2026-12-26T09:29:18.2956399+00:00",
    "recommended_otr": 62205,
-   "fetched_at": "2026-12-26T07:27:52.137Z"
+   "fetched_at": "2026-12-26T09:29:20.776Z"
   },
   "6207007": {
    "product": "BMW Contract Hire (PCH)",
@@ -6485,9 +6478,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:27:29.2551486+00:00",
+   "quoted_at": "2026-12-26T09:29:00.5346142+00:00",
    "recommended_otr": 61655,
-   "fetched_at": "2026-12-26T07:27:32.838Z"
+   "fetched_at": "2026-12-26T09:29:02.777Z"
   },
   "6207134": {
    "product": "BMW Contract Hire (PCH)",
@@ -6505,9 +6498,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:25:43.6435234+00:00",
+   "quoted_at": "2026-12-26T09:27:17.8889526+00:00",
    "recommended_otr": 58880,
-   "fetched_at": "2026-12-26T07:25:47.225Z"
+   "fetched_at": "2026-12-26T09:27:20.681Z"
   },
   "6207135": {
    "product": "BMW Contract Hire (PCH)",
@@ -6525,9 +6518,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:32:54.3528594+00:00",
+   "quoted_at": "2026-12-26T08:35:17.1930831+00:00",
    "recommended_otr": 60230,
-   "fetched_at": "2026-12-26T06:32:57.951Z"
+   "fetched_at": "2026-12-26T08:35:20.074Z"
   },
   "6207190": {
    "product": "BMW Contract Hire (PCH)",
@@ -6545,9 +6538,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:28:34.3286852+00:00",
+   "quoted_at": "2026-12-26T09:30:06.2206439+00:00",
    "recommended_otr": 62830.01,
-   "fetched_at": "2026-12-26T07:28:37.551Z"
+   "fetched_at": "2026-12-26T09:30:09.426Z"
   },
   "6207226": {
    "product": "BMW Contract Hire (PCH)",
@@ -6565,9 +6558,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:26:13.5237575+00:00",
+   "quoted_at": "2026-12-26T09:27:46.9092579+00:00",
    "recommended_otr": 59180,
-   "fetched_at": "2026-12-26T07:26:16.690Z"
+   "fetched_at": "2026-12-26T09:27:49.680Z"
   },
   "6207261": {
    "product": "BMW Contract Hire (PCH)",
@@ -6585,9 +6578,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:32:44.737418+00:00",
+   "quoted_at": "2026-12-26T08:35:08.2218505+00:00",
    "recommended_otr": 58780.01,
-   "fetched_at": "2026-12-26T06:32:48.318Z"
+   "fetched_at": "2026-12-26T08:35:10.673Z"
   },
   "6207262": {
    "product": "BMW Contract Hire (PCH)",
@@ -6605,9 +6598,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:29:31.2511378+00:00",
+   "quoted_at": "2026-12-26T09:31:00.7111208+00:00",
    "recommended_otr": 63580,
-   "fetched_at": "2026-12-26T07:29:34.799Z"
+   "fetched_at": "2026-12-26T09:31:04.200Z"
   },
   "6207300": {
    "product": "BMW Contract Hire (PCH)",
@@ -6625,9 +6618,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:28:07.7891171+00:00",
+   "quoted_at": "2026-12-26T09:29:35.9364736+00:00",
    "recommended_otr": 62580,
-   "fetched_at": "2026-12-26T07:28:11.002Z"
+   "fetched_at": "2026-12-26T09:29:38.892Z"
   },
   "6207317": {
    "product": "BMW Contract Hire (PCH)",
@@ -6645,9 +6638,9 @@
    "excess_pence": 15.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:27:10.87586+00:00",
+   "quoted_at": "2026-12-26T09:28:42.2927+00:00",
    "recommended_otr": 60930.01,
-   "fetched_at": "2026-12-26T07:27:13.922Z"
+   "fetched_at": "2026-12-26T09:28:44.761Z"
   },
   "6207750": {
    "product": "BMW Contract Hire (PCH)",
@@ -6665,9 +6658,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:48:52.8607802+00:00",
+   "quoted_at": "2026-12-26T08:51:23.0930506+00:00",
    "recommended_otr": 38070,
-   "fetched_at": "2026-12-26T06:48:56.021Z"
+   "fetched_at": "2026-12-26T08:51:25.851Z"
   },
   "6209369": {
    "product": "BMW Contract Hire (PCH)",
@@ -6685,9 +6678,9 @@
    "excess_pence": 11.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:59:41.9113345+00:00",
+   "quoted_at": "2026-12-26T09:01:55.991892+00:00",
    "recommended_otr": 44395,
-   "fetched_at": "2026-12-26T06:59:45.554Z"
+   "fetched_at": "2026-12-26T09:01:58.492Z"
   },
   "6210650": {
    "product": "BMW Contract Hire (PCH)",
@@ -6705,9 +6698,9 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:31:46.83311+00:00",
+   "quoted_at": "2026-12-26T08:34:10.6884519+00:00",
    "recommended_otr": 58095.01,
-   "fetched_at": "2026-12-26T06:31:50.372Z"
+   "fetched_at": "2026-12-26T08:34:13.458Z"
   },
   "6211745": {
    "product": "BMW Contract Hire (PCH)",
@@ -6725,9 +6718,9 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:24:17.9463371+00:00",
+   "quoted_at": "2026-12-26T09:25:52.0710484+00:00",
    "recommended_otr": 60920.01,
-   "fetched_at": "2026-12-26T07:24:21.068Z"
+   "fetched_at": "2026-12-26T09:25:54.868Z"
   },
   "6211897": {
    "product": "BMW Contract Hire (PCH)",
@@ -6745,9 +6738,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:19:40.2451997+00:00",
+   "quoted_at": "2026-12-26T09:21:22.2540487+00:00",
    "recommended_otr": 65940.01,
-   "fetched_at": "2026-12-26T07:19:43.613Z"
+   "fetched_at": "2026-12-26T09:21:24.763Z"
   },
   "6212231": {
    "product": "BMW Contract Hire (PCH)",
@@ -6765,9 +6758,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:00:00.8833008+00:00",
+   "quoted_at": "2026-12-26T09:02:14.6091076+00:00",
    "recommended_otr": 47975,
-   "fetched_at": "2026-12-26T07:00:04.553Z"
+   "fetched_at": "2026-12-26T09:02:17.624Z"
   },
   "6213115": {
    "product": "BMW Contract Hire (PCH)",
@@ -6785,9 +6778,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:02:29.947503+00:00",
+   "quoted_at": "2026-12-26T09:04:33.7057689+00:00",
    "recommended_otr": 48625,
-   "fetched_at": "2026-12-26T07:02:33.481Z"
+   "fetched_at": "2026-12-26T09:04:35.953Z"
   },
   "6213459": {
    "product": "BMW Contract Hire (PCH)",
@@ -6805,9 +6798,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:37:20.3119771+00:00",
+   "quoted_at": "2026-12-26T08:39:35.0431056+00:00",
    "recommended_otr": 34814.99,
-   "fetched_at": "2026-12-26T06:37:23.890Z"
+   "fetched_at": "2026-12-26T08:39:37.362Z"
   },
   "6213562": {
    "product": "BMW Contract Hire (PCH)",
@@ -6825,9 +6818,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:03:19.2779066+00:00",
+   "quoted_at": "2026-12-26T09:05:19.2729758+00:00",
    "recommended_otr": 48800,
-   "fetched_at": "2026-12-26T07:03:19.827Z"
+   "fetched_at": "2026-12-26T09:05:21.634Z"
   },
   "6213649": {
    "product": "BMW Contract Hire (PCH)",
@@ -6845,9 +6838,9 @@
    "excess_pence": 20.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:35:25.0733267+00:00",
+   "quoted_at": "2026-12-26T09:36:43.5010715+00:00",
    "recommended_otr": 100454.98,
-   "fetched_at": "2026-12-26T07:35:28.251Z"
+   "fetched_at": "2026-12-26T09:36:46.941Z"
   },
   "6219582": {
    "product": "BMW Contract Hire (PCH)",
@@ -6865,9 +6858,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:01:14.145005+00:00",
+   "quoted_at": "2026-12-26T09:03:21.2661558+00:00",
    "recommended_otr": 45125.01,
-   "fetched_at": "2026-12-26T07:01:17.516Z"
+   "fetched_at": "2026-12-26T09:03:23.588Z"
   },
   "6219845": {
    "product": "BMW Contract Hire (PCH)",
@@ -6885,9 +6878,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:05:29.6771232+00:00",
+   "quoted_at": "2026-12-26T09:07:28.8331393+00:00",
    "recommended_otr": 49685,
-   "fetched_at": "2026-12-26T07:05:33.480Z"
+   "fetched_at": "2026-12-26T09:07:31.878Z"
   },
   "6219879": {
    "product": "BMW Contract Hire (PCH)",
@@ -6905,9 +6898,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:03:45.5265196+00:00",
+   "quoted_at": "2026-12-26T09:05:46.4765053+00:00",
    "recommended_otr": 49025,
-   "fetched_at": "2026-12-26T07:03:49.126Z"
+   "fetched_at": "2026-12-26T09:05:49.517Z"
   },
   "6220589": {
    "product": "BMW Contract Hire (PCH)",
@@ -6925,9 +6918,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:03:25.8280574+00:00",
+   "quoted_at": "2026-12-26T09:05:28.3203045+00:00",
    "recommended_otr": 48800,
-   "fetched_at": "2026-12-26T07:03:29.485Z"
+   "fetched_at": "2026-12-26T09:05:30.834Z"
   },
   "6220890": {
    "product": "BMW Contract Hire (PCH)",
@@ -6945,9 +6938,9 @@
    "excess_pence": 12.75,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:59:51.3032771+00:00",
+   "quoted_at": "2026-12-26T09:02:05.4945976+00:00",
    "recommended_otr": 45055,
-   "fetched_at": "2026-12-26T06:59:55.103Z"
+   "fetched_at": "2026-12-26T09:02:07.992Z"
   },
   "6220910": {
    "product": "BMW Contract Hire (PCH)",
@@ -6965,9 +6958,9 @@
    "excess_pence": 15.9,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:07:44.3038633+00:00",
+   "quoted_at": "2026-12-26T09:09:48.4424323+00:00",
    "recommended_otr": 57575,
-   "fetched_at": "2026-12-26T07:07:47.834Z"
+   "fetched_at": "2026-12-26T09:09:50.873Z"
   },
   "6221002": {
    "product": "BMW Contract Hire (PCH)",
@@ -6985,9 +6978,9 @@
    "excess_pence": 12.75,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:52:25.1814836+00:00",
+   "quoted_at": "2026-12-26T08:54:51.726899+00:00",
    "recommended_otr": 44165,
-   "fetched_at": "2026-12-26T06:52:28.789Z"
+   "fetched_at": "2026-12-26T08:54:53.760Z"
   },
   "6222332": {
    "product": "BMW Contract Hire (PCH)",
@@ -7005,9 +6998,9 @@
    "excess_pence": 13.2,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:33:04.4456304+00:00",
+   "quoted_at": "2026-12-26T08:35:27.3588709+00:00",
    "recommended_otr": 59204.99,
-   "fetched_at": "2026-12-26T06:33:07.901Z"
+   "fetched_at": "2026-12-26T08:35:29.772Z"
   },
   "6222342": {
    "product": "BMW Contract Hire (PCH)",
@@ -7025,9 +7018,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:29:29.650369+00:00",
+   "quoted_at": "2026-12-26T08:31:56.4846204+00:00",
    "recommended_otr": 51249.99,
-   "fetched_at": "2026-12-26T06:29:33.244Z"
+   "fetched_at": "2026-12-26T08:31:58.914Z"
   },
   "6222631": {
    "product": "BMW Contract Hire (PCH)",
@@ -7045,9 +7038,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:46:05.0386347+00:00",
+   "quoted_at": "2026-12-26T08:48:28.6621381+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:46:08.604Z"
+   "fetched_at": "2026-12-26T08:48:31.874Z"
   },
   "6222993": {
    "product": "BMW Contract Hire (PCH)",
@@ -7065,9 +7058,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:40:09.6540136+00:00",
+   "quoted_at": "2026-12-26T08:42:27.7900834+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:40:12.885Z"
+   "fetched_at": "2026-12-26T08:42:30.322Z"
   },
   "6223035": {
    "product": "BMW Contract Hire (PCH)",
@@ -7085,9 +7078,9 @@
    "excess_pence": 15.45,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-25T19:31:26.7592205+00:00",
+   "quoted_at": "2026-12-26T09:31:20.8257503+00:00",
    "recommended_otr": 77150,
-   "fetched_at": "2026-12-25T19:31:30.534Z"
+   "fetched_at": "2026-12-26T09:31:23.121Z"
   },
   "6223625": {
    "product": "BMW Contract Hire (PCH)",
@@ -7105,9 +7098,9 @@
    "excess_pence": 20.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:33:12.4964749+00:00",
+   "quoted_at": "2026-12-26T09:34:33.017859+00:00",
    "recommended_otr": 97254.99,
-   "fetched_at": "2026-12-26T07:33:15.856Z"
+   "fetched_at": "2026-12-26T09:34:35.814Z"
   },
   "6224039": {
    "product": "BMW Contract Hire (PCH)",
@@ -7125,9 +7118,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:47:59.0456561+00:00",
+   "quoted_at": "2026-12-26T08:50:21.397781+00:00",
    "recommended_otr": 37930.01,
-   "fetched_at": "2026-12-26T06:48:02.632Z"
+   "fetched_at": "2026-12-26T08:50:23.886Z"
   },
   "6224221": {
    "product": "BMW Contract Hire (PCH)",
@@ -7145,9 +7138,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:36:22.3876535+00:00",
+   "quoted_at": "2026-12-26T08:38:38.3956973+00:00",
    "recommended_otr": 35785,
-   "fetched_at": "2026-12-26T06:36:25.976Z"
+   "fetched_at": "2026-12-26T08:38:40.747Z"
   },
   "6224407": {
    "product": "BMW Contract Hire (PCH)",
@@ -7165,9 +7158,9 @@
    "excess_pence": 20.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:35:14.951177+00:00",
+   "quoted_at": "2026-12-26T09:36:34.2007522+00:00",
    "recommended_otr": 105944.99,
-   "fetched_at": "2026-12-26T07:35:18.251Z"
+   "fetched_at": "2026-12-26T09:36:36.626Z"
   },
   "6225062": {
    "product": "BMW Contract Hire (PCH)",
@@ -7185,7 +7178,7 @@
    "excess_pence": 28.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:36:32.9993292+00:00",
+   "quoted_at": "2026-12-26T09:37:47.900782+00:00",
    "recommended_otr": 120835.01,
    "options": {
     "500": {
@@ -7210,7 +7203,7 @@
      "lender_contribution": 0
     }
    },
-   "fetched_at": "2026-12-26T07:36:43.677Z"
+   "fetched_at": "2026-12-26T09:37:57.831Z"
   },
   "6227850": {
    "product": "BMW Contract Hire (PCH)",
@@ -7228,9 +7221,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:03:35.5561631+00:00",
+   "quoted_at": "2026-12-26T09:05:37.7161908+00:00",
    "recommended_otr": 48850,
-   "fetched_at": "2026-12-26T07:03:39.178Z"
+   "fetched_at": "2026-12-26T09:05:40.115Z"
   },
   "6229516": {
    "product": "BMW Contract Hire (PCH)",
@@ -7248,9 +7241,9 @@
    "excess_pence": 20.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:35:51.948488+00:00",
+   "quoted_at": "2026-12-26T09:37:10.3235225+00:00",
    "recommended_otr": 99829.98,
-   "fetched_at": "2026-12-26T07:35:55.033Z"
+   "fetched_at": "2026-12-26T09:37:13.041Z"
   },
   "6231744": {
    "product": "BMW Contract Hire (PCH)",
@@ -7268,9 +7261,9 @@
    "excess_pence": 14.25,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:01:43.8353603+00:00",
+   "quoted_at": "2026-12-26T09:03:48.914532+00:00",
    "recommended_otr": 49025,
-   "fetched_at": "2026-12-26T07:01:47.465Z"
+   "fetched_at": "2026-12-26T09:03:51.671Z"
   },
   "6231853": {
    "product": "BMW Contract Hire (PCH)",
@@ -7288,9 +7281,9 @@
    "excess_pence": 15.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:18:50.4256896+00:00",
+   "quoted_at": "2026-12-26T09:20:34.4242125+00:00",
    "recommended_otr": 62430.01,
-   "fetched_at": "2026-12-26T07:18:54.007Z"
+   "fetched_at": "2026-12-26T09:20:37.214Z"
   },
   "6231867": {
    "product": "BMW Contract Hire (PCH)",
@@ -7308,9 +7301,9 @@
    "excess_pence": 16.05,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:32:25.5425828+00:00",
+   "quoted_at": "2026-12-26T08:34:49.2833384+00:00",
    "recommended_otr": 66390,
-   "fetched_at": "2026-12-26T06:32:29.109Z"
+   "fetched_at": "2026-12-26T08:34:51.590Z"
   },
   "6232465": {
    "product": "BMW Contract Hire (PCH)",
@@ -7328,9 +7321,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:54:31.260542+00:00",
+   "quoted_at": "2026-12-26T08:56:49.7368112+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-26T06:54:34.966Z"
+   "fetched_at": "2026-12-26T08:56:52.504Z"
   },
   "6232471": {
    "product": "BMW Contract Hire (PCH)",
@@ -7348,9 +7341,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:59:11.3534631+00:00",
+   "quoted_at": "2026-12-26T09:01:27.133643+00:00",
    "recommended_otr": 44475,
-   "fetched_at": "2026-12-26T06:59:15.029Z"
+   "fetched_at": "2026-12-26T09:01:30.060Z"
   },
   "6232474": {
    "product": "BMW Contract Hire (PCH)",
@@ -7388,9 +7381,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:58:35.2419953+00:00",
+   "quoted_at": "2026-12-26T09:00:51.7120265+00:00",
    "recommended_otr": 45125.01,
-   "fetched_at": "2026-12-26T06:58:38.940Z"
+   "fetched_at": "2026-12-26T09:00:54.478Z"
   },
   "6232480": {
    "product": "BMW Contract Hire (PCH)",
@@ -7408,9 +7401,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:50:33.0473344+00:00",
+   "quoted_at": "2026-12-26T08:53:02.1155368+00:00",
    "recommended_otr": 44545.01,
-   "fetched_at": "2026-12-26T06:50:36.433Z"
+   "fetched_at": "2026-12-26T08:53:04.613Z"
   },
   "6232483": {
    "product": "BMW Contract Hire (PCH)",
@@ -7428,9 +7421,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:55:40.8328727+00:00",
+   "quoted_at": "2026-12-26T08:58:01.0540331+00:00",
    "recommended_otr": 44370,
-   "fetched_at": "2026-12-26T06:55:44.413Z"
+   "fetched_at": "2026-12-26T08:58:03.550Z"
   },
   "6233513": {
    "product": "BMW Contract Hire (PCH)",
@@ -7448,9 +7441,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:01:24.2566924+00:00",
+   "quoted_at": "2026-12-26T09:03:30.2746253+00:00",
    "recommended_otr": 45125.01,
-   "fetched_at": "2026-12-26T07:01:28.083Z"
+   "fetched_at": "2026-12-26T09:03:32.872Z"
   },
   "6236772": {
    "product": "BMW Contract Hire (PCH)",
@@ -7468,9 +7461,9 @@
    "excess_pence": 20.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:36:13.350052+00:00",
+   "quoted_at": "2026-12-26T09:37:28.8380882+00:00",
    "recommended_otr": 98979.99,
-   "fetched_at": "2026-12-26T07:36:16.932Z"
+   "fetched_at": "2026-12-26T09:37:31.874Z"
   },
   "6236773": {
    "product": "BMW Contract Hire (PCH)",
@@ -7488,9 +7481,9 @@
    "excess_pence": 20.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:36:23.3899032+00:00",
+   "quoted_at": "2026-12-26T09:37:38.7889161+00:00",
    "recommended_otr": 99554.98,
-   "fetched_at": "2026-12-26T07:36:26.766Z"
+   "fetched_at": "2026-12-26T09:37:41.156Z"
   },
   "6239149": {
    "product": "BMW Contract Hire (PCH)",
@@ -7508,9 +7501,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:42:45.6376962+00:00",
+   "quoted_at": "2026-12-26T08:45:08.9742581+00:00",
    "recommended_otr": 35785,
-   "fetched_at": "2026-12-26T06:42:49.461Z"
+   "fetched_at": "2026-12-26T08:45:11.582Z"
   },
   "6239352": {
    "product": "BMW Contract Hire (PCH)",
@@ -7528,9 +7521,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:52:44.9436245+00:00",
+   "quoted_at": "2026-12-26T08:55:10.4319971+00:00",
    "recommended_otr": 43740,
-   "fetched_at": "2026-12-26T06:52:48.611Z"
+   "fetched_at": "2026-12-26T08:55:12.940Z"
   },
   "6240166": {
    "product": "BMW Contract Hire (PCH)",
@@ -7548,9 +7541,9 @@
    "excess_pence": 20.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:35:43.1586632+00:00",
+   "quoted_at": "2026-12-26T08:38:00.5290866+00:00",
    "recommended_otr": 118479.99,
-   "fetched_at": "2026-12-26T06:35:46.935Z"
+   "fetched_at": "2026-12-26T08:38:03.299Z"
   },
   "6240610": {
    "product": "BMW Contract Hire (PCH)",
@@ -7568,9 +7561,9 @@
    "excess_pence": 13.95,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:23:19.0197376+00:00",
+   "quoted_at": "2026-12-26T09:24:55.6921844+00:00",
    "recommended_otr": 55825.02,
-   "fetched_at": "2026-12-26T07:23:22.364Z"
+   "fetched_at": "2026-12-26T09:24:58.053Z"
   },
   "6240612": {
    "product": "BMW Contract Hire (PCH)",
@@ -7588,9 +7581,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:17:52.1767515+00:00",
+   "quoted_at": "2026-12-26T09:19:37.0422561+00:00",
    "recommended_otr": 51550,
-   "fetched_at": "2026-12-26T07:17:55.543Z"
+   "fetched_at": "2026-12-26T09:19:39.233Z"
   },
   "6240674": {
    "product": "BMW Contract Hire (PCH)",
@@ -7608,9 +7601,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:17:43.1553943+00:00",
+   "quoted_at": "2026-12-26T09:19:27.5339422+00:00",
    "recommended_otr": 51550,
-   "fetched_at": "2026-12-26T07:17:46.477Z"
+   "fetched_at": "2026-12-26T09:19:30.300Z"
   },
   "6241097": {
    "product": "BMW Contract Hire (PCH)",
@@ -7628,9 +7621,9 @@
    "excess_pence": 13.2,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:19:29.9892748+00:00",
+   "quoted_at": "2026-12-26T09:21:12.5470735+00:00",
    "recommended_otr": 52080,
-   "fetched_at": "2026-12-26T07:19:33.780Z"
+   "fetched_at": "2026-12-26T09:21:15.395Z"
   },
   "6241151": {
    "product": "BMW Contract Hire (PCH)",
@@ -7648,9 +7641,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:24:27.8213755+00:00",
+   "quoted_at": "2026-12-26T09:26:01.5198068+00:00",
    "recommended_otr": 56275.01,
-   "fetched_at": "2026-12-26T07:24:31.061Z"
+   "fetched_at": "2026-12-26T09:26:04.851Z"
   },
   "6241209": {
    "product": "BMW Contract Hire (PCH)",
@@ -7668,9 +7661,9 @@
    "excess_pence": 13.2,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:20:16.5816063+00:00",
+   "quoted_at": "2026-12-26T09:21:59.0963962+00:00",
    "recommended_otr": 52755,
-   "fetched_at": "2026-12-26T07:20:19.954Z"
+   "fetched_at": "2026-12-26T09:22:01.612Z"
   },
   "6241288": {
    "product": "BMW Contract Hire (PCH)",
@@ -7688,9 +7681,9 @@
    "excess_pence": 13.2,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:20:06.4849088+00:00",
+   "quoted_at": "2026-12-26T09:21:48.9167451+00:00",
    "recommended_otr": 52755,
-   "fetched_at": "2026-12-26T07:20:10.121Z"
+   "fetched_at": "2026-12-26T09:21:51.795Z"
   },
   "6241422": {
    "product": "BMW Contract Hire (PCH)",
@@ -7708,9 +7701,9 @@
    "excess_pence": 13.2,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:21:02.4143779+00:00",
+   "quoted_at": "2026-12-26T09:22:44.179353+00:00",
    "recommended_otr": 52880,
-   "fetched_at": "2026-12-26T07:21:05.802Z"
+   "fetched_at": "2026-12-26T09:22:46.959Z"
   },
   "6245963": {
    "product": "BMW Contract Hire (PCH)",
@@ -7728,9 +7721,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:46:43.13429+00:00",
+   "quoted_at": "2026-12-26T08:49:06.881605+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:46:46.692Z"
+   "fetched_at": "2026-12-26T08:49:09.339Z"
   },
   "6245967": {
    "product": "BMW Contract Hire (PCH)",
@@ -7748,9 +7741,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:46:24.0469335+00:00",
+   "quoted_at": "2026-12-26T08:48:47.8550246+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:46:27.650Z"
+   "fetched_at": "2026-12-26T08:48:50.623Z"
   },
   "6245974": {
    "product": "BMW Contract Hire (PCH)",
@@ -7768,9 +7761,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:47:02.5191184+00:00",
+   "quoted_at": "2026-12-26T08:49:25.6260115+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:47:05.884Z"
+   "fetched_at": "2026-12-26T08:49:28.323Z"
   },
   "6245980": {
    "product": "BMW Contract Hire (PCH)",
@@ -7788,9 +7781,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:46:33.68341+00:00",
+   "quoted_at": "2026-12-26T08:48:57.4344225+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:46:37.143Z"
+   "fetched_at": "2026-12-26T08:48:59.923Z"
   },
   "6245983": {
    "product": "BMW Contract Hire (PCH)",
@@ -7808,9 +7801,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:46:14.669887+00:00",
+   "quoted_at": "2026-12-26T08:48:38.4902461+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:46:18.252Z"
+   "fetched_at": "2026-12-26T08:48:41.190Z"
   },
   "6245987": {
    "product": "BMW Contract Hire (PCH)",
@@ -7828,9 +7821,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:44:55.8270291+00:00",
+   "quoted_at": "2026-12-26T08:47:20.4272034+00:00",
    "recommended_otr": 37205.01,
-   "fetched_at": "2026-12-26T06:44:59.205Z"
+   "fetched_at": "2026-12-26T08:47:23.177Z"
   },
   "6245990": {
    "product": "BMW Contract Hire (PCH)",
@@ -7848,9 +7841,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:46:52.7040771+00:00",
+   "quoted_at": "2026-12-26T08:49:16.0575139+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:46:56.269Z"
+   "fetched_at": "2026-12-26T08:49:18.805Z"
   },
   "6245997": {
    "product": "BMW Contract Hire (PCH)",
@@ -7868,9 +7861,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:25:06.0495439+00:00",
+   "quoted_at": "2026-12-26T08:27:37.8238076+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:25:08.254Z"
+   "fetched_at": "2026-12-26T08:27:40.091Z"
   },
   "6246000": {
    "product": "BMW Contract Hire (PCH)",
@@ -7888,9 +7881,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:24:55.3969143+00:00",
+   "quoted_at": "2026-12-26T08:27:28.6962907+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:24:58.737Z"
+   "fetched_at": "2026-12-26T08:27:30.874Z"
   },
   "6246008": {
    "product": "BMW Contract Hire (PCH)",
@@ -7908,9 +7901,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:44:36.4394879+00:00",
+   "quoted_at": "2026-12-26T08:47:01.6192314+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:44:40.090Z"
+   "fetched_at": "2026-12-26T08:47:04.111Z"
   },
   "6246011": {
    "product": "BMW Contract Hire (PCH)",
@@ -7928,9 +7921,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:44:46.1909403+00:00",
+   "quoted_at": "2026-12-26T08:47:11.4012181+00:00",
    "recommended_otr": 37540.01,
-   "fetched_at": "2026-12-26T06:44:49.589Z"
+   "fetched_at": "2026-12-26T08:47:13.878Z"
   },
   "6246014": {
    "product": "BMW Contract Hire (PCH)",
@@ -7948,9 +7941,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:47:30.4560561+00:00",
+   "quoted_at": "2026-12-26T08:49:52.1965824+00:00",
    "recommended_otr": 38080.01,
-   "fetched_at": "2026-12-26T06:47:33.682Z"
+   "fetched_at": "2026-12-26T08:49:54.554Z"
   },
   "6246017": {
    "product": "BMW Contract Hire (PCH)",
@@ -7968,9 +7961,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:49:21.6987005+00:00",
+   "quoted_at": "2026-12-26T08:51:52.007704+00:00",
    "recommended_otr": 38780.01,
-   "fetched_at": "2026-12-26T06:49:24.829Z"
+   "fetched_at": "2026-12-26T08:51:54.800Z"
   },
   "6246974": {
    "product": "BMW Contract Hire (PCH)",
@@ -7988,9 +7981,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:41:57.150699+00:00",
+   "quoted_at": "2026-12-26T08:44:21.2489151+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:42:00.748Z"
+   "fetched_at": "2026-12-26T08:44:24.016Z"
   },
   "6246976": {
    "product": "BMW Contract Hire (PCH)",
@@ -8008,9 +8001,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:44:09.3167092+00:00",
+   "quoted_at": "2026-12-26T08:46:30.1856254+00:00",
    "recommended_otr": 36660,
-   "fetched_at": "2026-12-26T06:44:12.891Z"
+   "fetched_at": "2026-12-26T08:46:32.730Z"
   },
   "6246981": {
    "product": "BMW Contract Hire (PCH)",
@@ -8028,9 +8021,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:40:38.4540613+00:00",
+   "quoted_at": "2026-12-26T08:43:05.0861462+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:40:41.950Z"
+   "fetched_at": "2026-12-26T08:43:07.720Z"
   },
   "6246983": {
    "product": "BMW Contract Hire (PCH)",
@@ -8048,9 +8041,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:40:48.3574088+00:00",
+   "quoted_at": "2026-12-26T08:43:14.1784136+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:40:51.616Z"
+   "fetched_at": "2026-12-26T08:43:17.237Z"
   },
   "6246985": {
    "product": "BMW Contract Hire (PCH)",
@@ -8068,9 +8061,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:41:17.7806165+00:00",
+   "quoted_at": "2026-12-26T08:43:42.9134606+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:41:20.814Z"
+   "fetched_at": "2026-12-26T08:43:45.686Z"
   },
   "6246987": {
    "product": "BMW Contract Hire (PCH)",
@@ -8088,9 +8081,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:41:37.4119834+00:00",
+   "quoted_at": "2026-12-26T08:44:02.2048529+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:41:40.882Z"
+   "fetched_at": "2026-12-26T08:44:04.885Z"
   },
   "6246989": {
    "product": "BMW Contract Hire (PCH)",
@@ -8108,9 +8101,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:38:09.884707+00:00",
+   "quoted_at": "2026-12-26T08:40:23.8626421+00:00",
    "recommended_otr": 35175,
-   "fetched_at": "2026-12-26T06:38:13.596Z"
+   "fetched_at": "2026-12-26T08:40:26.628Z"
   },
   "6246991": {
    "product": "BMW Contract Hire (PCH)",
@@ -8128,9 +8121,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:41:47.4271416+00:00",
+   "quoted_at": "2026-12-26T08:44:11.5511883+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:41:50.746Z"
+   "fetched_at": "2026-12-26T08:44:14.286Z"
   },
   "6246994": {
    "product": "BMW Contract Hire (PCH)",
@@ -8148,9 +8141,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:41:27.5368393+00:00",
+   "quoted_at": "2026-12-26T08:43:52.8621239+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:41:31.180Z"
+   "fetched_at": "2026-12-26T08:43:55.668Z"
   },
   "6246996": {
    "product": "BMW Contract Hire (PCH)",
@@ -8168,9 +8161,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:40:28.8823554+00:00",
+   "quoted_at": "2026-12-26T08:42:46.5066384+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:40:32.266Z"
+   "fetched_at": "2026-12-26T08:42:49.104Z"
   },
   "6246998": {
    "product": "BMW Contract Hire (PCH)",
@@ -8188,9 +8181,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:38:19.6491419+00:00",
+   "quoted_at": "2026-12-26T08:40:33.7166774+00:00",
    "recommended_otr": 35175,
-   "fetched_at": "2026-12-26T06:38:23.221Z"
+   "fetched_at": "2026-12-26T08:40:36.820Z"
   },
   "6247000": {
    "product": "BMW Contract Hire (PCH)",
@@ -8208,9 +8201,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:37:40.7418628+00:00",
+   "quoted_at": "2026-12-26T08:39:53.3521955+00:00",
    "recommended_otr": 34960,
-   "fetched_at": "2026-12-26T06:37:44.430Z"
+   "fetched_at": "2026-12-26T08:39:56.112Z"
   },
   "6247003": {
    "product": "BMW Contract Hire (PCH)",
@@ -8228,9 +8221,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:24:07.0065988+00:00",
+   "quoted_at": "2026-12-26T08:26:39.1826652+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:24:10.573Z"
+   "fetched_at": "2026-12-26T08:26:41.926Z"
   },
   "6247004": {
    "product": "BMW Contract Hire (PCH)",
@@ -8248,9 +8241,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:24:16.7747558+00:00",
+   "quoted_at": "2026-12-26T08:26:49.2999741+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:24:20.205Z"
+   "fetched_at": "2026-12-26T08:26:52.259Z"
   },
   "6247019": {
    "product": "BMW Contract Hire (PCH)",
@@ -8268,9 +8261,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:38:49.5002774+00:00",
+   "quoted_at": "2026-12-26T08:41:02.5923685+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:38:53.088Z"
+   "fetched_at": "2026-12-26T08:41:05.359Z"
   },
   "6247023": {
    "product": "BMW Contract Hire (PCH)",
@@ -8288,9 +8281,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:39:20.4413671+00:00",
+   "quoted_at": "2026-12-26T08:41:32.146892+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-26T06:39:23.986Z"
+   "fetched_at": "2026-12-26T08:41:34.374Z"
   },
   "6247026": {
    "product": "BMW Contract Hire (PCH)",
@@ -8308,9 +8301,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-25T18:41:22.1608912+00:00",
+   "quoted_at": "2026-12-26T08:41:12.158734+00:00",
    "recommended_otr": 35610,
-   "fetched_at": "2026-12-25T18:41:26.031Z"
+   "fetched_at": "2026-12-26T08:41:15.598Z"
   },
   "6247028": {
    "product": "BMW Contract Hire (PCH)",
@@ -8328,9 +8321,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:39:40.4320412+00:00",
+   "quoted_at": "2026-12-26T08:41:49.6739247+00:00",
    "recommended_otr": 34960,
-   "fetched_at": "2026-12-26T06:39:43.668Z"
+   "fetched_at": "2026-12-26T08:41:52.723Z"
   },
   "6247032": {
    "product": "BMW Contract Hire (PCH)",
@@ -8348,9 +8341,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:45:05.3755343+00:00",
+   "quoted_at": "2026-12-26T08:47:29.7737034+00:00",
    "recommended_otr": 37160.01,
-   "fetched_at": "2026-12-26T06:45:08.979Z"
+   "fetched_at": "2026-12-26T08:47:32.561Z"
   },
   "6247034": {
    "product": "BMW Contract Hire (PCH)",
@@ -8368,9 +8361,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:45:15.2727853+00:00",
+   "quoted_at": "2026-12-26T08:47:39.7152435+00:00",
    "recommended_otr": 37160.01,
-   "fetched_at": "2026-12-26T06:45:18.738Z"
+   "fetched_at": "2026-12-26T08:47:42.126Z"
   },
   "6247762": {
    "product": "BMW Contract Hire (PCH)",
@@ -8388,9 +8381,9 @@
    "excess_pence": 9.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:38:00.3711291+00:00",
+   "quoted_at": "2026-12-26T08:40:16.4068841+00:00",
    "recommended_otr": 35175,
-   "fetched_at": "2026-12-26T06:38:03.956Z"
+   "fetched_at": "2026-12-26T08:40:17.277Z"
   },
   "6248447": {
    "product": "BMW Contract Hire (PCH)",
@@ -8408,9 +8401,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:00:20.447887+00:00",
+   "quoted_at": "2026-12-26T09:02:34.2171549+00:00",
    "recommended_otr": 44905.01,
-   "fetched_at": "2026-12-26T07:00:24.003Z"
+   "fetched_at": "2026-12-26T09:02:36.558Z"
   },
   "6248495": {
    "product": "BMW Contract Hire (PCH)",
@@ -8428,9 +8421,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:59:32.0317934+00:00",
+   "quoted_at": "2026-12-26T09:01:46.1011815+00:00",
    "recommended_otr": 44370,
-   "fetched_at": "2026-12-26T06:59:35.704Z"
+   "fetched_at": "2026-12-26T09:01:48.893Z"
   },
   "6248496": {
    "product": "BMW Contract Hire (PCH)",
@@ -8448,9 +8441,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:59:21.4063492+00:00",
+   "quoted_at": "2026-12-26T09:01:36.9586478+00:00",
    "recommended_otr": 44320,
-   "fetched_at": "2026-12-26T06:59:25.004Z"
+   "fetched_at": "2026-12-26T09:01:39.460Z"
   },
   "6248499": {
    "product": "BMW Contract Hire (PCH)",
@@ -8468,9 +8461,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:03:06.3967862+00:00",
+   "quoted_at": "2026-12-26T09:05:09.5707456+00:00",
    "recommended_otr": 45645,
-   "fetched_at": "2026-12-26T07:03:09.945Z"
+   "fetched_at": "2026-12-26T09:05:12.035Z"
   },
   "6248507": {
    "product": "BMW Contract Hire (PCH)",
@@ -8488,9 +8481,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:54:51.5019533+00:00",
+   "quoted_at": "2026-12-26T08:57:08.7796659+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-26T06:54:54.589Z"
+   "fetched_at": "2026-12-26T08:57:11.537Z"
   },
   "6248510": {
    "product": "BMW Contract Hire (PCH)",
@@ -8508,9 +8501,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:26:59.1233933+00:00",
+   "quoted_at": "2026-12-26T08:29:28.8525044+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-26T06:27:02.489Z"
+   "fetched_at": "2026-12-26T08:29:31.636Z"
   },
   "6248514": {
    "product": "BMW Contract Hire (PCH)",
@@ -8528,9 +8521,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:26:49.2978181+00:00",
+   "quoted_at": "2026-12-26T08:29:19.2253074+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-26T06:26:52.832Z"
+   "fetched_at": "2026-12-26T08:29:21.752Z"
   },
   "6248515": {
    "product": "BMW Contract Hire (PCH)",
@@ -8548,9 +8541,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:26:29.8099464+00:00",
+   "quoted_at": "2026-12-26T08:29:00.2768289+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-26T06:26:33.383Z"
+   "fetched_at": "2026-12-26T08:29:02.537Z"
   },
   "6248516": {
    "product": "BMW Contract Hire (PCH)",
@@ -8568,9 +8561,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:26:20.1818651+00:00",
+   "quoted_at": "2026-12-26T08:28:50.9561083+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-26T06:26:23.551Z"
+   "fetched_at": "2026-12-26T08:28:53.521Z"
   },
   "6248517": {
    "product": "BMW Contract Hire (PCH)",
@@ -8588,9 +8581,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:27:25.9307663+00:00",
+   "quoted_at": "2026-12-26T08:29:55.1870936+00:00",
    "recommended_otr": 43565.01,
-   "fetched_at": "2026-12-26T06:27:29.148Z"
+   "fetched_at": "2026-12-26T08:29:57.402Z"
   },
   "6248520": {
    "product": "BMW Contract Hire (PCH)",
@@ -8608,9 +8601,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:58:00.1648864+00:00",
+   "quoted_at": "2026-12-26T09:00:17.5690183+00:00",
    "recommended_otr": 45350.01,
-   "fetched_at": "2026-12-26T06:58:03.842Z"
+   "fetched_at": "2026-12-26T09:00:20.096Z"
   },
   "6248523": {
    "product": "BMW Contract Hire (PCH)",
@@ -8628,9 +8621,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:51:21.3339992+00:00",
+   "quoted_at": "2026-12-26T08:53:48.8580911+00:00",
    "recommended_otr": 43565.01,
-   "fetched_at": "2026-12-26T06:51:25.007Z"
+   "fetched_at": "2026-12-26T08:53:51.045Z"
   },
   "7960643": {
    "product": "BMW Contract Hire (PCH)",
@@ -8648,9 +8641,9 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:51:48.8938205+00:00",
+   "quoted_at": "2026-12-26T08:54:15.6541531+00:00",
    "recommended_otr": 48975,
-   "fetched_at": "2026-12-26T06:51:52.213Z"
+   "fetched_at": "2026-12-26T08:54:17.893Z"
   },
   "7961346": {
    "product": "BMW Contract Hire (PCH)",
@@ -8668,9 +8661,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:26:39.4406245+00:00",
+   "quoted_at": "2026-12-26T08:29:09.4125483+00:00",
    "recommended_otr": 43340.01,
-   "fetched_at": "2026-12-26T06:26:42.816Z"
+   "fetched_at": "2026-12-26T08:29:12.486Z"
   },
   "7962136": {
    "product": "BMW Contract Hire (PCH)",
@@ -8688,7 +8681,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:11:56.5591924+00:00",
+   "quoted_at": "2026-12-26T09:13:54.6491494+00:00",
    "recommended_otr": 62160.01,
    "options": {
     "500": {
@@ -8713,7 +8706,7 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T07:12:07.458Z"
+   "fetched_at": "2026-12-26T09:14:04.875Z"
   },
   "7963574": {
    "product": "BMW Contract Hire (PCH)",
@@ -8731,9 +8724,9 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:25:43.7870219+00:00",
+   "quoted_at": "2026-12-26T08:28:15.3128696+00:00",
    "recommended_otr": 41785,
-   "fetched_at": "2026-12-26T06:25:47.186Z"
+   "fetched_at": "2026-12-26T08:28:17.689Z"
   },
   "7963597": {
    "product": "BMW Contract Hire (PCH)",
@@ -8751,7 +8744,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:28:19.3286594+00:00",
+   "quoted_at": "2026-12-26T08:30:46.723245+00:00",
    "recommended_otr": 58485.01,
    "options": {
     "500": {
@@ -8776,7 +8769,7 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T06:28:29.915Z"
+   "fetched_at": "2026-12-26T08:30:57.424Z"
   },
   "7966925": {
    "product": "BMW Contract Hire (PCH)",
@@ -8794,7 +8787,7 @@
    "excess_pence": 21.3,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-25T19:34:25.8429018+00:00",
+   "quoted_at": "2026-12-26T09:34:07.2665252+00:00",
    "recommended_otr": 99865,
    "options": {
     "500": {
@@ -8819,7 +8812,7 @@
      "lender_contribution": 3000
     }
    },
-   "fetched_at": "2026-12-25T19:34:36.813Z"
+   "fetched_at": "2026-12-26T09:34:16.659Z"
   },
   "7967775": {
    "product": "BMW Contract Hire (PCH)",
@@ -8837,7 +8830,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:13:26.9519041+00:00",
+   "quoted_at": "2026-12-26T09:15:23.5925161+00:00",
    "recommended_otr": 63845.01,
    "options": {
     "500": {
@@ -8862,7 +8855,7 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T07:13:38.077Z"
+   "fetched_at": "2026-12-26T09:15:33.422Z"
   },
   "7967777": {
    "product": "BMW Contract Hire (PCH)",
@@ -8880,7 +8873,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:14:44.3666973+00:00",
+   "quoted_at": "2026-12-26T09:16:30.1832319+00:00",
    "recommended_otr": 63845.01,
    "options": {
     "500": {
@@ -8905,7 +8898,7 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T07:14:55.375Z"
+   "fetched_at": "2026-12-26T09:16:40.466Z"
   },
   "7967778": {
    "product": "BMW Contract Hire (PCH)",
@@ -8923,7 +8916,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:15:01.3148553+00:00",
+   "quoted_at": "2026-12-26T09:16:46.8150659+00:00",
    "recommended_otr": 63845.01,
    "options": {
     "500": {
@@ -8948,7 +8941,7 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T07:15:12.225Z"
+   "fetched_at": "2026-12-26T09:16:56.896Z"
   },
   "7967779": {
    "product": "BMW Contract Hire (PCH)",
@@ -8966,7 +8959,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:14:27.7450858+00:00",
+   "quoted_at": "2026-12-26T09:16:13.580218+00:00",
    "recommended_otr": 63845.01,
    "options": {
     "500": {
@@ -8991,7 +8984,7 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T07:14:38.561Z"
+   "fetched_at": "2026-12-26T09:16:24.037Z"
   },
   "7967784": {
    "product": "BMW Contract Hire (PCH)",
@@ -9009,43 +9002,7 @@
    "excess_pence": 14.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:14:00.949626+00:00",
-   "recommended_otr": 63845.01,
-   "options": {
-    "1500": {
-     "monthly": 713.03,
-     "otr": 55243.41,
-     "retailer_contribution": 0,
-     "manufacturer_contribution": 0,
-     "lender_contribution": 1500
-    },
-    "3000": {
-     "monthly": 674.89,
-     "otr": 55243.41,
-     "retailer_contribution": 0,
-     "manufacturer_contribution": 0,
-     "lender_contribution": 1500
-    }
-   },
-   "fetched_at": "2026-12-26T07:14:20.982Z"
-  },
-  "7967786": {
-   "product": "BMW Contract Hire (PCH)",
-   "lender": "BMW Group Financial Services",
-   "monthly": 636.76,
-   "payments": 47,
-   "term_months": 48,
-   "initial_rental": 4500,
-   "lender_contribution": 1500,
-   "retailer_contribution": 0,
-   "manufacturer_contribution": 0,
-   "otr": 55243.41,
-   "annual_mileage": 10000,
-   "contract_mileage": 40000,
-   "excess_pence": 14.85,
-   "vat_inclusive": true,
-   "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:13:44.4147609+00:00",
+   "quoted_at": "2026-12-26T09:15:57.536555+00:00",
    "recommended_otr": 63845.01,
    "options": {
     "500": {
@@ -9070,7 +9027,50 @@
      "lender_contribution": 1500
     }
    },
-   "fetched_at": "2026-12-26T07:13:54.874Z"
+   "fetched_at": "2026-12-26T09:16:07.031Z"
+  },
+  "7967786": {
+   "product": "BMW Contract Hire (PCH)",
+   "lender": "BMW Group Financial Services",
+   "monthly": 636.76,
+   "payments": 47,
+   "term_months": 48,
+   "initial_rental": 4500,
+   "lender_contribution": 1500,
+   "retailer_contribution": 0,
+   "manufacturer_contribution": 0,
+   "otr": 55243.41,
+   "annual_mileage": 10000,
+   "contract_mileage": 40000,
+   "excess_pence": 14.85,
+   "vat_inclusive": true,
+   "valid_to": "2027-01-04T23:59:59",
+   "quoted_at": "2026-12-26T09:15:40.3105482+00:00",
+   "recommended_otr": 63845.01,
+   "options": {
+    "500": {
+     "monthly": 738.44,
+     "otr": 55243.41,
+     "retailer_contribution": 0,
+     "manufacturer_contribution": 0,
+     "lender_contribution": 1500
+    },
+    "1500": {
+     "monthly": 713.03,
+     "otr": 55243.41,
+     "retailer_contribution": 0,
+     "manufacturer_contribution": 0,
+     "lender_contribution": 1500
+    },
+    "3000": {
+     "monthly": 674.89,
+     "otr": 55243.41,
+     "retailer_contribution": 0,
+     "manufacturer_contribution": 0,
+     "lender_contribution": 1500
+    }
+   },
+   "fetched_at": "2026-12-26T09:15:50.543Z"
   },
   "7967823": {
    "product": "BMW Contract Hire (PCH)",
@@ -9088,7 +9088,7 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:09:36.5036837+00:00",
+   "quoted_at": "2026-12-26T09:11:37.9540247+00:00",
    "recommended_otr": 55815.01,
    "options": {
     "500": {
@@ -9113,7 +9113,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T07:09:47.368Z"
+   "fetched_at": "2026-12-26T09:11:48.442Z"
   },
   "7967825": {
    "product": "BMW Contract Hire (PCH)",
@@ -9131,7 +9131,7 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:09:53.5768331+00:00",
+   "quoted_at": "2026-12-26T09:11:55.7878669+00:00",
    "recommended_otr": 55815.01,
    "options": {
     "500": {
@@ -9156,7 +9156,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T07:10:04.394Z"
+   "fetched_at": "2026-12-26T09:12:05.227Z"
   },
   "7967826": {
    "product": "BMW Contract Hire (PCH)",
@@ -9174,7 +9174,7 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:09:19.1649061+00:00",
+   "quoted_at": "2026-12-26T09:11:21.4613516+00:00",
    "recommended_otr": 55815.01,
    "options": {
     "500": {
@@ -9199,7 +9199,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T07:09:30.412Z"
+   "fetched_at": "2026-12-26T09:11:31.478Z"
   },
   "7967858": {
    "product": "BMW Contract Hire (PCH)",
@@ -9217,9 +9217,9 @@
    "excess_pence": 15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:24:07.6899472+00:00",
+   "quoted_at": "2026-12-26T09:25:43.0089427+00:00",
    "recommended_otr": 60895,
-   "fetched_at": "2026-12-26T07:24:11.061Z"
+   "fetched_at": "2026-12-26T09:25:45.501Z"
   },
   "7968393": {
    "product": "BMW Contract Hire (PCH)",
@@ -9237,9 +9237,9 @@
    "excess_pence": 26.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:35:33.5951969+00:00",
+   "quoted_at": "2026-12-26T08:37:51.3423829+00:00",
    "recommended_otr": 119160,
-   "fetched_at": "2026-12-26T06:35:37.298Z"
+   "fetched_at": "2026-12-26T08:37:54.134Z"
   },
   "7969797": {
    "product": "BMW Contract Hire (PCH)",
@@ -9257,9 +9257,9 @@
    "excess_pence": 13.5,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:05:49.4389305+00:00",
+   "quoted_at": "2026-12-26T09:07:48.5613768+00:00",
    "recommended_otr": 46875,
-   "fetched_at": "2026-12-26T07:05:53.221Z"
+   "fetched_at": "2026-12-26T09:07:51.328Z"
   },
   "7969943": {
    "product": "BMW Contract Hire (PCH)",
@@ -9277,7 +9277,7 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:43:32.7039601+00:00",
+   "quoted_at": "2026-12-26T08:45:54.3729017+00:00",
    "recommended_otr": 42060,
    "options": {
     "500": {
@@ -9302,7 +9302,7 @@
      "lender_contribution": 1000
     }
    },
-   "fetched_at": "2026-12-26T06:43:43.531Z"
+   "fetched_at": "2026-12-26T08:46:04.104Z"
   },
   "7969961": {
    "product": "BMW Contract Hire (PCH)",
@@ -9320,7 +9320,7 @@
    "excess_pence": 10.8,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:51:31.2747844+00:00",
+   "quoted_at": "2026-12-26T08:53:58.2381999+00:00",
    "recommended_otr": 46420,
    "options": {
     "500": {
@@ -9345,7 +9345,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T06:51:42.564Z"
+   "fetched_at": "2026-12-26T08:54:08.418Z"
   },
   "7969966": {
    "product": "BMW Contract Hire (PCH)",
@@ -9363,7 +9363,7 @@
    "excess_pence": 11.85,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:52:08.0891919+00:00",
+   "quoted_at": "2026-12-26T08:54:34.382944+00:00",
    "recommended_otr": 48250,
    "options": {
     "500": {
@@ -9388,7 +9388,7 @@
      "lender_contribution": 500
     }
    },
-   "fetched_at": "2026-12-26T06:52:19.045Z"
+   "fetched_at": "2026-12-26T08:54:44.121Z"
   },
   "7969968": {
    "product": "BMW Contract Hire (PCH)",
@@ -9406,7 +9406,7 @@
    "excess_pence": 11.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:06:26.1956051+00:00",
+   "quoted_at": "2026-12-26T09:08:24.8729691+00:00",
    "recommended_otr": 54039.99,
    "options": {
     "500": {
@@ -9431,7 +9431,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T07:06:37.059Z"
+   "fetched_at": "2026-12-26T09:08:34.587Z"
   },
   "7969969": {
    "product": "BMW Contract Hire (PCH)",
@@ -9449,7 +9449,7 @@
    "excess_pence": 11.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:02:02.5908656+00:00",
+   "quoted_at": "2026-12-26T09:04:08.0979705+00:00",
    "recommended_otr": 50865,
    "options": {
     "500": {
@@ -9474,7 +9474,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T07:02:13.509Z"
+   "fetched_at": "2026-12-26T09:04:17.625Z"
   },
   "7969970": {
    "product": "BMW Contract Hire (PCH)",
@@ -9492,7 +9492,7 @@
    "excess_pence": 11.7,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:56:07.8585035+00:00",
+   "quoted_at": "2026-12-26T08:58:26.8299396+00:00",
    "recommended_otr": 50015,
    "options": {
     "500": {
@@ -9517,7 +9517,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T06:56:18.609Z"
+   "fetched_at": "2026-12-26T08:58:36.630Z"
   },
   "7969971": {
    "product": "BMW Contract Hire (PCH)",
@@ -9535,7 +9535,7 @@
    "excess_pence": 25.65,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:33:56.6763567+00:00",
+   "quoted_at": "2026-12-26T09:35:16.8343148+00:00",
    "recommended_otr": 117305,
    "options": {
     "500": {
@@ -9560,7 +9560,7 @@
      "lender_contribution": 3000
     }
    },
-   "fetched_at": "2026-12-26T07:34:07.145Z"
+   "fetched_at": "2026-12-26T09:35:26.518Z"
   },
   "7969981": {
    "product": "BMW Contract Hire (PCH)",
@@ -9578,9 +9578,9 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:52:34.8662099+00:00",
+   "quoted_at": "2026-12-26T08:55:01.370896+00:00",
    "recommended_otr": 47525.01,
-   "fetched_at": "2026-12-26T06:52:38.654Z"
+   "fetched_at": "2026-12-26T08:55:03.442Z"
   },
   "7969985": {
    "product": "BMW Contract Hire (PCH)",
@@ -9598,7 +9598,7 @@
    "excess_pence": 11.1,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T07:00:30.3820327+00:00",
+   "quoted_at": "2026-12-26T09:02:43.8852087+00:00",
    "recommended_otr": 51910,
    "options": {
     "500": {
@@ -9623,7 +9623,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T07:00:41.192Z"
+   "fetched_at": "2026-12-26T09:02:53.378Z"
   },
   "7970973": {
    "product": "BMW Contract Hire (PCH)",
@@ -9641,9 +9641,9 @@
    "excess_pence": 9.6,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:25:13.9849228+00:00",
+   "quoted_at": "2026-12-26T08:27:46.9216569+00:00",
    "recommended_otr": 38630.01,
-   "fetched_at": "2026-12-26T06:25:17.777Z"
+   "fetched_at": "2026-12-26T08:27:49.706Z"
   },
   "7974921": {
    "product": "BMW Contract Hire (PCH)",
@@ -9661,9 +9661,9 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:29:49.1474498+00:00",
+   "quoted_at": "2026-12-26T08:32:15.3426048+00:00",
    "recommended_otr": 53465,
-   "fetched_at": "2026-12-26T06:29:52.727Z"
+   "fetched_at": "2026-12-26T08:32:18.096Z"
   },
   "7974922": {
    "product": "BMW Contract Hire (PCH)",
@@ -9681,7 +9681,7 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:28:02.4510093+00:00",
+   "quoted_at": "2026-12-26T08:30:30.0759554+00:00",
    "recommended_otr": 53215,
    "options": {
     "500": {
@@ -9706,7 +9706,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T06:28:12.935Z"
+   "fetched_at": "2026-12-26T08:30:39.910Z"
   },
   "7974926": {
    "product": "BMW Contract Hire (PCH)",
@@ -9724,7 +9724,7 @@
    "excess_pence": 12.15,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:28:36.4194237+00:00",
+   "quoted_at": "2026-12-26T08:31:04.6390108+00:00",
    "recommended_otr": 52340,
    "options": {
     "500": {
@@ -9749,7 +9749,7 @@
      "lender_contribution": 2000
     }
    },
-   "fetched_at": "2026-12-26T06:28:46.986Z"
+   "fetched_at": "2026-12-26T08:31:14.089Z"
   },
   "7975243": {
    "product": "BMW Contract Hire (PCH)",
@@ -9767,9 +9767,9 @@
    "excess_pence": 22.2,
    "vat_inclusive": true,
    "valid_to": "2027-01-04T23:59:59",
-   "quoted_at": "2026-12-26T06:35:14.6733166+00:00",
+   "quoted_at": "2026-12-26T08:37:32.5074299+00:00",
    "recommended_otr": 115824.99,
-   "fetched_at": "2026-12-26T06:35:18.029Z"
+   "fetched_at": "2026-12-26T08:37:35.018Z"
   }
  }
 }
