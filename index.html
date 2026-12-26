@@ -69,7 +69,7 @@
 <script src="analytics.js" defer></script>
 <script src="px-lookup.js?v=3" defer></script>
 <script src="home-quick.js?v=8" defer></script>
-  <link rel="stylesheet" href="home-quick.css?v=8"/>
+  <link rel="stylesheet" href="home-quick.css?v=10"/>
 <link rel="stylesheet" href="motion.css?v=1"/>
 <link rel="stylesheet" href="finder-skin.css?v=3"/>
 <script src="motion.js?v=1" defer></script>
@@ -108,9 +108,10 @@
     </nav>
     <p class="ph-drawer-label">Also</p>
     <nav aria-label="Practical pages">
-      <a href="https://whatstheprice.co.uk/?utm_source=dansells&amp;utm_medium=menu">What&rsquo;s The Price? <small>the car price game</small></a>
       <a href="current-opportunities.html">Current Opportunities</a>
+      <a href="current-opportunities.html#protection">Protect my BMW</a>
       <a href="https://cal.com/danbmwruxley/bmw-ruxley-appointment-with-dan-in-sales" target="_blank" rel="noopener">Book an appointment <small>opens cal.com</small></a>
+      <a href="https://whatstheprice.co.uk/?utm_source=dansells&amp;utm_medium=menu">What&rsquo;s The Price? <small>the car price game</small></a>
     </nav>
   </div>
 </div>
@@ -127,31 +128,23 @@
     </div>
     <div class="hq-scrim" aria-hidden="true"></div>
     <button class="ph-vid-toggle hq-vid-toggle" id="heroVidToggle" type="button" aria-label="Pause background video">Pause</button>
-    <div class="wrap wtp-wrap">
-      <aside class="wtp-strip" aria-label="What’s The Price? game">
-        <span class="wtp-tag" aria-hidden="true">&#x1F3F7;&#xFE0F;</span>
-        <p><b>Here for What&rsquo;s The Price?</b> <span>Guess the price of real cars.</span></p>
-        <div class="wtp-btns">
-          <a class="wtp-play" href="https://whatstheprice.co.uk/?utm_source=dansells&amp;utm_medium=strip">Play the game</a>
-        </div>
-      </aside>
-    </div>
     <div class="wrap hq-grid">
       <div class="hq-copy">
         <div class="hq-who">
           <img src="dan.jpg" alt="Dan, BMW Sales Executive at Hedin Ruxley" width="88" height="110" decoding="async"/>
-          <span class="plabel">Dan &middot; BMW Sales Executive &middot; Hedin Ruxley, Sidcup</span>
+          <span class="plabel">Dan &middot; BMW Sales Executive &middot; Hedin Ruxley, official BMW retailer</span>
         </div>
         <h1>Your <em>inside</em><br/>BMW guy.</h1>
-        <p class="hq-sub">Friendly, easygoing and genuinely in love with cars. I&rsquo;m your contact inside BMW, and from purchase to handover, you&rsquo;ll deal with me.</p>
+        <p class="hq-sub">Friendly, easygoing and genuinely in love with cars. I work at Hedin Ruxley, an official BMW retailer in Sidcup, and from purchase to handover, you&rsquo;ll deal with me.</p>
         <div class="hq-find">
           <h2>Find a car</h2>
           <p>Search every new and approved used BMW in stock by budget, model and what matters to you.</p>
           <a class="btn-fill hq-find-btn" id="hqFind" href="finder/">Find a car<span aria-hidden="true"> &rarr;</span></a>
+          <a class="hq-protect" href="current-opportunities.html#protection">Find out more about the protection we offer with our new and approved used vehicles<span aria-hidden="true"> &rarr;</span></a>
           <p class="hq-deliv">Delivery can be arranged on certain vehicles*, please ask.<small>*Approved used only. Certain approved used vehicles and depending on distance.</small></p>
         </div>
         <ul class="hq-ticks">
-          <li>New and approved used</li>
+          <li>Official BMW retailer, new and approved used</li>
           <li>No pressure, just an honest chat about cars</li>
           <li>I often hear about cars before they&rsquo;re listed</li>
         </ul>
@@ -203,6 +196,19 @@
           <a class="btn-quiet" id="hqWa" href="https://wa.me/447827138197" target="_blank" rel="noopener">Or message me on WhatsApp</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- LEASE DEALS -->
+  <section class="band hq-lease" aria-label="Lease deals">
+    <div class="wrap">
+      <span class="plabel accent">Lease deals</span>
+      <h2>Today&rsquo;s biggest lease savings.</h2>
+      <p class="measure">Brand new BMWs in stock with us at Hedin Ruxley, on BMW Financial Services&rsquo; own Personal Contract Hire. Updated every morning.</p>
+      <div class="ad-grid" id="adDeals" data-town="home"><p class="ad-fallback">Loading today&rsquo;s deals&hellip;</p></div>
+      <p class="hq-lease-more"><a class="btn-fill" href="lease-deals.html">See every lease deal<span aria-hidden="true"> &rarr;</span></a></p>
+      <p class="hq-lease-models">By model: <a href="bmw-3-series-lease-deals.html">3 Series</a> &middot; <a href="bmw-4-series-lease-deals.html">4 Series</a> &middot; <a href="bmw-5-series-lease-deals.html">5 Series</a> &middot; <a href="bmw-x1-lease-deals.html">X1</a> &middot; <a href="bmw-x3-lease-deals.html">X3</a> &middot; <a href="bmw-x7-lease-deals.html">X7</a> &middot; <a href="bmw-m-lease-deals.html">BMW M</a> &middot; <a href="lease-deals.html#ldModels">all models</a></p>
+      <p class="ad-small">Figures include VAT. Personal Contract Hire through BMW Financial Services; you will not own the car, and excess mileage and condition charges may apply. Subject to status and availability, UK residents 18 or over. Hedin Automotive is a credit broker, not a lender. Full figures and terms on the <a href="lease-deals.html">lease deals page</a>.</p>
     </div>
   </section>
 
@@ -624,5 +630,6 @@
 })();
 </script>
 <script src="disclaimer.js"></script>
+<script src="area-deals.js" defer></script>
 </body>
 </html>

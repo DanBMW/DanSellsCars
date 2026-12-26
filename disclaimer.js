@@ -4,11 +4,11 @@
    the page the visitor came for stays visible. Exact wording and the
    "Continue to page" button are unchanged. Find my BMW still uses inline
    mode via <html data-dsc="inline">. Cookie consent is deliberately not
-   combined here yet. */
+   combined here yet. dsc_ack '2' since 26 Dec 2026, when the wording changed, so everyone confirms the new wording once. */
 (function () {
-  var WORDING = 'This website has been created by Dan to bring his views and the information that matters into one easy place for you. It is Dan\u2019s personal website and is not the official website of BMW or Hedin Automotive. Full terms and conditions can be found <a href="terms.html" target="_blank" rel="noopener">here</a>. Press continue to confirm your understanding.';
-  function acked() { try { return localStorage.getItem('dsc_ack') === '1'; } catch (e) { return false; } }
-  function ack() { try { localStorage.setItem('dsc_ack', '1'); } catch (e) {} }
+  var WORDING = 'This website is Dan\u2019s own creation, bringing all of his customers the information they need directly to their phone or computer, without having to use multiple sources. It is Dan\u2019s personal website and is not the official website of BMW or Hedin Automotive. Full terms and conditions can be found <a href="terms.html" target="_blank" rel="noopener">here</a>. Press continue to confirm your understanding.';
+  function acked() { try { return localStorage.getItem('dsc_ack') === '2'; } catch (e) { return false; } }
+  function ack() { try { localStorage.setItem('dsc_ack', '2'); } catch (e) {} }
 
   /* Inline mode, for pages where a bar would still sit on the task
      (find-my-bmw.html: <html data-dsc="inline">). Same wording and the same

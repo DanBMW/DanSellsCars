@@ -118,3 +118,23 @@
 .wtp-mine{border:1px solid rgba(214,180,106,.6);color:#f1cf7e}
 .wtp-btns a:hover{filter:brightness(1.08)}
 @media (max-width:640px){.wtp-strip{flex-wrap:wrap;gap:10px}.wtp-strip p span{display:block;font-size:.85rem}.wtp-btns{width:100%}.wtp-btns a{flex:1;justify-content:center}}
+
+/* Quiet protection link under Find a car */
+.hq-protect{display:block;margin-top:12px;color:var(--body-c);font-size:.86rem;line-height:1.45;text-decoration:underline;text-decoration-color:rgba(214,180,106,.5);text-underline-offset:3px}
+.hq-protect:hover{color:#f1cf7e}
+.hq-protect:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Lease deals on the home page (cards filled by area-deals.js) */
+.hq-lease{padding-bottom:clamp(40px,6vw,70px)}
+.hq-lease h2{margin:10px 0 12px}
+.ad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0 18px}
+.ad-card{position:relative;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(236,233,225,.14);border-radius:18px;padding:16px;background:rgba(17,21,26,.86);color:var(--paper);text-decoration:none}
+.ad-card:hover{border-color:rgba(214,180,106,.6)}
+.ad-card img{width:100%;aspect-ratio:16/10;object-fit:contain;background:radial-gradient(ellipse at 50% 70%,#2a313a,#0e1114 70%);border-radius:12px}
+.ad-off{position:absolute;top:24px;left:24px;background:#2fbf71;color:#04110a;font-weight:700;border-radius:999px;padding:5px 11px;font-size:.82rem}
+.ad-card b{font-size:1.05rem;color:#fff}
+.ad-m{font-size:1.35rem;font-weight:700;color:#e3b341}
+.ad-card small{color:var(--dim);font-size:.78rem;line-height:1.5}
+.ad-fallback a,.hq-lease-models a,.ad-small a{color:#f1cf7e}
+.hq-lease-more{margin:8px 0 14px}
+.hq-lease-models{color:var(--body-c);font-size:.95rem;line-height:1.9}
+.ad-small{color:var(--dim);font-size:.78rem;line-height:1.55;max-width:80ch;margin-top:14px}
