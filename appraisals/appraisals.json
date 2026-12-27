@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-26T06:01:55.038Z",
+  "captured": "2026-12-27T06:01:41.522Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -239,7 +239,7 @@
       "appraisedAt": "2026-12-19T12:12:03.767Z",
       "make": "TESLA",
       "model": "Model Y",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--1yQD_eeD--/c_fill,h_300,w_300/v1797682324/Live/Appraisals/9707716/91978391-6f62-48f5-8d22-976097f8e069.png"
@@ -269,7 +269,7 @@
       "appraisedAt": "2026-12-19T09:34:21.122Z",
       "make": "VOLKSWAGEN",
       "model": "Tiguan",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
@@ -4173,7 +4173,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Rg_7MHZP--/c_fill,h_300,w_300/v1790348123/Live/Appraisals/9532226/f69d46fa-aabe-4880-8f3d-b70bd8d4f0e6.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Rg_7MHZP--/c_fill,h_300,w_300/v1790348123/Live/Appraisals/9532226/f69d46fa-aabe-4880-8f3d-b70bd8d4f0e6.jpg",
+      "droppedAt": "2026-12-27T06:01:41.521Z"
     },
     {
       "registration": "LY74PTX",
@@ -4333,7 +4334,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--5EYd1KCr--/c_fill,h_300,w_300/v1790424031/Live/Appraisals/9534447/9ddbe6a4-36bd-4d1a-84ed-89789f31c8a8.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--5EYd1KCr--/c_fill,h_300,w_300/v1790424031/Live/Appraisals/9534447/9ddbe6a4-36bd-4d1a-84ed-89789f31c8a8.jpg",
+      "droppedAt": "2026-12-27T06:01:41.521Z"
     },
     {
       "registration": "GK14EVB",
@@ -4343,7 +4345,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--45yyaIQ---/c_fill,h_300,w_300/v1790418934/Live/Appraisals/9533887/4f2e1651-e184-4c98-83d6-30d858031454.png"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--45yyaIQ---/c_fill,h_300,w_300/v1790418934/Live/Appraisals/9533887/4f2e1651-e184-4c98-83d6-30d858031454.png",
+      "droppedAt": "2026-12-27T06:01:41.521Z"
     },
     {
       "registration": "LV72RGX",
@@ -4353,7 +4356,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Fair",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--508D19qu--/c_fill,h_300,w_300/v1790416878/Live/Appraisals/9533641/e88e68bb-9f3a-469e-9b0e-4c4416060ef6.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--508D19qu--/c_fill,h_300,w_300/v1790416878/Live/Appraisals/9533641/e88e68bb-9f3a-469e-9b0e-4c4416060ef6.jpg",
+      "droppedAt": "2026-12-27T06:01:41.521Z"
     },
     {
       "registration": "LV25YCZ",
@@ -4363,7 +4367,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--MyLIOAGj--/c_fill,h_300,w_300/v1790415153/Live/Appraisals/9533487/9ed2f875-61dc-4169-adc5-b4e59870c2ef.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--MyLIOAGj--/c_fill,h_300,w_300/v1790415153/Live/Appraisals/9533487/9ed2f875-61dc-4169-adc5-b4e59870c2ef.jpg",
+      "droppedAt": "2026-12-27T06:01:41.521Z"
     },
     {
       "registration": "KM18UNU",
