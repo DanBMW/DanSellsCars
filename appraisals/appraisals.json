@@ -1,9 +1,49 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-28T12:01:50.232Z",
+  "captured": "2026-12-28T14:01:47.622Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "RO70GKF",
+      "appraisedAt": "2026-12-28T13:41:19.240Z",
+      "make": "BMW",
+      "model": "1 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "NP07ERS",
+      "appraisedAt": "2026-12-28T12:52:56.077Z",
+      "make": "AUDI",
+      "model": "Q6 e-tron",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--gnOBULsU--/c_fill,h_300,w_300/v1798462388/Live/Appraisals/9719652/b76f7eae-7e26-4a21-8dae-2b4a9e75ef33.jpg"
+    },
+    {
+      "registration": "S4JLE",
+      "appraisedAt": "2026-12-28T12:46:58.554Z",
+      "make": "BMW",
+      "model": "M2",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "G3GDO",
+      "appraisedAt": "2026-12-28T12:00:09.563Z",
+      "make": "LAND ROVER",
+      "model": "Range Rover",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "YY72ZVG",
       "appraisedAt": "2026-12-28T11:43:41.956Z",
@@ -4193,7 +4233,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Rg_7MHZP--/c_fill,h_300,w_300/v1790348123/Live/Appraisals/9532226/f69d46fa-aabe-4880-8f3d-b70bd8d4f0e6.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Rg_7MHZP--/c_fill,h_300,w_300/v1790348123/Live/Appraisals/9532226/f69d46fa-aabe-4880-8f3d-b70bd8d4f0e6.jpg",
+      "droppedAt": "2026-12-28T14:01:47.620Z"
     },
     {
       "registration": "LY74PTX",
