@@ -1,9 +1,39 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-27T06:01:41.522Z",
+  "captured": "2026-12-28T12:01:50.232Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "YY72ZVG",
+      "appraisedAt": "2026-12-28T11:43:41.956Z",
+      "make": "JEEP",
+      "model": "Compass",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--H1NnWiSM--/c_fill,h_300,w_300/v1798457831/Live/Appraisals/9719338/25352ae9-d84f-4501-982e-f3dd580758c2.jpg"
+    },
+    {
+      "registration": "LV23EPO",
+      "appraisedAt": "2026-12-28T10:53:53.194Z",
+      "make": "BMW",
+      "model": "X3",
+      "status": "SaleInProgress",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--d8iuV07M--/c_fill,h_300,w_300/v1798455241/Live/Appraisals/9719179/576056bd-7dac-47c8-86c9-214f2dfc3790.jpg"
+    },
+    {
+      "registration": "LC22VNY",
+      "appraisedAt": "2026-12-28T10:43:02.891Z",
+      "make": "BMW",
+      "model": "7 Series",
+      "status": "Valued",
+      "price": null,
+      "condition": "Good",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--gBaGQKfJ--/c_fill,h_300,w_300/v1798454608/Live/Appraisals/9719154/fdca0c4e-9902-4106-893d-04b9aa9c4aa1.jpg"
+    },
     {
       "registration": "YF18EUP",
       "appraisedAt": "2026-12-24T13:44:19.282Z",
@@ -1483,16 +1513,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "LV23EPO",
-      "appraisedAt": "2026-11-20T14:17:40.445Z",
-      "make": "BMW",
-      "model": "X3",
-      "status": "Expired",
-      "price": null,
-      "condition": "Average",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--l5_KmNsg--/c_fill,h_300,w_300/v1795184347/Live/Appraisals/9658456/489644ef-717a-48cd-920b-5906eb75dd15.jpg"
     },
     {
       "registration": "GM67EYZ",
@@ -4173,8 +4193,7 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Rg_7MHZP--/c_fill,h_300,w_300/v1790348123/Live/Appraisals/9532226/f69d46fa-aabe-4880-8f3d-b70bd8d4f0e6.jpg",
-      "droppedAt": "2026-12-27T06:01:41.521Z"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Rg_7MHZP--/c_fill,h_300,w_300/v1790348123/Live/Appraisals/9532226/f69d46fa-aabe-4880-8f3d-b70bd8d4f0e6.jpg"
     },
     {
       "registration": "LY74PTX",
