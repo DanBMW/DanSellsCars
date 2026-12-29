@@ -2483,6 +2483,16 @@ body.premiere .rcrota{display:none!important}
 <div class="prscene" id="prscene" aria-hidden="true"><iframe id="pr-frame" title="Product leaderboards" loading="lazy"></iframe></div>
 <div class="kqscene" id="kqscene" aria-hidden="true"><iframe id="kq-frame" title="Kings and Queens" loading="lazy"></iframe></div>
 
+<!-- cars delivered this month (Dan, 29 Dec 2026): handover dates from Ruxley Appointments -->
+<div class="unscene" id="dlscene" aria-hidden="true">
+  <div class="lb-inner">
+    <div class="wi-kicker" id="dl-kicker">Cars delivered this month so far</div>
+    <div class="wi-sub" id="dl-sub"></div>
+    <div class="lb-cols" id="dl-rows"></div>
+    <div class="wi-when" id="dl-when"></div>
+  </div>
+</div>
+
 <div class="unscene" id="unscene" aria-hidden="true">
   <div class="lb-inner">
     <div class="wi-kicker" id="un-kicker">Orders taken this month</div>
@@ -3005,7 +3015,8 @@ function lbName(t){
   return '<span class="full">'+esc(t.name)+'</span><span class="first">'+esc(first)+'</span>';
 }
 function lbOrdinal(n){ var s=n===1?'st':n===2?'nd':n===3?'rd':'th'; return n+'<small>'+s+'</small>' }
-function lbCars(n){ return n===1?'order':'orders' }
+var LB_WORD='order';   /* 'car' while the delivered screen paints */
+function lbCars(n){ return n===1?LB_WORD:LB_WORD+'s' }
 function lbPodium(rows){
   var h='';
   for(var k=0;k<3;k++){
@@ -3038,6 +3049,32 @@ function lbColumn(kind,title,rows){
     lbPodium(rows)+
     '<div class="lb-rest">'+rest+'</div>'+
   '</div>';
+}
+/* ---- cars delivered this month so far: delivered/month.json, written on the PC from the handover
+   dates in Ruxley Appointments (cal-sync/delivered_month.py). Counts only, by board id. ---- */
+var DL=null, DL_OK=false;
+function dlCheck(){
+  fetch('delivered/month.json?t='+Math.floor(Date.now()/600000),{cache:'no-cache'})
+    .then(function(r){ return r.ok?r.json():null })
+    .then(function(d){
+      var m=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'}).slice(0,7);
+      DL=d; DL_OK=!!(d&&d.month===m&&d.new&&d.used);
+    })['catch'](function(){});
+}
+dlCheck(); setInterval(dlCheck,600000);
+function paintDelivered(){
+  if(!DL_OK)return;
+  var all={}; TEAM.forEach(function(t){ all[t.id]=(DL.new[t.id]||0)+(DL.used[t.id]||0) });
+  var rn=lbRank(DL.new), ru=lbRank(DL.used), ro=lbRank(all);
+  var tot=ro.reduce(function(n,r){ return n+r.n },0);
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var th=new Date(DL.through+'T12:00:00Z');
+  LB_WORD='car';
+  $('dl-kicker').textContent='Cars delivered this month so far';
+  $('dl-sub').textContent=months[+DL.month.slice(5)-1]+' · 1st to '+th.getUTCDate()+' · '+tot+' '+lbCars(tot)+' handed over · new, used and both';
+  $('dl-rows').innerHTML=lbColumn('new','New',rn)+lbColumn('used','Used',ru)+lbColumn('overall','Both',ro);
+  LB_WORD='order';
+  $('dl-when').textContent='From the handover dates in Ruxley Appointments';
 }
 function paintUnits(){
   var p=boardPeriod(), fromSold=soldCoversFrom(p.from), c=periodCounts(p), all={};
@@ -4927,6 +4964,7 @@ function views(){
   /* the units leaderboard is the profit challenge's own pair (Dan, 7 December 2026): with the
      grouping it now plays just before the board instead of just after it */
   if(sOn('unitsboard'))out.push({id:'units', kind:'units'});
+  if(sOn('deliveredboard')&&DL_OK)out.push({id:'delivered', kind:'delivered'});
   if(sOn('productsboard')&&PR_OK)out.push({id:'products', kind:'products'});
   if(sOn('citnowboard')&&(CT_OK||TD_OK))out.push({id:'citnow', kind:'citnow'});
   if(sOn('kingsboard'))out.push({id:'kings', kind:'kings'});
@@ -4963,6 +5001,7 @@ function showView(i){
   if(v.kind==='offers')paintOffers();
   if(v.kind==='whosin')paintWhosIn();
   if(v.kind==='units')paintUnits();
+  if(v.kind==='delivered')paintDelivered();
   if(v.kind==='santa')paintSanta();
   $('santaview').classList.toggle('show',v.kind==='santa');
   var welcomeOn=v.kind==='patrykwelcome';
@@ -4989,6 +5028,8 @@ function showView(i){
   $('rwscene').setAttribute('aria-hidden', v.kind==='ruxleyway'?'false':'true');
   $('prscene').setAttribute('aria-hidden', v.kind==='products'?'false':'true');
   $('unscene').setAttribute('aria-hidden', v.kind==='units'?'false':'true');
+  $('dlscene').classList.toggle('show',v.kind==='delivered');
+  $('dlscene').setAttribute('aria-hidden', v.kind==='delivered'?'false':'true');
   $('ncscene').classList.toggle('show',!!v.img);
   $('bdayview').classList.toggle('show',v.kind==='birthday');
   $('edscene').classList.toggle('show',v.kind==='eventdeals');
