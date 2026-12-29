@@ -690,8 +690,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
   pointer-events:none;padding:clamp(10px,2vh,26px);
 }
 .wiscene.show{opacity:1;visibility:visible}
-.wi-inner{display:flex;flex-direction:column;align-items:center;width:100%;max-width:1100px;max-height:100%}
-@media(min-width:1200px){ .wi-inner{max-width:min(1100px,calc(100vw - 2*(var(--qrbox) + 46px)))} }
+.wi-inner{display:flex;flex-direction:column;align-items:center;width:100%;max-height:100%}
+
 .wi-kicker{font-family:var(--display);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:clamp(.62rem,1.5vw,1rem);margin-bottom:4px;text-align:center}
 .wi-sub{color:var(--muted);font-size:clamp(.6rem,1.1vw,.8rem);font-weight:600;margin-bottom:clamp(8px,1.6vh,16px)}
 .wi-rows{width:100%;display:grid;gap:clamp(4px,.8vh,8px)}
@@ -707,7 +707,21 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .wi-lockline{color:#ff9a1f;font-weight:700;font-size:clamp(.6rem,.95vw,.78rem);margin-top:3px}
 .wi-away{color:var(--muted);font-weight:600;font-size:clamp(.6rem,.95vw,.76rem);margin-top:2px}
 .wi-when{margin-top:clamp(7px,1.4vh,13px);color:var(--muted);font-size:clamp(.6rem,1.1vw,.8rem);font-weight:600;text-align:center}
-/* units leaderboard (Dan, 7 December 2026): who has sold the most cars this
+/* Dan, 29 Dec 2026: fill the whole screen. Rows share the height; type scales with it. */
+@media(min-width:1200px){
+  .wiscene{padding:clamp(14px,2.4vh,30px) 0 calc(var(--lockbar,44px) + 1.4vh)}
+  .wi-inner{height:100%;max-width:calc(100vw - 2*max(var(--qrbox) + 46px, 275px))}
+  .wi-kicker{font-size:clamp(1rem,2.6vh,1.9rem);margin-bottom:.4vh}
+  .wi-sub{font-size:clamp(.8rem,1.8vh,1.25rem);margin-bottom:1.4vh}
+  .wi-rows{flex:1;min-height:0;grid-auto-rows:1fr;gap:1.1vh}
+  .wi-row{align-items:center;grid-template-columns:clamp(150px,15%,280px) 1fr;padding:.8vh 1.6vw}
+  .wi-day{font-size:clamp(1rem,3vh,2.2rem)}
+  .wi-day small{font-size:clamp(.7rem,1.7vh,1.15rem)}
+  .wi-names{font-size:clamp(.95rem,2.7vh,2rem);line-height:1.3}
+  .wi-lockline{font-size:clamp(.75rem,1.9vh,1.35rem);margin-top:.4vh}
+  .wi-away{font-size:clamp(.72rem,1.8vh,1.3rem);margin-top:.3vh}
+  .wi-when{font-size:clamp(.72rem,1.6vh,1.1rem);margin-top:1vh}
+}/* units leaderboard (Dan, 7 December 2026): who has sold the most cars this
    month, beside the profit board. Same shell as the who's in scene. */
 .unscene{
   position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
@@ -1489,6 +1503,17 @@ body.haslock.hasticker .radio-fab{bottom:100px}
 .ss-leg{display:inline-flex;align-items:center;gap:7px;font-size:clamp(.6rem,1.1vw,.8rem);font-weight:700;color:var(--muted)}
 .ss-swatch{width:16px;height:3px;border-radius:2px;flex:none}
 .ss-chart svg{display:block;width:100%;height:auto}
+/* Dan, 29 Dec 2026: fill the screen on the wall */
+@media(min-width:1200px){
+  .ss-inner{width:calc(100vw - 2*(var(--qrbox) + 46px))}
+  .ss-kicker{font-size:clamp(.95rem,2vh,1.4rem)}
+  .ss-title{font-size:clamp(2rem,5.4vh,4rem)}
+  .ss-sub{font-size:clamp(.85rem,1.8vh,1.25rem)}
+  .ss-tile .lbl{font-size:clamp(.75rem,1.6vh,1.1rem)}
+  .ss-tile .val{font-size:clamp(2rem,5vh,3.6rem)}
+  .ss-tile .cmp{font-size:clamp(.75rem,1.6vh,1.1rem)}
+  .ss-leg{font-size:clamp(.8rem,1.7vh,1.15rem)}
+}
 
 @media(max-width:620px){
   .ss-tiles{grid-template-columns:1fr;gap:6px}
@@ -2401,7 +2426,7 @@ body.premiere .rcrota{display:none!important}
       <table><tbody id="st-earn"></tbody></table>
     </section>
     <section class="ct-col ag">
-      <h3>&#9203; Longest in stock</h3><div class="ct-sub" id="st-when">Days since we bought it</div>
+      <h3>&#9203; Longest in stock</h3><div class="ct-sub" id="st-when">Days on sale</div>
       <table><tbody id="st-age"></tbody></table>
     </section>
   </div>
@@ -3717,7 +3742,7 @@ function renderStatsScene(cur,prev,curDeals,prevDeals){
   var aAvg=aN?aTo/aN:0, bAvg=bN?bTo/bN:0;
   var prevShort=monthName(prev).replace(/ \d{4}$/,'');
 
-  $('ss-title').textContent=monthName(cur).replace(/ \d{4}$/,'')+' vs '+prevShort;
+  $('ss-title').textContent='Used car profit: '+monthName(cur).replace(/ \d{4}$/,'')+' vs '+prevShort;
   $('ss-sub').textContent='Both to day '+today+' - like for like';
 
   var tiles=[
