@@ -242,7 +242,9 @@
      Seeded entries are written once by whichever client first sees them missing,
      so a change agreed before the rules went live still lands. */
   var SEED_ABSENCES = {
-    seed_carl_20261016: { personId: 'carl', from: '2026-10-16', to: '2026-10-16', kind: 'absent', status: 'approved', by: 'Dan', note: 'Carl off Friday 16 Oct (Dan, 14 Oct)' }
+    seed_carl_20261016: { personId: 'carl', from: '2026-10-16', to: '2026-10-16', kind: 'absent', status: 'approved', by: 'Dan', note: 'Carl off Friday 16 Oct (Dan, 14 Oct)' },
+    seed_danny_20261229: { personId: 'danny', from: '2026-12-29', to: '2026-12-29', kind: 'nolockup', nlType: 'out', status: 'approved', by: 'Dan', note: 'Danny not here for lockup Tue 29 Dec (Dan, 29 Dec)' },
+    seed_dan_20261229: { personId: 'dan', from: '2026-12-29', to: '2026-12-29', kind: 'nolockup', nlType: 'out', status: 'approved', by: 'Dan', note: 'Dan not here for lockup Tue 29 Dec (Dan, 29 Dec)' }
   };
   /* ---- fixed rotas: a run of days the managers have planned by hand ----
      Dan, 14 November 2026: the Christmas rota (Dan and Tomi swapped Christmas Eve and
