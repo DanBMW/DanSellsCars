@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-29T15:39:11Z",
+  "generated": "2026-12-29T17:41:52Z",
   "month": "2026-12",
   "through": "2026-12-29",
-  "handovers": 66,
+  "handovers": 65,
   "new": {
     "dw": 5,
     "ca": 1,
@@ -14,8 +14,8 @@
     "ps": 0
   },
   "used": {
-    "dw": 5,
-    "ca": 9,
+    "dw": 6,
+    "ca": 7,
     "ms": 7,
     "kj": 2,
     "ch": 1,
@@ -27,5 +27,30 @@
     "new": 2,
     "used": 0
   },
-  "unmatched": 0
+  "unmatched": 0,
+  "prev": {
+    "month": "2026-11",
+    "total": {
+      "dw": 11,
+      "ca": 8,
+      "ms": 9,
+      "kj": 5,
+      "ch": 6,
+      "ta": 8,
+      "dc": 4,
+      "ps": 0
+    },
+    "sameday": {
+      "dw": 9,
+      "ca": 8,
+      "ms": 8,
+      "kj": 5,
+      "ch": 6,
+      "ta": 7,
+      "dc": 4,
+      "ps": 0
+    },
+    "all": 72,
+    "all_sameday": 67
+  }
 }
