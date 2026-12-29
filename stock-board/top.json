@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-29T12:31:32Z",
+  "generated": "2026-12-29T16:31:32Z",
   "cars": 52,
-  "matched": 49,
+  "matched": 48,
   "earners": [
     {
       "model": "BMW iX M60",
@@ -49,12 +49,6 @@
     },
     {
       "model": "BMW X5 xDrive50e M Sport",
-      "colour": "White",
-      "year": "2026",
-      "days": 117
-    },
-    {
-      "model": "BMW X5 xDrive50e M Sport",
       "colour": "Blue",
       "year": "2023",
       "days": 104
@@ -64,6 +58,12 @@
       "colour": "Black",
       "year": "2022",
       "days": 100
+    },
+    {
+      "model": "BMW 530e M Sport Touring",
+      "colour": "Black",
+      "year": "2026",
+      "days": 91
     }
   ]
 }
