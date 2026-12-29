@@ -892,6 +892,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .lb-row .ph{display:flex;align-items:center;justify-content:center;font-weight:800}
 .lb-row.zero{opacity:.62}
 .lb-who{min-width:0}
+.dl-tag{display:block;margin-top:3px;font-weight:700;font-size:clamp(.5rem,.72vw,.82rem);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-tag.up{color:#6fdc8c}.dl-tag.eq{color:#f2c56b}.dl-tag.down{color:#ff8a7a}
+.dl-tag.up::before{content:'\25B2  '}.dl-tag.eq::before{content:'\25CF  '}.dl-tag.down::before{content:'\25BC  '}
 .lb-who b{display:block;font-size:clamp(.62rem,1.05vw,1.1rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-who b .first{display:none}
 .lb-bar{display:block;height:clamp(3px,.5vh,6px);border-radius:3px;background:rgba(255,255,255,.08);margin-top:4px;overflow:hidden}
@@ -3017,7 +3020,7 @@ function lbName(t){
 function lbOrdinal(n){ var s=n===1?'st':n===2?'nd':n===3?'rd':'th'; return n+'<small>'+s+'</small>' }
 var LB_WORD='order';   /* 'car' while the delivered screen paints */
 function lbCars(n){ return n===1?LB_WORD:LB_WORD+'s' }
-function lbPodium(rows){
+function lbPodium(rows,tags){
   var h='';
   for(var k=0;k<3;k++){
     var r=rows[k], slot='s'+(k+1);
@@ -3028,25 +3031,25 @@ function lbPodium(rows){
       '<span class="lb-ava">'+(lead?LB_CROWN:'')+avatar(r.t)+'</span>'+
       '<span class="lb-medal">'+r.rank+'</span>'+
       '<span class="lb-nm">'+lbName(r.t)+'</span>'+
-      '<span class="lb-n">'+r.n+'</span>'+
+      '<span class="lb-n">'+r.n+'</span>'+((tags&&tags[r.t.id])||'')+
       '<div class="lb-step"><span>'+lbOrdinal(r.rank)+'</span></div>'+
     '</div>';
   }
   return '<div class="lb-podium">'+h+'</div>';
 }
-function lbColumn(kind,title,rows){
+function lbColumn(kind,title,rows,tags){
   var total=rows.reduce(function(n,r){ return n+r.n },0);
   var top=rows.length?rows[0].n:0;
   var rest=rows.slice(3).map(function(r){
     var w=top>0?Math.round(r.n/top*100):0;
     return '<div class="lb-row'+(r.rank<=3&&r.n>0?' s3':'')+(r.n<=0?' zero':'')+'">'+
       '<span class="pos">'+r.rank+'</span>'+avatar(r.t)+
-      '<span class="lb-who"><b>'+lbName(r.t)+'</b><span class="lb-bar"><i style="width:'+w+'%"></i></span></span>'+
+      '<span class="lb-who"><b>'+lbName(r.t)+'</b><span class="lb-bar"><i style="width:'+w+'%"></i></span>'+((tags&&tags[r.t.id])||'')+'</span>'+
       '<span class="lb-fig">'+r.n+'<span>'+lbCars(r.n)+'</span></span></div>';
   }).join('');
   return '<div class="lb-col '+kind+'">'+
     '<div class="lb-head"><span class="lb-title">'+title+'</span><span class="lb-total"><b>'+total+'</b>'+lbCars(total)+'</span></div>'+
-    lbPodium(rows)+
+    lbPodium(rows,tags)+
     '<div class="lb-rest">'+rest+'</div>'+
   '</div>';
 }
@@ -3072,7 +3075,26 @@ function paintDelivered(){
   LB_WORD='car';
   $('dl-kicker').textContent='Cars delivered this month so far';
   $('dl-sub').textContent=months[+DL.month.slice(5)-1]+' · 1st to '+th.getUTCDate()+' · '+tot+' '+lbCars(tot)+' handed over · new, used and both';
-  $('dl-rows').innerHTML=lbColumn('new','New',rn)+lbColumn('used','Used',ru)+lbColumn('overall','Both',ro);
+  /* against last month (Dan, 29 Dec 2026): better or worse than last month's total, and whether
+     they are on track, judged against where they were on the same day last month */
+  var tags=null, team='';
+  if(DL.prev&&DL.prev.total){
+    var pm=months[+DL.prev.month.slice(5)-1].slice(0,3), pt=0, ps=0;
+    tags={};
+    TEAM.forEach(function(t){
+      var n=all[t.id], last=DL.prev.total[t.id]||0, same=DL.prev.sameday[t.id]||0, c, txt;
+      pt+=last; ps+=same;
+      if(n>last){ c='up'; txt='Beaten '+pm+' ('+last+')' }
+      else if(n===last&&n>0){ c='eq'; txt='Level with '+pm+' ('+last+')' }
+      else if(n>same){ c='up'; txt='Ahead of '+pm+' pace ('+last+')' }
+      else if(n===same){ c='eq'; txt='On '+pm+' pace ('+last+')' }
+      else { c='down'; txt='Behind '+pm+' pace ('+last+')' }
+      tags[t.id]='<span class="dl-tag '+c+'">'+txt+'</span>';
+    });
+    team=' · '+pm+' finished on '+pt+(tot>pt?', already beaten':tot>ps?', ahead of pace':tot===ps?', on pace':', behind pace');
+  }
+  $('dl-sub').textContent+=team;
+  $('dl-rows').innerHTML=lbColumn('new','New',rn)+lbColumn('used','Used',ru)+lbColumn('overall','Both',ro,tags);
   LB_WORD='order';
   $('dl-when').textContent='From the handover dates in Ruxley Appointments';
 }
