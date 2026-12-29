@@ -1,10 +1,18 @@
 {
   "2026-12-29": {
     "date": "2026-12-29",
-    "generated_at": "2026-12-29T12:00:07Z",
+    "generated_at": "2026-12-29T16:00:07Z",
     "complete": false,
-    "total": 1,
+    "total": 2,
     "presenters": [
+      {
+        "id": "u211026",
+        "name": "Daniel Cane",
+        "videos": 1,
+        "statuses": {
+          "Watched": 1
+        }
+      },
       {
         "id": "u156436",
         "name": "Danny Willis",
@@ -22,12 +30,6 @@
       {
         "id": "u192206",
         "name": "Clive Ankomah",
-        "videos": 0,
-        "statuses": {}
-      },
-      {
-        "id": "u211026",
-        "name": "Daniel Cane",
         "videos": 0,
         "statuses": {}
       },
