@@ -31,7 +31,7 @@ window.CONFIG_DATA = {
       role: "BMW Sales Executive, Hedin Ruxley BMW, Sidcup",
       whatsapp: "447827138197",
       email: "daniel.cane@hedinautomotive.co.uk",
-      booking: "https://cal.com/danbmwruxley/bmw-ruxley-appointment-with-dan-in-sales",
+      booking: "https://cal.com/danbmwruxley/showroom-appointment-with-dan",
       instagram: "https://instagram.com/dan_sells_bmw",
       site: "https://dan-sells.co.uk/"
     },

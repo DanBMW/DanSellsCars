@@ -9,7 +9,7 @@
   'use strict';
   if (!/[?&]present=v2\b/.test(location.search)) return;
   var D, ROOT, CH = [], IDX = 0, FOCUS = 0, KBT = null, SPT = null;
-  var BOOK = 'https://cal.com/danbmwruxley/bmw-ruxley-appointment-with-dan-in-sales';
+  var BOOK = 'https://cal.com/danbmwruxley/showroom-appointment-with-dan';
   var BROKER = 'Finance is arranged by Stephen James (Automotive) Ltd trading as Hedin Automotive (BMW Ruxley), an Appointed Representative of ITC Compliance Limited (FRN 313486), authorised and regulated by the Financial Conduct Authority. A credit broker, not a lender. Guarantees and indemnities may be required.';
   var TOLD = ['models', 'who', 'life', 'miles', 'people', 'boot', 'charge', 'body', 'fuel', 'mustF', 'wouldF', 'when'];
   function e(s) { return D.esc(s); }

@@ -161,7 +161,7 @@ function closeApptModal(){document.getElementById('appt-modal').style.display='n
   var email=sessionStorage.getItem('evEmail')||'';
   function calUrl(base){var p=new URLSearchParams();if(name)p.set('name',name);if(email)p.set('email',email);var qs=p.toString();return qs?base+'?'+qs:base;}
   document.getElementById('modal-phone').href=calUrl('https://cal.com/danbmwruxley/telephone-appointment');
-  document.getElementById('modal-visit').href=calUrl('https://cal.com/danbmwruxley/bmw-ruxley-appointment-with-dan-in-sales');
+  document.getElementById('modal-visit').href=calUrl('https://cal.com/danbmwruxley/showroom-appointment-with-dan');
   setTimeout(function(){document.getElementById('appt-modal').style.display='flex';},800);
 })();
 </script><script src="disclaimer.js"></script>

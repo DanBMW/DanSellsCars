@@ -1024,7 +1024,7 @@
 
   /* ---------- Present this car: a full screen for the customer ---------- */
   var PIDX = 0, PSLIDES = [];
-  var BOOK = 'https://cal.com/danbmwruxley/bmw-ruxley-appointment-with-dan-in-sales';
+  var BOOK = 'https://cal.com/danbmwruxley/showroom-appointment-with-dan';
   function clipWords(s, n) {
     s = String(s || '').replace(/\s+/g, ' ').replace(/[.\s]+$/g, '').trim();
     if (s.length <= n) return s;
