@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-29T14:01:53.479Z",
+  "captured": "2026-12-29T16:01:52.016Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "AL14NAZ",
+      "appraisedAt": "2026-12-29T15:50:24.363Z",
+      "make": "BMW",
+      "model": "X1",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "LV24HLC",
+      "appraisedAt": "2026-12-29T14:41:15.612Z",
+      "make": "BMW",
+      "model": "M2",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "YF20NUU",
       "appraisedAt": "2026-12-29T13:43:51.466Z",
