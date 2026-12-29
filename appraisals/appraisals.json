@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-29T06:01:50.759Z",
+  "captured": "2026-12-29T10:01:54.564Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LV22XKU",
+      "appraisedAt": "2026-12-29T08:57:16.469Z",
+      "make": "BMW",
+      "model": "4 Series Gran Coupe",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--j48_zb6C--/c_fill,h_300,w_300/v1798534646/Live/Appraisals/9721013/42b74b24-fee2-4409-9a1c-1ebd237b8324.jpg"
+    },
     {
       "registration": "RO70GKF",
       "appraisedAt": "2026-12-28T13:41:19.240Z",
