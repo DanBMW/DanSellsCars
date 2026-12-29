@@ -3091,7 +3091,9 @@ function paintDelivered(){
       else { c='down'; txt='Behind '+pm+' pace ('+last+')' }
       tags[t.id]='<span class="dl-tag '+c+'">'+txt+'</span>';
     });
-    team=' · '+pm+' finished on '+pt+(tot>pt?', already beaten':tot>ps?', ahead of pace':tot===ps?', on pace':', behind pace');
+    /* the team line counts every handover, named or not */
+    var ta=DL.handovers||tot; if(DL.prev.all){ pt=DL.prev.all; ps=DL.prev.all_sameday }
+    team=' · '+pm+' finished on '+pt+(ta>pt?', already beaten':ta>ps?', ahead of pace':ta===ps?', on pace':', behind pace');
   }
   $('dl-sub').textContent+=team;
   $('dl-rows').innerHTML=lbColumn('new','New',rn)+lbColumn('used','Used',ru)+lbColumn('overall','Both',ro,tags);
