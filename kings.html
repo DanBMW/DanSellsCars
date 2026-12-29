@@ -27,11 +27,12 @@ h1 .t{background:linear-gradient(180deg,#fff6d8,#f5cf6b 55%,#b8862c);-webkit-bac
 h1 .c{display:inline-block;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
 .sub{margin-top:.8vh;color:var(--dim);font-size:clamp(13px,1.3vw,22px);letter-spacing:.08em;text-transform:uppercase}
-main{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;padding:1.6vh 2.4vw 2vh}
+main{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:1.6vw;padding:1.6vh 2.4vw 2vh}
 .card{position:relative;overflow:hidden;border-radius:22px;padding:2.2vh 1.4vw 2vh;text-align:center;
   background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
   border:2px solid rgba(245,207,107,.45);box-shadow:0 12px 40px rgba(0,0,0,.45),inset 0 0 40px rgba(245,207,107,.06);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;grid-column:span 3}
+.card.top{grid-column:span 4}
 .card .art{position:absolute;right:-2vw;bottom:-3vh;font-size:clamp(90px,11vw,200px);opacity:.16;transform:rotate(-12deg);pointer-events:none;line-height:1}
 .card .tag{font-size:clamp(13px,1.25vw,22px);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .card .tag .e{font-size:1.4em;vertical-align:-.15em;margin-right:.3em}
@@ -52,6 +53,7 @@ main{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:repea
 footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-size:clamp(11px,.9vw,15px);padding:0 2vw 1.6vh}
 @media (max-width:820px){
   main{grid-template-columns:1fr 1fr;gap:12px;padding:10px}
+  .card,.card.top{grid-column:auto}
   .card{padding:16px 10px}
 }
 @media (max-width:520px){ main{grid-template-columns:1fr} }
@@ -84,14 +86,16 @@ var FEED='https://dansells-office-alerts.danielcane1992.workers.dev/sold-emails'
 var DB='https://forecourt-1b6bc-default-rtdb.europe-west1.firebasedatabase.app/';
 var CROWN='<svg viewBox="0 0 64 40" aria-hidden="true"><path fill="#f5cf6b" stroke="#b8862c" stroke-width="2" stroke-linejoin="round" d="M6 32 L4 10 L20 22 L32 4 L44 22 L60 10 L58 32 Z"/><circle cx="4" cy="10" r="3.5" fill="#ff5d73"/><circle cx="32" cy="4" r="3.5" fill="#5dd2ff"/><circle cx="60" cy="10" r="3.5" fill="#7dff8a"/><rect x="6" y="31" width="52" height="6" rx="2" fill="#e0b352"/></svg>';
 
-/* six thrones: what is counted, the picture, and a line for whoever sits on it */
+/* seven thrones: what is counted, the picture, and a line for whoever sits on it.
+   Dan, 29 Dec 2026: sales across the top (new, used, overall), the rest along the bottom. */
 var AREAS=[
+  {k:'neu',    tag:'New sales',      e:'✨', art:'🚘', unit:'new cars sold',       quip:'Fresh off the transporter and straight out the door.', top:1},
+  {k:'used',   tag:'Used sales',     e:'🚗', art:'🔑', unit:'used cars sold',      quip:'Every car on the forecourt is looking nervous.', top:1},
+  {k:'all',    tag:'Overall sales',  e:'👑', art:'🏆', unit:'cars sold, new and used', quip:'Rules the whole showroom floor.', top:1},
+  {k:'profit', tag:'Used profit',    e:'💰', art:'💷', unit:'used profit',          quip:'Counting it is the hard part.'},
   {k:'ppu',    tag:'PPU',            e:'🛍️', art:'🛡️', unit:'products per unit', quip:'Sells a warranty to a warranty salesman.'},
   {k:'td',     tag:'Test drives',    e:'🏁', art:'🏎️', unit:'test drives',        quip:'Has the keys before the customer has their coat off.'},
-  {k:'cit',    tag:'CitNOW',         e:'🎬', art:'🎥', unit:'videos sent',         quip:'Lights, camera, walkaround. Oscar pending.'},
-  {k:'used',   tag:'Used sales',     e:'🚗', art:'🔑', unit:'used cars sold',      quip:'Every car on the forecourt is looking nervous.'},
-  {k:'neu',    tag:'New sales',      e:'✨', art:'🚘', unit:'new cars sold',       quip:'Fresh off the transporter and straight out the door.'},
-  {k:'profit', tag:'Used profit',    e:'💰', art:'💷', unit:'used profit',          quip:'Counting it is the hard part.'}
+  {k:'cit',    tag:'CitNOW',         e:'🎬', art:'🎥', unit:'videos sent',         quip:'Lights, camera, walkaround. Oscar pending.'}
 ];
 
 function $(id){ return document.getElementById(id) }
@@ -123,7 +127,7 @@ function fromSold(d){
   });
   var ppu={}; TEAM.forEach(function(t){ ppu[t.ini]=cars[t.ini]?prod[t.ini]/cars[t.ini]:0 });
   S.ppu={v:ppu, extra:function(ini){ return prod[ini]+' from '+cars[ini]+' unit'+(cars[ini]===1?'':'s') }};
-  S.neu={v:neu}; S.used={v:used};
+  S.neu={v:neu}; S.used={v:used}; S.all={v:cars};
 }
 function fromTd(d){
   var v=blank(), days=(d&&d.days)||{};
@@ -165,13 +169,13 @@ function ava(t){
 }
 function card(a){
   var s=S[a.k], head='<div class="art">'+a.art+'</div><div class="tag"><span class="e">'+a.e+'</span>'+esc(a.tag)+'</div>';
-  if(!s)return '<section class="card empty">'+head+'<div class="who"></div><div class="name">Counting the votes…</div></section>';
+  if(!s)return '<section class="card empty'+(a.top?' top':'')+'">'+head+'<div class="who"></div><div class="name">Counting the votes…</div></section>';
   var r=ranked(s.v), top=r[0].n;
-  if(top<=0)return '<section class="card empty">'+head+'<div class="name">The throne is empty.<br>Who wants it?</div></section>';
+  if(top<=0)return '<section class="card empty'+(a.top?' top':'')+'">'+head+'<div class="name">The throne is empty.<br>Who wants it?</div></section>';
   var kings=r.filter(function(x){ return x.n===top }), next=r.filter(function(x){ return x.n<top&&x.n>0 })[0];
   var names=kings.map(function(x){ return esc(first(x.t)) }).join(' &amp; ');
   var extra=(kings.length===1&&s.extra)?' · '+esc(s.extra(kings[0].t.ini)):'';
-  return '<section class="card">'+head+
+  return '<section class="card'+(a.top?' top':'')+'">'+head+
     '<div class="who">'+kings.slice(0,3).map(function(x){ return ava(x.t) }).join('')+'</div>'+
     '<div class="name">'+names+(kings.length>1?' <small style="font-size:.5em;color:#c9bda3">(joint reign)</small>':'')+'</div>'+
     '<div class="fig">'+fmt(a,top)+'<small>'+esc(a.unit)+extra+'</small></div>'+
