@@ -3074,7 +3074,7 @@ function paintDelivered(){
   var th=new Date(DL.through+'T12:00:00Z');
   LB_WORD='car';
   $('dl-kicker').textContent='Cars delivered this month so far';
-  $('dl-sub').textContent=months[+DL.month.slice(5)-1]+' · 1st to '+th.getUTCDate()+' · '+tot+' '+lbCars(tot)+' handed over · new, used and both';
+  $('dl-sub').textContent=months[+DL.month.slice(5)-1]+' · 1st to '+th.getUTCDate()+' · '+(DL.handovers||tot)+' '+lbCars(DL.handovers||tot)+' handed over';
   /* against last month (Dan, 29 Dec 2026): better or worse than last month's total, and whether
      they are on track, judged against where they were on the same day last month */
   var tags=null, team='';
