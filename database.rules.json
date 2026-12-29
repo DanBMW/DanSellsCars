@@ -1747,7 +1747,7 @@
           },
           "rounds": {
             "$r": {
-              "k": { ".validate": "newData.val() === 'more' || newData.val() === 'hilo' || newData.val() === 'price' || newData.val() === 'quiz' || newData.val() === 'tap' || newData.val() === 'order'" },
+              "k": { ".validate": "newData.val() === 'more' || newData.val() === 'hilo' || newData.val() === 'price' || newData.val() === 'quiz' || newData.val() === 'tap' || newData.val() === 'order' || newData.val() === 'race'" },
               "q": { ".validate": "newData.isString() && newData.val().length <= 200" },
               "img": { ".validate": "newData.isString() && newData.val().length <= 400 && newData.val().beginsWith('https://')" },
               "ans": { ".validate": "newData.val() === 'a' || newData.val() === 'b'" },
@@ -1774,6 +1774,7 @@
               ".validate": "!newData.exists() || (newData.hasChildren(['name', 'ts']) && newData.child('name').val().length >= 1 && newData.child('name').val().length <= 16)",
               "name": { ".validate": "newData.isString()" },
               "ts": { ".validate": "newData.val() === now || newData.val() === data.val()" },
+              "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14 && newData.val() % 1 === 0" },
               "$other": { ".validate": false }
             }
           },
@@ -1792,6 +1793,36 @@
             }
           },
           "$other": { ".validate": false }
+        }
+      },
+      "livesteer": {
+        "$code": {
+          ".read": "auth != null && root.child('pi/live/' + $code + '/host').val() === auth.uid",
+          ".write": "auth != null && root.child('pi/live/' + $code + '/host').val() === auth.uid && !newData.exists()",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('pi/live/' + $code + '/players/' + $uid).exists()",
+            ".validate": "!newData.exists() || newData.hasChildren(['s'])",
+            "s": { ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 1" },
+            "i": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 500" },
+            "b": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50" },
+            "$other": { ".validate": false }
+          }
+        }
+      },
+      "livefeed": {
+        "$code": {
+          ".write": "auth != null && root.child('pi/live/' + $code + '/host').val() === auth.uid",
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".validate": "!newData.exists() || newData.hasChildren(['p', 'n'])",
+            "p": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 15" },
+            "n": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 15" },
+            "it": { ".validate": "newData.isString() && newData.val().length <= 12" },
+            "bo": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2" },
+            "bz": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000" },
+            "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14" },
+            "$other": { ".validate": false }
+          }
         }
       },
       "auto": {
