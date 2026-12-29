@@ -1,9 +1,39 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-29T16:01:52.016Z",
+  "captured": "2026-12-29T18:01:57.371Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LF73XHJ",
+      "appraisedAt": "2026-12-29T17:18:18.690Z",
+      "make": "TESLA",
+      "model": "Model 3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "LS73XHJ",
+      "appraisedAt": "2026-12-29T17:14:42.722Z",
+      "make": "BMW",
+      "model": "X3",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
+    {
+      "registration": "YC20TXX",
+      "appraisedAt": "2026-12-29T16:34:49.643Z",
+      "make": "BMW",
+      "model": "X4",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+    },
     {
       "registration": "AL14NAZ",
       "appraisedAt": "2026-12-29T15:50:24.363Z",
