@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-30T12:01:43.465Z",
+  "captured": "2026-12-30T18:01:54.491Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "VN10WEK",
+      "appraisedAt": "2026-12-30T16:34:58.133Z",
+      "make": "VOLKSWAGEN",
+      "model": "Passat",
+      "status": "Valued",
+      "price": null,
+      "condition": "Fair",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--oshXfi4x--/c_fill,h_300,w_300/v1798648608/Live/Appraisals/9726088/18e9f702-9df7-4d80-8f33-dd49c03cabdd.jpg"
+    },
     {
       "registration": "PE70OHY",
       "appraisedAt": "2026-12-30T11:44:24.688Z",
