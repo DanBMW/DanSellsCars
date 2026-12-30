@@ -1,6 +1,6 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-29T18:01:57.371Z",
+  "captured": "2026-12-30T06:01:48.830Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
@@ -279,7 +279,7 @@
       "appraisedAt": "2026-12-22T13:32:10.752Z",
       "make": "BMW",
       "model": "X5",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--oE9QNJbA--/c_fill,h_300,w_300/v1797946337/Live/Appraisals/9712761/68a1a07e-cc2a-4a73-903a-52a1b873c1b9.png"
@@ -289,7 +289,7 @@
       "appraisedAt": "2026-12-22T12:09:29.283Z",
       "make": "BMW",
       "model": "1 Series",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--MB-NLFL3--/c_fill,h_300,w_300/v1797941379/Live/Appraisals/9711905/f0686727-6138-432f-a071-a2451ce326f7.jpg"
@@ -299,7 +299,7 @@
       "appraisedAt": "2026-12-22T11:38:10.970Z",
       "make": "AUDI",
       "model": "Q5",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--y9GODLSw--/c_fill,h_300,w_300/v1797940468/Live/Appraisals/9711575/854fc6ed-a995-41e9-a720-df6ed033300a.jpg"
@@ -309,7 +309,7 @@
       "appraisedAt": "2026-12-22T10:56:53.930Z",
       "make": "BMW",
       "model": "X5",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Good",
       "image": "https://res.cloudinary.com/evavaluations/image/private/s--s8bmKiHr--/c_fill,h_300,w_300/v1797937016/Live/Appraisals/9711446/5654d06a-f408-40ae-a7ae-a671504741ab.png"
@@ -319,7 +319,7 @@
       "appraisedAt": "2026-12-22T10:48:03.731Z",
       "make": "BMW",
       "model": "1 Series",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
@@ -329,7 +329,7 @@
       "appraisedAt": "2026-12-22T10:08:55.837Z",
       "make": "VOLKSWAGEN",
       "model": "Polo",
-      "status": "Valued",
+      "status": "Expired",
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
@@ -4384,7 +4384,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Good",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--2JZetazj--/c_fill,h_300,w_300/v1790694545/Live/Appraisals/9542041/19112325-59ea-4c4d-9d53-705374999ee5.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--2JZetazj--/c_fill,h_300,w_300/v1790694545/Live/Appraisals/9542041/19112325-59ea-4c4d-9d53-705374999ee5.jpg",
+      "droppedAt": "2026-12-30T06:01:48.829Z"
     },
     {
       "registration": "LX73JNN",
@@ -4394,7 +4395,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--WhbnouF2--/c_fill,h_300,w_300/v1790685938/Live/Appraisals/9541471/5c2cd95a-3053-4574-a41e-381dea72100b.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--WhbnouF2--/c_fill,h_300,w_300/v1790685938/Live/Appraisals/9541471/5c2cd95a-3053-4574-a41e-381dea72100b.jpg",
+      "droppedAt": "2026-12-30T06:01:48.829Z"
     },
     {
       "registration": "F6RMC",
@@ -4404,7 +4406,8 @@
       "status": "Expired",
       "price": null,
       "condition": "",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-30T06:01:48.829Z"
     },
     {
       "registration": "LW19HTF",
@@ -4414,7 +4417,8 @@
       "status": "SaleInProgress",
       "price": null,
       "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Qg2OAqcz--/c_fill,h_300,w_300/v1790682449/Live/Appraisals/9541214/b8c43ecd-fa35-483d-905b-a769c8d99986.jpg"
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--Qg2OAqcz--/c_fill,h_300,w_300/v1790682449/Live/Appraisals/9541214/b8c43ecd-fa35-483d-905b-a769c8d99986.jpg",
+      "droppedAt": "2026-12-30T06:01:48.829Z"
     },
     {
       "registration": "ST23PZZ",
@@ -4424,7 +4428,8 @@
       "status": "Expired",
       "price": null,
       "condition": "Excellent",
-      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
+      "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png",
+      "droppedAt": "2026-12-30T06:01:48.829Z"
     },
     {
       "registration": "LV75UNB",
