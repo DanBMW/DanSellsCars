@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-30T12:31:31Z",
-  "cars": 52,
-  "matched": 48,
+  "cars": 49,
+  "matched": 46,
   "earners": [
     {
       "model": "BMW iX M60",
@@ -36,12 +36,6 @@
   ],
   "ageing": [
     {
-      "model": "BMW 220i M Sport Coupe",
-      "colour": "White",
-      "year": "2024",
-      "days": 155
-    },
-    {
       "model": "BMW 330e M Sport Pro Saloon",
       "colour": "Grey",
       "year": "2026",
@@ -64,6 +58,12 @@
       "colour": "Black",
       "year": "2026",
       "days": 92
+    },
+    {
+      "model": "BMW X3 30e xDrive M Sport",
+      "colour": "Black",
+      "year": "2025",
+      "days": 90
     }
   ]
 }
