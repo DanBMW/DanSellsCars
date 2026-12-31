@@ -1,9 +1,19 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2026-12-31T06:02:07.031Z",
+  "captured": "2026-12-31T10:01:42.981Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "YK23PFW",
+      "appraisedAt": "2026-12-31T09:33:22.943Z",
+      "make": "BMW",
+      "model": "2 Series Gran Coupe",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--cCYkrv38--/c_fill,h_300,w_300/v1798709630/Live/Appraisals/9726771/a1bb542b-12a6-48a8-9936-c2105e6a4ccc.jpg"
+    },
     {
       "registration": "VN10WEK",
       "appraisedAt": "2026-12-30T16:34:58.133Z",
