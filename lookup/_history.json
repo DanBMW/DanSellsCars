@@ -72,7 +72,7 @@
  "BM23OKW": {
   "first_seen": "2026-11-10",
   "last_seen": "2026-12-31",
-  "removed_at": null
+  "removed_at": "2026-12-31"
  },
  "BP23YWF": {
   "first_seen": "2026-10-15",
@@ -322,7 +322,7 @@
  "KF24OMR": {
   "first_seen": "2026-10-07",
   "last_seen": "2026-12-31",
-  "removed_at": null
+  "removed_at": "2026-12-31"
  },
  "KF72VYT": {
   "first_seen": "2026-11-03",
@@ -437,7 +437,7 @@
  "LK26FDL": {
   "first_seen": "2026-10-07",
   "last_seen": "2026-12-31",
-  "removed_at": null
+  "removed_at": "2026-12-31"
  },
  "LK26FFH": {
   "first_seen": "2026-10-18",
@@ -467,7 +467,7 @@
  "LK72JAO": {
   "first_seen": "2026-10-07",
   "last_seen": "2026-12-31",
-  "removed_at": null
+  "removed_at": "2026-12-31"
  },
  "LK72JBV": {
   "first_seen": "2026-12-19",
@@ -569,6 +569,11 @@
   "last_seen": "2026-12-31",
   "removed_at": null
  },
+ "LL22CJX": {
+  "first_seen": "2026-12-31",
+  "last_seen": "2026-12-31",
+  "removed_at": null
+ },
  "LL22KTJ": {
   "first_seen": "2026-10-07",
   "last_seen": "2026-12-24",
@@ -607,7 +612,7 @@
  "LM23ONN": {
   "first_seen": "2026-11-18",
   "last_seen": "2026-12-31",
-  "removed_at": null
+  "removed_at": "2026-12-31"
  },
  "LM26BBX": {
   "first_seen": "2026-10-07",
@@ -621,6 +626,11 @@
  },
  "LM72HVO": {
   "first_seen": "2026-10-07",
+  "last_seen": "2026-12-31",
+  "removed_at": null
+ },
+ "LM73GJG": {
+  "first_seen": "2026-12-31",
   "last_seen": "2026-12-31",
   "removed_at": null
  },
@@ -742,7 +752,7 @@
  "LS73ULH": {
   "first_seen": "2026-12-18",
   "last_seen": "2026-12-31",
-  "removed_at": null
+  "removed_at": "2026-12-31"
  },
  "LS73YFE": {
   "first_seen": "2026-10-07",
@@ -1621,8 +1631,8 @@
  },
  "YC73EFJ": {
   "first_seen": "2026-11-12",
-  "last_seen": "2026-12-09",
-  "removed_at": "2026-12-09"
+  "last_seen": "2026-12-31",
+  "removed_at": null
  },
  "YC75FGU": {
   "first_seen": "2026-11-27",
@@ -1722,7 +1732,7 @@
  "YG26XJX": {
   "first_seen": "2026-10-21",
   "last_seen": "2026-12-31",
-  "removed_at": null
+  "removed_at": "2026-12-31"
  },
  "YG26ZXK": {
   "first_seen": "2026-10-07",
