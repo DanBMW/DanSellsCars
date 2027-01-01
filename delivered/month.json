@@ -1,56 +1,56 @@
 {
-  "generated": "2026-12-31T19:12:02Z",
-  "month": "2026-12",
-  "through": "2026-12-31",
-  "handovers": 72,
+  "generated": "2027-01-01T09:42:05Z",
+  "month": "2027-01",
+  "through": "2027-01-01",
+  "handovers": 0,
   "new": {
-    "dw": 5,
-    "ca": 1,
-    "ms": 5,
-    "kj": 6,
-    "ch": 6,
-    "ta": 5,
-    "dc": 3,
+    "dw": 0,
+    "ca": 0,
+    "ms": 0,
+    "kj": 0,
+    "ch": 0,
+    "ta": 0,
+    "dc": 0,
     "ps": 0
   },
   "used": {
-    "dw": 6,
-    "ca": 7,
-    "ms": 8,
-    "kj": 2,
-    "ch": 1,
-    "ta": 5,
-    "dc": 4,
-    "ps": 6
+    "dw": 0,
+    "ca": 0,
+    "ms": 0,
+    "kj": 0,
+    "ch": 0,
+    "ta": 0,
+    "dc": 0,
+    "ps": 0
   },
   "other": {
-    "new": 2,
+    "new": 0,
     "used": 0
   },
   "unmatched": 0,
   "prev": {
-    "month": "2026-11",
+    "month": "2026-12",
     "total": {
-      "dw": 13,
-      "ca": 11,
-      "ms": 10,
-      "kj": 6,
-      "ch": 6,
-      "ta": 11,
+      "dw": 11,
+      "ca": 8,
+      "ms": 13,
+      "kj": 8,
+      "ch": 7,
+      "ta": 10,
       "dc": 7,
-      "ps": 0
+      "ps": 6
     },
     "sameday": {
-      "dw": 13,
-      "ca": 11,
-      "ms": 10,
-      "kj": 6,
-      "ch": 6,
-      "ta": 11,
-      "dc": 7,
+      "dw": 1,
+      "ca": 0,
+      "ms": 0,
+      "kj": 0,
+      "ch": 0,
+      "ta": 0,
+      "dc": 0,
       "ps": 0
     },
     "all": 72,
-    "all_sameday": 72
+    "all_sameday": 1
   }
 }
