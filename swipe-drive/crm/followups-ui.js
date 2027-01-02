@@ -36,7 +36,7 @@
     else if (msgEl) msgEl.textContent = 'Could not copy on this device.'; }
 
   /* ---------- lock handling ---------- */
-  function lock(msg) { key = null; recs = []; clearTimeout(timer); render('unlock', msg || 'Locked. Enter your passphrase to continue.'); }
+  function lock(msg) { key = null; recs = []; undo = null; hand = []; clearTimeout(timer); render('unlock', msg || 'Locked. Enter your passphrase to continue.'); }
   function poke() { if (!key) return; clearTimeout(timer); timer = setTimeout(function () { lock('Locked after 10 minutes of no activity.'); }, AUTOLOCK_MS); }
   ['click', 'keydown', 'touchstart'].forEach(function (t) { document.addEventListener(t, poke, { passive: true }); });
   window.addEventListener('pagehide', function () { key = null; });
@@ -84,7 +84,7 @@
     var t = today(), due = F.dueNow(recs, t), rest = F.sortByDue(recs.filter(function (r) { var s = F.status(r, t); return s === 'soon' || s === 'upcoming'; }));
     var soon = rest.filter(function (r) { return F.status(r, t) === 'soon'; }).length, other = recs.filter(function (r) { var s = F.status(r, t); return s === 'stopped' || s === 'complete'; });
     shell('<div class="fx-top"><div class="fx-stats"><div><b>' + due.length + '</b><span>Due now</span></div><div><b>' + soon + '</b><span>Next 14 days</span></div><div><b>' + (recs.length - other.length) + '</b><span>On a journey</span></div></div>'
-      + '<div class="fx-actions"><button class="fx-btn" id="fx-add">+ Add customer</button><button class="fx-ghost" id="fx-exp">Encrypted backup</button><button class="fx-ghost" id="fx-lock">' + ICON + 'Lock</button></div></div>'
+      + '<div class="fx-actions"><button class="fx-btn" id="fx-add">+ Add customer</button><button class="fx-ghost" id="fx-rev">Review data</button><button class="fx-ghost" id="fx-exp">Encrypted backup</button><button class="fx-ghost" id="fx-lock">' + ICON + 'Lock</button></div></div>'
       + (msg && !window.axSnack ? '<p class="fx-msg">' + e(msg) + '</p>' : '')
       + '<div class="fx-sec">Send next follow up</div>' + (due.length ? due.map(function (r) { return card(r, t); }).join('') : '<p class="fx-empty">Nothing due. You are all caught up.</p>')
       + '<div class="fx-sec">Coming up</div>' + (rest.length ? rest.map(function (r) { return card(r, t); }).join('') : '<p class="fx-empty">No customers scheduled yet.</p>')
@@ -93,12 +93,56 @@
     if (pending) { var pf = pending; pending = null; setTimeout(function () { window.FollowUpsUI.addFor(pf); }, 0); } /* Android style snackbar when the links shell is present */
     document.getElementById('fx-lock').onclick = function () { lock(); };
     document.getElementById('fx-add').onclick = function () { form(null); };
-    document.getElementById('fx-exp').onclick = function () { var blob = new Blob([F.exportBackup(vault, rows)], { type: 'application/json' }), a = document.createElement('a');
-      a.href = URL.createObjectURL(blob); a.download = 'followups-backup-' + t + '.json'; a.click(); };
+    document.getElementById('fx-exp').onclick = function () { backup().catch(function (er) { render('app', 'Backup failed: ' + (er.message || er)); }); };
+    document.getElementById('fx-rev').onclick = function () { review(); };
     root.querySelectorAll('[data-send]').forEach(function (b) { b.onclick = function () { send(b.getAttribute('data-send')); }; });
     root.querySelectorAll('[data-tl]').forEach(function (b) { b.onclick = function () { journey(b.getAttribute('data-tl')); }; });
     root.querySelectorAll('[data-prog]').forEach(function (b) { b.onclick = function () { progress(b.getAttribute('data-prog')); }; });
   }
+  /* ---------- backup: read fresh from the store, so customers added since unlocking are in it ---------- */
+  function backup() { return store.list().then(function (r) { rows = r; var blob = new Blob([F.exportBackup(vault, rows)], { type: 'application/json' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'followups-backup-' + today() + '.json'; a.click(); return rows.length; }); }
+
+  /* ---------- review data: suggestions from followups-review.js. Nothing changes until Dan approves each one ---------- */
+  var backedUp = false, hand = [], undo = null;
+  function nextText(r) { var n = F.nextStage(r); return r.stopped ? 'stopped' : n && r.due ? n.label + ', ' + nice(r.due) : 'journey complete'; }
+  function full(r) { return e(r.firstName + ' ' + (r.lastName || '')); }
+  function handText(h) { return nice(h.out) + ' \u00b7 ' + (h.reg || 'no reg') + ' \u00b7 ' + (h.car || (h.type === 'new' ? 'New car' : 'Used car')); }
+  function revCard(f, i) { var V = window.FollowUpsReview, r = recs.find(function (x) { return x.id === f.id; }), body = '', yes = 'Apply';
+    if (f.kind === 'duplicate') { var o = recs.find(function (x) { return x.id === f.other; }); yes = 'Merge into one'; f.title = f.twoCars ? 'Same customer, two different cars?' : 'Looks like the same customer twice';
+      body = [r, o].map(function (x, n) { return '<div class="fx-meta"><b>' + (n ? 'Second record' : 'Kept if merged') + ':</b> ' + full(x) + ', ' + e(x.car || 'no car') + (x.reg ? ' ' + e(x.reg) : '') + '<br>' + e(x.email) + (x.phone ? ', ' + e(x.phone) : '') + '<br>Next: ' + e(nextText(x)) + '</div>'; }).join('') + '<p class="fx-hint">Same ' + f.why.join(' and ') + '. Merging keeps the sent emails and notes from both, then removes the second record.</p>'; }
+    if (f.kind === 'handover') { f.title = r.reg ? 'Went out on a different date' : f.sure ? 'Likely handover found' : 'Could be one of these handovers';
+      body = '<div class="fx-sub">Handover</div><select class="widget-input" data-pick>' + (f.sure ? '' : '<option value="">Choose the right one</option>') + f.options.map(function (h, n) { return '<option value="' + n + '">' + e(handText(h)) + '</option>'; }).join('') + '</select><div class="fx-meta" data-diff></div>'; yes = 'Use this handover'; }
+    if (f.kind === 'input') body = '<input class="widget-input" data-val type="' + (f.type || 'text') + '" value="' + e(f.value) + '">' + (f.field === 'start' ? '<p class="fx-hint">Every follow up is worked out from this date.</p>' : '');
+    if (f.kind === 'patch') body = '<div class="fx-meta">' + e(f.from) + ' &rarr; <b>' + e(f.to) + '</b></div>';
+    return '<div class="fx-dlg" style="max-width:none;margin-bottom:10px" data-f="' + i + '"><b>' + full(r) + '</b> <small class="fx-when">' + e(r.car || 'No car noted') + (r.start && r.path !== 'kit' ? ' &middot; collected ' + nice(r.start) : '') + '</small><div class="fx-sub">' + e(f.title) + '</div>' + body
+      + '<p class="fx-msg" data-err></p><div class="fx-actions"><button class="fx-btn fx-sm" data-yes' + (f.kind === 'duplicate' && f.twoCars ? ' style="order:2"' : '') + '>' + yes + '</button><button class="fx-ghost fx-sm" data-no>' + (f.kind === 'duplicate' ? 'Keep both' : f.kind === 'handover' ? 'None of these' : 'Leave as it is') + '</button></div></div>'; }
+  function review(msg) { var V = window.FollowUpsReview, t = today(), list = V.scan(recs, hand, t);
+    shell('<div class="fx-top"><div><div class="fx-h">Review data</div><p class="fx-p">' + recs.length + ' customers checked. ' + (list.length ? list.length + (list.length === 1 ? ' thing' : ' things') + ' to look at.' : 'Nothing left to look at.') + ' Nothing changes until you approve it.</p></div><div class="fx-actions"><button class="fx-ghost" id="fx-rback">Back to follow ups</button></div></div>'
+      + '<div class="fx-actions"><button class="' + (backedUp ? 'fx-ghost' : 'fx-btn') + '" id="fx-rbk">' + (backedUp ? '\u2713 Backup saved' : '1. Save a backup first') + '</button><label class="fx-ghost" style="cursor:pointer">' + (hand.length ? '\u2713 ' + hand.length + ' handover dates loaded' : '2. Load handover dates') + '<input type="file" id="fx-rf" accept=".json,application/json" hidden></label>' + (undo ? '<button class="fx-ghost" id="fx-undo">Undo last change</button>' : '') + '</div><p class="fx-msg" id="fx-rmsg">' + e(msg || '') + '</p>'
+      + list.map(revCard).join('') + '<div id="fx-modal"></div>');
+    function say(x) { document.getElementById('fx-rmsg').textContent = x; }
+    document.getElementById('fx-rback').onclick = function () { undo = null; render('app'); };
+    document.getElementById('fx-rbk').onclick = function () { backup().then(function (n) { backedUp = true; review('Backup of ' + n + ' customers saved to your downloads. It is still locked with your passphrase.'); }, function (er) { say('Backup failed: ' + (er.message || er)); }); };
+    document.getElementById('fx-rf').onchange = function () { var fl = this.files[0]; if (!fl) return; fl.text().then(function (x) { hand = V.readHandovers(x); review('Handover dates loaded. They stay on this device.'); }).catch(function (er) { say(er.message || 'Could not read that file'); }); };
+    if (undo) document.getElementById('fx-undo').onclick = function () { var u = undo; Promise.all(u.recs.map(save)).then(function () { undo = null; review('Put back as it was.'); }, function (er) { say('Could not undo: ' + (er.message || er)); }); };
+    root.querySelectorAll('[data-f]').forEach(function (box) { var f = list[+box.getAttribute('data-f')], r = recs.find(function (x) { return x.id === f.id; }), pick = box.querySelector('[data-pick]');
+      function err(x) { box.querySelector('[data-err]').textContent = x; }
+      function patch() { if (f.kind === 'patch') return f.patch; if (f.kind === 'input') { var p = {}; p[f.field] = box.querySelector('[data-val]').value.trim(); return p; } return pick.value === '' ? null : V.handoverPatch(r, f.options[+pick.value]); }
+      function diff() { var p = patch(), n = p && V.withPatch(r, p); box.querySelector('[data-diff]').innerHTML = n ? 'Collection date: ' + nice(r.start) + ' &rarr; <b>' + nice(n.start) + '</b><br>Next follow up: ' + e(nextText(r)) + ' &rarr; <b>' + e(nextText(n)) + '</b>' + (p.reg && p.reg !== r.reg ? '<br>Adds reg <b>' + e(p.reg) + '</b>' : '') + ('purchaseDate' in p ? '<br>Purchase date was after this handover, so it becomes <b>' + (p.purchaseDate ? nice(p.purchaseDate) : 'blank') + '</b>' : '') : ''; }
+      if (pick) { pick.onchange = diff; diff(); }
+      function done(list2, text) { undo = { recs: list2 }; review(text); }
+      box.querySelector('[data-no]').onclick = function () { save(V.dismiss(r, f.key, today())).then(function () { done([r], 'Left as it is. It will not be suggested again.'); }, function (er) { err('Could not save: ' + (er.message || er)); }); };
+      box.querySelector('[data-yes]').onclick = function () { if (!backedUp) return err('Save a backup first, using the button at the top.'); var b = this;
+        if (f.kind === 'duplicate') { if (!b.getAttribute('data-sure')) { b.setAttribute('data-sure', '1'); b.textContent = 'Yes, merge them'; return; } var o = recs.find(function (x) { return x.id === f.other; });
+          b.disabled = true; return save(V.merge(r, o)).then(function () { return store.del(o.id); }).then(function () { recs = recs.filter(function (x) { return x.id !== o.id; }); done([r, o], 'Merged into one record for ' + r.firstName + '.'); }).catch(function (er) { b.disabled = false; err('Could not merge: ' + (er.message || er)); }); }
+        var p = patch(), n; if (!p) return err('Choose a handover first.'); if (f.kind === 'input' && !p[f.field]) return err('Please fill this in, or leave it as it is.');
+        if (f.field === 'email' && !V.validEmail(p.email)) return err('That email address does not look right.');
+        if (f.field === 'start' && r.purchaseDate && p.start < r.purchaseDate) return err('That is before the purchase date, ' + nice(r.purchaseDate) + '.');
+        if (f.kind === 'input' && p[f.field] === f.value) return err('Nothing has changed. Choose Leave as it is if this is right.');
+        try { n = V.withPatch(r, p); } catch (er) { return err(er.message); } b.disabled = true;
+        save(n).then(function () { done([r], 'Updated ' + n.firstName + '. Next: ' + nextText(n) + '.'); }, function (er) { b.disabled = false; err('Could not save: ' + (er.message || er)); }); }; }); }
+
   function modal(html) { var m = document.getElementById('fx-modal'); m.innerHTML = '<div class="fx-ov"><div class="fx-dlg" role="dialog" aria-modal="true">' + html + '</div></div>';
     m.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = function () { m.innerHTML = ''; }; }); return m; }
   function journey(id) { var r = recs.find(function (x) { return x.id === id; }), t = today(), tl = F.timeline(r, t);
@@ -115,7 +159,7 @@
   function form(id, pre) { var r = id ? recs.find(function (x) { return x.id === id; }) : (pre || {}), t = today(), path = r.path || 'journey';
     var m = modal('<div class="fx-h">' + (id ? 'Edit customer' : 'Add customer') + '</div>'
       + '<div class="fx-seg"><button data-p="journey" class="' + (path === 'journey' ? 'on' : '') + '">Bought a car</button><button data-p="kit" class="' + (path === 'kit' ? 'on' : '') + '">Keep in touch (not bought yet)</button></div>'
-      + ['firstName:First name', 'lastName:Surname', 'email:Email address', 'phone:Mobile (optional)', 'car:Car e.g. BMW X1 xDrive23i M Sport'].map(function (f) { f = f.split(':');
+      + ['firstName:First name', 'lastName:Surname', 'email:Email address', 'phone:Mobile (optional)', 'car:Car e.g. BMW X1 xDrive23i M Sport', 'reg:Registration (optional)'].map(function (f) { f = f.split(':');
         return '<input class="widget-input" data-f="' + f[0] + '" placeholder="' + f[1] + '" value="' + e(r[f[0]] || '') + '" autocomplete="off">'; }).join('')
       + '<div id="fx-jf"><div class="fx-sub">Protection products they have (shown in the congratulations and initial follow up)</div><div class="fx-chips">'
       + (window.ProductEmail ? ProductEmail.PRODUCTS.map(function (p) { return '<button class="fx-chip' + ((r.products || []).indexOf(p.id) >= 0 ? ' on' : '') + '" data-pr="' + p.id + '">' + e(p.name) + '</button>'; }).join('') : '')
@@ -127,7 +171,7 @@
       + '<input class="widget-input" data-f="swipeCustomerId" placeholder="Dan Sells Finder customer ID (optional link)" value="' + e(r.swipeCustomerId || '') + '" autocomplete="off">'
       + '<textarea class="widget-input" data-f="notes" placeholder="Private notes (encrypted)">' + e(r.notes || '') + '</textarea><p class="fx-msg" id="fx-ferr"></p>'
       + '<div class="fx-actions"><button class="fx-btn" id="fx-save">' + (id ? 'Save' : 'Save and open email') + '</button><button class="fx-ghost" data-close>Cancel</button></div>');
-    var startTouched = !!id, buyTouched = !!id;
+    var startTouched = !!id, buyTouched = !!id, warned = '';
     function sync() { var jf = document.getElementById('fx-jf'); jf.style.display = path === 'kit' ? 'none' : ''; if (path === 'kit') return;
       var term = +document.getElementById('fx-term').value || 48, sel = document.getElementById('fx-stage'), st; try { st = F.stagesFor(term); } catch (er) { document.getElementById('fx-hint').textContent = er.message; return; }
       if (sel) { var cur = sel.value || 'buy'; sel.innerHTML = st.map(function (s) { return '<option value="' + s.id + '"' + (s.id === cur ? ' selected' : '') + '>' + (s.m == null ? 'Purchase' : 'Month ' + s.m) + ': ' + s.label + '</option>'; }).join('');
@@ -145,6 +189,9 @@
     document.getElementById('fx-buy').addEventListener('input', function () { buyTouched = true; sync(); }); sync();
     document.getElementById('fx-save').onclick = function () { var f = {}; m.querySelectorAll('[data-f]').forEach(function (i) { f[i.getAttribute('data-f')] = i.value; }); f.path = path; if (!f.purchaseDate) delete f.purchaseDate;
       f.products = path === 'journey' && document.getElementById('fx-incp').checked ? [].map.call(m.querySelectorAll('[data-pr].on'), function (b) { return b.getAttribute('data-pr'); }) : null;
+      var V = window.FollowUpsReview; if (V) { f.reg = V.regKey(f.reg); if (!f.firstName.trim() || !V.validEmail(f.email)) { document.getElementById('fx-ferr').textContent = !f.firstName.trim() ? 'First name is needed' : 'That email address does not look right'; return; }
+        var twin = !id && recs.find(function (x) { return V.emailKey(x.email) === V.emailKey(f.email); }); if (twin && warned !== V.emailKey(f.email)) { warned = V.emailKey(f.email);
+          document.getElementById('fx-ferr').textContent = twin.firstName + ' ' + twin.lastName + ' is already here with this email' + (twin.car ? ' (' + twin.car + ')' : '') + '. Press save again if this is a second car.'; return; } }
       var rec; try { if (id) { rec = F.withDue(Object.assign({}, r, f, { term: +f.term || 48 })); F.stagesFor(rec.term); } else rec = F.newRecord(f, t); }
       catch (er) { document.getElementById('fx-ferr').textContent = er.message; return; }
       save(rec).then(function () { if (id) return render('app', 'Saved. ' + (rec.due ? 'Next follow up ' + nice(rec.due) + '.' : ''));
