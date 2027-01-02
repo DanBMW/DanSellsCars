@@ -33,9 +33,6 @@ const ALLOWED_ORIGINS = [
   'https://danbmw.github.io',
   'https://whatstheprice.co.uk',        /* What's The Price? "Find my car" (21 Dec 2026) */
   'https://www.whatstheprice.co.uk',
-  'https://nathanjobson.co.uk',         /* Team board - reg lookups (2 Jan 2027) */
-  'https://www.nathanjobson.co.uk',
-  'https://hedin-vehicle-lookup.nathangjj.workers.dev',  /* Nathan's worker, used by the team board */
 ];
 /* Local testing on Dan's own machine (http://localhost:<any port>). */
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
@@ -111,27 +108,16 @@ function json(body, status, origin) {
 
 export default {
   async fetch(request, env) {
-    const url    = new URL(request.url);
-    const target = url.searchParams.get('target');
-
-    /* Origin lock OFF for the free public-data lookups (DVLA VES + DVSA MOT):
-       open to any caller, any origin, and server-to-server with no Origin.
-       The paid / privileged targets (market-*, cover-kick) stay origin-locked
-       so a stray site can't burn Apify credits or fire GitHub dispatches. (2 Jan 2027) */
-    const OPEN_TARGETS = new Set(['dvla-lookup', 'vehicle-lookup']);
-    let origin;
-    if (OPEN_TARGETS.has(target)) {
-      origin = request.headers.get('Origin') || '*';
-    } else {
-      origin = allowedOrigin(request);
-      if (!origin) return json({ error: 'Forbidden' }, 403, null);
-    }
+    const origin = allowedOrigin(request);
+    if (!origin) return json({ error: 'Forbidden' }, 403, null);
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: corsHeaders(origin) });
     }
     if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405, origin);
 
+    const url    = new URL(request.url);
+    const target = url.searchParams.get('target');
     const bucket = TARGET_BUCKET[target];
     if (!bucket) return json({ error: 'Unknown target' }, 200, origin);
 
