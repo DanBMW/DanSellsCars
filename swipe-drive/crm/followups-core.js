@@ -6,7 +6,7 @@
   else root.FollowUps = factory(root.crypto);
 })(typeof self !== 'undefined' ? self : this, function (wc) {
   'use strict';
-  var subtle = wc.subtle, ITER = 600000, CC = 'Sergio.Garaguso@hedinautomotive.co.uk', WA = 'https://wa.me/447827138197';
+  var subtle = wc.subtle, ITER = 600000, CC = '', WA = 'https://wa.me/447827138197';
   var te = new TextEncoder(), td = new TextDecoder();
   function b64(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
   function unb64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }

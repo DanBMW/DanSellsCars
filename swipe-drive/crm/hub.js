@@ -1,7 +1,7 @@
 /* SwipeToDrive admin hub: follow ups, Send quotation and Product presentation inside the app.
    Admin only (app.js routes these screens for role admin and nobody else). Reuses the app's signed in
    Supabase client, so there is no second sign in. Nothing sends from here: emails open in Outlook
-   with Sergio on cc after the HTML is copied. Customer email sending stays off. */
+   after the HTML is copied. Customer email sending stays off. */
 (function () {
   var D = function () { return window.ctDebug || {}; };
   function $(s, r) { return (r || document).querySelector(s); }
@@ -44,9 +44,9 @@
     if (navigator.clipboard && window.ClipboardItem) return navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]).catch(function () { return fallback(prevEl); });
     return Promise.resolve().then(function () { return fallback(prevEl); }); }
   function fallback(el) { var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); var k = false; try { k = document.execCommand('copy'); } catch (e) {} s.removeAllRanges(); if (!k) throw new Error('copy failed'); }
-  function openMail(m) { location.href = 'mailto:' + encodeURIComponent(m.to) + '?cc=' + encodeURIComponent(m.cc) + '&subject=' + encodeURIComponent(m.subject); }
+  function openMail(m) { location.href = 'mailto:' + encodeURIComponent(m.to) + '?' + (m.cc ? 'cc=' + encodeURIComponent(m.cc) + '&' : '') + 'subject=' + encodeURIComponent(m.subject); }
   function output(box, m) { box.innerHTML = (m.warnings && m.warnings.length ? '<p class="hb-warn">' + esc(m.warnings.join(' ')) + '</p>' : '') +
-      '<p class="hb-note"><b>To:</b> ' + esc(m.to) + '<br><b>Cc:</b> ' + esc(m.cc) + '<br><b>Subject:</b> ' + esc(m.subject) + '</p><div class="hb-prev"><div class="hb-html">' + m.html + '</div></div>' +
+      '<p class="hb-note"><b>To:</b> ' + esc(m.to) + (m.cc ? '<br><b>Cc:</b> ' + esc(m.cc) : '') + '<br><b>Subject:</b> ' + esc(m.subject) + '</p><div class="hb-prev"><div class="hb-html">' + m.html + '</div></div>' +
       '<div class="ct-row ct-wrap"><button class="ct-btn" type="button" data-mail>Copy and open Outlook</button><button class="ct-btn ct-btn-ghost" type="button" data-copy>Copy email only</button></div><p class="hb-note" data-msg>Nothing sends from here. Paste into the new email and press Send.</p>';
     var prev = $('.hb-html', box), msg = $('[data-msg]', box);
     $('[data-copy]', box).onclick = function () { copyHtml(m.html, prev).then(function () { msg.textContent = 'Copied. Paste it into the email body.'; toast('Copied'); }, function () { msg.textContent = 'Copy was blocked. Select the preview and copy it by hand.'; }); };

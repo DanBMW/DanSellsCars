@@ -195,7 +195,7 @@
     m.querySelector('#fx-pcopy').onclick = function () { copyText(F.waText(rec, pv, buy), m.querySelector('#fx-pmsg'), 'Copied.'); }; }); }
   var sendDate = null, pending = null;
   function send(id, onDate) { sel = recs.find(function (x) { return x.id === id; }); sendDate = onDate || today(); variant = chosenStyle(); var k = F.nextStage(sel); draw(); if (k && k.kind === 'purchase') { var was = JSON.stringify(sel.progress || null), me = sel; progRestore(sel).then(function () { if (sel === me && JSON.stringify(sel.progress || null) !== was && document.getElementById('fx-prog')) draw(); }); } }
-  function metaHtml(mail) { return '<b>To:</b> ' + e(mail.to) + '<br><b>Cc:</b> ' + e(mail.cc) + '<br><b>Subject:</b> ' + e(mail.subject); }
+  function metaHtml(mail) { return '<b>To:</b> ' + e(mail.to) + (mail.cc ? '<br><b>Cc:</b> ' + e(mail.cc) : '') + '<br><b>Subject:</b> ' + e(mail.subject); }
   function draw() { var stg = F.nextStage(sel), mail = F.build(sel, variant);
     var m = modal('<div class="fx-h">Send next follow up to ' + e(sel.firstName) + '</div><div class="fx-sub">' + e(stg.label) + (stg.m != null ? ' &middot; month ' + stg.m + ' of ' + sel.term : '') + '</div>' + segHtml(variant)
       + (stg.kind === 'purchase' ? progHtml(sel.progress) : '') + '<div class="fx-meta" id="fx-meta">' + metaHtml(mail) + '</div><div class="fx-prev">' + mail.html + '</div>'

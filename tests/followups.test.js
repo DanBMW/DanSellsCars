@@ -53,7 +53,7 @@ const assert = require("assert"); const F = require("../swipe-drive/crm/followup
     const vs = F.variants(st.kind); assert.strictEqual(vs.length, 3); assert.strictEqual(new Set(vs.map(v => v.s)).size, 3);
     for (let i = 0; i < 3; i++) for (const car of ["BMW X1 xDrive", ""]) {
       const m = F.build({ ...rec, path: st.kind === "kit" ? "kit" : "journey", car, firstName: "Jo <b>" }, i, st); n++;
-      assert.strictEqual(m.cc, "Sergio.Garaguso@hedinautomotive.co.uk"); assert.strictEqual(m.to, "jo@example.com");
+      assert.strictEqual(m.cc, ""); assert.strictEqual(m.to, "jo@example.com");
       const visible = (m.subject + " " + m.text.replace(SIG.TEXT, "")).replace(/https:\/\/[^\s]+/g, "");
       assert.ok(!/[-\u2010-\u2015]/.test(visible), "dash in " + st.id + i + ": " + visible);
       assert.ok(m.text.includes("Kind regards,\n\n" + SIG.TEXT) && m.text.endsWith(SIG.TEXT)); assert.ok(m.text.includes("https://wa.me/447827138197"));
@@ -63,7 +63,7 @@ const assert = require("assert"); const F = require("../swipe-drive/crm/followup
       assert.ok(!/£|\$|per month|monthly|%|Dan Cane/i.test(visible)); assert.ok(!/\{\w+\}/.test(m.text + m.subject));
       if (st.m) assert.ok(!/\b(?!6\b|\d{4,}\b)\d+\b/.test(visible.replace(new RegExp("\\b" + st.m + "\\b", "g"), "")), "stray number " + st.id + i);
       assert.ok(!m.html.includes("<b>") && m.html.includes("Jo &lt;b&gt;"));
-      assert.ok(F.mailto(m).startsWith("mailto:jo%40example.com?cc=Sergio.Garaguso%40hedinautomotive.co.uk&subject="));
+      assert.ok(F.mailto(m).startsWith("mailto:jo%40example.com?subject="));
       assert.ok(m.html.includes("margin:0") && SIG.HTML.includes('width="180"') && !/_/.test(SIG.TEXT) && !/\n{3,}/.test(m.text));
     }
   }

@@ -1,7 +1,7 @@
 /* Product presentation email builder. Runs fully in the browser; nothing is stored or sent. */
 (function (root) {
   var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var CC = "Sergio.Garaguso@hedinautomotive.co.uk";
+  var CC = "";
   var PDF = "https://edge.sitecorecloud.io/hedinitaban27a1-hedin8837-prod5c4b-4604/media/project/hedin/retail/hedinautomotive/unitedkingdom/hedinautomotiveuksite/bmw/";
   var PAGE = "https://hedinautomotive.co.uk/buy-car/finance-and-protection-products/protection-products/bmw/";
   var PRODUCTS = [

@@ -37,7 +37,7 @@ for (const customer of ["Personal", "Business"]) for (const type of Object.keys(
   assert.strictEqual(txt.includes("quotation for Acme Ltd below"), B && m % 2 === 1); assert.ok(txt.startsWith("Hi Jo,"));
   assert.strictEqual(h.includes("0% finance"), !included.includes("gap") || !included.includes("tyreAlloy"));
   assert.ok(/<p>Kind regards,<\/p><\/td>/.test(h) && !/Daniel|Phone:|Sales Executive/.test(h));
-  assert.strictEqual(r.cc, "Sergio.Garaguso@hedinautomotive.co.uk");
+  assert.strictEqual(r.cc, "");
   assert.ok(!/ [-–—] |\w—\w/.test(txt.replace(/https?:\S+/g, "")), "no dashes in joining copy");
 }
 assert.strictEqual(Q.protectionLine(PE.PRODUCTS.slice(0, 2), PE.PRODUCTS.slice(2)), "Our quotation includes Tyre & Alloy Insurance and GAP Insurance, and excludes Hedin Club Care SMART Protection, Williams Racing Ceramic Coating and Extended Warranty. This package is tailorable to your needs.");

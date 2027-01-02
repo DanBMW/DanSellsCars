@@ -409,7 +409,7 @@ a{color:inherit;text-decoration:none}
     <!-- Product Presentation Email builder -->
     <div class="widget-card" id="pe-card">
       <div class="widget-name">&#x1F6E1;&#xFE0F; Product Presentation Email <span class="tag tag-new">New</span></div>
-      <div class="widget-desc">Enter the customer's details, tick the products they've bought and pick pre or post handover. Create email shows a preview covering the products they haven't taken. Copy and open Outlook copies the email and opens a new message to the customer with Sergio on cc; paste the body in and press Send. Nothing is saved or sent from here.</div>
+      <div class="widget-desc">Enter the customer's details, tick the products they've bought and pick pre or post handover. Create email shows a preview covering the products they haven't taken. Copy and open Outlook copies the email and opens a new message to the customer; paste the body in and press Send. Nothing is saved or sent from here.</div>
       <input class="widget-input" id="pe-email" type="email" placeholder="Customer email address" autocomplete="off">
       <input class="widget-input" id="pe-name" type="text" placeholder="Customer first name" autocomplete="off">
       <input class="widget-input" id="pe-car" type="text" placeholder="Car e.g. BMW 1 Series" autocomplete="off">
@@ -446,7 +446,7 @@ a{color:inherit;text-decoration:none}
     <!-- Send Quotation builder -->
     <div class="widget-card" id="q-card">
       <div class="widget-name">Send Quotation <span class="tag tag-new">New</span></div>
-      <div class="widget-desc">Build a cash or finance quotation email with the full product presentation. Tick what the quotation includes. Create email shows a preview, then Copy and open Outlook opens a new message to the customer with Sergio on cc. Nothing is saved or sent from here.</div>
+      <div class="widget-desc">Build a cash or finance quotation email with the full product presentation. Tick what the quotation includes. Create email shows a preview, then Copy and open Outlook opens a new message to the customer. Nothing is saved or sent from here.</div>
       <input class="widget-input" id="q-email" type="email" placeholder="Customer email address" autocomplete="off">
       <input class="widget-input" id="q-name" type="text" placeholder="Customer first name" autocomplete="off">
       <input class="widget-input" id="q-vehicle" type="text" placeholder="Registration or model e.g. BMW X1 sDrive20i M Sport" autocomplete="off">
@@ -1537,7 +1537,7 @@ function peCreate(silent){
   if(!d.firstName.trim()){if(!silent)err.textContent='Please enter the customer first name.';return;}
   if(!d.orderDate){if(!silent)err.textContent='Please pick the order date.';return;}
   try{peLast=ProductEmail.build(d);}catch(e){if(!silent)err.textContent=e.message;return;}
-  document.getElementById('pe-meta').innerHTML='<b>To:</b> '+peEsc(peLast.to)+'<br><b>Cc:</b> '+peLast.cc+'<br><b>Subject:</b> '+peEsc(peLast.subject);
+  document.getElementById('pe-meta').innerHTML='<b>To:</b> '+peEsc(peLast.to)+(peLast.cc?'<br><b>Cc:</b> '+peEsc(peLast.cc):'')+'<br><b>Subject:</b> '+peEsc(peLast.subject);
   document.getElementById('pe-preview').innerHTML=peLast.html;
   if(!silent)document.getElementById('pe-msg').textContent='';
   document.getElementById('pe-out').style.display='block';
@@ -1654,7 +1654,7 @@ function qCreate(){var err=document.getElementById('q-err');err.textContent='';v
   var v=QuoteEmail.validate(d);if(v.length){err.textContent=v[0];return;}
   try{qLast=QuoteEmail.build(d);}catch(e){err.textContent=e.message;return;}
   document.getElementById('q-warn').textContent=qLast.warnings.join(' ');
-  document.getElementById('q-meta').innerHTML='<b>To:</b> '+peEsc(qLast.to)+'<br><b>Cc:</b> '+qLast.cc+'<br><b>Subject:</b> '+peEsc(qLast.subject);
+  document.getElementById('q-meta').innerHTML='<b>To:</b> '+peEsc(qLast.to)+(qLast.cc?'<br><b>Cc:</b> '+peEsc(qLast.cc):'')+'<br><b>Subject:</b> '+peEsc(qLast.subject);
   document.getElementById('q-preview').innerHTML=qLast.html;document.getElementById('q-msg').textContent='';document.getElementById('q-out').style.display='block';}
 function qCopyRich(){var html=qLast.html,text=ProductEmail.toText(html);
   if(navigator.clipboard&&window.ClipboardItem)return navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]).catch(function(){return qFallback();});

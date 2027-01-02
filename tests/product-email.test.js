@@ -11,7 +11,7 @@ DEHY.push(["I have handed your details to our handover team, who will be in touc
 const ref = DEHY.reduce((t, [a, b]) => t.split(a).join(b), ref0).replace(/<p>Kind regards,[\s\S]*$/, "<p>Kind regards,</p>");
 const r0 = PE.build({ ...base, bought: [] });
 assert.strictEqual(r0.html.replace(NOTE + "\n", "").match(/<tr><td>\n([\s\S]*)<\/td><\/tr><\/table><\/td><\/tr><\/table>/)[1], ref, "matches test email");
-assert.strictEqual(r0.deadline, "26th November"); assert.strictEqual(r0.cc, "Sergio.Garaguso@hedinautomotive.co.uk");
+assert.strictEqual(r0.deadline, "26th November"); assert.strictEqual(r0.cc, "");
 let n = 0;
 assert.ok(r0.html.includes(NOTE + "\n<table"), "note directly above first product");
 const ids = PE.PRODUCTS.map(p => p.id);
