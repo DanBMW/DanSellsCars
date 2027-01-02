@@ -1,9 +1,29 @@
 {
   "source": "https://www.evaautomotive.co.uk/",
-  "captured": "2027-01-02T08:01:39.375Z",
+  "captured": "2027-01-02T12:01:53.309Z",
   "monthsBack": 3,
   "retainDays": 30,
   "appraisals": [
+    {
+      "registration": "LY74CVZ",
+      "appraisedAt": "2027-01-02T10:52:58.941Z",
+      "make": "BMW",
+      "model": "Z4",
+      "status": "Valued",
+      "price": null,
+      "condition": "Excellent",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--jQ-Li9sN--/c_fill,h_300,w_300/v1798888295/Live/Appraisals/9729698/069c1341-1481-44b3-8aca-a7ddaf10397d.jpg"
+    },
+    {
+      "registration": "YY72ZVG",
+      "appraisedAt": "2027-01-02T10:46:13.910Z",
+      "make": "JEEP",
+      "model": "Compass",
+      "status": "ManualValuationPending",
+      "price": null,
+      "condition": "",
+      "image": "https://res.cloudinary.com/evavaluations/image/private/s--1V_-Em5H--/c_fill,h_300,w_300/v1798886809/Live/Appraisals/9729650/4918ff5b-800f-4c21-a20b-1fc486a6e6d4.jpg"
+    },
     {
       "registration": "HG72GGZ",
       "appraisedAt": "2026-12-31T11:18:01.954Z",
@@ -183,16 +203,6 @@
       "price": null,
       "condition": "Excellent",
       "image": "https://www.evaautomotive.co.uk/assets/no-image-Ds7Q_8fq.png"
-    },
-    {
-      "registration": "YY72ZVG",
-      "appraisedAt": "2026-12-28T11:43:41.956Z",
-      "make": "JEEP",
-      "model": "Compass",
-      "status": "Valued",
-      "price": null,
-      "condition": "Excellent",
-      "image": "https://res.cloudinary.com/evavaluations/image/private/s--H1NnWiSM--/c_fill,h_300,w_300/v1798457831/Live/Appraisals/9719338/25352ae9-d84f-4501-982e-f3dd580758c2.jpg"
     },
     {
       "registration": "LV23EPO",
