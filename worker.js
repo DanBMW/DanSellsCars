@@ -33,6 +33,8 @@ const ALLOWED_ORIGINS = [
   'https://danbmw.github.io',
   'https://whatstheprice.co.uk',        /* What's The Price? "Find my car" (21 Dec 2026) */
   'https://www.whatstheprice.co.uk',
+  'https://appointments-c180e.web.app', /* Nathan's appointment system - DVSA/MOT reg lookup (2 Jan 2027) */
+  'https://appointments-c180e.firebaseapp.com',  /* Firebase serves the same app on this origin too */
 ];
 /* Local testing on Dan's own machine (http://localhost:<any port>). */
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
