@@ -111,16 +111,27 @@ function json(body, status, origin) {
 
 export default {
   async fetch(request, env) {
-    const origin = allowedOrigin(request);
-    if (!origin) return json({ error: 'Forbidden' }, 403, null);
+    const url    = new URL(request.url);
+    const target = url.searchParams.get('target');
+
+    /* Origin lock OFF for the free public-data lookups (DVLA VES + DVSA MOT):
+       open to any caller, any origin, and server-to-server with no Origin.
+       The paid / privileged targets (market-*, cover-kick) stay origin-locked
+       so a stray site can't burn Apify credits or fire GitHub dispatches. (2 Jan 2027) */
+    const OPEN_TARGETS = new Set(['dvla-lookup', 'vehicle-lookup']);
+    let origin;
+    if (OPEN_TARGETS.has(target)) {
+      origin = request.headers.get('Origin') || '*';
+    } else {
+      origin = allowedOrigin(request);
+      if (!origin) return json({ error: 'Forbidden' }, 403, null);
+    }
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: corsHeaders(origin) });
     }
     if (request.method !== 'GET') return json({ error: 'Method not allowed' }, 405, origin);
 
-    const url    = new URL(request.url);
-    const target = url.searchParams.get('target');
     const bucket = TARGET_BUCKET[target];
     if (!bucket) return json({ error: 'Unknown target' }, 200, origin);
 
