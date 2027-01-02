@@ -33,6 +33,9 @@ const ALLOWED_ORIGINS = [
   'https://danbmw.github.io',
   'https://whatstheprice.co.uk',        /* What's The Price? "Find my car" (21 Dec 2026) */
   'https://www.whatstheprice.co.uk',
+  'https://nathanjobson.co.uk',         /* Team board - reg lookups (2 Jan 2027) */
+  'https://www.nathanjobson.co.uk',
+  'https://hedin-vehicle-lookup.nathangjj.workers.dev',  /* Nathan's worker, used by the team board */
 ];
 /* Local testing on Dan's own machine (http://localhost:<any port>). */
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
