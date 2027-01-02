@@ -35,6 +35,8 @@ const ALLOWED_ORIGINS = [
   'https://www.whatstheprice.co.uk',
   'https://appointments-c180e.web.app', /* Nathan's appointment system - DVSA/MOT reg lookup (2 Jan 2027) */
   'https://appointments-c180e.firebaseapp.com',  /* Firebase serves the same app on this origin too */
+  'https://nathanjobson.co.uk',         /* Nathan's custom domain for the same app (2 Jan 2027) */
+  'https://www.nathanjobson.co.uk',
 ];
 /* Local testing on Dan's own machine (http://localhost:<any port>). */
 const LOCAL_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
