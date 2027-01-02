@@ -1,8 +1,8 @@
 {
-  "generated": "2027-01-01T19:10:41Z",
+  "generated": "2027-01-02T09:40:44Z",
   "month": "2027-01",
-  "through": "2027-01-01",
-  "handovers": 0,
+  "through": "2027-01-02",
+  "handovers": 2,
   "new": {
     "dw": 0,
     "ca": 0,
@@ -20,8 +20,8 @@
     "kj": 0,
     "ch": 0,
     "ta": 0,
-    "dc": 0,
-    "ps": 0
+    "dc": 1,
+    "ps": 1
   },
   "other": {
     "new": 0,
@@ -45,12 +45,12 @@
       "ca": 0,
       "ms": 0,
       "kj": 0,
-      "ch": 0,
+      "ch": 1,
       "ta": 0,
       "dc": 0,
       "ps": 0
     },
     "all": 72,
-    "all_sameday": 1
+    "all_sameday": 2
   }
 }
